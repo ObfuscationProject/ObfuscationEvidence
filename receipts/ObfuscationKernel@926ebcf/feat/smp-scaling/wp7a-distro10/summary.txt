@@ -1,0 +1,11 @@
+i386 smp=1 distro PASS
+x86_64 smp=1 distro PASS
+aarch64 smp=1 distro PASS
+arm32 smp=1 distro PASS
+rv64 smp=1 distro PASS
+rv32 smp=1 distro PASS
+loongarch64 smp=1 distro PASS
+mips smp=1 distro PASS
+mips64 smp=1 distro PASS
+ppc smp=1 distro PASS
+DISTRO10 fail=0

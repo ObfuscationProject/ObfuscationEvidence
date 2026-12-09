@@ -1,0 +1,23 @@
+pass        27s test_console_input.py
+pass        30s test_access_semantics.py
+pass        42s test_linux_chmod.py
+pass        32s test_linux_credentials.py
+pass        82s test_kernel_services.py
+pass        92s test_linux_clock_set.py
+pass        84s test_linux_directory.py
+pass        89s test_linux_fds.py
+pass        85s test_linux_file_io_equivalence.py
+pass        92s test_linux_mkdir.py
+pass        88s test_linux_openat.py
+pass        68s test_linux_paths.py
+pass        81s test_linux_pipes.py
+pass        66s test_linux_poll.py
+pass        75s test_linux_positional.py
+pass        70s test_linux_process.py
+pass        40s test_linux_stat.py
+pass        87s test_linux_rename.py
+pass        73s test_linux_seek.py
+pass        27s test_native_tty.py
+pass        92s test_linux_sleep.py
+pass       181s test_shutdown_cross.py
+hosted suite shard 1/1: 22 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /tmp/claude-1000/wp7a/hosted2

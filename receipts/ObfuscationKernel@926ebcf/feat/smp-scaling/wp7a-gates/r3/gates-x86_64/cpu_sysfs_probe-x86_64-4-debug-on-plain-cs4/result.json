@@ -1,0 +1,128 @@
+{
+  "accelerator": "multi-threaded-tcg",
+  "allow_up": false,
+  "architecture": "x86_64",
+  "baseline_user_entries": {
+    "0": 542,
+    "1": 696,
+    "2": 1060,
+    "3": 784
+  },
+  "boot_seconds": 8.93,
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf/bin/qemu-system-x86_64",
+    "-drive",
+    "file=/home/tab/.cache/smp-scaling/waveC/WP7a/logs/r3/gates-x86_64/cpu_sysfs_probe-x86_64-4-debug-on-plain-cs4/kernel-input.bin,format=raw,if=ide",
+    "-boot",
+    "c",
+    "-vga",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-smp",
+    "4",
+    "-device",
+    "ramfb",
+    "-drive",
+    "file=/home/tab/.cache/smp-scaling/waveC/WP7a/logs/r3/gates-x86_64/cpu_sysfs_probe-x86_64-4-debug-on-plain-cs4/rootfs.ext4.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-name",
+    "cpu-sysfs-probe,debug-threads=on"
+  ],
+  "cpu_counters": {
+    "0": {
+      "ipis_received": 155,
+      "ipis_sent": 71,
+      "local_ticks": 0,
+      "shootdowns": 0,
+      "user_entries": 588
+    },
+    "1": {
+      "ipis_received": 59,
+      "ipis_sent": 92,
+      "local_ticks": 228,
+      "shootdowns": 0,
+      "user_entries": 836
+    },
+    "2": {
+      "ipis_received": 74,
+      "ipis_sent": 135,
+      "local_ticks": 231,
+      "shootdowns": 0,
+      "user_entries": 1128
+    },
+    "3": {
+      "ipis_received": 39,
+      "ipis_sent": 33,
+      "local_ticks": 230,
+      "shootdowns": 0,
+      "user_entries": 847
+    }
+  },
+  "cpus": 4,
+  "hotplug_user": {
+    "affinity_broken": 0,
+    "busy": 0,
+    "failures": 0,
+    "max_us": 0,
+    "noop": 2,
+    "offline": 0,
+    "online": 0,
+    "orphaned": 0,
+    "requests": 2,
+    "wedged": 0
+  },
+  "input_disk_sha256": "af9451dfeb1c0bc36887c636e45d4598ed77d0ad6dc750802cde642c88a78c18",
+  "kernel_sha256": "fc000357d7e7fa8467d777b8a05258808f4d93fe744770dd9da59cdee97dddd3",
+  "kernel_smp": "OK_SMP scope=hardware cpus=4 online=4 ap_start=sipi ipi=pass tsc=sync",
+  "kernel_smp_cpus": "OK_SMP_CPUS scope=hardware online=4 cpu0=588:0:155:71:0 cpu1=836:228:59:92:0 cpu2=1128:231:74:135:0 cpu3=847:230:39:33:0",
+  "mode": "debug",
+  "musl_manifest_sha256": "5d3cd4b44856aa2ef600b88dba25ecf9ac4570447f5778ba92f463baff9c91a3",
+  "online_cpus": 4,
+  "per_cpu_user_entries": "pass",
+  "physical": false,
+  "probe": {
+    "affinity_bytes": 8,
+    "negatives": 9,
+    "nproc_all": 4,
+    "online": 4,
+    "pinned": 4,
+    "present": 4,
+    "sysconf": 4
+  },
+  "probe_manifest_sha256": "a4ab0288aa43f52e2bf21a9db2ffbd1d702c1740e94debe6e80c89a8bd394cd4",
+  "probe_seconds": 0.1,
+  "probe_sha256": "f7479485de9e3b26e69c38bb71cf70c62fd1f0e29379e9af80c9b8a52533e94f",
+  "probe_user_entries": {
+    "0": 46,
+    "1": 140,
+    "2": 68,
+    "3": 63
+  },
+  "qemu_sha256": "b9f7e439b72163515d87d998337771e39e291f1467d5feeebd4dadf5d554d916",
+  "result": "CPU_SYSFS_PASS arch=x86_64 present=4 online=4 nproc_all=4 sysconf=4 affinity_bytes=8 pinned=4 negatives=9",
+  "schema": 1,
+  "scope": "actual-static-musl-qemu-cpu-sysfs",
+  "script_sha256": "63a5ae873a30285351ed71d7a74a66c2abd72e0eb6dce1bd364f773983ddd982",
+  "sdk_manifest_sha256": "8dbe6aa2b2b5d8dd0fa3cef7218e2e72baa1f58acaaed66bf1abb65a595467e3",
+  "serial_sha256": "992465e642bc8039888ad92490314f44f299c4e6bfae740cd20ec13eb49019be",
+  "smp": true,
+  "status": "pass",
+  "tcg_threads": [
+    "CPU 0/TCG",
+    "CPU 1/TCG",
+    "CPU 2/TCG",
+    "CPU 3/TCG"
+  ],
+  "transcript_bytes": 749363
+}

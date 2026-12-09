@@ -1,0 +1,8 @@
+WP7a. Kernel ObfuscationKernel 926ebcf (feat/smp-scaling; sources 828c78b + docs), OS ObfuscationOS c7c6a34 (feat/smp-scaling).
+Toolchains /home/tab/.cache/systoolchain-0.1.0/tc, QEMU 10.2; gate tooling ~/.cache/smp-scaling/scale and ~/.cache/smp-scaling/waveC/WP7a/gstream.sh.
+wp7a-gates/r3: gstream.sh <arch> <private OS copy> r3 on x86_64 (+arm32), aarch64, rv64 (aarch64/rv64 streams spanned 819eede..828c78b); checks-r3.txt
+wp7a-gates/r4: debug --user-hotplug at 2 and 4 (twice) on aarch64 and rv64 at 828c78b; checks-r4.txt
+wp7a-gates/r1, diag: the 4-vCPU aarch64 hang reproductions before the poll fix (diag: a private kernel copy with an uncommitted thread/pipe dump) and the six fixed diag runs; wp7a-hang/runs.txt
+wp7a-ktest: kbuild.sh <arch> <1|2|4> test (ten profiles at 1, x86_64/aarch64/rv64 at 2 and 4, at 819eede; kt2: x86_64 arm32 ppc at 828c78b)
+wp7a-distro10: distro10.sh at 828c78b. wp7a-netprobe: OS test_net_probe.py --tcp-loss 0|10 on x86_64 arm32 ppc (--net_probe=y) at 828c78b
+wp7a-hosted: hosted_suite.py --jobs 6 (first pass) and --only rerun of 22 runners after 819eede/828c78b; test_net_runtime.py --sanitize

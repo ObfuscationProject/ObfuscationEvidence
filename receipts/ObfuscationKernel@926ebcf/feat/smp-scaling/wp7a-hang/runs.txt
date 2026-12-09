@@ -1,0 +1,18 @@
+smp_stress aarch64 smp=4 debug sections=on plain rep1 rc=0 68s
+smp_stress aarch64 smp=4 debug sections=on plain rep2 rc=1 608s
+smp_stress aarch64 smp=4 debug sections=on plain rep3 rc=1 607s
+smp_stress aarch64 smp=4 debug sections=on plain rep4 rc=0 68s
+smp_stress rv64 smp=4 debug sections=on plain rep1 rc=0 62s
+smp_stress rv64 smp=4 debug sections=on plain rep2 rc=0 68s
+smp_stress rv64 smp=4 debug sections=on plain rep3 rc=0 60s
+smp_stress rv64 smp=4 debug sections=on plain rep4 rc=0 68s
+smp_stress aarch64 smp=4 debug sections=on diag d2 rc=1 608s
+smp_stress aarch64 smp=4 debug sections=on diag e1 rc=1 608s
+smp_stress aarch64 smp=4 debug sections=on diag f1 rc=0 113s
+smp_stress aarch64 smp=4 debug sections=on diag f3 rc=0 99s
+smp_stress aarch64 smp=4 debug sections=on diag f4 rc=0 107s
+smp_stress aarch64 smp=4 debug sections=on diag f5 rc=0 101s
+smp_stress aarch64 smp=4 debug sections=on diag f6 rc=0 105s
+smp_stress aarch64 smp=4 debug sections=on diag f7 rc=0 150s
+smp_stress aarch64 smp=4 debug sections=on diag f8 rc=143 83s
+Hang runs rep2, rep3 and d2 keep their last 300 serial lines; e1 (the thread and pipe dump) is complete.
