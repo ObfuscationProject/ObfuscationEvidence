@@ -1,0 +1,4 @@
+x86_64 debug rc=0 pass=1
+i386 debug rc=0 pass=1
+x86_64 release rc=255 pass=1
+i386 release rc=255 pass=1

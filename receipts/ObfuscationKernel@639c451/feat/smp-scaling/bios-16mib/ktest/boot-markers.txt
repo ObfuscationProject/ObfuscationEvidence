@@ -1,0 +1,6 @@
+OK_TEST_PASS arch=i386 processes=15 cpus=1 drivers=13 free_frames=14249 syscalls=98 debug_test_points=88 fs=1 simplefs=1 ext4=1 user=1 display=1 gpu=1 gui=1 input=1 posix=1 bus=1 usb=1 net=1 shell=1 modes=1 display_checksum=12744572026691086901
+OK_TEST_PASS arch=x86_64 processes=15 cpus=1 drivers=13 free_frames=12892 syscalls=98 debug_test_points=88 fs=1 simplefs=1 ext4=1 user=1 display=1 gpu=1 gui=1 input=1 posix=1 bus=1 usb=1 net=1 shell=1 modes=1 display_checksum=12744572026691086901
+qemu timed out before OK_TEST_PASS
+OK_KERNEL_BOOT scope=kernel mode=release arch=i386 status=ready
+qemu timed out before OK_TEST_PASS
+OK_KERNEL_BOOT scope=kernel mode=release arch=x86_64 status=ready

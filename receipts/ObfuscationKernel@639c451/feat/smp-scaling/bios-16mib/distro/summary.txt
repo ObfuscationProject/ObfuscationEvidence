@@ -1,0 +1,4 @@
+distro-i386-1-debug.log: OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass
+distro-i386-1-release.log: OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass
+distro-x86_64-1-debug.log: OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass
+distro-x86_64-1-release.log: OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass

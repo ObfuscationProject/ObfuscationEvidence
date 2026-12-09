@@ -1,0 +1,14 @@
+/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf/bin/../lib/gcc/x86_64-elf/14.2.0/../../../../x86_64-elf/bin/ld: warning: /tmp/claude-1000/wp7c-boot/nx/test.o: missing .note.GNU-stack section implies executable stack
+/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf/bin/../lib/gcc/x86_64-elf/14.2.0/../../../../x86_64-elf/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+OK_NATIVE_TEST boot=begin
+OK_NATIVE_TEST user_copy=pass
+OK_NATIVE_TEST cpl3=pass syscall=pass registers=pass
+OK_NATIVE_TEST address_spaces=pass sse=pass
+OK_NATIVE_TLB scope=hardware asid=none pcid=off churn=pass rollover=untagged remap=pass
+OK_NATIVE_TEST timer_preemption=pass
+OK_NATIVE_TEST supervisor_isolation=pass readonly=pass nx=pass faults=pass
+OK_NATIVE_DENSE pages=192 touch=pass zero=pass
+OK_NATIVE_DENSE none=pass unmap=pass remap=pass failure=pass
+OK_NATIVE_SMP scope=hardware secondary=skipped reason=single-cpu
+OK_NATIVE_IOAPIC scope=hardware boot_wait=pass pit_gsi=pass uart_gsi=pass
+OK_NATIVE_TEST_PASS scope=hardware architecture=x86_64

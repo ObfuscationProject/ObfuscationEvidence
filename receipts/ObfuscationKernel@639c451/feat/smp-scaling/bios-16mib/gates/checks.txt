@@ -1,0 +1,12 @@
+ok  gates-x86_64/cpu_sysfs_probe-arm32-1-debug-on-plain-cs1 status=pass checks_lines=161 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-x86_64/cpu_sysfs_probe-x86_64-4-debug-on-plain-cs4 status=pass checks_lines=162 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-x86_64/futex_smp_atomic-x86_64-2-debug-on-plain-fx2 status=pass checks_lines=162 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-x86_64/smp_stress-arm32-1-debug-on-plain-up1 status=pass checks_lines=1047 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-x86_64/smp_stress-x86_64-1-debug-on-plain-one1 status=pass checks_lines=1047 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-x86_64/smp_stress-x86_64-2-debug-off-plain-off2 status=pass checks_lines=1199 nonzero=[] max_lock_depth=7 unqueued=['0'] free=ok
+ok  gates-x86_64/smp_stress-x86_64-2-debug-on-hot-hot2 status=pass checks_lines=1047 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-x86_64/smp_stress-x86_64-2-debug-on-plain-uh2 status=pass checks_lines=1196 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-x86_64/smp_stress-x86_64-2-release-on-plain-rel2 status=pass checks_lines=1161 nonzero=[] max_lock_depth=0 unqueued=['0'] free=ok
+ok  gates-x86_64/smp_stress-x86_64-4-debug-on-plain-uh4 status=pass checks_lines=1263 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-x86_64/smp_stress-x86_64-4-release-on-plain-rel4 status=pass checks_lines=1289 nonzero=[] max_lock_depth=0 unqueued=['0'] free=ok
+ALL-OK

@@ -1,0 +1,7 @@
+16 MiB BIOS extent. Kernel ObfuscationKernel 639c451 (feat/smp-scaling; loader change 376a6b7), OS ObfuscationOS cc9ec30 (feat/smp-scaling).
+gates: the x86_64 SMP gate set (gstream: debug --user-hotplug 2/4, futex 2, CPU sysfs 4, stress -smp 1, release 2/4, smp_hotplug_test --require-hotplug 2, smp_sections=n 2, arm32 UP stress + sysfs) against OS cc9ec30; 11/11, checks ALL-OK.
+ktest: kbuild.sh i386|x86_64 1 test in debug (OK_TEST_PASS) and release (the qemu_test.py lane validates debug kernels only; release boots reach OK_KERNEL_BOOT status=ready, boot-markers.txt).
+distro: distro.sh i386|x86_64 in debug and release (OK_USERLAND acceptance=pass).
+native: scripts/test_native_x86_64.py (plain, --poison-bootstrap-tables, --smp 2): the BIOS loader with the full 16 MiB padded payload.
+tools: kernel tests/host/test_native_signal_export.py (27 OK, unittest), scripts/test_tty_sdk_contract.py --os-root (TTY_SDK_CONTRACT_PASS), test_boot_memory.py,
+       OS python3 -m unittest discover -s tests/tools (1401 tests; see the three files for the SDK-dependent runs), OS tests/tools/test_kernel_sdk.py (94 OK).

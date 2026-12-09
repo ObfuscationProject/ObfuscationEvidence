@@ -1,0 +1,4 @@
+PASS tests/host/native_pty_sdk_contract_tests.py tests=11
+PASS tests/host/console_input_sdk_contract_tests.py tests=1
+PASS tests/host/native_tty_sdk_contract_tests.py tests=8
+TTY_SDK_CONTRACT_PASS suites=3 guest=0
