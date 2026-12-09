@@ -1,0 +1,16 @@
+ppc rc=0
+x86_64 rc=0
+arm32 rc=0
+i386 1 rc=0
+mips 1 rc=0
+aarch64 1 rc=0
+mips64 1 rc=0
+rv32 1 rc=0
+rv64 1 rc=0
+loongarch64 1 rc=0
+x86_64 4 rc=0
+x86_64 2 rc=0
+aarch64 2 rc=0
+aarch64 4 rc=0
+rv64 2 rc=0
+rv64 4 rc=0

@@ -1,0 +1,9 @@
+Kernel ObfuscationKernel c0e624b (feat/smp-scaling; WP6 kernel sources f00522e + model/doc commits), OS ObfuscationOS 79363c7 (feat/smp-scaling).
+Toolchains /home/tab/.cache/systoolchain-0.1.0/tc, QEMU 10.2; gate tooling ~/.cache/smp-scaling/scale (kbuild.sh, gate.sh, distro10.sh, checks.py).
+W=<kernel worktree> kbuild.sh <arch> <1|2|4> test            # xmake test: ten profiles at -smp 1, x86_64/aarch64/rv64 at 2 and 4
+W=... OS=<private OS copy of 79363c7> gstream.sh <arch> <os> r3   # gate matrix per SMP arch (review-round matrix; see SMP_SCALING_WP6.md)
+checks.py ~/.cache/smp-scaling/waveC/WP6/logs/r3              # wp6-gates/checks.txt
+W=... OS=... distro10.sh                                      # qemu-distro --fs=simplefs --require-native on ten profiles
+scripts/hosted_suite.py --output <dir> --toolchain-root <tc> --jobs 8
+scripts/test_net_runtime.py --sanitize --output <dir>
+scripts/test_group_transition.py / scripts/test_descriptor_races.py (ten profiles, final model sources)

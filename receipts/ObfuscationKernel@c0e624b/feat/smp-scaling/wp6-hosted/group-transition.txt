@@ -1,0 +1,10 @@
+PASS i386 OK_GROUP_TRANSITION scope=model checks=5822091 model_cpus=4 guest=0 hardware_smp=0
+PASS x86_64 OK_GROUP_TRANSITION scope=model checks=6048664 model_cpus=4 guest=0 hardware_smp=0
+PASS aarch64 OK_GROUP_TRANSITION scope=model checks=6909953 model_cpus=4 guest=0 hardware_smp=0
+PASS arm32 OK_GROUP_TRANSITION scope=model checks=6407303 model_cpus=4 guest=0 hardware_smp=0
+PASS rv64 OK_GROUP_TRANSITION scope=model checks=6198598 model_cpus=4 guest=0 hardware_smp=0
+PASS rv32 OK_GROUP_TRANSITION scope=model checks=5598313 model_cpus=4 guest=0 hardware_smp=0
+PASS loongarch64 OK_GROUP_TRANSITION scope=model checks=6504705 model_cpus=4 guest=0 hardware_smp=0
+PASS mips OK_GROUP_TRANSITION scope=model checks=6565962 model_cpus=4 guest=0 hardware_smp=0
+PASS mips64 OK_GROUP_TRANSITION scope=model checks=6013950 model_cpus=4 guest=0 hardware_smp=0
+PASS ppc OK_GROUP_TRANSITION scope=model checks=5049514 model_cpus=4 guest=0 hardware_smp=0

@@ -1,0 +1,10 @@
+PASS i386 OK_DESCRIPTOR_RACES scope=model checks=1102797 model_cpus=4 guest=0 hardware_smp=0
+PASS x86_64 OK_DESCRIPTOR_RACES scope=model checks=1101522 model_cpus=4 guest=0 hardware_smp=0
+PASS aarch64 OK_DESCRIPTOR_RACES scope=model checks=1101555 model_cpus=4 guest=0 hardware_smp=0
+PASS arm32 OK_DESCRIPTOR_RACES scope=model checks=1101853 model_cpus=4 guest=0 hardware_smp=0
+PASS rv64 OK_DESCRIPTOR_RACES scope=model checks=1100617 model_cpus=4 guest=0 hardware_smp=0
+PASS rv32 OK_DESCRIPTOR_RACES scope=model checks=1111736 model_cpus=4 guest=0 hardware_smp=0
+PASS loongarch64 OK_DESCRIPTOR_RACES scope=model checks=1103242 model_cpus=4 guest=0 hardware_smp=0
+PASS mips OK_DESCRIPTOR_RACES scope=model checks=1096241 model_cpus=4 guest=0 hardware_smp=0
+PASS mips64 OK_DESCRIPTOR_RACES scope=model checks=1111766 model_cpus=4 guest=0 hardware_smp=0
+PASS ppc OK_DESCRIPTOR_RACES scope=model checks=1104255 model_cpus=4 guest=0 hardware_smp=0
