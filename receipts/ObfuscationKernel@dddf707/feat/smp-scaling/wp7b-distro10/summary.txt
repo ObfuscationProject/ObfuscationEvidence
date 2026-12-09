@@ -1,0 +1,14 @@
+i386 sdk-failed
+/tmp/claude-1000/kb-kernel-smp-scaling/i386-1-debug/build/.gens/okernel_image/linux/i386/debug/boot/boot16.o: file not recognized: file format not recognized
+[0m[1;38;5;1;1merror: [0mexecv(/home/tab/.cache/systoolchain-0.1.0/tc/i386-elf/bin/i386-elf-ld -Ttext=0x7c00 --oformat=binary /tmp/claude-1000/kb-kernel-smp-scaling/i386-1-debug/build/.gens/okernel_image/linux/i386/debug/boot/boot16.o -o /tmp/claude-1000/kb-kernel-smp-scaling/i386-1-debug/build/.gens/okernel_image/linux/i386/debug/boot/boot16.bin) failed(1), unknown reason[0m
+x86_64 smp=1 distro PASS
+aarch64 smp=1 distro PASS
+arm32 smp=1 distro PASS
+rv64 smp=1 distro PASS
+rv32 smp=1 distro PASS
+loongarch64 smp=1 distro PASS
+mips smp=1 distro PASS
+mips64 smp=1 distro PASS
+ppc smp=1 distro PASS
+DISTRO10 fail=1
+i386 rerun after a clean SDK build: i386 smp=1 distro PASS

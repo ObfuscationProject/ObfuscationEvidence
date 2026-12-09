@@ -1,0 +1,356 @@
+{
+  "accelerator": "multi-threaded-tcg",
+  "allow_up": false,
+  "architecture": "x86_64",
+  "baseline_user_entries": {
+    "0": 785,
+    "1": 2288
+  },
+  "boot_seconds": 3.61,
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf/bin/qemu-system-x86_64",
+    "-drive",
+    "file=/home/tab/.cache/smp-scaling/waveC/WP7b/logs/s2/gates-x86_64/smp_stress-x86_64-2-release-on-plain-rel2/kernel-input.bin,format=raw,if=ide",
+    "-boot",
+    "c",
+    "-vga",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-smp",
+    "2",
+    "-device",
+    "ramfb",
+    "-drive",
+    "file=/home/tab/.cache/smp-scaling/waveC/WP7b/logs/s2/gates-x86_64/smp_stress-x86_64-2-release-on-plain-rel2/rootfs.ext4.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-name",
+    "smp-stress,debug-threads=on"
+  ],
+  "cpu_counters": {
+    "0": {
+      "ipis_received": 9364,
+      "ipis_sent": 10043,
+      "local_ticks": 0,
+      "shootdowns": 545,
+      "user_entries": 76716
+    },
+    "1": {
+      "ipis_received": 10030,
+      "ipis_sent": 9364,
+      "local_ticks": 3192,
+      "shootdowns": 60,
+      "user_entries": 30454
+    }
+  },
+  "cpus": 2,
+  "free_requirements": "pass",
+  "guest_seconds": 78.216,
+  "input_disk_sha256": "c7ef6fa2954126adf8475a44b7325ac555b24f47a3fc46dc85468e9ba36e71f6",
+  "kernel_bail_families": {
+    "affinity": 240,
+    "clock": 0,
+    "cow_fault": 0,
+    "fd": 44,
+    "file_io": 1403,
+    "futex": 0,
+    "hotplug": 0,
+    "identity": 0,
+    "mm": 4356,
+    "net": 0,
+    "other": 0,
+    "pipe": 5622,
+    "poll": 0,
+    "process": 0,
+    "signal": 0,
+    "sleep": 0,
+    "timer": 0,
+    "tty": 114,
+    "unix": 0,
+    "vfs": 18,
+    "wait": 0
+  },
+  "kernel_bkl_families": {
+    "affinity": 0,
+    "clock": 0,
+    "cow_fault": 0,
+    "fd": 0,
+    "file_io": 0,
+    "futex": 0,
+    "hotplug": 0,
+    "identity": 0,
+    "mm": 0,
+    "net": 0,
+    "other": 4373,
+    "pipe": 0,
+    "poll": 0,
+    "process": 3305,
+    "signal": 0,
+    "sleep": 0,
+    "timer": 0,
+    "tty": 0,
+    "unix": 0,
+    "vfs": 0,
+    "wait": 3262
+  },
+  "kernel_checks": {
+    "admit_shadow_mismatch": 0,
+    "audit_repairs": 0,
+    "bkl_asserts": 0,
+    "class_asserts": 0,
+    "debug": 0,
+    "held_asserts": 0,
+    "lock_violations": 0,
+    "max_lock_depth": 0,
+    "owner_asserts": 0,
+    "pin_asserts": 0,
+    "poll_audit_ready": 0,
+    "queue_asserts": 0,
+    "quiesce_timeouts": 0,
+    "top_half_asserts": 0,
+    "translation_writer_asserts": 0,
+    "wait_depth_asserts": 0,
+    "window_lock_asserts": 0
+  },
+  "kernel_free": {
+    "bail_outs": 11797,
+    "bkl_acquired": 363027,
+    "bkl_contended": 4213,
+    "bkl_syscalls": 22737,
+    "cpus": {
+      "0": {
+        "bkl_acquired": 353653,
+        "bkl_contended": 2682,
+        "bkl_syscalls": 17020,
+        "concurrent": 4111,
+        "free": 53098,
+        "witnessed": 935
+      },
+      "1": {
+        "bkl_acquired": 9374,
+        "bkl_contended": 1531,
+        "bkl_syscalls": 5717,
+        "concurrent": 6621,
+        "free": 20608,
+        "witnessed": 1957
+      }
+    },
+    "debug": 0,
+    "free_concurrent": 10732,
+    "free_steps": 23083,
+    "free_syscalls": 73706,
+    "free_witnessed": 2892,
+    "lock_violations": 0,
+    "max_free_parallel": 2,
+    "max_lock_depth": 0,
+    "online": 2
+  },
+  "kernel_free_families": {
+    "affinity": 2627,
+    "clock": 4196,
+    "cow_fault": 6606,
+    "fd": 8810,
+    "file_io": 5925,
+    "futex": 1993,
+    "hotplug": 195,
+    "identity": 1103,
+    "mm": 3883,
+    "net": 240,
+    "other": 0,
+    "pipe": 20529,
+    "poll": 3849,
+    "process": 198,
+    "signal": 8232,
+    "sleep": 1054,
+    "timer": 0,
+    "tty": 960,
+    "unix": 2291,
+    "vfs": 7621,
+    "wait": 0
+  },
+  "kernel_free_family_cpus": {
+    "affinity": 2,
+    "clock": 2,
+    "cow_fault": 2,
+    "fd": 2,
+    "file_io": 2,
+    "futex": 2,
+    "hotplug": 2,
+    "identity": 2,
+    "mm": 2,
+    "net": 2,
+    "other": 0,
+    "pipe": 2,
+    "poll": 2,
+    "process": 2,
+    "signal": 2,
+    "sleep": 2,
+    "timer": 0,
+    "tty": 2,
+    "unix": 2,
+    "vfs": 2,
+    "wait": 0
+  },
+  "kernel_free_line": "OK_SMP_KERNEL scope=hardware debug=0 online=2 free_syscalls=73706 bkl_syscalls=22737 free_steps=23083 free_concurrent=10732 free_witnessed=2892 max_free_parallel=2 bail_outs=11797 bkl_acquired=363027 bkl_contended=4213 lock_violations=0 max_lock_depth=0 cpu0=53098:4111:935:353653:2682:17020 cpu1=20608:6621:1957:9374:1531:5717",
+  "kernel_free_syscalls": {
+    "clock_getres": 3,
+    "clock_gettime": 4193,
+    "fdatasync": 1,
+    "fsync": 484,
+    "getpid": 1103,
+    "gettid": 0,
+    "lseek": 1688,
+    "pread64": 284,
+    "pwrite64": 983,
+    "read": 11702,
+    "write": 11891
+  },
+  "kernel_sha256": "2e050660e9468a79e036a658967ba52f4880b126a16df762a46a17ca9c3528e3",
+  "kernel_smp": "OK_SMP scope=hardware cpus=2 online=2 ap_start=sipi ipi=pass tsc=sync",
+  "kernel_smp_cpus": "OK_SMP_CPUS scope=hardware online=2 cpu0=76716:0:9364:10043:545 cpu1=30454:3192:10030:9364:60",
+  "mode": "release",
+  "musl_manifest_sha256": "c9760d44774363927898e993bcaf9e67645f87f43e4ef9dae6c676e469569f9e",
+  "online_cpus": 2,
+  "per_cpu_user_entries": "pass",
+  "physical": false,
+  "probe_manifest_sha256": "4324d97f3d5c0367cdffd98cac37df785c7a085f78d2bd2d35200616dc16a8d6",
+  "probe_seconds": 78.29,
+  "probe_sha256": "5f38ad95ef37b8961ed90d95693be019955bfc9dd6d0010e3467f2f94be06959",
+  "probe_user_entries": {
+    "0": 75931,
+    "1": 28166
+  },
+  "qemu_sha256": "b9f7e439b72163515d87d998337771e39e291f1467d5feeebd4dadf5d554d916",
+  "require_hotplug": false,
+  "result": "SMP_STRESS_PASS arch=x86_64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=78.216 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 hotplug_cycles=69 pinned=17 racing=17 killed=6 killed_filed=2 refusals=5",
+  "rounds": 40,
+  "schema": 1,
+  "scope": "actual-static-musl-qemu-smp-stress",
+  "script_sha256": "9c39ddb559b60f1a7c3ba1020955302b3040386eff14b19a2f09078af1d3d9ad",
+  "sdk_manifest_sha256": "79500f9f06f2102b5582853dc435a9de38a41c762760f914032e66bdd943546a",
+  "serial_sha256": "3ea1c907cc184b2f65f0e4a9a21939961e4d4f17a645e1f4e4e711fba5955a3e",
+  "smp": true,
+  "smp_sections": "on",
+  "status": "pass",
+  "tcg_threads": [
+    "CPU 0/TCG",
+    "CPU 1/TCG"
+  ],
+  "transcript_bytes": 4786233,
+  "udp_rounds": {
+    "no_link": 240,
+    "sent": 0
+  },
+  "user_hotplug": true,
+  "user_hotplug_result": {
+    "failures": [],
+    "kernel": {
+      "affinity_broken": 17,
+      "busy": 0,
+      "failures": 0,
+      "max_us": 14075,
+      "noop": 34,
+      "offline": 89,
+      "online": 89,
+      "orphaned": 0,
+      "requests": 212,
+      "wedged": 0
+    },
+    "line": "OK_SMP_HOTPLUG_USER scope=hardware requests=212 offline=89 online=89 noop=34 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=17 max_us=14075 OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=1",
+    "online_eio": [],
+    "pinned": [
+      [
+        212,
+        1
+      ],
+      [
+        665,
+        1
+      ],
+      [
+        720,
+        1
+      ],
+      [
+        795,
+        1
+      ],
+      [
+        861,
+        1
+      ],
+      [
+        925,
+        1
+      ],
+      [
+        986,
+        1
+      ],
+      [
+        1047,
+        1
+      ],
+      [
+        1108,
+        1
+      ],
+      [
+        1173,
+        1
+      ],
+      [
+        1241,
+        1
+      ],
+      [
+        1312,
+        1
+      ],
+      [
+        1365,
+        1
+      ],
+      [
+        1558,
+        1
+      ],
+      [
+        1617,
+        1
+      ],
+      [
+        1683,
+        1
+      ],
+      [
+        1728,
+        1
+      ]
+    ],
+    "probe": {
+      "hotplug_cycles": 69,
+      "killed": 6,
+      "killed_filed": 2,
+      "pinned": 17,
+      "racing": 17,
+      "refusals": 5
+    },
+    "records": {
+      "abandoned": 0,
+      "dropped_done": 1,
+      "dropped_waiting": 0
+    }
+  },
+  "workers": 6
+}

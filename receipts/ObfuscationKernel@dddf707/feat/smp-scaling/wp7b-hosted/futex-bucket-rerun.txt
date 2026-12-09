@@ -1,0 +1,10 @@
+PASS i386 OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS x86_64 OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS aarch64 OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS arm32 OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS rv64 OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS rv32 OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS loongarch64 OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS mips OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS mips64 OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0
+PASS ppc OK_FUTEX_BUCKETS scope=model buckets=64 runtime=pass races=3 guest=0 hardware_smp=0

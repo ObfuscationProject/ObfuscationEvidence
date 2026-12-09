@@ -1,0 +1,10 @@
+WP7b. Kernel ObfuscationKernel dddf707 (feat/smp-scaling; sources ad0a5b6 + docs), OS ObfuscationOS 9676901 (feat/smp-scaling).
+Toolchains /home/tab/.cache/systoolchain-0.1.0/tc, QEMU 10.2; gate tooling ~/.cache/smp-scaling/scale, /tmp gstream (WP7a matrix, D=waveC/WP7b).
+wp7b-gates/s1: aarch64, rv64 streams at 7d9d7e6 (smp_sections=n lock violations, fixed in ad0a5b6).
+wp7b-gates/s2: x86_64 (+arm32), aarch64, rv64 at ad0a5b6, with reruns rel2b/rel4b/off2b where host python3 crashed in OS configure; checks-s2.txt (checks-on-wp7a.py).
+  x86_64 hot2: not run, OS distro kernel payload 8391576 > 8388608 (x86_64-hot-os-build-payload-too-large.log).
+wp7b-gates/s3: four extra 4-vCPU debug --user-hotplug runs on aarch64 and rv64.
+Serial logs are kept as their last 400 lines plus the evidence lines; full logs in ~/.cache/smp-scaling/waveC/WP7b/logs.
+wp7b-ktest: kbuild.sh <arch> <1|2|4> test (16 lanes). wp7b-distro10: distro10.sh (+ i386 rerun). wp7b-netprobe: test_net_probe.py --tcp-loss 0|10 x86_64 arm32 ppc.
+wp7b-tty: OS test_tty_sessions.py and test_oksh_jobs.py on x86_64 arm32 ppc. getty/login lane not run (pinned Linux journal image absent).
+wp7b-hosted: hosted_suite.py (first pass at 4cb1f86: 178/1 ICE; final at ad0a5b6: 179/0), test_net_runtime.py --sanitize 18/18.

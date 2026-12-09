@@ -1,0 +1,7 @@
+tty_sessions x86_64 rc=0 PASS x86_64/debug: 2 TTY sessions probe runs, 20 cases each
+oksh_jobs x86_64 rc=0 PASS x86_64/debug: oksh job control at the maintenance console (job groups: shell)
+tty_sessions arm32 rc=0 PASS arm32/debug: 2 TTY sessions probe runs, 20 cases each
+oksh_jobs arm32 rc=0 PASS arm32/debug: oksh job control at the maintenance console (job groups: shell)
+tty_sessions ppc rc=0 PASS ppc/debug: 2 TTY sessions probe runs, 20 cases each
+oksh_jobs ppc rc=0 PASS ppc/debug: oksh job control at the maintenance console (job groups: shell)
+TAIL-DONE

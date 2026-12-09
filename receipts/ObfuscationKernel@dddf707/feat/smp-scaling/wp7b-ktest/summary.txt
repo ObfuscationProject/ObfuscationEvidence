@@ -1,0 +1,17 @@
+x86_64 1 rc=0 pass=1
+arm32 1 rc=0 pass=1
+ppc 1 rc=0 pass=1
+i386 1 rc=0 pass=1
+aarch64 1 rc=0 pass=1
+rv64 1 rc=0 pass=1
+rv32 1 rc=0 pass=1
+loongarch64 1 rc=0 pass=1
+mips 1 rc=0 pass=1
+mips64 1 rc=0 pass=1
+x86_64 2 rc=0 pass=1
+x86_64 4 rc=0 pass=1
+aarch64 2 rc=0 pass=1
+aarch64 4 rc=0 pass=1
+rv64 2 rc=0 pass=1
+rv64 4 rc=0 pass=1
+KTEST-DONE
