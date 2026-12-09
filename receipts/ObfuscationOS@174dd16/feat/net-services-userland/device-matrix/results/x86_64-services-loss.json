@@ -1,0 +1,200 @@
+{
+  "architecture": "x86_64",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf/bin/qemu-system-x86_64",
+    "-drive",
+    "file=/tmp/obfuscationos-netservices-vdjw_vmf/services-kernel.bin,format=raw,if=ide",
+    "-boot",
+    "c",
+    "-vga",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb",
+    "-drive",
+    "file=/tmp/obfuscationos-netservices-vdjw_vmf/rootfs.simplefs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-nic",
+    "none",
+    "-netdev",
+    "socket,id=net0,fd=4",
+    "-device",
+    "virtio-net-pci,netdev=net0,mac=02:11:22:33:44:55,disable-legacy=on"
+  ],
+  "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+  "fixture": {
+    "admitted_files": {
+      "stage/bin/fetch": "6f396dc39ad0ae8c85f243da9fc8b5c4caa55f1b90eda54c947aa78b2d79f4fc",
+      "stage/bin/ip": "e8234805cfcba362bee546f5eca445f3b1819adf1bf50d3ee70d40119cafe434",
+      "stage/bin/netd": "19a981091c681cbdf931c8539ca8f4c6ddf6da19f187a3a0e13c855eb6061d90",
+      "stage/bin/resolve": "23516800fe9b08f42b8228fbc6c8b55ae57a7a88a42b85b75a1f0b0459a6a962",
+      "stage/bin/sntp": "098713da2359f1843f7a3919246cc36053847b9b4e44a92777202f9d9bd09e37"
+    },
+    "architecture": "x86_64",
+    "archive_sha256": "5bbda8771b266c0a7889584fd2e467c96ecaef7aa47672ce479c990f23ef4d55",
+    "fixture": "net-services",
+    "mode": "debug",
+    "net_services_manifest_sha256": "d864f11be52388ae65e6ee6d7e55e2871bc757f70cabbafcf8a883a5e67e1368",
+    "netd_conf_sha256": "28c2211ba57e4b3a207d6a1bb9ec14ef7008f17430af5bc3beab1e6db56fbeba",
+    "objcopy_sha256": "06aad307dea652ed40e18facb4cb4aeb2ae2d663e0b24697134e0945fb0ba665",
+    "schema": 1,
+    "staged": {
+      "/bin/fetch": "1a7169b751d8c50498b33572b6c0a91adc115601acb63f560c42c14992379e26",
+      "/bin/ip": "6d57efbfa5202eda4131a9f0b508e6a2bd80e8c928c3eaa0f000b84402754d6a",
+      "/bin/netd": "69c754007f259ab65740d534d4cbb5804203d5a02f6a479ea27cff23ce034f1f",
+      "/bin/resolve": "e714ac59ff5513bf8667b865b459510b213c559f867c117479a86d34f1fae800",
+      "/bin/sntp": "bd47d5719d0f0bac0a72f63fabef5090a6c8f978cf7a56ed821de9a856b613eb"
+    }
+  },
+  "inputs": {
+    "kernel": "f672bd543f3bfb266329cb8dab2ab0bf1f75ed79af8505b6b4c8e34bace88f70",
+    "package_manifest": "cf387b435b5a02df82138bde84669cafd7713dbadcb6f58192b074b2a6acb93a",
+    "peer": "65cc36cc4e9b184606c65ca1e3fbf7d8bf7e1c5439a9b2a89368d84026b869c0",
+    "probe_peer": "9540cbc3ff674d6d4f455ff851fe204cd9c670964731e1eb1a17995ca56f9159",
+    "qemu": "b9f7e439b72163515d87d998337771e39e291f1467d5feeebd4dadf5d554d916",
+    "rootfs": "77762fd5b01ccf96f65280a4d0888c491b949117afd37bb4631d4c53e1906898",
+    "runner": "4fb86b63660afe9d0af1c6bdfc14d972a59bb216d31a23714a1c2e68dc6ee359"
+  },
+  "loss_percent": 10,
+  "markers": [
+    "OK_NET_LINK scope=hardware mac=02:11:22:33:44:55 ipv4=192.0.2.2/24 gateway=192.0.2.1 ipv6=on",
+    "OK_NET_ARP scope=hardware gateway=192.0.2.1 mac=02:52:55:00:02:01",
+    "OK_NET_PING scope=hardware family=4 peer=192.0.2.1 sequence=1 rtt_ms=36",
+    "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=44",
+    "OK_NET_IPV6 scope=hardware link_local=fe80::11:22ff:fe33:4455 global=2001:db8:1:0:11:22ff:fe33:4455 router=fe80::52:55ff:fe00:201 mtu=1500",
+    "OK_NET_PING scope=hardware family=6 peer=fe80::52:55ff:fe00:201 sequence=2 rtt_ms=1",
+    "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+  ],
+  "payload_sha256": "dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db",
+  "peer": {
+    "arp_replies": 2,
+    "dhcp_ack": 0,
+    "dhcp_discover": 0,
+    "dhcp_inform": 0,
+    "dhcp_nak": 0,
+    "dhcp_offer": 0,
+    "dhcp_release": 0,
+    "dhcp_request": 0,
+    "dns_answers": 7,
+    "dns_queries": 7,
+    "echo4_replies": 1,
+    "echo6_replies": 1,
+    "frames_in": 456,
+    "frames_out": 630,
+    "http_connections": 3,
+    "http_fast_retransmissions": 0,
+    "http_responses": 3,
+    "http_segments_sent": 344,
+    "http_served": [
+      {
+        "bytes": 49253,
+        "path": "/payload.bin",
+        "request": "GET /payload.bin HTTP/1.1"
+      },
+      {
+        "bytes": 49506,
+        "path": "/chunked.bin",
+        "request": "GET /chunked.bin HTTP/1.1"
+      },
+      {
+        "bytes": 49253,
+        "path": "/payload.bin",
+        "request": "GET /payload.bin HTTP/1.1"
+      }
+    ],
+    "http_timeouts": 39,
+    "ignored": 2,
+    "neighbour_advertisements": 1,
+    "neighbour_advertisements_http6": 1,
+    "ntp_requests": 1,
+    "router_advertisements": 1,
+    "service_dropped_in": 35,
+    "service_dropped_out": 29,
+    "service_reordered": 43,
+    "tcp_segments_dropped": 0,
+    "tcp_segments_in": 28,
+    "udp_unhandled": 0
+  },
+  "reorder_percent": 10,
+  "schema": 1,
+  "scope": "qemu-device-execution",
+  "serial_sha256": "56bcd6644e7f816fb9622e30168f5c338104735b9edc5aca01f2461ec961f3b5",
+  "steps": [
+    {
+      "command": "/bin/netd -1",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=2 wait=2 selector=59 output=2146426436 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=52 physical_first=0x0000000007436000 physical_last=0x0000000007469000 owner=retained\nnetd: eth0 hwaddr 02:11:22:33:44:55 (ipv6-eui64)\nnetd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH\nnetd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied\n\nOK_NATIVE_FRAMES version=3 source=firmware used=71 total=2074 allocations=160 releases=89 pinned=0 user=53 objects=18 free=1997 pending=0 reserve=364 user_limit=1704 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=53 copied=6 reused=6\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=3 releases=1 activations=978 syscalls=929 timers=12 faults=12 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=199 ticks=206 delivered=32 serviced=32 user_interrupts=25 spurious=0 controller_errors=0 lines=1:0,4:1,10:3,11:28,12:0\nOK_IRQ_EVENTS scope=hardware console=1:13:13:0 input=1:1:1:0 network=1:27:27:0 wakes=thread:0,timer:99,interrupt:1,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=3:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=194:107276:147455:5767167:6576532 user=12:77942:212991:9913827:9913827\nOK_SMP_KERNEL scope=hardware debug=1 online=1 sections=2 completed=2 declined=927 handoffs=0 concurrent=0 witnessed=0 max_parallel=1 spun=0 drains=994 drain_waits=0 bkl_acquired=2139 bkl_contended=0 lock_violations=0 exclusive_asserts=0 drain_asserts=0 depth_asserts=0 section_asserts=0 cow_refused=0 purity_faults=0 shadow=0/0 cpu0=2:0:0:2139:0\nOK_SMP_KERNEL_FAMILIES scope=hardware getpid=0 gettid=0 clock_gettime=2 clock_getres=0 read=0 write=0 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_DECLINES scope=hardware runtime=0 personality=889 number=31 pending=0 console=0 descriptor=0 kind=7 append=0 size=0 fault=0 shadow=0 shutdown=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=2 wait=2 selector=59 output=2146426436 format=status outcome=complete result=59 live=0\n",
+      "problem": null,
+      "seconds": 0.055,
+      "status": "pass",
+      "step": "netd"
+    },
+    {
+      "command": "/bin/ip addr",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=4 wait=4 selector=60 output=2146426436 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=48 physical_first=0x0000000007436000 physical_last=0x0000000007465000 owner=retained\n1: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP\n    link/ether 02:11:22:33:44:55 brd ff:ff:ff:ff:ff:ff\n    inet 192.0.2.2/24 brd 192.0.2.255 scope global eth0 (static)\n    inet6 2001:db8:1:0:11:22ff:fe33:4455/64 scope global dynamic (autoconfigured)\n    inet6 fe80::11:22ff:fe33:4455/64 scope link\n\nOK_NATIVE_FRAMES version=3 source=firmware used=71 total=2074 allocations=226 releases=155 pinned=0 user=53 objects=18 free=1997 pending=0 reserve=364 user_limit=1704 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=78 copied=9 reused=10\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=4 releases=2 activations=1055 syscalls=998 timers=13 faults=19 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=202 ticks=209 delivered=34 serviced=34 user_interrupts=25 spurious=0 controller_errors=0 lines=1:0,4:2,10:3,11:29,12:0\nOK_IRQ_EVENTS scope=hardware console=1:26:26:0 input=1:1:1:0 network=1:27:27:0 wakes=thread:1,timer:101,interrupt:2,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=4:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=196:102247:147455:5767167:6576532 user=13:77942:212991:9913827:9913827\nOK_SMP_KERNEL scope=hardware debug=1 online=1 sections=2 completed=2 declined=996 handoffs=0 concurrent=0 witnessed=0 max_parallel=1 spun=0 drains=1068 drain_waits=0 bkl_acquired=2285 bkl_contended=0 lock_violations=0 exclusive_asserts=0 drain_asserts=0 depth_asserts=0 section_asserts=0 cow_refused=0 purity_faults=0 shadow=0/0 cpu0=2:0:0:2285:0\nOK_SMP_KERNEL_FAMILIES scope=hardware getpid=0 gettid=0 clock_gettime=2 clock_getres=0 read=0 write=0 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_DECLINES scope=hardware runtime=0 personality=933 number=49 pending=0 console=0 descriptor=0 kind=14 append=0 size=0 fault=0 shadow=0 shutdown=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=4 wait=4 selector=60 output=2146426436 format=status outcome=complete result=60 live=0\n",
+      "problem": null,
+      "seconds": 0.028,
+      "status": "pass",
+      "step": "ip-addr"
+    },
+    {
+      "command": "/bin/ip route",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=5 wait=5 selector=61 output=2146426436 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=48 physical_first=0x0000000007436000 physical_last=0x0000000007465000 owner=retained\ndefault via 192.0.2.1 dev eth0 proto static\n192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.2\n2001:db8:1::/64 dev eth0 proto ra\nfe80::/64 dev eth0 proto kernel\ndefault dev eth0 proto ra\n\nOK_NATIVE_FRAMES version=3 source=firmware used=71 total=2074 allocations=292 releases=221 pinned=0 user=53 objects=18 free=1997 pending=0 reserve=364 user_limit=1704 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=103 copied=12 reused=14\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=5 releases=3 activations=1135 syscalls=1068 timers=15 faults=26 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=203 ticks=211 delivered=36 serviced=36 user_interrupts=26 spurious=0 controller_errors=0 lines=1:0,4:3,10:3,11:30,12:0\nOK_IRQ_EVENTS scope=hardware console=1:40:40:0 input=1:1:1:0 network=1:27:27:0 wakes=thread:2,timer:103,interrupt:2,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=5:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=196:102247:147455:5767167:6576532 user=15:77942:212991:9913827:9913827\nOK_SMP_KERNEL scope=hardware debug=1 online=1 sections=2 completed=2 declined=1066 handoffs=0 concurrent=0 witnessed=0 max_parallel=1 spun=0 drains=1142 drain_waits=0 bkl_acquired=2432 bkl_contended=0 lock_violations=0 exclusive_asserts=0 drain_asserts=0 depth_asserts=0 section_asserts=0 cow_refused=0 purity_faults=0 shadow=0/0 cpu0=2:0:0:2432:0\nOK_SMP_KERNEL_FAMILIES scope=hardware getpid=0 gettid=0 clock_gettime=2 clock_getres=0 read=0 write=0 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_DECLINES scope=hardware runtime=0 personality=978 number=67 pending=0 console=0 descriptor=0 kind=21 append=0 size=0 fault=0 shadow=0 shutdown=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=5 wait=5 selector=61 output=2146426436 format=status outcome=complete result=61 live=0\n",
+      "problem": null,
+      "seconds": 0.026,
+      "status": "pass",
+      "step": "ip-route"
+    },
+    {
+      "command": "/bin/resolve files.example.test localhost missing.example.test",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=6 wait=6 selector=62 output=2146426436 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=46 physical_first=0x0000000007436000 physical_last=0x0000000007463000 owner=retained\nfiles.example.test has address 192.0.2.100 (dns 192.0.2.1 ttl 300)\nfiles.example.test has IPv6 address 2001:db8:1::100 (dns 192.0.2.1 ttl 300)\nlocalhost has address 127.0.0.1 (hosts)\nresolve: missing.example.test: not found (NXDOMAIN from 192.0.2.1)\n\nOK_NATIVE_FRAMES version=3 source=firmware used=71 total=2074 allocations=359 releases=288 pinned=0 user=53 objects=18 free=1997 pending=0 reserve=364 user_limit=1704 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=128 copied=15 reused=18\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=6 releases=4 activations=1334 syscalls=1245 timers=21 faults=33 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=207 ticks=217 delivered=49 serviced=49 user_interrupts=35 spurious=0 controller_errors=0 lines=1:0,4:8,10:3,11:38,12:0\nOK_IRQ_EVENTS scope=hardware console=1:107:103:0 input=1:1:1:0 network=1:31:31:0 wakes=thread:3,timer:107,interrupt:2,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=9:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=196:102247:147455:5767167:6576532 user=21:77942:229375:9913827:9913827\nOK_SMP_KERNEL scope=hardware debug=1 online=1 sections=8 completed=8 declined=1237 handoffs=0 concurrent=0 witnessed=0 max_parallel=1 spun=0 drains=1317 drain_waits=0 bkl_acquired=2774 bkl_contended=0 lock_violations=0 exclusive_asserts=0 drain_asserts=0 depth_asserts=0 section_asserts=0 cow_refused=0 purity_faults=0 shadow=0/0 cpu0=8:0:0:2774:0\nOK_SMP_KERNEL_FAMILIES scope=hardware getpid=0 gettid=0 clock_gettime=8 clock_getres=0 read=0 write=0 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_DECLINES scope=hardware runtime=0 personality=1088 number=114 pending=0 console=0 descriptor=0 kind=35 append=0 size=0 fault=0 shadow=0 shutdown=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=6 wait=6 selector=62 output=2146426436 format=status outcome=complete result=62 live=0\n",
+      "problem": null,
+      "seconds": 0.058,
+      "status": "pass",
+      "step": "resolve"
+    },
+    {
+      "command": "/bin/sntp",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=8 wait=8 selector=63 output=2146426436 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=48 physical_first=0x0000000007436000 physical_last=0x0000000007465000 owner=retained\nsntp: 192.0.2.1 stratum 2 offset +1796853639804.571 ms delay +0.000 ms\nsntp: clock set to 1796853639 (2026-12-09T22:00:39Z)\n\nOK_NATIVE_FRAMES version=3 source=firmware used=71 total=2074 allocations=426 releases=355 pinned=0 user=53 objects=18 free=1997 pending=0 reserve=364 user_limit=1704 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=153 copied=18 reused=22\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=7 releases=5 activations=1412 syscalls=1311 timers=25 faults=40 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=209 ticks=221 delivered=52 serviced=52 user_interrupts=36 spurious=0 controller_errors=0 lines=1:0,4:9,10:3,11:40,12:0\nOK_IRQ_EVENTS scope=hardware console=1:117:113:0 input=1:1:1:0 network=1:32:32:0 wakes=thread:4,timer:109,interrupt:3,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=10:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=196:102247:147455:5767167:6576532 user=25:77942:229375:9913827:9913827\nOK_SMP_KERNEL scope=hardware debug=1 online=1 sections=14 completed=14 declined=1297 handoffs=0 concurrent=0 witnessed=0 max_parallel=1 spun=0 drains=1382 drain_waits=0 bkl_acquired=2930 bkl_contended=0 lock_violations=0 exclusive_asserts=0 drain_asserts=0 depth_asserts=0 section_asserts=0 cow_refused=0 purity_faults=0 shadow=0/0 cpu0=14:0:0:2930:0\nOK_SMP_KERNEL_FAMILIES scope=hardware getpid=0 gettid=0 clock_gettime=14 clock_getres=0 read=0 write=0 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_DECLINES scope=hardware runtime=0 personality=1129 number=129 pending=0 console=0 descriptor=0 kind=39 append=0 size=0 fault=0 shadow=0 shutdown=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=8 wait=8 selector=63 output=2146426436 format=status outcome=complete result=63 live=0\n",
+      "problem": null,
+      "seconds": 0.04,
+      "status": "pass",
+      "step": "sntp"
+    },
+    {
+      "command": "/bin/fetch -4 -s dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db http://files.example.test/payload.bin",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=9 wait=9 selector=64 output=2146426436 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=46 physical_first=0x0000000007436000 physical_last=0x0000000007463000 owner=retained\nfetch: connected to 192.0.2.100 port 80 (dns)\nfetch: HTTP 200 OK, 49152 bytes in 4927 ms\nfetch: sha256 dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db verified\n\nOK_NATIVE_FRAMES version=3 source=firmware used=71 total=2074 allocations=510 releases=439 pinned=0 user=53 objects=18 free=1997 pending=0 reserve=364 user_limit=1704 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=178 copied=21 reused=26\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=8 releases=6 activations=3888 syscalls=3623 timers=42 faults=47 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=711 ticks=719 delivered=214 serviced=214 user_interrupts=176 spurious=0 controller_errors=0 lines=1:0,4:18,10:3,11:193,12:0\nOK_IRQ_EVENTS scope=hardware console=1:245:233:0 input=1:1:1:0 network=1:182:182:0 wakes=thread:5,timer:363,interrupt:21,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=13:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=677:89676:163839:294911:6576532 user=42:77942:245759:9913827:9913827\nOK_SMP_KERNEL scope=hardware debug=1 online=1 sections=37 completed=37 declined=3586 handoffs=0 concurrent=0 witnessed=0 max_parallel=1 spun=0 drains=3675 drain_waits=0 bkl_acquired=8284 bkl_contended=0 lock_violations=0 exclusive_asserts=0 drain_asserts=0 depth_asserts=0 section_asserts=0 cow_refused=0 purity_faults=0 shadow=0/0 cpu0=37:0:0:8284:0\nOK_SMP_KERNEL_FAMILIES scope=hardware getpid=0 gettid=0 clock_gettime=37 clock_getres=0 read=0 write=0 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_DECLINES scope=hardware runtime=0 personality=3296 number=244 pending=0 console=0 descriptor=0 kind=46 append=0 size=0 fault=0 shadow=0 shutdown=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=9 wait=9 selector=64 output=2146426436 format=status outcome=complete result=64 live=0\n",
+      "problem": null,
+      "seconds": 4.978,
+      "status": "pass",
+      "step": "fetch-ipv4"
+    },
+    {
+      "command": "/bin/fetch -4 -s dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db http://www.example.test/chunked.bin",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=11 wait=11 selector=65 output=2146426436 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=46 physical_first=0x0000000007436000 physical_last=0x0000000007463000 owner=retained\nfetch: connected to 192.0.2.100 port 80 (dns)\nfetch: HTTP 200 OK, 49152 bytes (chunked) in 5470 ms\nfetch: sha256 dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db verified\n\nOK_NATIVE_FRAMES version=3 source=firmware used=71 total=2074 allocations=628 releases=557 pinned=0 user=53 objects=18 free=1997 pending=0 reserve=364 user_limit=1704 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=203 copied=24 reused=30\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=9 releases=7 activations=7453 syscalls=7044 timers=96 faults=54 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=1457 ticks=1478 delivered=359 serviced=359 user_interrupts=259 spurious=0 controller_errors=0 lines=1:0,4:27,10:3,11:329,12:0\nOK_IRQ_EVENTS scope=hardware console=1:371:351:0 input=1:1:1:0 network=1:314:314:0 wakes=thread:7,timer:743,interrupt:67,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=17:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=1382:60342:147455:7340031:9761293 user=96:77942:917503:9913827:9913827\nOK_SMP_KERNEL scope=hardware debug=1 online=1 sections=96 completed=96 declined=6948 handoffs=0 concurrent=0 witnessed=0 max_parallel=1 spun=0 drains=7042 drain_waits=0 bkl_acquired=16098 bkl_contended=0 lock_violations=0 exclusive_asserts=0 drain_asserts=0 depth_asserts=0 section_asserts=0 cow_refused=0 purity_faults=0 shadow=0/0 cpu0=96:0:0:16098:0\nOK_SMP_KERNEL_FAMILIES scope=hardware getpid=0 gettid=0 clock_gettime=96 clock_getres=0 read=0 write=0 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_DECLINES scope=hardware runtime=0 personality=6457 number=438 pending=0 console=0 descriptor=0 kind=53 append=0 size=0 fault=0 shadow=0 shutdown=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=11 wait=11 selector=65 output=2146426436 format=status outcome=complete result=65 live=0\n",
+      "problem": null,
+      "seconds": 7.659,
+      "status": "pass",
+      "step": "fetch-chunked-cname"
+    },
+    {
+      "command": "/bin/fetch -6 -s dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db http://files.example.test/payload.bin",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=14 wait=14 selector=66 output=2146426436 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=46 physical_first=0x0000000007436000 physical_last=0x0000000007463000 owner=retained\nfetch: connected to 2001:db8:1::100 port 80 (dns)\nfetch: HTTP 200 OK, 49152 bytes in 6114 ms\nfetch: sha256 dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db verified\n\nOK_NATIVE_FRAMES version=3 source=firmware used=71 total=2074 allocations=723 releases=652 pinned=0 user=53 objects=18 free=1997 pending=0 reserve=364 user_limit=1704 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=228 copied=27 reused=34\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=10 releases=8 activations=12080 syscalls=11479 timers=143 faults=61 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=2476 ticks=2508 delivered=538 serviced=538 user_interrupts=397 spurious=0 controller_errors=0 lines=1:0,4:30,10:3,11:505,12:0\nOK_IRQ_EVENTS scope=hardware console=1:492:471:0 input=1:1:1:0 network=1:485:485:0 wakes=thread:9,timer:1258,interrupt:96,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=22:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=2365:60342:147455:7340031:9996798 user=143:45257:917503:9913827:9913827\nOK_SMP_KERNEL scope=hardware debug=1 online=1 sections=134 completed=134 declined=11345 handoffs=0 concurrent=0 witnessed=0 max_parallel=1 spun=0 drains=11445 drain_waits=0 bkl_acquired=26287 bkl_contended=0 lock_violations=0 exclusive_asserts=0 drain_asserts=0 depth_asserts=0 section_asserts=0 cow_refused=0 purity_faults=0 shadow=0/0 cpu0=134:0:0:26287:0\nOK_SMP_KERNEL_FAMILIES scope=hardware getpid=0 gettid=0 clock_gettime=134 clock_getres=0 read=0 write=0 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_DECLINES scope=hardware runtime=0 personality=10695 number=590 pending=0 console=0 descriptor=0 kind=60 append=0 size=0 fault=0 shadow=0 shutdown=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=14 wait=14 selector=66 output=2146426436 format=status outcome=complete result=66 live=0\n",
+      "problem": null,
+      "seconds": 10.321,
+      "status": "pass",
+      "step": "fetch-ipv6"
+    }
+  ],
+  "verdict": "pass"
+}

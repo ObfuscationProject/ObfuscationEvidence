@@ -1,0 +1,15 @@
+# per profile A (triple T), debug, in the OS worktree at 174dd16; kernel SDKs exported from a detached
+# worktree of kernel main 770b264 (xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b okernel_image && xmake -b kernel-sdk)
+python3 -B tools/ports.py build --name musl --arch A --mode debug --archive <musl-1.2.5.tar.gz> --toolchain <ktc>/T --out <musl-A-debug> --jobs 3 [--ppc-clang /usr/bin/clang-18]
+python3 -B tools/build_net_services.py --arch A --mode debug --musl-build <musl-A-debug> --toolchain <ktc>/T [--ppc-clang /usr/bin/clang-18] --out <ns-A>
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --net_services_build=<ns-A> --net_services_manifest_sha256=<sha256 of <ns-A>/manifest.json>
+xmake -y -b net-services-fixture-image && xmake -y -b rootfs-simplefs
+python3 -B scripts/test_net_services.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <fixture kernel.bin> --package <fixture package> --rootfs <rootfs.simplefs.img> --output <out> --timeout 1140
+python3 -B scripts/test_net_services.py ... --loss 10 --reorder 10 --timeout 1740
+# fast lane (x86_64, arm32, ppc) only:
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --net_probe=y && xmake -y -b distro_image && xmake -y -b rootfs-simplefs
+python3 -B scripts/test_net_probe.py --arch A --qemu <tc>/T/bin/<qemu> --kernel build/A/debug/distro/kernel.bin --rootfs build/A/debug/rootfs.simplefs.img --output <out> --timeout 240  (and --tcp-loss 10 --timeout 300)
+# every profile:
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug && xmake -y -b kernel-sdk-check && xmake qemu-distro --fs=simplefs --require-native --timeout=240
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0); <ktc> = ObfuscationKernel/toolchains (powerpc-eabi with the nof multilib)
+# At most four QEMU instances ran at once (three guest tests in a pool plus the synchronous qemu-distro).

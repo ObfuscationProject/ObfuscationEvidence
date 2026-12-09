@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "fixture": "net-services",
+  "architecture": "rv32",
+  "mode": "debug",
+  "net_services_manifest_sha256": "9ff20a75f0015642b64828c5eaf29ffc0238eed8dbd9c116af92b843944f0ef2",
+  "admitted_files": {
+    "stage/bin/netd": "2a9a73f6f03d6162dcd4f5e6a053264bd8d478648f675db8e56e0288186289b6",
+    "stage/bin/ip": "be337ec3928cf9ffd019fbd1e04a0aad73672e2a09e5bd8d12942c83a65994a7",
+    "stage/bin/resolve": "c6b2228c50ec072f8d0e4618301760be411fdf6be0376207cfb4b1f88a2e78bf",
+    "stage/bin/sntp": "a177bbdc65b8b708399b28125916333c0cab0f5883e70a0bebd098356409c450",
+    "stage/bin/fetch": "609600664d37a309afa1b7f0f6a18063bf97da63a6b394cdd400b640dbd0d009"
+  },
+  "staged": {
+    "/bin/netd": "664f270b2a29e3103dcc47351e3a801f64e93b4b443e9e36fd3b61eb6ceb9d06",
+    "/bin/ip": "4c417f04107d9bf4ae844c37f1026ad6bdfe0209baa7c4635d9b46f1b9741f4f",
+    "/bin/resolve": "cf6dd81bdb77ff7136396cf07f58ab0401ea5edae8dc6f784db075124bd00972",
+    "/bin/sntp": "54a5d1b19025df26176fff26378debc6f93c54c969b77a78b62238e6e2cb9e13",
+    "/bin/fetch": "ca9d3342e307741f2f964eaa38a760120bed5c91b35ce1378e40f944a73eb25c"
+  },
+  "netd_conf_sha256": "28c2211ba57e4b3a207d6a1bb9ec14ef7008f17430af5bc3beab1e6db56fbeba",
+  "objcopy_sha256": "4a2862d22b7391fc992f16b7003818d6034ba700978da5e0404193cadabc220f",
+  "archive_sha256": "4d12faa84ba3b31dd4c02e96fb44a4e8f0392da537640dd9f0de4c00b9c4e8d2"
+}

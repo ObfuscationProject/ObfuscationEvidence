@@ -1,0 +1,153 @@
+test_account_packaging rc=0 Ran 2 tests in 0.007s OK
+test_account_store rc=0 Ran 23 tests in 10.116s OK
+test_archive rc=0 Ran 12 tests in 0.397s OK
+test_capture_qemu rc=0 Ran 6 tests in 0.101s OK
+test_clock_set_evidence rc=0 Ran 8 tests in 0.012s OK
+test_console_logging_disk rc=0 Ran 14 tests in 8.104s OK
+test_console_receipt_admission rc=0 Ran 29 tests in 1.884s OK
+test_dynamic_startup_observer rc=0 Ran 7 tests in 0.000s OK
+test_entropy_observer rc=0 Ran 6 tests in 0.001s OK
+test_entry_stack_evidence rc=0 Ran 10 tests in 0.005s OK
+test_ext4_timestamp_user_evidence rc=0 Ran 9 tests in 0.004s OK
+test_fat_media_runner rc=0 Ran 7 tests in 0.037s OK
+test_getty_login_runner rc=0 Ran 9 tests in 4.016s OK
+test_journalled_dense_files rc=0 Ran 5 tests in 1.182s OK
+test_journalled_directory_cut_protocol rc=0 Ran 9 tests in 0.106s OK
+test_journalled_rootfs_policy rc=0 Ran 7 tests in 0.369s OK
+test_kernel_sdk rc=0 Ran 92 tests in 17.118s OK
+test_linux_abi_draft rc=0 Ran 5 tests in 0.029s OK
+test_linux_stat_fixture_policy rc=0 Ran 6 tests in 0.671s OK
+test_linux_stat_oracle rc=5 Ran 0 tests in 0.000s NO TESTS RAN
+test_logging rc=0 Ran 3 tests in 1.277s OK
+test_managed_init_elf rc=0 Ran 3 tests in 0.000s OK
+test_mips64_softfp rc=0 Ran 10 tests in 0.029s OK
+test_mips64_softfp_evidence rc=0 Ran 7 tests in 0.003s OK
+test_mkdir_evidence rc=0 Ran 5 tests in 0.359s OK
+test_mkext4 rc=0 Ran 2 tests in 0.002s OK
+test_mount_info_sdk rc=0 Ran 2 tests in 0.582s OK
+test_mountctl rc=0 Ran 1 test in 0.639s OK
+test_musl_cc rc=0 Ran 8 tests in 0.003s OK
+test_musl_probe_dependencies rc=0 Ran 4 tests in 0.017s OK
+test_musl_runner rc=0 Ran 21 tests in 0.005s OK
+test_musl_shell_runner rc=0 Ran 6 tests in 0.002s OK
+test_musl_source rc=0 Ran 12 tests in 0.031s OK
+test_musl_udp_connected_observer rc=0 Ran 25 tests in 0.422s OK
+test_musl_udp_connected_package rc=0 Ran 8 tests in 0.057s MUSL_UDP_PACKAGE_PASS receipt=/tmp/tmp6_l1h1dg/package/receipt.json
+test_musl_udp_observer rc=0 Ran 18 tests in 0.008s MUSL_USER_UDP_NIC_FAIL receipt=/tmp/tmpkc65tyvf/evidence/receipt.json
+test_musl_udp_package rc=0 Ran 11 tests in 0.025s MUSL_UDP_PACKAGE_PASS receipt=/tmp/tmpfdne1t9c/package/receipt.json
+test_musl_udp_sockname_observer rc=0 Ran 18 tests in 0.047s OK
+test_musl_udp_sockname_package rc=0 Ran 6 tests in 0.037s MUSL_UDP_PACKAGE_PASS receipt=/tmp/tmps38405w0/package/receipt.json
+test_native_accounts rc=0 Ran 8 tests in 2.793s OK
+test_native_archive_permissions_evidence rc=0 Ran 4 tests in 0.001s OK
+test_native_child_consumers rc=0 Ran 2 tests in 1.088s OK
+test_native_child_events rc=0 Ran 7 tests in 0.001s OK
+test_native_child_exit_events rc=0 Ran 5 tests in 0.004s OK
+test_native_child_exit_guest rc=0 Ran 5 tests in 5.088s OK
+test_native_child_exit_join rc=0 Ran 6 tests in 0.270s OK
+test_native_child_exit_lineage_guest rc=0 Ran 7 tests in 1.366s OK
+test_native_child_exit_pressure_execution rc=0 Ran 2 tests in 0.001s OK
+test_native_child_exit_pressure_guest rc=0 Ran 6 tests in 5.035s OK
+test_native_child_exit_pressure_join rc=0 Ran 7 tests in 0.474s OK
+test_native_child_lifecycle_consumers rc=0 Ran 5 tests in 6.372s OK
+test_native_child_lifecycle_remaining rc=0 Ran 5 tests in 11.552s OK
+test_native_child_signal_wait_events rc=0 Ran 2 tests in 0.005s OK
+test_native_child_wait rc=0 Ran 11 tests in 8.558s OK
+test_native_console_control_sdk rc=0 Ran 7 tests in 0.000s OK (skipped=7)
+test_native_console_gate rc=0 Ran 2 tests in 0.418s OK
+test_native_console_lease_evidence rc=0 Ran 7 tests in 0.015s OK
+test_native_console_profile rc=0 Ran 6 tests in 0.045s [rootfs] staged full profile: /tmp/tmp2a7lshq5/login
+test_native_console_sdk rc=0 Ran 4 tests in 0.009s OK (skipped=3)
+test_native_control rc=0 Ran 2 tests in 0.763s OK
+test_native_credential_wrappers rc=0 Ran 1 test in 0.238s OK
+test_native_credentials rc=0 Ran 6 tests in 0.050s OK
+test_native_directed_signals rc=0 Ran 3 tests in 0.071s OK
+test_native_futex_signal rc=0 Ran 11 tests in 35.695s OK
+test_native_getty rc=0 Ran 11 tests in 0.371s OK
+test_native_group_signal_sdk rc=0 Ran 5 tests in 0.000s OK (skipped=5)
+test_native_halt rc=0 Ran 2 tests in 0.730s OK
+test_native_init_adoption_evidence rc=0 Ran 7 tests in 0.002s OK
+test_native_login_evidence rc=0 Ran 12 tests in 0.294s OK
+test_native_login_home rc=0 Ran 14 tests in 0.521s OK
+test_native_login_input rc=0 Ran 12 tests in 0.290s OK
+test_native_login_main rc=0 Ran 46 tests in 64.487s OK
+test_native_metadata_sdk rc=0 Ran 5 tests in 0.000s OK (skipped=5)
+test_native_metadata_wrappers rc=0 Ran 1 test in 2.248s OK
+test_native_offline_fsck rc=0 Ran 2 tests in 0.000s OK
+test_native_persistent_sync_sdk rc=0 Ran 4 tests in 0.044s OK (skipped=3)
+test_native_pipe_blocking rc=0 Ran 8 tests in 29.424s OK
+test_native_pipe_inherited_bounds rc=0 Ran 4 tests in 227.459s OK
+test_native_pipe_io_events rc=0 Ran 4 tests in 5.332s OK
+test_native_pipe_read rc=0 Ran 6 tests in 1.181s OK
+test_native_pipe_signal rc=0 Ran 11 tests in 11.979s OK
+test_native_pipe_sigpipe rc=0 Ran 5 tests in 3.272s OK
+test_native_pipe_sigpipe_bounds rc=0 Ran 3 tests in 3.503s OK
+test_native_pipe_vector rc=0 Ran 5 tests in 33.341s OK
+test_native_pipe_vector_consumers rc=0 Ran 3 tests in 11.265s OK
+test_native_pipe_vector_events rc=0 Ran 7 tests in 10.901s OK
+test_native_pipe_write rc=0 Ran 13 tests in 17.440s OK
+test_native_pipe_write_events rc=0 Ran 5 tests in 0.024s OK
+test_native_poll_mask_exec rc=0 Ran 5 tests in 0.023s OK
+test_native_poll_signal rc=0 Ran 7 tests in 30.511s OK
+test_native_poll_temporary_mask rc=0 Ran 6 tests in 12.595s OK
+test_native_power_observer rc=0 Ran 3 tests in 0.001s OK
+test_native_power_sdk rc=0 Ran 4 tests in 0.060s OK (skipped=3)
+test_native_power_wrappers rc=0 Ran 1 test in 0.543s OK
+test_native_process_signals rc=0 Ran 5 tests in 23.157s OK
+test_native_pthread_smoke rc=0 Ran 25 tests in 0.039s OK
+test_native_pty_wrappers rc=0 Ran 1 test in 2.148s OK
+test_native_qualifier_metadata rc=0 Ran 3 tests in 0.020s OK
+test_native_quiesce rc=0 Ran 2 tests in 0.693s OK
+test_native_quiesce_evidence rc=0 Ran 6 tests in 0.002s OK
+test_native_removal_evidence rc=0 Ran 6 tests in 0.001s OK
+test_native_robust_lists rc=0 Ran 21 tests in 0.023s OK
+test_native_service_graph rc=0 Ran 26 tests in 0.009s OK
+test_native_sessions_sdk rc=0 Ran 6 tests in 0.000s OK (skipped=6)
+test_native_shutdown_storage rc=0 Ran 1 test in 0.768s OK
+test_native_signal_common_ppc rc=0 Ran 9 tests in 0.065s OK
+test_native_signal_delivery_x86_64 rc=0 Ran 53 tests in 0.189s OK
+test_native_signal_masks rc=0 Ran 22 tests in 0.025s OK
+test_native_signal_production rc=0 Ran 9 tests in 17.762s OK
+test_native_signal_raw_ppc rc=0 Ran 10 tests in 0.054s OK
+test_native_signal_sleep rc=0 Ran 5 tests in 0.456s OK
+test_native_signal_wait rc=0 Ran 7 tests in 66.208s OK
+test_native_signal_wait_events rc=0 Ran 13 tests in 0.075s OK
+test_native_terminal_evidence rc=0 Ran 6 tests in 0.001s OK
+test_native_terminal_wrappers rc=0 Ran 2 tests in 0.552s OK
+test_native_threads rc=0 Ran 6 tests in 0.002s OK
+test_native_tty_sdk rc=0 Ran 5 tests in 30.351s OK (skipped=1)
+test_native_udp_observer rc=0 Ran 12 tests in 0.001s OK
+test_native_user_registry rc=0 Ran 4 tests in 0.373s OK
+test_net_services rc=0 Ran 8 tests in 2.219s OK
+test_net_socketcall rc=0 Ran 6 tests in 0.103s [net-socketcall] packaged mips probe eed3c3a6b6f3 into /tmp/tmp3sy0pj1o/package/boot.okar
+test_object_pressure rc=0 Ran 28 tests in 0.503s OK
+test_oksh rc=0 Ran 51 tests in 2.955s OK
+test_pid1_events rc=0 Ran 2 tests in 0.000s OK
+test_plan_ledger rc=0 Ran 45 tests in 0.409s OK
+test_ports rc=0 Ran 13 tests in 0.068s OK
+test_private_futex rc=0 Ran 6 tests in 0.002s OK
+test_process_signal_guest_protocol rc=0 Ran 9 tests in 8.314s OK
+test_process_signal_native_protocol rc=0 Ran 4 tests in 0.048s OK
+test_qemu_distro rc=0 Ran 24 tests in 0.496s OK
+test_qualification_artifacts rc=0 Ran 3 tests in 0.002s OK
+test_realtime_evidence rc=0 Ran 7 tests in 0.003s OK
+test_resolver_service rc=0 Ran 1 test in 0.584s OK
+test_rfc_sources rc=0 Ran 6 tests in 0.022s OK
+test_rootfs_policy rc=0 Ran 17 tests in 1.366s OK
+test_rootfs_profiles rc=0 Ran 8 tests in 0.079s [rootfs] staged full profile: /tmp/tmp00relg35/full
+test_runtime_frames rc=0 Ran 6 tests in 0.002s OK
+test_service_graph_build rc=0 Ran 5 tests in 0.022s OK
+test_service_graph_completion rc=0 Ran 1 test in 0.000s OK
+test_service_graph_events rc=0 Ran 6 tests in 0.019s OK
+test_service_manifest_config rc=0 Ran 8 tests in 0.016s [rootfs] staged full profile: /tmp/tmpyym24rv_/staged
+test_shared_file_guest_evidence rc=0 Ran 15 tests in 0.012s OK
+test_shared_musl rc=0 Ran 7 tests in 0.004s OK
+test_signal_collector_child_records rc=0 Ran 6 tests in 0.215s OK
+test_signal_wait_guest_protocol rc=0 Ran 11 tests in 35.878s OK
+test_smp_stress_runner rc=0 Ran 6 tests in 0.001s OK
+test_stage_rootfs rc=0 Ran 3 tests in 0.019s [rootfs] staged full profile: /tmp/tmp23jjkh4w/sgid-parent/root-0o2
+test_time_service rc=0 Ran 1 test in 0.636s OK
+test_tool_discovery rc=0 Ran 1 test in 1.507s OK
+test_tty_sessions_runner rc=0 Ran 6 tests in 0.001s OK
+test_uapi_fields rc=0 Ran 17 tests in 1.066s OK (skipped=2)
+test_users_store rc=0 Ran 18 tests in 11.446s OK
+DONE x86_64

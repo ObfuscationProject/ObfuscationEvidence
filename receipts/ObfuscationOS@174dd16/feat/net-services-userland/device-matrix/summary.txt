@@ -1,0 +1,53 @@
+start 2026-12-09T22:00:11 os=174dd16 dirty=False arches=['x86_64', 'arm32', 'ppc', 'i386', 'aarch64', 'rv64', 'rv32', 'loongarch64', 'mips', 'mips64']
+x86_64 services-build rc=0 manifest=d864f11be52388ae65e6ee6d7e55e2871bc757f70cabbafcf8a883a5e67e1368
+x86_64 services rc=0 seconds=10
+x86_64 probe-build rc=0
+x86_64 distro-config rc=255
+x86_64 services-loss rc=0 seconds=32
+x86_64 probe-loss rc=0 seconds=13
+x86_64 probe rc=0 seconds=13
+arm32 services-build rc=0 manifest=4949d9e71b22464247fe9925e51560f2a980acaeb7cbffb315b87c38620504e2
+arm32 services rc=0 seconds=15
+arm32 probe-build rc=0
+arm32 probe rc=0 seconds=10
+arm32 probe-loss rc=0 seconds=10
+arm32 services-loss rc=0 seconds=34
+arm32 distro rc=0 seconds=28
+ppc services-build rc=0 manifest=aeb532e8434473cdb876a611158735b7db090816941c269b27c4ab9047a840f3
+ppc services rc=0 seconds=9
+ppc probe-build rc=0
+ppc probe-loss rc=0 seconds=8
+ppc probe rc=0 seconds=8
+ppc services-loss rc=0 seconds=29
+ppc distro rc=0 seconds=25
+i386 services-build rc=0 manifest=c209b69a0e3d035e3fcdc7bc64c172d5118acb1e5b4a32a525d9b9a5d0979ed4
+i386 services rc=0 seconds=13
+i386 services-loss rc=0 seconds=34
+i386 distro rc=0 seconds=28
+aarch64 services-build rc=0 manifest=0f2dee435269114355b7779f0518f3b1436aa8690f247a4d5f8d5128ee389e06
+aarch64 services rc=0 seconds=8
+aarch64 services-loss rc=0 seconds=29
+aarch64 distro rc=0 seconds=25
+rv64 services-build rc=0 manifest=20baf4811f905beb213145748eb080287935e726aacca56a213161c61adf5e25
+rv64 services rc=0 seconds=11
+rv64 services-loss rc=0 seconds=31
+rv64 distro rc=0 seconds=28
+rv32 services-build rc=0 manifest=9ff20a75f0015642b64828c5eaf29ffc0238eed8dbd9c116af92b843944f0ef2
+rv32 services rc=0 seconds=11
+rv32 services-loss rc=0 seconds=31
+rv32 distro rc=0 seconds=33
+loongarch64 services-build rc=0 manifest=bdd209913aa6b6078fb74bcf9a0fe1b8a18e09d11032cc69d5885d56f07b0ec1
+loongarch64 services rc=0 seconds=9
+loongarch64 services-loss rc=0 seconds=29
+loongarch64 distro rc=0 seconds=30
+mips services-build rc=0 manifest=e1bdbbe29fb0f9a38e52724bb544a2844e15d1d15a7f4eb4c7ac21c7d9800d34
+mips services rc=0 seconds=9
+mips services-loss rc=0 seconds=30
+mips distro rc=0 seconds=26
+mips64 services-build rc=0 manifest=f30ca25cd3984538cff247d7451195ef53916a5f98ac4ba86a916b8c72c3a949
+mips64 services rc=0 seconds=11
+mips64 services-loss rc=0 seconds=31
+mips64 distro rc=0 seconds=36
+done 2026-12-09T22:12:33 guest_failures=0
+# x86_64 distro-config failed: xmake's execv of tools/kernel_sdk.py validate returned -1 while the host's python3 segfaulted (dmesg: python3 segfault at 40000ba776c, also in other agents' processes); rerun alone (matrix-m3x):
+x86_64 distro rc=0 seconds=28 (rerun 2026-12-09T22:12:40, os=174dd16)

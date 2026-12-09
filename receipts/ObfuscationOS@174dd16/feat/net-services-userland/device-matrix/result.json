@@ -1,0 +1,1071 @@
+{
+  "schema": 1,
+  "repository": "ObfuscationOS",
+  "commit": "174dd1698d5f42784147d62d0140fb48f199e63b",
+  "branch": "feat/net-services-userland",
+  "campaign": "device-matrix",
+  "date": "2026-12-09",
+  "scope": "WT2.3 network services on ten profiles, debug, single-CPU QEMU 10.2 TCG: the net-services fixture (netd, ip, resolve, sntp, fetch from static musl builds) against tools/net_services_peer.py, clean and with 10 % loss and 10 % reordering of service traffic; the net_probe link probe (clean and 10 % TCP loss) on x86_64, arm32 and ppc; the default image under qemu-distro --fs=simplefs --require-native.",
+  "claims": [
+    "the eight gate steps (netd, ip addr, ip route, resolve, sntp, three fetches with SHA-256 verification) pass on all ten profiles, clean and with 10 % loss and 10 % reordering",
+    "on every profile netd reports the kernel's refusal of DHCP's transport and falls back to the static configuration the kernel runs",
+    "the net_probe link probe passes on x86_64, arm32 and ppc, clean and with 10 % TCP loss",
+    "the default distribution passes qemu-distro --require-native on all ten profiles"
+  ],
+  "not_claimed": [
+    "a DHCP-acquired address in the guest: the kernel (module ABI 83) refuses UDP port 68 (EACCES), SO_BROADCAST (ENOTSOCK) and limited broadcast (ENETUNREACH) and has no interface configuration call",
+    "physical hardware (QEMU TCG only)",
+    "SMP",
+    "release images",
+    "the full/release ext4 trees with the network programs (hosted staging tests only)"
+  ],
+  "sources": [
+    {
+      "repository": "ObfuscationOS",
+      "commit": "174dd1698d5f42784147d62d0140fb48f199e63b",
+      "relation": "worktree at the commit, clean"
+    },
+    {
+      "repository": "ObfuscationKernel",
+      "commit": "770b264268d36adf44bb3b38876d88821acdfbe5",
+      "relation": "detached worktree, SDK export only"
+    }
+  ],
+  "environment": {
+    "host": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "systoolchain": "SysToolchain 0.1.0 release archives, QEMU 10.2.0",
+    "musl": "musl 1.2.5 static builds (tools/ports.py) with ObfuscationKernel/toolchains; ppc frontend clang 18.1.3"
+  },
+  "kernel_sdk": {
+    "repository": "ObfuscationKernel",
+    "commit": "770b264268d36adf44bb3b38876d88821acdfbe5",
+    "module_abi": 83,
+    "uapi": "0.17.0",
+    "mode": "debug"
+  },
+  "profiles": {
+    "i386": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.062,
+          "ip-addr": 0.041,
+          "ip-route": 0.033,
+          "resolve": 0.071,
+          "sntp": 0.039,
+          "fetch-ipv4": 0.161,
+          "fetch-chunked-cname": 0.154,
+          "fetch-ipv6": 0.161
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796853846215.111 ms delay +0.000 ms",
+          "sntp: clock set to 1796853846 (2026-12-09T22:04:06Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 87 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 81 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 85 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.066,
+          "ip-addr": 0.038,
+          "ip-route": 0.04,
+          "resolve": 0.073,
+          "sntp": 0.042,
+          "fetch-ipv4": 4.98,
+          "fetch-chunked-cname": 7.527,
+          "fetch-ipv6": 8.334
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796853846261.335 ms delay +0.000 ms",
+          "sntp: clock set to 1796853846 (2026-12-09T22:04:06Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4916 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5364 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8260 ms"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "x86_64": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "probe-build": "0",
+        "distro-config": "255",
+        "services-loss": "0",
+        "probe-loss": "0",
+        "probe": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.115,
+          "ip-addr": 0.026,
+          "ip-route": 0.025,
+          "resolve": 0.064,
+          "sntp": 0.026,
+          "fetch-ipv4": 0.124,
+          "fetch-chunked-cname": 0.126,
+          "fetch-ipv6": 0.15
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796853639919.196 ms delay +0.000 ms",
+          "sntp: clock set to 1796853639 (2026-12-09T22:00:39Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 74 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 72 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 82 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.055,
+          "ip-addr": 0.028,
+          "ip-route": 0.026,
+          "resolve": 0.058,
+          "sntp": 0.04,
+          "fetch-ipv4": 4.978,
+          "fetch-chunked-cname": 7.659,
+          "fetch-ipv6": 10.321
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 7,
+          "dns_queries": 7,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 39,
+          "ntp_requests": 1,
+          "service_dropped_in": 35,
+          "service_dropped_out": 29,
+          "service_reordered": 43
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796853639804.571 ms delay +0.000 ms",
+          "sntp: clock set to 1796853639 (2026-12-09T22:00:39Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4927 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5470 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 6114 ms"
+        ]
+      },
+      "probe": {
+        "verdict": "pass",
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=33",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ]
+      },
+      "probe-loss": {
+        "verdict": "pass",
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=1029",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "aarch64": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.075,
+          "ip-addr": 0.051,
+          "ip-route": 0.047,
+          "resolve": 0.11,
+          "sntp": 0.047,
+          "fetch-ipv4": 0.23,
+          "fetch-chunked-cname": 0.215,
+          "fetch-ipv6": 0.229
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +155.887 ms delay +6.722 ms",
+          "sntp: clock set to 1796853899 (2026-12-09T22:04:59Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 104 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 93 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 100 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.076,
+          "ip-addr": 0.056,
+          "ip-route": 0.047,
+          "resolve": 0.111,
+          "sntp": 0.068,
+          "fetch-ipv4": 5.073,
+          "fetch-chunked-cname": 7.603,
+          "fetch-ipv6": 8.409
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +163.223 ms delay +6.569 ms",
+          "sntp: clock set to 1796853899 (2026-12-09T22:04:59Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4946 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5381 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8280 ms"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "arm32": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "probe-build": "0",
+        "probe": "0",
+        "probe-loss": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.071,
+          "ip-addr": 0.054,
+          "ip-route": 0.051,
+          "resolve": 0.121,
+          "sntp": 0.058,
+          "fetch-ipv4": 0.266,
+          "fetch-chunked-cname": 0.24,
+          "fetch-ipv6": 0.24
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +675.233 ms delay +7.463 ms",
+          "sntp: clock set to 1796853692 (2026-12-09T22:01:32Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 116 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 103 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 104 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.069,
+          "ip-addr": 0.052,
+          "ip-route": 0.051,
+          "resolve": 0.117,
+          "sntp": 0.056,
+          "fetch-ipv4": 5.089,
+          "fetch-chunked-cname": 7.652,
+          "fetch-ipv6": 8.457
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +74.739 ms delay +7.230 ms",
+          "sntp: clock set to 1796853691 (2026-12-09T22:01:31Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4949 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5412 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8300 ms"
+        ]
+      },
+      "probe": {
+        "verdict": "pass",
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=27",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ]
+      },
+      "probe-loss": {
+        "verdict": "pass",
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=1027",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "rv64": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.083,
+          "ip-addr": 0.045,
+          "ip-route": 0.044,
+          "resolve": 0.093,
+          "sntp": 0.042,
+          "fetch-ipv4": 0.194,
+          "fetch-chunked-cname": 0.201,
+          "fetch-ipv6": 0.193
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +743.989 ms delay +4.781 ms",
+          "sntp: clock set to 1796853979 (2026-12-09T22:06:19Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 86 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 88 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 82 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.143,
+          "ip-addr": 0.047,
+          "ip-route": 0.039,
+          "resolve": 0.094,
+          "sntp": 0.044,
+          "fetch-ipv4": 5.066,
+          "fetch-chunked-cname": 7.562,
+          "fetch-ipv6": 8.384
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +756.768 ms delay +5.254 ms",
+          "sntp: clock set to 1796853979 (2026-12-09T22:06:19Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4913 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5362 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8267 ms"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "rv32": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.191,
+          "ip-addr": 0.062,
+          "ip-route": 0.062,
+          "resolve": 0.147,
+          "sntp": 0.056,
+          "fetch-ipv4": 0.291,
+          "fetch-chunked-cname": 0.278,
+          "fetch-ipv6": 0.367
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +91.233 ms delay +7.994 ms",
+          "sntp: clock set to 1796854067 (2026-12-09T22:07:47Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 130 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 116 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 122 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.194,
+          "ip-addr": 0.063,
+          "ip-route": 0.059,
+          "resolve": 0.144,
+          "sntp": 0.058,
+          "fetch-ipv4": 5.137,
+          "fetch-chunked-cname": 7.635,
+          "fetch-ipv6": 8.461
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +87.137 ms delay +6.043 ms",
+          "sntp: clock set to 1796854067 (2026-12-09T22:07:47Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4971 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5392 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8303 ms"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "loongarch64": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.045,
+          "ip-addr": 0.035,
+          "ip-route": 0.033,
+          "resolve": 0.071,
+          "sntp": 0.034,
+          "fetch-ipv4": 0.157,
+          "fetch-chunked-cname": 0.143,
+          "fetch-ipv6": 0.149
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796854175971.239 ms delay +0.000 ms",
+          "sntp: clock set to 1796854175 (2026-12-09T22:09:35Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 71 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 60 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 64 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.045,
+          "ip-addr": 0.039,
+          "ip-route": 0.038,
+          "resolve": 0.074,
+          "sntp": 0.032,
+          "fetch-ipv4": 4.977,
+          "fetch-chunked-cname": 7.511,
+          "fetch-ipv6": 8.321
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796854176040.609 ms delay +0.000 ms",
+          "sntp: clock set to 1796854176 (2026-12-09T22:09:36Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4890 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5340 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8238 ms"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "mips": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.165,
+          "ip-addr": 0.055,
+          "ip-route": 0.05,
+          "resolve": 0.134,
+          "sntp": 0.051,
+          "fetch-ipv4": 0.218,
+          "fetch-chunked-cname": 0.215,
+          "fetch-ipv6": 0.223
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796854240956.644 ms delay +0.000 ms",
+          "sntp: clock set to 1796854240 (2026-12-09T22:10:40Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 93 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 92 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 97 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.143,
+          "ip-addr": 0.05,
+          "ip-route": 0.046,
+          "resolve": 0.152,
+          "sntp": 0.049,
+          "fetch-ipv4": 5.071,
+          "fetch-chunked-cname": 7.588,
+          "fetch-ipv6": 8.407
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796854240949.211 ms delay +0.000 ms",
+          "sntp: clock set to 1796854240 (2026-12-09T22:10:40Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4944 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5385 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8279 ms"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "mips64": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.111,
+          "ip-addr": 0.054,
+          "ip-route": 0.049,
+          "resolve": 0.106,
+          "sntp": 0.052,
+          "fetch-ipv4": 0.247,
+          "fetch-chunked-cname": 0.238,
+          "fetch-ipv6": 0.241
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796854311814.430 ms delay +0.000 ms",
+          "sntp: clock set to 1796854313 (2026-12-09T22:11:53Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 122 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 113 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 113 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.175,
+          "ip-addr": 0.055,
+          "ip-route": 0.046,
+          "resolve": 0.109,
+          "sntp": 0.049,
+          "fetch-ipv4": 5.118,
+          "fetch-chunked-cname": 7.616,
+          "fetch-ipv6": 8.415
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796854311887.376 ms delay +0.000 ms",
+          "sntp: clock set to 1796854314 (2026-12-09T22:11:54Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4996 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5400 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8290 ms"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    },
+    "ppc": {
+      "stages": {
+        "services-build": "0",
+        "services": "0",
+        "probe-build": "0",
+        "probe-loss": "0",
+        "probe": "0",
+        "services-loss": "0",
+        "distro": "0"
+      },
+      "services": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.076,
+          "ip-addr": 0.057,
+          "ip-route": 0.056,
+          "resolve": 0.119,
+          "sntp": 0.054,
+          "fetch-ipv4": 0.246,
+          "fetch-chunked-cname": 0.225,
+          "fetch-ipv6": 0.248
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "ntp_requests": 1,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796853765629.189 ms delay +0.000 ms",
+          "sntp: clock set to 1796853765 (2026-12-09T22:02:45Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 120 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 99 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 110 ms"
+        ]
+      },
+      "services-loss": {
+        "verdict": "pass",
+        "steps": {
+          "netd": "pass",
+          "ip-addr": "pass",
+          "ip-route": "pass",
+          "resolve": "pass",
+          "sntp": "pass",
+          "fetch-ipv4": "pass",
+          "fetch-chunked-cname": "pass",
+          "fetch-ipv6": "pass"
+        },
+        "dhcp": "netd: dhcp: unavailable bind-port-68=EACCES so-broadcast=ENOTSOCK broadcast-send=ENETUNREACH",
+        "seconds": {
+          "netd": 0.091,
+          "ip-addr": 0.061,
+          "ip-route": 0.057,
+          "resolve": 0.124,
+          "sntp": 0.051,
+          "fetch-ipv4": 5.089,
+          "fetch-chunked-cname": 7.6,
+          "fetch-ipv6": 8.408
+        },
+        "peer": {
+          "dhcp_discover": 0,
+          "dns_answers": 6,
+          "dns_queries": 6,
+          "http_connections": 3,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 45,
+          "ntp_requests": 1,
+          "service_dropped_in": 30,
+          "service_dropped_out": 38,
+          "service_reordered": 37
+        },
+        "lines": [
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "sntp: 192.0.2.1 stratum 2 offset +1796853765625.726 ms delay +0.000 ms",
+          "sntp: clock set to 1796853765 (2026-12-09T22:02:45Z)",
+          "fetch: HTTP 200 OK, 49152 bytes in 4956 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5387 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8281 ms"
+        ]
+      },
+      "probe": {
+        "verdict": "pass",
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=11",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ]
+      },
+      "probe-loss": {
+        "verdict": "pass",
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=1010",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ]
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass"
+    }
+  }
+}

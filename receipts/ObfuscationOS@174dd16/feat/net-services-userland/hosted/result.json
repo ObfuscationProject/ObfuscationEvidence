@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "repository": "ObfuscationOS",
+  "commit": "174dd1698d5f42784147d62d0140fb48f199e63b",
+  "branch": "feat/net-services-userland",
+  "campaign": "hosted",
+  "date": "2026-12-09",
+  "scope": "OS unittest discovery (tests/tools, scope=model and tooling; no guest) with the kernel main 770b264 debug SDKs of x86_64, arm32 and ppc, one python process per module",
+  "command": "cd tests/tools && OK_TEST_KERNEL_SDK=<sdk>/<arch>/debug OK_TEST_KERNEL_ARCH=<arch> OK_TEST_KERNEL_MODE=debug python3 -B -m unittest <module>  (every test_*.py; up to three tries when python3 itself crashes with SIGSEGV)",
+  "results": {
+    "x86_64": {
+      "modules": 152,
+      "tests": 1408,
+      "failures": 0,
+      "no_tests": [
+        "test_linux_stat_oracle (helper module without TestCase)"
+      ]
+    },
+    "arm32": {
+      "modules": 152,
+      "tests": 1408,
+      "failures": 0,
+      "no_tests": [
+        "test_linux_stat_oracle (helper module without TestCase)"
+      ]
+    },
+    "ppc": {
+      "modules": 152,
+      "tests": 1408,
+      "failures": 0,
+      "no_tests": [
+        "test_linux_stat_oracle (helper module without TestCase)"
+      ]
+    }
+  },
+  "includes": [
+    "tests/tools/test_net_services.py: netproto unit suite (233 checks, ASan/UBSan), C codecs vs the peer's DHCP/DNS/SNTP/HTTP servers, peer TCP vs lossy model receiver, build admission",
+    "tests/tools/test_rootfs_profiles.py: network programs in full/release trees and refusals"
+  ],
+  "host_note": "two single-process `unittest discover` runs were killed by python3 SIGSEGV at different tests (dmesg: segfault at 40000ba776c, also in unrelated workloads); per-module runs had no crash",
+  "environment": {
+    "host": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  }
+}
