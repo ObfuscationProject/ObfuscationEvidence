@@ -1,0 +1,13 @@
+archive_directory_sdk_contract_tests rc=0 OK
+console_input_sdk_contract_tests rc=0 OK
+directory_create_sdk_contract_tests rc=0 OK
+futex_requeue_sdk_contract_tests rc=0 OK
+futex_wake_operation_sdk_contract_tests rc=0 OK
+mount_info_sdk_contract_tests rc=0 OK
+native_pty_sdk_contract_tests rc=0 OK
+native_tty_sdk_contract_tests rc=0 OK
+persistent_sync_sdk_contract_tests rc=0 OK
+shared_file_sdk_contract_tests rc=0 OK
+unix_pathname_sdk_contract_tests rc=0 OK
+sdk_boot_archive_receipt_tests rc=0 SDK_BOOT_ARCHIVE_RECEIPT_MODEL_PASS tests=18 actual_ar=0 actual_compile=0
+test_native_signal_export rc=0 OK

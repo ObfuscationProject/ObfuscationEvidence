@@ -1,0 +1,372 @@
+{
+  "branch": "feat/net-config",
+  "campaign": "device-matrix-ppc-rerun",
+  "commit": "411bd8271ae98762482a34ef462978a418927590",
+  "date": "2026-12-12",
+  "hosted": {},
+  "kernel": {
+    "branch": "feat/net-config",
+    "commit": "0940a47bf0191c259cf2e09331f07efba7bf6461",
+    "module_abi": 84,
+    "repository": "ObfuscationKernel",
+    "uapi": "0.17.0"
+  },
+  "profiles": {
+    "aarch64": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    },
+    "arm32": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-fallback": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "probe": {
+        "verdict": "missing"
+      },
+      "probe-loss": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    },
+    "i386": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    },
+    "loongarch64": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    },
+    "mips": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    },
+    "mips64": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    },
+    "ppc": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 209 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 225 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 198 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-fallback": {
+        "lines": [
+          "netd: dhcp: no-answer attempts=3",
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 276 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 250 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 278 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 0,
+          "dhcp_discover": 0,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 0,
+          "dhcp_release": 0,
+          "dhcp_request": 0,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "static",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6994 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4920 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8609 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 28,
+          "service_dropped_out": 38,
+          "service_reordered": 40
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 374 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 281 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 503 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "probe": {
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=31",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ],
+        "verdict": "pass"
+      },
+      "probe-loss": {
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=1075",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ],
+        "verdict": "pass"
+      },
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 273 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 165 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 176 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6557 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5133 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 9238 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 47,
+          "service_dropped_in": 30,
+          "service_dropped_out": 35,
+          "service_reordered": 41
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "rv32": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    },
+    "rv64": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    },
+    "x86_64": {
+      "dhcp": {
+        "verdict": "missing"
+      },
+      "dhcp-fallback": {
+        "verdict": "missing"
+      },
+      "dhcp-loss": {
+        "verdict": "missing"
+      },
+      "dhcp-renew": {
+        "verdict": "missing"
+      },
+      "probe": {
+        "verdict": "missing"
+      },
+      "probe-loss": {
+        "verdict": "missing"
+      },
+      "services": {
+        "verdict": "missing"
+      },
+      "services-loss": {
+        "verdict": "missing"
+      }
+    }
+  },
+  "repository": "ObfuscationOS",
+  "schema": 1,
+  "scope": "QEMU 10.2 TCG device execution (single CPU) against tools/net_services_peer.py and tools/net_probe_peer.py; not physical hardware"
+}

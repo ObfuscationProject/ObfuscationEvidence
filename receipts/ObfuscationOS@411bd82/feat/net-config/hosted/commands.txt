@@ -1,0 +1,6 @@
+# OS feat/net-config hosted suite, per SDK A in {x86_64, arm32, ppc} (kernel feat/net-config 0940a47 exports):
+cd tests/tools && OK_TEST_KERNEL_SDK=<kernel>/build/sdk/A/debug OK_TEST_KERNEL_ARCH=A OK_TEST_KERNEL_MODE=debug \
+  OK_KERNEL_CHECKOUT=<kernel> PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest <module>   # one process per module
+# unittest-A-u1: all 152 modules at OS 411bd82 (+ uncommitted docs); unittest-A-u2: test_net_services and
+# test_tool_discovery again at 9c79f16 (the gate loaded in setUpClass). test_linux_stat_oracle has no tests of its own
+# (rc 5, as in earlier receipts). No python3 crash needed a retry.

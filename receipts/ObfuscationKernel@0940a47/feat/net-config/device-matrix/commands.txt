@@ -1,0 +1,5 @@
+# kernel feat/net-config at 0940a47 (module ABI 84, UAPI 0.17.0), per profile A (triple T), debug,
+# in wt/kernel-net-config (local orchestration ~/.cache/net-config/kernel_matrix.sh; a failing step reruns once):
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b -j12 okernel_image && xmake test && xmake -b kernel-sdk
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0). No step needed its rerun. The OS consumer of these
+# SDKs (ObfuscationOS feat/net-config 411bd82) is receipts/ObfuscationOS@411bd82/feat/net-config/.

@@ -1,0 +1,13 @@
+# kernel feat/net-config; hosted models only (no guest, NIC or hardware):
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/test_net_core.py --output <net-core-final> --toolchain-root <tc> --sanitize   # at 53f68cf
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/test_net_runtime.py --output <net-runtime-asan> --sanitize                   # at 0940a47
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/hosted_suite.py --output <hosted-suite> --jobs 6                              # at d086796 (code = 0940a47)
+#   148 passed, 1 failed: test_linux_udp_connected.py (native_udp_binding_tests expected the service to refuse port 80);
+#   fixed by 53f68cf and rerun alone:
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/test_linux_udp_connected.py --output <udp-connected-rerun>                  # at 53f68cf, pass
+# SDK contracts from a layout <dir>/ObfuscationKernel (git archive 53f68cf) + <dir>/ObfuscationOS -> OS feat/net-config:
+python3 -B tests/host/*_sdk_contract_tests.py; python3 -B tests/host/sdk_boot_archive_receipt_tests.py --exporter tools/export_sdk.py
+python3 -B tests/host/test_native_signal_export.py
+# musl 1.2.5 header check (musl-headers-*): probe.c static-asserts the SIOC* numbers, IFF_*/RTF_* flags, ifreq/ifconf/rtentry
+# sizes and offsets, SO_BROADCAST, SO_BINDTODEVICE and SOL_UDP; run.sh compiles it (-c, never executed) with each
+# profile's cross gcc against that profile's musl sysroot (built with tools/ports.py from musl-1.2.5.tar.gz).

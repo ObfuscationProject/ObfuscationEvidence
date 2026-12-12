@@ -1,0 +1,1578 @@
+{
+  "branch": "feat/net-config",
+  "campaign": "device-matrix",
+  "commit": "411bd8271ae98762482a34ef462978a418927590",
+  "date": "2026-12-12",
+  "hosted": {
+    "unittest-arm32-u1": {
+      "failed": [
+        "test_linux_stat_oracle rc=5 Ran 0 tests in 0.000s NO TESTS RAN",
+        "test_tool_discovery rc=1 Ran 1 test in 0.777s FAILED (failures=1)"
+      ],
+      "modules": 152
+    },
+    "unittest-arm32-u2": {
+      "failed": [],
+      "modules": 2
+    },
+    "unittest-ppc-u1": {
+      "failed": [
+        "test_linux_stat_oracle rc=5 Ran 0 tests in 0.000s NO TESTS RAN",
+        "test_tool_discovery rc=1 Ran 1 test in 0.782s FAILED (failures=1)"
+      ],
+      "modules": 152
+    },
+    "unittest-ppc-u2": {
+      "failed": [],
+      "modules": 2
+    },
+    "unittest-x86_64-u1": {
+      "failed": [
+        "test_linux_stat_oracle rc=5 Ran 0 tests in 0.000s NO TESTS RAN",
+        "test_tool_discovery rc=1 Ran 1 test in 0.797s FAILED (failures=1)"
+      ],
+      "modules": 152
+    },
+    "unittest-x86_64-u2": {
+      "failed": [],
+      "modules": 2
+    }
+  },
+  "kernel": {
+    "branch": "feat/net-config",
+    "commit": "0940a47bf0191c259cf2e09331f07efba7bf6461",
+    "module_abi": 84,
+    "repository": "ObfuscationKernel",
+    "uapi": "0.17.0"
+  },
+  "profiles": {
+    "aarch64": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 91 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 82 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 85 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6354 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4209 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10949 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 90 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 81 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 83 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 83 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 81 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 86 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6355 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4203 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10936 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "arm32": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 116 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 117 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 112 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-fallback": {
+        "lines": [
+          "netd: dhcp: no-answer attempts=3",
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 247 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 245 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 290 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 0,
+          "dhcp_discover": 0,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 0,
+          "dhcp_release": 0,
+          "dhcp_request": 0,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "static",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6383 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4233 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10962 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 117 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 101 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 106 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "probe": {
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=29",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ],
+        "verdict": "pass"
+      },
+      "probe-loss": {
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=1029",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ],
+        "verdict": "pass"
+      },
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 114 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 111 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 112 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6388 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4235 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10961 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "i386": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 216 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 122 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 203 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6447 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4613 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 5739 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 41,
+          "service_dropped_in": 30,
+          "service_dropped_out": 32,
+          "service_reordered": 42
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 249 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 174 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 197 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 202 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 204 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 119 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 5982 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4787 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 6116 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 41,
+          "service_dropped_in": 26,
+          "service_dropped_out": 34,
+          "service_reordered": 44
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "loongarch64": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 868 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 201 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 187 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6335 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4190 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10920 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 143 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 81 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 78 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 242 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 162 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 456 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6434 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4222 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10915 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "mips": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 123 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 160 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 110 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6394 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4227 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10965 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 112 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 108 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 104 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 109 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 98 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 95 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6374 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4226 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10947 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "mips64": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 125 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 131 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 118 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6385 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4219 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10946 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 112 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 115 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 127 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 160 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 164 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 162 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6418 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4201 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 8427 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 47,
+          "service_dropped_in": 28,
+          "service_dropped_out": 35,
+          "service_reordered": 44
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "ppc": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 443 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 610 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 487 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-fallback": {
+        "peer": {
+          "dhcp_ack": 0,
+          "dhcp_discover": 0,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 0,
+          "dhcp_release": 0,
+          "dhcp_request": 0,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "static",
+        "steps": "0/1",
+        "verdict": "step-timeout"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 5016 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 3628 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 5612 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 34,
+          "service_dropped_in": 33,
+          "service_dropped_out": 23,
+          "service_reordered": 49
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 258 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 328 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 252 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied"
+        ],
+        "peer": {
+          "dhcp_ack": 2,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 2,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/9",
+        "verdict": "step-timeout"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "probe": {
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=18",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ],
+        "verdict": "pass"
+      },
+      "probe-loss": {
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=1010",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ],
+        "verdict": "pass"
+      },
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 204 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 342 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 406 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6831 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 5156 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 4448 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 37,
+          "service_dropped_in": 27,
+          "service_dropped_out": 30,
+          "service_reordered": 47
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "rv32": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 117 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 121 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 120 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6379 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4236 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 11015 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 120 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 107 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 107 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 125 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 108 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 120 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6390 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4231 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10951 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "rv64": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 87 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 84 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 80 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6344 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4197 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10949 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 86 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 78 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 79 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 88 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 83 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 86 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 6353 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4200 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 10928 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 46,
+          "service_dropped_in": 29,
+          "service_dropped_out": 37,
+          "service_reordered": 41
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    },
+    "x86_64": {
+      "dhcp": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 113 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 144 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 245 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-fallback": {
+        "lines": [
+          "netd: dhcp: no-answer attempts=3",
+          "netd: configured eth0 static 192.0.2.2/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 115 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 119 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 125 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 0,
+          "dhcp_discover": 0,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 0,
+          "dhcp_release": 0,
+          "dhcp_request": 0,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "static",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 5935 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 4475 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 7704 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 44,
+          "service_dropped_in": 27,
+          "service_dropped_out": 39,
+          "service_reordered": 40
+        },
+        "required_method": "dhcp",
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "dhcp-renew": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 255 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 139 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 203 ms",
+          "netd: dhcp: bound server 192.0.2.1 lease 30",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "netd: dhcp: lease renewed"
+        ],
+        "peer": {
+          "dhcp_ack": 3,
+          "dhcp_discover": 2,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 2,
+          "dhcp_release": 0,
+          "dhcp_request": 3,
+          "dhcp_unicast_from_lease": 1,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": "dhcp",
+        "steps": "9/9",
+        "verdict": "pass"
+      },
+      "distro_marker": "OK_USERLAND scope=hardware acceptance=pass shell_pipeline=pass",
+      "probe": {
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=147",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ],
+        "verdict": "pass"
+      },
+      "probe-loss": {
+        "markers": [
+          "OK_NET_TCP scope=hardware peer=192.0.2.100:7 bytes=8192 echoed=8192 cwnd=10336 rto_ms=1000 elapsed_ms=1064",
+          "OK_NET_PROBE scope=hardware result=pass link=1 arp=1 ping4=1 ipv6=1 ping6=1 tcp=1"
+        ],
+        "verdict": "pass"
+      },
+      "services": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 166 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 140 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 182 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 0,
+          "service_dropped_in": 0,
+          "service_dropped_out": 0,
+          "service_reordered": 0
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      },
+      "services-loss": {
+        "lines": [
+          "netd: dhcp: bound server 192.0.2.1 lease 600",
+          "netd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied",
+          "fetch: HTTP 200 OK, 49152 bytes in 5611 ms",
+          "fetch: HTTP 200 OK, 49152 bytes (chunked) in 3960 ms",
+          "fetch: HTTP 200 OK, 49152 bytes in 6359 ms"
+        ],
+        "peer": {
+          "dhcp_ack": 1,
+          "dhcp_discover": 1,
+          "dhcp_inform": 0,
+          "dhcp_nak": 0,
+          "dhcp_offer": 1,
+          "dhcp_release": 0,
+          "dhcp_request": 1,
+          "dhcp_unicast_from_lease": 0,
+          "http_fast_retransmissions": 0,
+          "http_timeouts": 40,
+          "service_dropped_in": 35,
+          "service_dropped_out": 27,
+          "service_reordered": 42
+        },
+        "required_method": null,
+        "steps": "8/8",
+        "verdict": "pass"
+      }
+    }
+  },
+  "repository": "ObfuscationOS",
+  "schema": 1,
+  "scope": "QEMU 10.2 TCG device execution (single CPU) against tools/net_services_peer.py and tools/net_probe_peer.py; not physical hardware"
+}

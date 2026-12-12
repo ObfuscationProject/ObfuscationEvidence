@@ -1,0 +1,19 @@
+# OS 411bd82 (feat/net-config); kernel SDKs exported from kernel 0940a47 (feat/net-config) per profile:
+#   xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b -j12 okernel_image && xmake test && xmake -b kernel-sdk
+# per profile A (triple T), debug, in the OS worktree (local orchestration ~/.cache/net-config/os_matrix.py):
+python3 -B tools/build_net_services.py --arch A --mode debug --musl-build <musl-1.2.5 A debug> --toolchain <ktc>/T [--ppc-clang /usr/bin/clang-18] --out <ns-A>
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --net_services_build=<ns-A> --net_services_manifest_sha256=<sha256>
+xmake -y -b net-services-fixture-image && xmake -y -b net-services-dhcp-fixture-image && xmake -y -b rootfs-simplefs
+# services, services-loss: the static fixture (fixtures/net-services), clean / --loss 10 --reorder 10
+# dhcp, dhcp-loss: the DHCP fixture (fixtures/net-services-dhcp), --require-dhcp clean / --loss 10 --reorder 10
+# dhcp-renew: the DHCP fixture, --require-dhcp --renew (30 s lease, ninth step netd -n 1)
+# dhcp-fallback (fast lane): the DHCP fixture, --no-dhcp-server (static fallback through the ioctls)
+python3 -B scripts/test_net_services.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <kernel.bin> --package <package> --rootfs <rootfs.simplefs.img> --output <out> --timeout 1140|1740 [options]
+# fast lane (x86_64, arm32, ppc): the net_probe image, clean and --tcp-loss 10
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --net_probe=y && xmake -y -b distro_image && xmake -y -b rootfs-simplefs
+python3 -B scripts/test_net_probe.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <kernel.bin> --rootfs <rootfs> --output <out> --timeout 240 (and --tcp-loss 10 --timeout 300)
+# every profile: the default image
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug && xmake -y -b kernel-sdk-check && xmake qemu-distro --fs=simplefs --require-native --timeout=240
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0); <ktc> = ObfuscationKernel/toolchains (powerpc-eabi with the nof multilib)
+# At most four QEMU instances ran at once (three guest tests in a pool plus the synchronous qemu-distro).
+# Hosted: tests/tools unittest discovery, one process per module, OK_TEST_KERNEL_SDK=<kernel>/build/sdk/A/debug, OK_KERNEL_CHECKOUT=<kernel>

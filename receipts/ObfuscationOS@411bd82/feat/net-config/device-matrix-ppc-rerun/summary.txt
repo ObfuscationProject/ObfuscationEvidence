@@ -1,0 +1,13 @@
+start 2026-12-12T18:25:03 os=411bd82 dirty=True kernel=53f68cf arches=['ppc']
+ppc services-build rc=0 manifest=58c9fad1b49b76ffd09a7bf6c6019e7b63a64a4f08bfd8d4e8c694df0eb89b0b
+ppc services rc=0 seconds=16 verdict=pass steps=8/8 unicast_renewals=0
+ppc dhcp rc=0 seconds=16 verdict=pass steps=8/8 unicast_renewals=0
+ppc probe-build rc=0
+ppc services-loss rc=0 seconds=36 verdict=pass steps=8/8 unicast_renewals=0
+ppc dhcp-renew rc=0 seconds=32 verdict=pass steps=9/9 unicast_renewals=1
+ppc dhcp-loss rc=0 seconds=41 verdict=pass steps=8/8 unicast_renewals=0
+ppc probe rc=0 seconds=14 verdict=pass steps=0/0
+ppc probe-loss rc=0 seconds=20 verdict=pass steps=0/0
+ppc dhcp-fallback rc=0 seconds=42 verdict=pass steps=8/8 unicast_renewals=0
+ppc distro rc=0 seconds=94 acceptance_pass=True
+done 2026-12-12T18:28:25 guest_failures=0

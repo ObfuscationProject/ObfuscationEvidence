@@ -1,0 +1,84 @@
+start 2026-12-12T17:45:26 os=411bd82 dirty=False kernel=0940a47 arches=['i386', 'x86_64', 'aarch64', 'arm32', 'rv64', 'rv32', 'loongarch64', 'mips', 'mips64', 'ppc']
+i386 services-build rc=0 manifest=acb8401995a8145a40e6141471288eaf407d99b72521dc47f1495dd2cb3f925f
+i386 services rc=0 seconds=22 verdict=pass steps=8/8 unicast_renewals=0
+i386 dhcp rc=0 seconds=22 verdict=pass steps=8/8 unicast_renewals=0
+i386 services-loss rc=0 seconds=40 verdict=pass steps=8/8 unicast_renewals=0
+i386 dhcp-renew rc=0 seconds=35 verdict=pass steps=9/9 unicast_renewals=1
+i386 dhcp-loss rc=0 seconds=41 verdict=pass steps=8/8 unicast_renewals=0
+i386 distro rc=0 seconds=55 acceptance_pass=True
+x86_64 services-build rc=0 manifest=5184b22988fe61967d2187f7d719ecffd5ae62de5b17cfcc3850fffe1b1cc6d9
+x86_64 services rc=0 seconds=17 verdict=pass steps=8/8 unicast_renewals=0
+x86_64 dhcp rc=0 seconds=21 verdict=pass steps=8/8 unicast_renewals=0
+x86_64 probe-build rc=0
+x86_64 services-loss rc=0 seconds=38 verdict=pass steps=8/8 unicast_renewals=0
+x86_64 dhcp-renew rc=0 seconds=34 verdict=pass steps=9/9 unicast_renewals=1
+x86_64 dhcp-loss rc=0 seconds=41 verdict=pass steps=8/8 unicast_renewals=0
+x86_64 probe rc=0 seconds=14 verdict=pass steps=0/0
+x86_64 dhcp-fallback rc=0 seconds=32 verdict=pass steps=8/8 unicast_renewals=0
+x86_64 probe-loss rc=0 seconds=17 verdict=pass steps=0/0
+x86_64 distro rc=0 seconds=50 acceptance_pass=True
+aarch64 services-build rc=0 manifest=59ce15fd85d0535f9afb8859ac7b8a204008fba6087f4c9829c4124591e8b08b
+aarch64 services rc=0 seconds=8 verdict=pass steps=8/8 unicast_renewals=0
+aarch64 dhcp rc=0 seconds=8 verdict=pass steps=8/8 unicast_renewals=0
+aarch64 dhcp-renew rc=0 seconds=23 verdict=pass steps=9/9 unicast_renewals=1
+aarch64 services-loss rc=0 seconds=31 verdict=pass steps=8/8 unicast_renewals=0
+aarch64 distro rc=0 seconds=28 acceptance_pass=True
+aarch64 dhcp-loss rc=0 seconds=31 verdict=pass steps=8/8 unicast_renewals=0
+arm32 services-build rc=0 manifest=6d5f0c7ca186d237430315d81d7d98d9db14c8a661f1f0ca607374967cbd035e
+arm32 dhcp rc=0 seconds=11 verdict=pass steps=8/8 unicast_renewals=0
+arm32 services rc=0 seconds=12 verdict=pass steps=8/8 unicast_renewals=0
+arm32 probe-build rc=0
+arm32 services-loss rc=0 seconds=35 verdict=pass steps=8/8 unicast_renewals=0
+arm32 dhcp-renew rc=0 seconds=27 verdict=pass steps=9/9 unicast_renewals=1
+arm32 dhcp-loss rc=0 seconds=35 verdict=pass steps=8/8 unicast_renewals=0
+arm32 probe rc=0 seconds=10 verdict=pass steps=0/0
+arm32 probe-loss rc=0 seconds=11 verdict=pass steps=0/0
+arm32 dhcp-fallback rc=0 seconds=28 verdict=pass steps=8/8 unicast_renewals=0
+arm32 distro rc=0 seconds=37 acceptance_pass=True
+rv64 services-build rc=0 manifest=21d5cb833a904109e7b7d8e3498a335b7c7681bca3b9c52ed460ff44bf8756f3
+rv64 services rc=0 seconds=9 verdict=pass steps=8/8 unicast_renewals=0
+rv64 dhcp rc=0 seconds=9 verdict=pass steps=8/8 unicast_renewals=0
+rv64 services-loss rc=0 seconds=32 verdict=pass steps=8/8 unicast_renewals=0
+rv64 dhcp-renew rc=0 seconds=24 verdict=pass steps=9/9 unicast_renewals=1
+rv64 dhcp-loss rc=0 seconds=32 verdict=pass steps=8/8 unicast_renewals=0
+rv64 distro rc=0 seconds=48 acceptance_pass=True
+rv32 services-build rc=0 manifest=b8adabd9116c84c708c2313003ebdb1cb346919d3ffde27ce79b3edc82ea8994
+rv32 services rc=0 seconds=10 verdict=pass steps=8/8 unicast_renewals=0
+rv32 dhcp rc=0 seconds=10 verdict=pass steps=8/8 unicast_renewals=0
+rv32 services-loss rc=0 seconds=34 verdict=pass steps=8/8 unicast_renewals=0
+rv32 dhcp-renew rc=0 seconds=25 verdict=pass steps=9/9 unicast_renewals=1
+rv32 dhcp-loss rc=0 seconds=33 verdict=pass steps=8/8 unicast_renewals=0
+rv32 distro rc=0 seconds=61 acceptance_pass=True
+loongarch64 services-build rc=0 manifest=1e6deecdb1c1662cda8c54ca281b759fb32e03032205445970afebed1efe0b21
+loongarch64 services rc=0 seconds=22 verdict=pass steps=8/8 unicast_renewals=0
+loongarch64 dhcp rc=0 seconds=29 verdict=pass steps=8/8 unicast_renewals=0
+loongarch64 services-loss rc=0 seconds=47 verdict=pass steps=8/8 unicast_renewals=0
+loongarch64 dhcp-renew rc=0 seconds=29 verdict=pass steps=9/9 unicast_renewals=1
+loongarch64 dhcp-loss rc=0 seconds=39 verdict=pass steps=8/8 unicast_renewals=0
+loongarch64 distro rc=0 seconds=64 acceptance_pass=True
+mips services-build rc=0 manifest=e0cb75d53e8b8e9030daac156a78a35db99d07317031fa51bcf474efe8e86da6
+mips services rc=0 seconds=12 verdict=pass steps=8/8 unicast_renewals=0
+mips dhcp rc=0 seconds=12 verdict=pass steps=8/8 unicast_renewals=0
+mips services-loss rc=0 seconds=35 verdict=pass steps=8/8 unicast_renewals=0
+mips dhcp-renew rc=0 seconds=25 verdict=pass steps=9/9 unicast_renewals=1
+mips distro rc=0 seconds=31 acceptance_pass=True
+mips dhcp-loss rc=0 seconds=33 verdict=pass steps=8/8 unicast_renewals=0
+mips64 services-build rc=0 manifest=be6cbe1bf0b266f7c2d6ee30e3d34464a044e14d8e70ed5dbeb85664c0f86482
+mips64 dhcp rc=0 seconds=13 verdict=pass steps=8/8 unicast_renewals=0
+mips64 services rc=0 seconds=13 verdict=pass steps=8/8 unicast_renewals=0
+mips64 services-loss rc=0 seconds=34 verdict=pass steps=8/8 unicast_renewals=0
+mips64 dhcp-renew rc=0 seconds=27 verdict=pass steps=9/9 unicast_renewals=1
+mips64 dhcp-loss rc=0 seconds=34 verdict=pass steps=8/8 unicast_renewals=0
+mips64 distro rc=0 seconds=44 acceptance_pass=True
+ppc services-build rc=0 manifest=6c1604f3ea41836784bbf50843b34612e3eabefd91adf0566cc6da9698cedc19
+ppc services rc=0 seconds=41 verdict=pass steps=8/8 unicast_renewals=0
+ppc dhcp rc=0 seconds=46 verdict=pass steps=8/8 unicast_renewals=0
+ppc services-loss rc=0 seconds=60 verdict=pass steps=8/8 unicast_renewals=0
+ppc probe-build rc=0
+ppc dhcp-loss rc=0 seconds=47 verdict=pass steps=8/8 unicast_renewals=0
+ppc probe rc=0 seconds=10 verdict=pass steps=0/0
+ppc probe-loss rc=0 seconds=8 verdict=pass steps=0/0
+ppc distro rc=0 seconds=32 acceptance_pass=True
+ppc dhcp-renew rc=1 seconds=148 verdict=step-timeout steps=8/9 unicast_renewals=0
+ppc dhcp-fallback rc=1 seconds=139 verdict=step-timeout steps=0/1 unicast_renewals=0
+done 2026-12-12T18:18:49 guest_failures=2
