@@ -1,0 +1,29 @@
+# ObfuscationOS feat/display-input-drivers at ad35175 (consumes kernel feat/display-input-uapi 6a441d9: module ABI 87,
+# UAPI 0.17.0, display/input/seat UAPI 1), debug, per profile A (triple T), in wt/os-display-input-drivers
+# (local orchestration ~/.cache/display-input/bin/os_matrix.sh final1), one QEMU at a time:
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T --kernel_sdk=<wt>/kernel-display-input-uapi/build/sdk/A/debug
+xmake -y -b kernel-sdk-check
+xmake -y -b driver-modules      # 7 modules: virtio-{blk,net,rng,gpu,input}, ramfb, ps2 -> tools/kernel_sdk.py module
+xmake qemu-distro --fs=simplefs --require-native --timeout=240         # regression lane (logs/A-distro.log.xz)
+python3 -B scripts/test_display_input.py --arch A --qemu <tc>/T/bin/qemu-system-* \
+    --kernel build/A/debug/distro/kernel.bin --rootfs build/A/debug/rootfs.simplefs.img --out <out>/A-seat \
+    [--native-profile on ppc]                                           # seat0 guest test (guest/A/)
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0). Kernel SDKs exported by the kernel receipt's matrix
+# (ObfuscationKernel@6a441d9/feat/display-input-uapi, kernel-final1) immediately before this run.
+# Reruns: a step that failed with a host crash signature (python3 tool "failed(-1), unknown reason", core dumps) was
+# rerun; summary.txt gives reruns= per profile (aarch64 1, arm32 2, rv64 1, loongarch64 2, mips 1; all were
+# kernel_sdk.py/xmake python crashes during configure or packaging, none in a guest). Every attempt is in the logs.
+# What each passing profile shows (guest/A/result.json, serial.log.xz, *.ppm.xz QMP screendumps):
+#  - the regression lane: the three Virtio driver modules loaded, the debug virtio-rng cycle, acceptance=pass;
+#    the display and input modules loaded or absent (no seat devices are attached in that machine except ramfb and
+#    the i8042 where the board has them);
+#  - the seat0 lane (machine = qemu_distro.py's plus virtio-gpu and a seat Virtio keyboard bound to the GPU console):
+#    OK_SEAT_DEVICE attachments; seatprobe took the lease, presented on every expected display with
+#    present=pass vblank=pass event=pass; a lease-less child was refused the lease (EBUSY), presenting (EACCES) and
+#    the parent's buffer mapping (EACCES); each display's QMP screendump shows the four pattern colours; KEY_A (30)
+#    read from virtio-input0 after a QMP key on the GPU console and, on PC and Malta, KEY_B (48) from ps2-keyboard0
+#    after an unbound QMP key; after release, ramfb (where present) shows the kernel rescue console again.
+# Device coverage: i386/x86_64 virtio-gpu0 + ramfb0, virtio-input0 + ps2-keyboard0; aarch64/arm32/rv64/rv32/
+# loongarch64 virtio-gpu0 + ramfb0, virtio-input0; mips/mips64 virtio-gpu0 (no fw_cfg -> no ramfb), virtio-input0 +
+# ps2-keyboard0; ppc virtio-gpu0 (no fw_cfg), virtio-input0 (no i8042). No USB HID anywhere (no xHCI driver).
+# scope=hardware = QEMU emulated devices; nothing here ran on a physical machine.

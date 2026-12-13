@@ -1,0 +1,9 @@
+test_fat_media_runner try=1 rc=0 Ran 7 tests in 0.125s OK
+test_native_pipe_inherited_bounds try=1 rc=139  ..timeout: the monitored command dumped core
+test_native_pipe_inherited_bounds try=2 rc=139  ..timeout: the monitored command dumped core
+test_native_pipe_inherited_bounds try=3 rc=139  ..timeout: the monitored command dumped core
+test_native_pipe_inherited_bounds try=4 rc=139  timeout: the monitored command dumped core
+test_native_signal_production try=1 rc=139  ..timeout: the monitored command dumped core
+test_native_signal_production try=2 rc=0 Ran 9 tests in 22.065s OK
+test_tool_discovery try=1 rc=0 Ran 1 test in 0.971s OK
+test_display_input_harness try=1 rc=0 Ran 4 tests in 0.002s OK

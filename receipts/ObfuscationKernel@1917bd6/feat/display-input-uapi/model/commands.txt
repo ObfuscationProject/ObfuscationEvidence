@@ -1,0 +1,5 @@
+# Kernel model evidence at 6a441d9 (host g++, x86_64 host profile; scope=model, no guest):
+python3 -B scripts/test_display_seat.py --output <out>/display-seat            # seat0 model, 129 checks
+python3 -B scripts/test_display_seat.py --sanitize --output <out>/display-seat-asan   # same under ASan/UBSan
+python3 -B scripts/test_display_input_uapi.py                                  # LP64 and ILP32 UAPI layouts
+python3 -B scripts/check_runtime_split.py                                      # runtime split ratchet (runtime.cpp 672/672)

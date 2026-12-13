@@ -1,0 +1,282 @@
+{
+  "aarch64-ps2.okmod": {
+    "sha256": "65eaf2aa1d449803f0cca342faca8124c4560c43ffdf0a09883137e8afbcb7bb",
+    "size": 2216
+  },
+  "aarch64-ramfb.okmod": {
+    "sha256": "e53c9773abf45d9b04196134a6275d2308527159b671b542118f0aaceff20abe",
+    "size": 8816
+  },
+  "aarch64-virtio-blk.okmod": {
+    "sha256": "9c094d80139b54da6b10e9d3eba8f1c3f4e60ec4943c41ea11c15efa8a4591e1",
+    "size": 24640
+  },
+  "aarch64-virtio-gpu.okmod": {
+    "sha256": "7995db40c33f8bb7d00522add6386d5ac123e46df40ddd0b99a3037929b718fe",
+    "size": 14944
+  },
+  "aarch64-virtio-input.okmod": {
+    "sha256": "ff4eba9d1473cb39b1a7d4930b98fb609cd021cb88341d4b50e5a6b32fdc293d",
+    "size": 10024
+  },
+  "aarch64-virtio-net.okmod": {
+    "sha256": "7e69901b4b59707b1447bd21bea73f62271c835387f3485b9ebb775f47ddf2c5",
+    "size": 28480
+  },
+  "aarch64-virtio-rng.okmod": {
+    "sha256": "aa33228266a5885f4e0c8a65d1db1c5031a117737c9c921e70abfe05626b6755",
+    "size": 18832
+  },
+  "arm32-ps2.okmod": {
+    "sha256": "a7718435d71f00507bc777f147a484f0ded5f628aa9e94319184594c144a49b9",
+    "size": 1736
+  },
+  "arm32-ramfb.okmod": {
+    "sha256": "7a72bc5acfbefcaa19c96e7fbb7f9630556b872127a7792dc7230f1b760932c1",
+    "size": 7536
+  },
+  "arm32-virtio-blk.okmod": {
+    "sha256": "d40b549c32b0f7b4206885f95a22d72a345a4133ddcdd423c0f3c4d54f3e804d",
+    "size": 20640
+  },
+  "arm32-virtio-gpu.okmod": {
+    "sha256": "a20fc97c86bf5d3225596d3ca600684b4ad1f619178f8475ba5162dd9b10110c",
+    "size": 12556
+  },
+  "arm32-virtio-input.okmod": {
+    "sha256": "2b17a5eb010abaccf2b7813c2a487714674e07e341e0a21045c141323a586c5e",
+    "size": 8220
+  },
+  "arm32-virtio-net.okmod": {
+    "sha256": "07d2f1019e8cf0bdeb97d0fac90abe8db14a65fa0fe77c702db198f8e53ba544",
+    "size": 21924
+  },
+  "arm32-virtio-rng.okmod": {
+    "sha256": "c0cf0539cf3c8a660eedc0c0f872cae9882f97ef8ade485f2f619714b378cfa6",
+    "size": 15604
+  },
+  "i386-ps2.okmod": {
+    "sha256": "0ff85e6ed91a96508cac9917a45be1e2f2fb87049e088260677dfd970e7a4e46",
+    "size": 3928
+  },
+  "i386-ramfb.okmod": {
+    "sha256": "59617220e856debff3acce388bbafaaf6da87ac5812ddcc408009f7deb2ef065",
+    "size": 7188
+  },
+  "i386-virtio-blk.okmod": {
+    "sha256": "ca7439245d5b34f213423642bbc65c279e8a7fb68c72a310d3d3950be760be05",
+    "size": 20268
+  },
+  "i386-virtio-gpu.okmod": {
+    "sha256": "8bf15bf0d775c692a2b7b829f481af453e5232f73e75ac040bc72caaad5c519d",
+    "size": 18288
+  },
+  "i386-virtio-input.okmod": {
+    "sha256": "6c66f38df35259aec58a67259b1ff457fca06c9f329dd46e59f4917f72979ea4",
+    "size": 13296
+  },
+  "i386-virtio-net.okmod": {
+    "sha256": "6ddb545c76c8202f7606038fe4455cc33f14f8011ff282f3a8c5efdaea082102",
+    "size": 25700
+  },
+  "i386-virtio-rng.okmod": {
+    "sha256": "8cca3765df856cadb471bfbffa90250542ee998ffc07275a7a2773cdfec340d9",
+    "size": 19332
+  },
+  "loongarch64-ps2.okmod": {
+    "sha256": "0ccc5b3a9621ab7df3ae97c83607ce5dbd9318ffbf1f83536b4737997cb90e8d",
+    "size": 2336
+  },
+  "loongarch64-ramfb.okmod": {
+    "sha256": "a2f75de77d6f9dd1177851acd4cd1a4edf9fdb8450c98fece5b40f64b198537d",
+    "size": 8936
+  },
+  "loongarch64-virtio-blk.okmod": {
+    "sha256": "c29adde2604f8f36a4b48709cee6e52b1f121842b8185010bf7d42a48e3b9244",
+    "size": 25704
+  },
+  "loongarch64-virtio-gpu.okmod": {
+    "sha256": "734477595d43249eadcbe1d96a70d6a9325e075958544598c63b35c500b67de6",
+    "size": 21640
+  },
+  "loongarch64-virtio-input.okmod": {
+    "sha256": "1bf5e783375abf45ac8ca9648b77e24e8e4a58fe6972c3a41d03d7a19686dd06",
+    "size": 17160
+  },
+  "loongarch64-virtio-net.okmod": {
+    "sha256": "84c2b3d89dd3090d60d841f14a9575a1f325a2d4856bf3639218d08b19210644",
+    "size": 33424
+  },
+  "loongarch64-virtio-rng.okmod": {
+    "sha256": "38c6f14e6b555ee3280af452eafcb33f691c54c4b010cc6fcccfd708c9343570",
+    "size": 24600
+  },
+  "mips-ps2.okmod": {
+    "sha256": "bc5669c22f148e3dd0f013b85d271c67151c9866bab2e6d36d3d7df7430373f4",
+    "size": 5128
+  },
+  "mips-ramfb.okmod": {
+    "sha256": "3ba9e051d80b2a5b075375af9e46924b91905702e5857edde5f64856fd5cdbe0",
+    "size": 2224
+  },
+  "mips-virtio-blk.okmod": {
+    "sha256": "e131f7ee3d63eedb1371f109cf5d7dd0c46b80f7d9a80bc13321cc8f5147a286",
+    "size": 22140
+  },
+  "mips-virtio-gpu.okmod": {
+    "sha256": "a16044b5c818b06a1dbe9f7741faa786d8a1f61091f9df9f71be77989c7fecb9",
+    "size": 18896
+  },
+  "mips-virtio-input.okmod": {
+    "sha256": "6532417a3019a569a5ac5c34ad49921656d8a1c9ffcc7acbe27909fa6431f479",
+    "size": 14888
+  },
+  "mips-virtio-net.okmod": {
+    "sha256": "04cc241ad10648952472be6b5137564f6bb19d2eaeae688da5ec520e89579809",
+    "size": 29220
+  },
+  "mips-virtio-rng.okmod": {
+    "sha256": "59f907f6bc7d381e6d1bd1181d2cf3238ea5153157f9ea3725c5e779c6932e49",
+    "size": 21228
+  },
+  "mips64-ps2.okmod": {
+    "sha256": "84e1738703737c533d63be903250846d346db534a79bdc67d2f265853c18f346",
+    "size": 24488
+  },
+  "mips64-ramfb.okmod": {
+    "sha256": "cbc0a10c03f0076409cff7231255e825c61aba278d08fcd2570386007ecd7ae3",
+    "size": 4472
+  },
+  "mips64-virtio-blk.okmod": {
+    "sha256": "4b67a674027bba29061c387b107b2b4a3f16e9ae6aba432cb511ee37d3ac50bf",
+    "size": 319384
+  },
+  "mips64-virtio-gpu.okmod": {
+    "sha256": "7c1939350bec367afe0c904bcf6f89c581b90a1961bec90e108a027ace437749",
+    "size": 280424
+  },
+  "mips64-virtio-input.okmod": {
+    "sha256": "60ef09553e9b021ac16d8852926f99e2232ac7c6b61c8cebc82cb864e291e67c",
+    "size": 185072
+  },
+  "mips64-virtio-net.okmod": {
+    "sha256": "dcb7b12f329aa2225f491dbdb01653687390e294f4bf34783e197bec1e1e8536",
+    "size": 436248
+  },
+  "mips64-virtio-rng.okmod": {
+    "sha256": "824256be7313d24cae105ad8884a430ab3f42404286f343c0c1fe31387619410",
+    "size": 290328
+  },
+  "ppc-ps2.okmod": {
+    "sha256": "a33d4c378a5da4fc99bd2d0c3f6344ce8d1ba757329001c3147e1164e908c467",
+    "size": 1620
+  },
+  "ppc-ramfb.okmod": {
+    "sha256": "e6564bb39846fade6d6687090324407daa397ad401af1718abe08e62d472aee2",
+    "size": 1620
+  },
+  "ppc-virtio-blk.okmod": {
+    "sha256": "206467e43e1e5ff27dc4a14ce3bd60c9e784fcbc45901a99fc266ee2ab9f151a",
+    "size": 24856
+  },
+  "ppc-virtio-gpu.okmod": {
+    "sha256": "1ea1e42befe576d1711a69ee3e81860604b8ff75401c06c35988f6686fdd691c",
+    "size": 17772
+  },
+  "ppc-virtio-input.okmod": {
+    "sha256": "b35f97ec4a3b5b070e61c884d8f39f18853119ac4794c706a4a729b29b0ed93b",
+    "size": 13652
+  },
+  "ppc-virtio-net.okmod": {
+    "sha256": "3a154c68812fe275fd705b751d5b6c4f28b3836efa7b8b2467e7ad1733d9855d",
+    "size": 30820
+  },
+  "ppc-virtio-rng.okmod": {
+    "sha256": "858d666ca7e3e5232c9a8e5075f768590b51b9adf359899e2b27743cfad37c44",
+    "size": 19952
+  },
+  "rv32-ps2.okmod": {
+    "sha256": "63cfa2585bd12a3b57b1c28a75d33b000d6bf5cbfaf61028a9a70f57dff1139f",
+    "size": 1928
+  },
+  "rv32-ramfb.okmod": {
+    "sha256": "2ccf7fa3c23cde03f4921df02176c99b8a2a517672b79692bcd6265847cf7c36",
+    "size": 8672
+  },
+  "rv32-virtio-blk.okmod": {
+    "sha256": "d6f92700256f7a1135bda4c9c583ba72b89e198a4a4f5c6bc095ed31f9e9175a",
+    "size": 26028
+  },
+  "rv32-virtio-gpu.okmod": {
+    "sha256": "b52f15028d9df70a549e8df401950e5f96618282b4d900979934a3c47b836532",
+    "size": 20344
+  },
+  "rv32-virtio-input.okmod": {
+    "sha256": "ea8802aa022197767338d79f49d48566050254adccb7f6eb3d51c1f4bc716982",
+    "size": 10352
+  },
+  "rv32-virtio-net.okmod": {
+    "sha256": "751723192b8d136113bcec4df920c9cacfa15bd63417411e07e7bf8c10964a92",
+    "size": 33828
+  },
+  "rv32-virtio-rng.okmod": {
+    "sha256": "fd25fa9cb8cb796e1e067021682a3ae598546e1f36c2e00b433bae89a7ce3ff7",
+    "size": 21620
+  },
+  "rv64-ps2.okmod": {
+    "sha256": "c689ad10c20fb605addd31b398f93ed833e03a31af908cd08772f3c8269bf2e1",
+    "size": 2640
+  },
+  "rv64-ramfb.okmod": {
+    "sha256": "f6928fea161d7befc470e5330d2a141e9370693e4845facffbb4437b84858a73",
+    "size": 10768
+  },
+  "rv64-virtio-blk.okmod": {
+    "sha256": "2a11dce3bcbcd1ca3fa21ca268589a39d6b7f5a343dc687bfb0c5ec4457e7b11",
+    "size": 34984
+  },
+  "rv64-virtio-gpu.okmod": {
+    "sha256": "ae502b10a004bd0eba52d13a82a9f4db9ab7b60298e2dce6d005aa243aa4b47d",
+    "size": 26144
+  },
+  "rv64-virtio-input.okmod": {
+    "sha256": "e7ba69f94518d774877b46b96c2458882cb94dd6059e4e6d754b56a1c1faa57a",
+    "size": 13352
+  },
+  "rv64-virtio-net.okmod": {
+    "sha256": "059f10ddb7cb07963d9b76903b85707e2dc1e624e957809134d2f1599af85fb4",
+    "size": 45472
+  },
+  "rv64-virtio-rng.okmod": {
+    "sha256": "bd8c5842d081bb3835be3b4d44e4bace68b6beadc1c84c465373f58e32e862c3",
+    "size": 27848
+  },
+  "x86_64-ps2.okmod": {
+    "sha256": "397b14a24f5f017e07a2f1c173bd870de7b58696194dcf0af6a4cd5006dd99a4",
+    "size": 5304
+  },
+  "x86_64-ramfb.okmod": {
+    "sha256": "1a892e58d836873a6896b923abaf3896dfbec3a5b381e274d93ea209d6226428",
+    "size": 8776
+  },
+  "x86_64-virtio-blk.okmod": {
+    "sha256": "cbefa0bea6c14a3f518943525ce58e06c5836388b923ab1cb7f3c182a503f56b",
+    "size": 25144
+  },
+  "x86_64-virtio-gpu.okmod": {
+    "sha256": "71bc4abde98a91d33f921f666d9caad891d48437481885c5f416c1e648c2296c",
+    "size": 23464
+  },
+  "x86_64-virtio-input.okmod": {
+    "sha256": "e96f38d23c48c65921b0bc2376b5cd4edefafe7f9024df231364e31956ba8e5f",
+    "size": 16352
+  },
+  "x86_64-virtio-net.okmod": {
+    "sha256": "e5ba15972f4f57789ac8a4d34cfc06385303cf7a864b58c02278c38a500bd0bd",
+    "size": 32968
+  },
+  "x86_64-virtio-rng.okmod": {
+    "sha256": "9415d6db63f0fb4aef0710d0a369b344492bbbe6742d0698ad83dc3b773ea360",
+    "size": 23944
+  }
+}

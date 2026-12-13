@@ -1,0 +1,8 @@
+# SDK contracts from a layout <dir>/ObfuscationKernel (git archive 6a441d9) + <dir>/ObfuscationOS (git archive 045ff13,
+# which carries the consumer's ABI 87 markers; later OS commits do not touch tools/kernel_sdk.py):
+#   python3 -B tests/host/<name>_sdk_contract_tests.py   (11 files)
+#   python3 -B tests/host/sdk_boot_archive_receipt_tests.py --exporter tools/export_sdk.py
+#   python3 -B tests/host/test_native_signal_export.py
+archive_directory 6 OK; console_input 1 OK; directory_create 7 OK; futex_requeue 9 OK; futex_wake_operation 6 OK;
+mount_info 1 OK; native_pty 11 OK; native_tty 8 OK; persistent_sync 1 OK; shared_file 6 OK; unix_pathname 6 OK;
+sdk_boot_archive_receipt 18 OK; test_native_signal_export 27 OK. No reruns.

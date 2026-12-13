@@ -1,0 +1,18 @@
+pass        15s test_module_loader.py
+pass         5s test_mount_info_uapi_cross.py
+pass         4s test_native_aarch64.py
+pass         2s test_native_arm32.py
+pass         3s test_native_i386.py
+pass        32s test_linux_bootstrap.py
+pass         6s test_native_loongarch64.py
+pass         2s test_native_ppc.py
+pass         7s test_native_mips.py
+pass         2s test_native_rv32.py
+pass         3s test_native_rv64.py
+pass         3s test_native_signal_frame_aarch64.py
+pass         4s test_native_x86_64.py
+pass        13s test_power_uapi_cross.py
+pass        12s test_service_stack.py
+pass       299s test_shutdown_cross.py
+pass       358s test_persistent_sync_cross.py
+hosted suite shard 1/1: 17 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/display-input/hosted-tc
