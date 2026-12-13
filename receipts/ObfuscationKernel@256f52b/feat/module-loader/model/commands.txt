@@ -1,0 +1,8 @@
+# kernel feat/module-loader at 4eab557 (engine, scripts and tests identical at 256f52b); host models, no module code executes:
+python3 -B scripts/test_module_loader.py --output <out> --toolchain-root <tc> --sanitize    # result.json -> test_module_loader.result.json
+python3 -B scripts/test_module_exports.py
+(cd tests/qemu && python3 -B -m unittest test_qemu_runner -v)
+# test_module_loader: relocation numbers against the host <elf.h>; each fixture module built with the profile's cross
+# compiler and SDK module flags, relocated by the host-built engine and compared byte-for-byte with GNU ld placing
+# the same sections at the same addresses (string-merge flags cleared on ld's copy); far imports must use stubs that
+# decode to the import addresses (profiles with stubs). 10 profiles x 2 fixtures, all pass, ASan/UBSan engine build.

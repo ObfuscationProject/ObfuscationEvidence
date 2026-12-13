@@ -1,0 +1,13 @@
+# kernel feat/module-loader hosted suite at 4eab557 (every hosted and toolchain-class runner; no guests for the
+# self class, QEMU probes where the runner says so):
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/hosted_suite.py --output <out> --jobs 4 --toolchain-root <tc>
+#   165 passed, 2 failed, 59 not run (inputs, quarantine, ext4 fixture) -- hosted-suite.out, hosted-suite-logs.tar.xz:
+#   test_native_pty.py: its harness (tests/host/native_pty/xmake.lua) linked kernel.cpp without the new module
+#     loader units; fixed by 256f52b and rerun at 256f52b: pass (reruns/).
+#   test_persistent_sync_cross.py: "internal compiler error: Segmentation fault" in gcc (host instability); rerun at
+#     256f52b: pass (reruns/).
+# Earlier hosted-suite attempts on this branch found that hosted builds of src/core could not compile the export
+# table or link the loader (fixed by 10bcfe3 and 4eab557); those runs were stopped and are not counted here.
+# SDK contracts from a layout <dir>/ObfuscationKernel (git archive 4eab557) + <dir>/ObfuscationOS (git archive 5c9afaf):
+python3 -B tests/host/*_sdk_contract_tests.py; python3 -B tests/host/sdk_boot_archive_receipt_tests.py --exporter tools/export_sdk.py
+python3 -B tests/host/test_native_signal_export.py          # sdk-contracts.tar.xz, summary inside (no reruns needed)

@@ -1,0 +1,18 @@
+# ObfuscationKernel feat/module-loader (module ABI 86, UAPI 0.17.0), debug, per profile A (triple T), in
+# wt/kernel-module-loader at 4eab557 (local orchestration ~/.cache/module-loader/kernel_matrix.sh; a step that fails
+# reruns, up to four tries):
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b -j10 okernel_image && xmake test && xmake -b kernel-sdk
+# then each profile's kernel.bin booted again with the full guest output kept (~/.cache/module-loader/guest_logs.sh,
+# at most three QEMU instances at once):
+python3 scripts/qemu_test.py --arch A --kernel <kernel.bin> --qemu <tc>/T/bin/qemu-system-*
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0). The receipt directory is named for 256f52b: it differs
+# from 4eab557 only in tests/host/native_pty/xmake.lua (a hosted harness, not part of any kernel or SDK build).
+# Reruns: none in the guest boots; none in the matrix (an earlier identical-code run, m3 at e86a84e, needed one
+# kernel-sdk rerun after a python3 SIGSEGV).
+# What the guest proves (guest-summary.txt, guest/A.log.xz): the debug kernel's module-loader test point placed the
+# two fixture modules (tests/kernel/modules) in kernel frames, relocated them for the profile (relocation and stub
+# counts in the OK_MODULE_LOADER line), executed them (kernel -> module virtual calls, module -> kernel exports,
+# module -> module imports, constructors), refused an unresolved import, another ABI generation, unload of a
+# depended-on module and of a module with a referenced device, unloaded, reloaded, loaded by VFS path, and got every
+# frame back. scripts/qemu_test.py requires that line on every profile. QEMU is emulated hardware; nothing here ran
+# on a physical machine.
