@@ -1,0 +1,16 @@
+pass        23s test_linux_udp_connected.py
+pass       126s test_fd_readiness.py
+pass       105s test_native_job_control.py
+pass        28s test_native_sessions.py
+pass         4s test_native_signal_mips_o32.py
+pass         2s test_native_signal_wait_codec.py
+pass        76s test_native_wait_ownership.py
+pass         8s test_net_core.py
+pass         7s test_pending_signals.py
+pass         1s test_realtime.py
+pass         1s test_runtime_frame_bridge.py
+pass        30s test_vfs_mount_preflight.py
+pass       230s test_native_pipe_vector_continuation.py
+pass       569s test_native_futex_operations.py
+pass       578s test_ext4_maintained_times.py
+hosted suite shard 1/1: 15 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/module-loader/ci-k1r

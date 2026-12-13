@@ -1,0 +1,26 @@
+module_loader constants: pass
+i386 provider: relocations=45 imports=6 bytes_compared=855 skipped=0 far_stubs=n/a pass
+i386 consumer: relocations=28 imports=7 bytes_compared=472 skipped=1 far_stubs=n/a pass
+x86_64 provider: relocations=52 imports=6 bytes_compared=1147 skipped=0 far_stubs=4 pass
+x86_64 consumer: relocations=28 imports=7 bytes_compared=580 skipped=1 far_stubs=5 pass
+/home/tab/.cache/systoolchain-0.1.0/tc/aarch64-elf/bin/aarch64-elf-ld: warning: /home/tab/.cache/module-loader/model-final2/test_module_loader/aarch64/provider.reference.elf has a LOAD segment with RWX permissions
+aarch64 provider: relocations=56 imports=6 bytes_compared=1146 skipped=0 far_stubs=4 pass
+/home/tab/.cache/systoolchain-0.1.0/tc/aarch64-elf/bin/aarch64-elf-ld: warning: /home/tab/.cache/module-loader/model-final2/test_module_loader/aarch64/consumer.reference.elf has a LOAD segment with RWX permissions
+aarch64 consumer: relocations=31 imports=7 bytes_compared=604 skipped=1 far_stubs=5 pass
+arm32 provider: relocations=55 imports=6 bytes_compared=1026 skipped=0 far_stubs=4 pass
+arm32 consumer: relocations=31 imports=7 bytes_compared=524 skipped=1 far_stubs=5 pass
+rv64 provider: relocations=61 imports=6 bytes_compared=1082 skipped=1 far_stubs=n/a pass
+rv64 consumer: relocations=31 imports=7 bytes_compared=578 skipped=2 far_stubs=n/a pass
+rv32 provider: relocations=61 imports=6 bytes_compared=934 skipped=1 far_stubs=n/a pass
+rv32 consumer: relocations=31 imports=7 bytes_compared=496 skipped=2 far_stubs=n/a pass
+/home/tab/.cache/systoolchain-0.1.0/tc/loongarch64-elf/bin/loongarch64-elf-ld: warning: /home/tab/.cache/module-loader/model-final2/test_module_loader/loongarch64/provider.reference.elf has a LOAD segment with RWX permissions
+loongarch64 provider: relocations=56 imports=6 bytes_compared=1190 skipped=0 far_stubs=4 pass
+/home/tab/.cache/systoolchain-0.1.0/tc/loongarch64-elf/bin/loongarch64-elf-ld: warning: /home/tab/.cache/module-loader/model-final2/test_module_loader/loongarch64/consumer.reference.elf has a LOAD segment with RWX permissions
+loongarch64 consumer: relocations=31 imports=7 bytes_compared=652 skipped=1 far_stubs=5 pass
+mips provider: relocations=60 imports=6 bytes_compared=1150 skipped=0 far_stubs=4 pass
+mips consumer: relocations=34 imports=7 bytes_compared=616 skipped=1 far_stubs=5 pass
+mips64 provider: relocations=88 imports=6 bytes_compared=1562 skipped=0 far_stubs=4 pass
+mips64 consumer: relocations=46 imports=7 bytes_compared=788 skipped=1 far_stubs=5 pass
+ppc provider: relocations=56 imports=6 bytes_compared=1206 skipped=0 far_stubs=4 pass
+ppc consumer: relocations=31 imports=7 bytes_compared=660 skipped=1 far_stubs=5 pass
+module loader model: pass (0 failures)

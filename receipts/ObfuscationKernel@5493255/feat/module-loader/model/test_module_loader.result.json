@@ -1,0 +1,294 @@
+{
+  "scope": "model: host relocation engine against GNU ld; no module code executes",
+  "profiles": {
+    "i386": {
+      "fixtures": {
+        "provider": {
+          "relocations": 45,
+          "imports": 6,
+          "sections": 15,
+          "bytes_compared": 855,
+          "skipped_sections": [],
+          "mismatches": [],
+          "far": null
+        },
+        "consumer": {
+          "relocations": 28,
+          "imports": 7,
+          "sections": 10,
+          "bytes_compared": 472,
+          "skipped_sections": [
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": null
+        }
+      }
+    },
+    "x86_64": {
+      "fixtures": {
+        "provider": {
+          "relocations": 52,
+          "imports": 6,
+          "sections": 16,
+          "bytes_compared": 1147,
+          "skipped_sections": [],
+          "mismatches": [],
+          "far": {
+            "stubs": 4,
+            "stub_targets_are_imports": true
+          }
+        },
+        "consumer": {
+          "relocations": 28,
+          "imports": 7,
+          "sections": 10,
+          "bytes_compared": 580,
+          "skipped_sections": [
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": {
+            "stubs": 5,
+            "stub_targets_are_imports": true
+          }
+        }
+      }
+    },
+    "aarch64": {
+      "fixtures": {
+        "provider": {
+          "relocations": 56,
+          "imports": 6,
+          "sections": 15,
+          "bytes_compared": 1146,
+          "skipped_sections": [],
+          "mismatches": [],
+          "far": {
+            "stubs": 4,
+            "stub_targets_are_imports": true
+          }
+        },
+        "consumer": {
+          "relocations": 31,
+          "imports": 7,
+          "sections": 10,
+          "bytes_compared": 604,
+          "skipped_sections": [
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": {
+            "stubs": 5,
+            "stub_targets_are_imports": true
+          }
+        }
+      }
+    },
+    "arm32": {
+      "fixtures": {
+        "provider": {
+          "relocations": 55,
+          "imports": 6,
+          "sections": 15,
+          "bytes_compared": 1026,
+          "skipped_sections": [],
+          "mismatches": [],
+          "far": {
+            "stubs": 4,
+            "stub_targets_are_imports": true
+          }
+        },
+        "consumer": {
+          "relocations": 31,
+          "imports": 7,
+          "sections": 10,
+          "bytes_compared": 524,
+          "skipped_sections": [
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": {
+            "stubs": 5,
+            "stub_targets_are_imports": true
+          }
+        }
+      }
+    },
+    "rv64": {
+      "fixtures": {
+        "provider": {
+          "relocations": 61,
+          "imports": 6,
+          "sections": 17,
+          "bytes_compared": 1082,
+          "skipped_sections": [
+            ".data"
+          ],
+          "mismatches": [],
+          "far": null
+        },
+        "consumer": {
+          "relocations": 31,
+          "imports": 7,
+          "sections": 11,
+          "bytes_compared": 578,
+          "skipped_sections": [
+            ".data",
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": null
+        }
+      }
+    },
+    "rv32": {
+      "fixtures": {
+        "provider": {
+          "relocations": 61,
+          "imports": 6,
+          "sections": 17,
+          "bytes_compared": 934,
+          "skipped_sections": [
+            ".data"
+          ],
+          "mismatches": [],
+          "far": null
+        },
+        "consumer": {
+          "relocations": 31,
+          "imports": 7,
+          "sections": 11,
+          "bytes_compared": 496,
+          "skipped_sections": [
+            ".data",
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": null
+        }
+      }
+    },
+    "loongarch64": {
+      "fixtures": {
+        "provider": {
+          "relocations": 56,
+          "imports": 6,
+          "sections": 15,
+          "bytes_compared": 1190,
+          "skipped_sections": [],
+          "mismatches": [],
+          "far": {
+            "stubs": 4,
+            "stub_targets_are_imports": true
+          }
+        },
+        "consumer": {
+          "relocations": 31,
+          "imports": 7,
+          "sections": 10,
+          "bytes_compared": 652,
+          "skipped_sections": [
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": {
+            "stubs": 5,
+            "stub_targets_are_imports": true
+          }
+        }
+      }
+    },
+    "mips": {
+      "fixtures": {
+        "provider": {
+          "relocations": 60,
+          "imports": 6,
+          "sections": 16,
+          "bytes_compared": 1150,
+          "skipped_sections": [],
+          "mismatches": [],
+          "far": {
+            "stubs": 4,
+            "stub_targets_are_imports": true
+          }
+        },
+        "consumer": {
+          "relocations": 34,
+          "imports": 7,
+          "sections": 11,
+          "bytes_compared": 616,
+          "skipped_sections": [
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": {
+            "stubs": 5,
+            "stub_targets_are_imports": true
+          }
+        }
+      }
+    },
+    "mips64": {
+      "fixtures": {
+        "provider": {
+          "relocations": 88,
+          "imports": 6,
+          "sections": 16,
+          "bytes_compared": 1562,
+          "skipped_sections": [],
+          "mismatches": [],
+          "far": {
+            "stubs": 4,
+            "stub_targets_are_imports": true
+          }
+        },
+        "consumer": {
+          "relocations": 46,
+          "imports": 7,
+          "sections": 11,
+          "bytes_compared": 788,
+          "skipped_sections": [
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": {
+            "stubs": 5,
+            "stub_targets_are_imports": true
+          }
+        }
+      }
+    },
+    "ppc": {
+      "fixtures": {
+        "provider": {
+          "relocations": 56,
+          "imports": 6,
+          "sections": 15,
+          "bytes_compared": 1206,
+          "skipped_sections": [],
+          "mismatches": [],
+          "far": {
+            "stubs": 4,
+            "stub_targets_are_imports": true
+          }
+        },
+        "consumer": {
+          "relocations": 31,
+          "imports": 7,
+          "sections": 10,
+          "bytes_compared": 660,
+          "skipped_sections": [
+            ".bss"
+          ],
+          "mismatches": [],
+          "far": {
+            "stubs": 5,
+            "stub_targets_are_imports": true
+          }
+        }
+      }
+    }
+  },
+  "failures": 0
+}

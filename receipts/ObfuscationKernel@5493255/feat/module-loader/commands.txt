@@ -1,0 +1,31 @@
+# ObfuscationKernel feat/module-loader, pre-PR, at 5493255 (module ABI 86 over main's 84 after merge 161b1b9;
+# UAPI 0.17.0). <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0); xmake uses --systoolchain_dir=<tc>/<triple>
+# instead of the CI package (the same archives). Every step that failed was rerun; reruns are counted per step and
+# every attempt is in the logs. Failures that reran clean were host crashes (python3.12 SIGSEGV, gcc ICE) or a
+# moment of full disk on the shared host, each identified below.
+#
+# ci/ -- .github/workflows/kernel.yml reproduced (~/.cache/module-loader/kernel_ci.sh):
+#  source-checks: python3 scripts/check_ext4_layout.py; python3 scripts/check_runtime_split.py (runtime.cpp 670/671
+#    lines, 1/1 includes; no limit changed) -- pass
+#  build-and-test, ten profiles, at 23645c4 (identical kernel code; later commits change only test scripts):
+#    xmake f -c -y -m debug -a A; xmake -y -b okernel; xmake test; xmake native-probe --output=build/native-probe;
+#    xmake -y -b kernel-sdk; xmake f -y -m debug -a A --native_cow_fork=n; xmake -y -b okernel_image
+#    every step passed first try except rv64 native-probe: link failure (the probe did not link the new
+#    code_publication unit) -> fixed in 245d608; device-matrix/logs/rv64-native-probe.log.xz is the pass at 5493255.
+#  hosted-models: python3 -B scripts/test_<suite>.py --sanitize for the 16 CI suites -- 16/16 pass first try.
+#  hosted-suite: python3 -B scripts/hosted_suite.py --output <o> --shard I/8 --jobs 4 --ext4-fixture, I=1..8:
+#    140 passed, 15 failed: 2 gcc "internal compiler error: Segmentation fault" (linux_udp_connected, fd_readiness),
+#    13 in shard 5 "OSError: [Errno 28] No space left on device" (shared disk filled by other runs at that moment).
+#    The 15 reran together at 5493255 (--only ...): 15/15 pass (ci/shard-failures-rerun.log).
+# device-matrix/ -- per profile at 5493255: xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b -j10
+#    okernel_image && xmake test && xmake -b kernel-sdk (summary.txt, all ten rc=0, no reruns), then each kernel.bin
+#    booted by scripts/qemu_test.py with the full guest output kept (guest/, guest-summary.txt): OK_MODULE_LOADER
+#    scope=hardware on all ten with execute, dependency/live/unresolved/ABI refusals, unload, reload, file load and
+#    frames=balanced. rv64 also: qemu_test --smp 4 (pass) and xmake native-probe (pass) (rv64-extra-summary.txt).
+#    The debug suite runs before secondary harts start, so its code_sync line shows online_cpus=1; the OS receipt's
+#    rv64 --smp=4 boot shows code_sync=pass online_cpus=4.
+# model/ -- python3 -B scripts/test_module_loader.py --toolchain-root <tc> --sanitize: 20/20 fixtures byte-identical
+#    to GNU ld on ten profiles plus stub decoding; test_module_exports 2/2; tests/qemu runner 41/41.
+# hosted/sdk-contracts.tar.xz -- layout ObfuscationKernel=git archive 5493255 + ObfuscationOS=git archive f8849a6:
+#    11 *_sdk_contract_tests.py all OK, receipt model 18/18, test_native_signal_export 27/27, no reruns.
+# QEMU is emulated hardware; nothing here ran on a physical machine.
