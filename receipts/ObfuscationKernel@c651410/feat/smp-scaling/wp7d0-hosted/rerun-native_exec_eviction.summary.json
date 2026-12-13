@@ -1,0 +1,12 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "native_exec_eviction": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 215
+    }
+  },
+  "not_run": {}
+}

@@ -1,0 +1,32 @@
+i386 smp=1 distro PASS
+x86_64 smp=1 distro PASS
+aarch64 os-config-failed
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/aarch64/debug --arch aarch64 --mode debug) failed(-1), unknown reason[0m
+RERUN aarch64 attempt=1 reason=harness-crash 2026-12-13T11:52:37+00:00
+aarch64 smp=1 distro FAIL rc=255
+[0m[1;38;5;1;1merror: [0mexecv(python3 /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/aarch64/debug --arch aarch64 --mode debug) failed(-1), unknown reason[0m
+[0m[1;38;5;1;1merror: [0mexecv(xmake -y -b rootfs-simplefs) failed(255), unknown reason[0m
+RERUN aarch64 attempt=2 reason=harness-crash 2026-12-13T11:53:01+00:00
+aarch64 smp=1 distro PASS
+arm32 smp=1 distro PASS
+rv64 sdk-failed
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/tools/export_sdk.py --output /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv64/debug --headers /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/include --library /tmp/claude-1000/-media-data1-Project-System-ObfuscationProject/7c34ce11-1318-4f57-84c6-e43b04f58e14/scratchpad/kb/rv64-1-debug/build/linux/rv64/debug/libokernel.a --linker-script /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/src/arch/rv64/linker.ld --kernel-bin /tmp/claude-1000/-media-data1-Project-System-ObfuscationProject/7c34ce11-1318-4f57-84c6-e43b04f58e14/scratchpad/kb/rv64-1-debug/build/linux/rv64/debug/kernel.bin --kernel-elf /tmp/claude-1000/-media-data1-Project-System-ObfuscationProject/7c34ce11-1318-4f57-84c6-e43b04f58e14/scratchpad/kb/rv64-1-debug/build/linux/rv64/debug/kernel.elf --compiler /home/tab/.cache/systoolchain-0.1.0/tc/riscv64-elf/bin/riscv64-elf-g++ --ar /home/tab/.cache/systoolchain-0.1.0/tc/riscv64-elf/bin/riscv64-elf-ar --arch rv64 --mode debug --triple riscv64-elf --image-format elf --boot-object /tmp/claude-1000/-media-data1-Project-System-ObfuscationProject/7c34ce11-1318-4f57-84c6-e43b04f58e14/scratchpad/kb/rv64-1-debug/build/.objs/okernel_image/linux/rv64/debug/src/arch/rv64/boot.S.o --boot-object /tmp/claude-1000/-media-data1-Project-System-ObfuscationProject/7c34ce11-1318-4f57-84c6-e43b04f58e14/scratchpad/kb/rv64-1-debug/build/.objs/okernel_image/linux/rv64/debug/src/core/kernel_main.cpp.o --boot-object /tmp/claude-1000/-media-data1-Project-System-ObfuscationProject/7c34ce11-1318-4f57-84c6-e43b04f58e14/scratchpad/kb/rv64-1-debug/build/.objs/okernel_image/linux/rv64/debug/src/arch/rv64/platform.cpp.o --cxxflag=-mcmodel=medany --cxxflag=-ffreestanding --cxxflag=-fno-exceptions --cxxflag=-fno-stack-protector --cxxflag=-fno-use-cxa-atexit --cxxflag=-fno-threadsafe-statics --cxxflag=-fno-pic --cxxflag=-fno-pie --cxxflag=-fno-asynchronous-unwind-tables --cxxflag=-frtti --cxxflag=-O2 --cxxflag=-Wall --cxxflag=-Wextra --cxxflag=-Wpedantic --asflag=-mcmodel=medany --asflag=-ffreestanding --asflag=-fno-pic --asflag=-fno-pie --define=OK_KERNEL_FREESTANDING --define=OK_NATIVE_SIGNAL_RUNTIME --define=OK_ARCH_TARGET_RV64 --define=OK_NATIVE_COW_FORK --define=OK_ENABLE_TEST_POINTS --define=OK_LOCK_DEBUG) failed(-1), unknown reason[0m
+RERUN rv64 attempt=1 reason=harness-crash 2026-12-13T11:55:24+00:00
+rv64 os-build-failed
+[0m[1;38;5;1;1merror: [0mexecv(python3 /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv64/debug --arch rv64 --mode debug) failed(-1), unknown reason[0m
+RERUN rv64 attempt=2 reason=harness-crash 2026-12-13T11:55:41+00:00
+rv64 os-build-failed
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv64/debug --arch rv64 --mode debug) failed(-1), unknown reason[0m
+RERUN rv64 attempt=3 reason=harness-crash 2026-12-13T11:55:58+00:00
+rv32 smp=1 distro PASS
+loongarch64 os-config-failed
+[0m[1;38;5;1;1merror: [0mexecv(python3 /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/loongarch64/debug --arch loongarch64 --mode debug) failed(-1), unknown reason[0m
+RERUN loongarch64 attempt=1 reason=harness-crash 2026-12-13T11:58:28+00:00
+loongarch64 smp=1 distro PASS
+mips os-config-failed
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/mips/debug --arch mips --mode debug) failed(-1), unknown reason[0m
+RERUN mips attempt=1 reason=harness-crash 2026-12-13T12:00:09+00:00
+mips smp=1 distro PASS
+mips64 smp=1 distro PASS
+ppc smp=1 distro PASS
+DISTRO-RETRY-DONE

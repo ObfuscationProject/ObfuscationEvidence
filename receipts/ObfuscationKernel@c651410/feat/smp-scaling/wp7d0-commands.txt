@@ -1,0 +1,2 @@
+WP7d-0 gate (feat/smp-scaling), 2026-12-13. Kernel cb8c8d9 (vfork stack before publication; c651410 adds docs only), OS a439ac4, QEMU 10.2.0 TCG.
+Same scripts as receipts/ObfuscationKernel@f77358d/feat/smp-scaling/wp7c-commands.txt: gstream2.sh x3 + repeats.sh x3 (4 runs), gretry.sh aarch64 hot2 x6 reruns (wp7d0-g3/hot-aarch64), build10.sh, xtest.sh, distro_retry.sh, hosted_suite.py self and toolchain.
