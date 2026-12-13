@@ -1,0 +1,10 @@
+# ObfuscationKernel feat/display-input-uapi at bfea246 (module ABI 87 on the branch, UAPI 0.17.0, display/input/seat UAPI 1),
+# second WT2.6 round (poll/select readiness and blocking reads, the rescue chord's lease revocation, mode lists and mode
+# setting, eight input nodes), debug, per profile A (triple T), in wt/kernel-display-input-uapi
+# (local orchestration ~/.cache/display-input/bin/kernel_matrix.sh final2 --test; a step failing with a host crash
+# signature reruns, up to four tries; reruns=0 on every profile in this run):
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b -j8 okernel_image && xmake test && xmake -b kernel-sdk
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0). `xmake test` = okernel/profile and okernel_image/qemu
+# (scripts/qemu_test.py boots the debug kernel.bin: every test point, OK_TEST_PASS); 2/2 passed on all ten profiles.
+# Scope: the standalone debug kernel in QEMU (emulated hardware). The display/input path through OS driver modules is
+# the ObfuscationOS receipt for feat/display-input-drivers (round2).

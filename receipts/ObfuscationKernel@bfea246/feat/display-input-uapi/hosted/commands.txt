@@ -1,0 +1,9 @@
+# Kernel feat/display-input-uapi hosted suite at bfea246, in two parts so the QEMU probes ran with fewer guests at once:
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/hosted_suite.py --output <out>/hosted-self --jobs 3
+#   self class: 151 passed, 0 failed, 76 not run (the 17 toolchain runners, run below, and the inputs, quarantine and
+#   ext4-fixture classes) -- hosted-self.out, hosted-self-logs.tar.xz
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/hosted_suite.py --output <out>/hosted-tc --jobs 2 --toolchain-root <tc> \
+    --only native_{i386,x86_64,aarch64,arm32,rv64,rv32,loongarch64,mips,ppc} --only native_signal_frame_aarch64 \
+    --only mount_info_uapi_cross --only persistent_sync_cross --only power_uapi_cross --only shutdown_cross \
+    --only linux_bootstrap --only service_stack --only module_loader
+#   toolchain class: 17 passed, 0 failed (hosted-tc.out, hosted-tc-logs.tar.xz). No reruns were needed in either part.

@@ -1,0 +1,29 @@
+# ObfuscationOS feat/display-input-drivers at dcbf1f0 (consumes kernel feat/display-input-uapi bfea246: module ABI 87,
+# UAPI 0.17.0, display/input/seat UAPI 1), second WT2.6 round, debug, per profile A (triple T), in
+# wt/os-display-input-drivers (local orchestration ~/.cache/display-input/bin/os_matrix.sh final2), one QEMU at a time:
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T --kernel_sdk=<wt>/kernel-display-input-uapi/build/sdk/A/debug
+xmake -y -b kernel-sdk-check
+xmake -y -b driver-modules      # 9 modules: virtio-{blk,net,rng,gpu,input}, ramfb, ps2, xhci, usb-hid
+xmake qemu-distro --fs=simplefs --require-native --timeout=240         # regression lane (logs/A-distro.log.xz)
+python3 -B scripts/test_display_input.py --arch A --qemu <tc>/T/bin/qemu-system-* \
+    --kernel build/A/debug/distro/kernel.bin --rootfs build/A/debug/rootfs.simplefs.img --out <out>/A-seat \
+    [--native-profile on ppc]                                           # seat0 guest test (guest/A/)
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0). Kernel SDKs exported by the kernel receipt's matrix
+# (ObfuscationKernel@bfea246/feat/display-input-uapi, kernel-final2) immediately before this run.
+# Reruns (summary.txt reruns=): i386 1 (xmake distro_image "failed(-1), unknown reason"), rv64 1 (kernel_sdk.py validate
+# "failed(-1)"): host python crashes during packaging, none in a guest. Every attempt is in the logs.
+# 10/10 profiles: build, regression lane (acceptance=pass, driver modules loaded or absent) and seat0 guest test PASS.
+# What the seat0 test requires (guest/A/result.json, serial.log.xz, *.ppm.xz QMP screendumps):
+#  - every expected display: present, vblank wait and event, the event by blocking read and by poll, nothing pending
+#    after a vblank wait; virtio-gpu0 switched to its second mode (800x600, 3 modes listed, MODE_CHANGED);
+#  - a lease-less child refused the lease (EBUSY), presenting (EACCES), the parent's buffer (EACCES), POLLERR on poll;
+#  - QMP screendumps: virtio-gpu0 800x600 and ramfb0 640x480 showing the four pattern colours;
+#  - input: KEY_A (30) from virtio-input0 by blocking read; through poll KEY_B (48) and a motion from ps2-keyboard0 and
+#    ps2-mouse0 (PC, Malta), KEY_C (46) and a motion from usb-keyboard0 and usb-mouse0 (PCI profiles);
+#  - the rescue chord Ctrl+Alt+Backspace on the seat keyboard: OK_SEAT_REVOKE ... rescue_input=returned, the client's
+#    blocked display read returns LEASE_REVOKED and presenting is refused; ramfb (where present) shows the rescue console.
+# Device coverage: i386/x86_64 virtio-gpu0 + ramfb0, virtio-input0, ps2 keyboard+mouse, usb keyboard+mouse;
+# aarch64/arm32/rv64/rv32 virtio-gpu0 + ramfb0, virtio-input0 (no USB: the kernel maps no PCIe window there);
+# loongarch64 virtio-gpu0 + ramfb0, virtio-input0, usb keyboard+mouse; mips/mips64 virtio-gpu0, virtio-input0, ps2
+# keyboard+mouse, usb keyboard+mouse; ppc virtio-gpu0, virtio-input0, usb keyboard+mouse.
+# scope=hardware = QEMU emulated devices; nothing here ran on a physical machine.

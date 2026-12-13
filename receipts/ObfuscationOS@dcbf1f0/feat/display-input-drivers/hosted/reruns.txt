@@ -1,0 +1,5 @@
+test_console_receipt_admission try=1 rc=0 Ran 29 tests in 1.628s OK
+test_journalled_directory_cut_protocol try=1 rc=0 Ran 9 tests in 0.129s OK
+test_native_poll_signal try=1 rc=0 Ran 7 tests in 34.034s OK
+test_native_poll_temporary_mask try=1 rc=0 Ran 6 tests in 13.830s OK
+test_native_pipe_inherited_bounds try=1 rc=0 Ran 4 tests in 242.747s OK

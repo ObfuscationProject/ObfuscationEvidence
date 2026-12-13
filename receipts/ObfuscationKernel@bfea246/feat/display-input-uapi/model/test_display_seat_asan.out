@@ -1,0 +1,2 @@
+PASS seat0 model: lease, buffers, present, vblank, input queues, retirement, device nodes; hosted model only, no guest execution
+rc=0
