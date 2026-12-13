@@ -1,0 +1,17 @@
+start 2026-12-13T09:32:58+00:00 os=5c9afaf dirty=0 kernel=a0dcadd
+x86_64 rc=0 reruns=1 seconds=34 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+i386 rc=0 reruns=2 seconds=102 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+aarch64 rc=0 reruns=0 seconds=153 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+arm32 rc=0 reruns=2 seconds=149 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+rv64(first) rc=255 reruns=4 seconds=1 acceptance_pass=0 drivers=[]
+rv32 rc=0 reruns=2 seconds=148 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+loongarch64 rc=0 reruns=0 seconds=216 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+mips rc=0 reruns=1 seconds=134 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+mips64 rc=0 reruns=0 seconds=145 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+ppc rc=0 reruns=2 seconds=96 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+done 2026-12-13T09:59:09+00:00
+# rv64 rerun (host python crashes exhausted three tries in the run above; os_matrix.sh then allowed six):
+start 2026-12-13T10:00:44+00:00 os=5c9afaf dirty=0 kernel=e86a84e
+rv64 rc=0 reruns=1 seconds=186 acceptance_pass=1 drivers=[name=virtio-blk state=loaded;name=virtio-rng state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;]
+done 2026-12-13T10:04:39+00:00
+# failed first rv64 rerun (three tries, all host crashes): rv64 rc=255 reruns=3 seconds=24 acceptance_pass=0 drivers=[]

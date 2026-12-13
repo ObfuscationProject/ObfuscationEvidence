@@ -1,0 +1,17 @@
+test_console_receipt_admission try=1 rc=0 Ran 29 tests in 2.522s OK 
+test_entry_stack_evidence try=1 rc=0 Ran 10 tests in 0.006s OK 
+test_kernel_sdk try=1 rc=0 Ran 94 tests in 25.427s OK 
+test_mount_info_sdk try=1 rc=0 Ran 2 tests in 0.772s OK 
+test_native_child_exit_lineage_guest try=1 rc=0 Ran 7 tests in 1.804s OK 
+test_native_child_exit_pressure_guest try=1 rc=0 Ran 6 tests in 6.682s OK 
+test_native_futex_signal try=3 rc=139 
+test_native_pipe_inherited_bounds try=3 rc=139 
+test_native_pipe_signal try=2 rc=0 Ran 11 tests in 20.051s OK 
+test_native_shutdown_storage try=1 rc=0 Ran 1 test in 1.864s OK 
+test_native_tty_sdk try=1 rc=0 Ran 5 tests in 61.920s OK (skipped=1) 
+test_process_signal_guest_protocol try=3 rc=139 
+test_signal_wait_guest_protocol try=3 rc=0 Ran 11 tests in 77.280s OK 
+test_linux_stat_oracle try=1 rc=5 Ran 0 tests in 0.000s NO TESTS RAN 
+test_oksh try=1 rc=0 Ran 51 tests in 9.146s OK 
+test_native_pipe_vector try=3 rc=139 
+test_native_process_signals try=3 rc=139 

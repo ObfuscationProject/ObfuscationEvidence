@@ -1,0 +1,122 @@
+{
+  "i386-virtio-blk.okmod": {
+    "sha256": "5976eeabe06e4d019df7bc0293115c11c7420f16e18fd62339e85aeef15f7311",
+    "bytes": 20268
+  },
+  "i386-virtio-net.okmod": {
+    "sha256": "bb7e23b93c56eb4beeb0b9dd1819ffa4be16840145ca57ce8e821feaa5568b55",
+    "bytes": 25700
+  },
+  "i386-virtio-rng.okmod": {
+    "sha256": "f65a10bda7914e42686922625e17780a3c9fa9d4fdab44f16997ee81d3b8fd39",
+    "bytes": 19332
+  },
+  "x86_64-virtio-blk.okmod": {
+    "sha256": "0ad306b672934d0c761b6719ec74aa6b443605cb592014230a0cb92d32f390fe",
+    "bytes": 25144
+  },
+  "x86_64-virtio-net.okmod": {
+    "sha256": "cffea86a5ba05d04e363dbb12c5c059db046d8c6909eb27dffddae7a4b2be0c3",
+    "bytes": 32968
+  },
+  "x86_64-virtio-rng.okmod": {
+    "sha256": "aa246c9a4db67d73d1a1454898ba20151012061094c8c4cf80094efd20773faf",
+    "bytes": 23944
+  },
+  "aarch64-virtio-blk.okmod": {
+    "sha256": "49bd0c9bb731aa8e02e8972acab5c1eb13824559daa2a68c73bf620df6280c9b",
+    "bytes": 24640
+  },
+  "aarch64-virtio-net.okmod": {
+    "sha256": "744f0ab3ee44675883637b40e3e6d1de1ce279efb9ad5a36bc65487044058935",
+    "bytes": 28480
+  },
+  "aarch64-virtio-rng.okmod": {
+    "sha256": "197f3f4a71031c56a7da50991f265619f35693d175f5d1cf0f7d3331304fdb22",
+    "bytes": 18832
+  },
+  "arm32-virtio-blk.okmod": {
+    "sha256": "535058f99ffb4487e52d436cc01491ca5eb099adb3de5185263b8f1cfac511c8",
+    "bytes": 20640
+  },
+  "arm32-virtio-net.okmod": {
+    "sha256": "682a37aae46e537d9f45c1788b6e4ea270d5aa82f8ffa0d329d6a4f8dda0875e",
+    "bytes": 21924
+  },
+  "arm32-virtio-rng.okmod": {
+    "sha256": "53007d5d1dd2d9318fa05e9c994b0a3dfa44ff7e1d41ff48985579b864d9a9aa",
+    "bytes": 15604
+  },
+  "rv64-virtio-blk.okmod": {
+    "sha256": "689afa5a9b17aad010f296069aaf28a21bc6371aec260c21d8d200185f5e94fa",
+    "bytes": 34984
+  },
+  "rv64-virtio-net.okmod": {
+    "sha256": "3f7f65c2bb0893670fec08589bc3c866c2ef1684ea1c037c77815bb3531234f2",
+    "bytes": 45472
+  },
+  "rv64-virtio-rng.okmod": {
+    "sha256": "0ec843ab48bf7d221d32d076c6c160787145090d46c4cfd09382b153f40ce139",
+    "bytes": 27848
+  },
+  "rv32-virtio-blk.okmod": {
+    "sha256": "78844f396920267d04e57dc89aa867c7c44cc38121179b410c80c4e63579c4f9",
+    "bytes": 26028
+  },
+  "rv32-virtio-net.okmod": {
+    "sha256": "dd647ffa49a4c60b937dd0ea2db7a83a34c8b6c78266026ee66ff7464209f523",
+    "bytes": 33828
+  },
+  "rv32-virtio-rng.okmod": {
+    "sha256": "73cbd0ecae00655177934f17e1c3c9bc25abb7354013970e40c5d12c165b2d39",
+    "bytes": 21620
+  },
+  "loongarch64-virtio-blk.okmod": {
+    "sha256": "a564e521b377e91199c438a16c0390d1e8105404626f47c05087721d9b24c74f",
+    "bytes": 25704
+  },
+  "loongarch64-virtio-net.okmod": {
+    "sha256": "53d03d1902a88a62f73d1005b66c760eeac3f53496f8c03c4f7da45409f21bc5",
+    "bytes": 33424
+  },
+  "loongarch64-virtio-rng.okmod": {
+    "sha256": "efe00942d67b845e7694c7eb9b0dc9c7d722271fac5fdc691e84608e244c87a8",
+    "bytes": 24600
+  },
+  "mips-virtio-blk.okmod": {
+    "sha256": "f43862f8d389d72f6aac03f0e14c57cf1acc67205f45d93de1339b45d5959584",
+    "bytes": 22140
+  },
+  "mips-virtio-net.okmod": {
+    "sha256": "935200575279d155b193c161a391852ff230eda09f3ca07b0cdbc4c2fa23a3ce",
+    "bytes": 29220
+  },
+  "mips-virtio-rng.okmod": {
+    "sha256": "350b58b370c60b5adb0c80c00b6383116163f04b06187f192dac107cf7776fc3",
+    "bytes": 21228
+  },
+  "mips64-virtio-blk.okmod": {
+    "sha256": "9f30ae22e53231a9b701907490dd5ba4bb009fed53e818a81f1c222a9f9f2d77",
+    "bytes": 319384
+  },
+  "mips64-virtio-net.okmod": {
+    "sha256": "132a1f0cf722d5856ce7446aa632bfe60d4e8e3f25dbe73eddd5f8babde5a1a1",
+    "bytes": 436248
+  },
+  "mips64-virtio-rng.okmod": {
+    "sha256": "d7c1112a0cf8fc6343f5eaf9fd5f7f90970f2850672eec95ab2cd44f7c70c525",
+    "bytes": 290328
+  },
+  "ppc-virtio-blk.okmod": {
+    "sha256": "06a56591fbba9431b6cff4c7098dbbbf131fe75c7d291433d6ba1f4d17968f1b",
+    "bytes": 24856
+  },
+  "ppc-virtio-net.okmod": {
+    "sha256": "b1ac3c85f170c0089caaf5ddbc6f6ad13f65f6aa52bbfcf7d522d8c2facd3eff",
+    "bytes": 30820
+  },
+  "ppc-virtio-rng.okmod": {
+    "sha256": "6ecce974b0e663b718fbd3a0b6fe48bbc6b004d72bb1bf68095f7a923db429c3",
+    "bytes": 19952
+  }
+}

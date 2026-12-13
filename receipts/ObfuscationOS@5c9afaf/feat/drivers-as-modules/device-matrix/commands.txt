@@ -1,0 +1,17 @@
+# ObfuscationOS feat/drivers-as-modules at 5c9afaf (consumes module ABI 86, UAPI 0.17.0), debug, per profile A (triple T),
+# in wt/os-drivers-as-modules (local orchestration ~/.cache/module-loader/os_matrix.sh), one QEMU at a time:
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T --kernel_sdk=<wt>/kernel-module-loader/build/sdk/A/debug
+xmake -y -b kernel-sdk-check
+xmake -y -b driver-modules          # module-virtio-{blk,net,rng} objects -> tools/kernel_sdk.py module (ld -r, descriptor/ABI/import checks)
+xmake qemu-distro --fs=simplefs --require-native --timeout=240   # QEMU 10.2.0 from <tc>; requires OK_DRIVER_MODULE lines (scripts/qemu_distro.py)
+# <tc> = SysToolchain 0.1.0 release archives. Kernel SDKs: exported by the kernel matrix at kernel db927b1 (code identical
+# to the kernel receipt's e86a84e: git diff --stat db927b1 e86a84e touches only docs/ and scripts/test_module_loader.py);
+# their manifest digests are kernel-sdk-manifests-sha256.txt (later exports are not byte-identical, so this receipt binds
+# to those digests, not to the kernel receipt's SDKs).
+# Steps that failed with a host crash signature (python3.12 SIGSEGV -> xmake "failed(-1)", core dumps) were rerun; the
+# per-profile reruns= count is in summary.txt and every attempt is in logs/A-{build,distro}.log.xz. rv64 exhausted its
+# three tries twice on host crashes and passed in a third run that allowed six tries (summary.txt).
+# Scope: QEMU guests (scope=hardware lines are emulated hardware, not physical machines). Each passing profile shows the
+# three driver modules loaded from the boot archive through the kernel loader, the debug virtio-rng cycle
+# (load, unload, reload on the real Virtio RNG, unload refused while held) and native userland acceptance=pass.
+# modules.json: sha256/size of each profile's packaged .okmod.

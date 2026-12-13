@@ -1,0 +1,14 @@
+OS tests/tools (152 files), one unittest discovery per file, env OK_TEST_KERNEL_SDK=<kernel worktree>/build/sdk/x86_64/debug
+OK_TEST_KERNEL_ARCH=x86_64 OK_TEST_KERNEL_MODE=debug.
+First pass: OS sources between dc7ca25 and 5c9afaf (the loop overlapped the commit of 5c9afaf, which only changed the
+driver glue seams and tests/native_shutdown_storage_tests.cpp). Every file that did not end OK was rerun at 5c9afaf
+(*.rerunN.log, reruns-summary.txt) and the ones that ended in a python SIGSEGV again were retried up to 6 more times
+(crasher-retries.txt, os-drivers-as-modules-*.log; ObfuscationOS-* = the same files on unmodified main cab7ef1).
+Result: 149 files OK; test_linux_stat_oracle runs no tests (same on main); test_native_futex_signal and
+test_native_pipe_inherited_bounds never completed: every attempt ended in a CPython SIGSEGV (faulthandler: inside
+a bytes search in tools/object_pressure_evidence.py failure_line). An unmodified copy of main cab7ef1 in another
+directory crashed the same way (main-copy-futex-signal-crash.log), the code involved differs from main only in the
+ABI constant, and dmesg recorded >100 python3.12 SIGSEGVs on this host during the session; these two files are
+reported as not completed, not as passed.
+Failures fixed during the pass (before 0a8b950 was final): test_kernel_sdk and test_mount_info_sdk needed the module
+contract in their fixture SDK; test_native_shutdown_storage needed the new seams (5c9afaf).
