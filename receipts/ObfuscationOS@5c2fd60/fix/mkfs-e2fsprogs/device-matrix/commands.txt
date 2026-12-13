@@ -1,0 +1,15 @@
+# OS fix/mkfs-e2fsprogs at 5c2fd60; kernel SDKs exported per profile from kernel feat/storage-durable 6850bba
+# (kernel-m3: xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b -j8 okernel_image && xmake test && xmake -b kernel-sdk)
+# per profile A (triple T), debug, in wt/os-mkfs-e2fsprogs (~/.cache/storage-durable/os_matrix.py m6 ... m3; builds rerun once):
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --e2fsprogs_build=<e2fs> --e2fsprogs_manifest_sha256=9d4d3eacff57455b7c074ab20c2339d6c0e8e26100101e4b2c4497c697ae0f76
+xmake -y -b kernel-sdk-check && xmake -y -b -j8 distro_image && xmake -y -b rootfs-ext4 && xmake -y -b rootfs-ext4-legacy
+# guest lanes on copies of the journalled rootfs-ext4 image, one kernel.bin copy per lane, two QEMU at a time
+# (other agents share the host; at most three QEMU overall):
+python3 -B scripts/test_persistent_ext4.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <kernel.bin> --rootfs <img> --out <dir> --timeout 240
+python3 -B scripts/test_durable_ext4.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <kernel.bin> --rootfs <img> --out <dir> --timeout 300 --rounds 3
+#   the durable lane now runs the journalled root with page-cache write-back and batched commits (writeback=page-cache);
+#   batched creates survive as a prefix up to the last committed batch, so replays=0 rounds are expected.
+# --halt (service-ctl halt + clean seal) is opt-in: on x86_64 the storage preflight admits the durable root but the
+# kernel's native retirement fails before the storage seal ("OK_SHUTDOWN failed=native shutdown retains page or
+# shared-file ownership", 3 native object pages), identically with write-back disabled; not run in the matrix.
+# <tc> = SysToolchain 0.1.0 (QEMU 10.2.0); ppc uses the native e500v2 profile. Host e2fsck -fn is e2fsprogs 1.47.0.

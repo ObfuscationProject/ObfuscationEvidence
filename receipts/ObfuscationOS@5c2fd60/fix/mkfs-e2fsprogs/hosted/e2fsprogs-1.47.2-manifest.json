@@ -1,0 +1,79 @@
+{
+  "archive": "e2fsprogs-1.47.2.tar.xz",
+  "archive_sha256": "08242e64ca0e8194d9c1caad49762b19209a06318199b63ce74ae4ef2d74e63c",
+  "commands": [
+    {
+      "argv": [
+        "/home/tab/.cache/storage-durable/e2fsprogs-1.47.2/source/e2fsprogs-1.47.2/configure",
+        "--prefix=/home/tab/.cache/storage-durable/e2fsprogs-1.47.2/unused-prefix",
+        "--disable-nls",
+        "--disable-fsck",
+        "--disable-uuidd",
+        "--disable-fuse2fs",
+        "--disable-e2initrd-helper",
+        "--disable-imager",
+        "--disable-defrag",
+        "--without-libarchive"
+      ],
+      "exit_code": 0,
+      "label": "configure",
+      "log_sha256": "bfc34975a01ab867771d30ede188aff8032e9ca79586d0d61e20c00e070cc960"
+    },
+    {
+      "argv": [
+        "make",
+        "-j6"
+      ],
+      "exit_code": 0,
+      "label": "make",
+      "log_sha256": "abc1ed7b6dc6521dfb772d4e3c34c32527f0580d20063ff9a4a72770444ebc32"
+    }
+  ],
+  "compiler": {
+    "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+    "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "configure": [
+    "--disable-nls",
+    "--disable-fsck",
+    "--disable-uuidd",
+    "--disable-fuse2fs",
+    "--disable-e2initrd-helper",
+    "--disable-imager",
+    "--disable-defrag",
+    "--without-libarchive"
+  ],
+  "host_tool": true,
+  "mke2fs_conf_sha256": "c998d64f9b58c2235186f8ee75ba602d1fdb2991d94695fd687ab0e8096b6727",
+  "name": "e2fsprogs",
+  "programs": {
+    "debugfs": {
+      "path": "bin/debugfs",
+      "sha256": "da51a9a3a9c339d3779ee961da030c4ba5a2e2b83175d24b1ddc9ebcae493217",
+      "version": "debugfs 1.47.2 (1-Jan-2025)"
+    },
+    "dumpe2fs": {
+      "path": "bin/dumpe2fs",
+      "sha256": "8a658bc9d30099d05e48af0df01180e035aac661dffad63d59a0cafbaa4cee5a",
+      "version": "dumpe2fs 1.47.2 (1-Jan-2025)"
+    },
+    "e2fsck": {
+      "path": "bin/e2fsck",
+      "sha256": "4b72f92ddecd851be3e4c72363ed74bad972e32ea6e7ce8a7c122a2f0ad359dd",
+      "version": "e2fsck 1.47.2 (1-Jan-2025)"
+    },
+    "mke2fs": {
+      "path": "bin/mke2fs",
+      "sha256": "b4ecc3486de01c2cd1b14d145fff152a7e0059eb8769b8e346f266c09972139c",
+      "version": "mke2fs 1.47.2 (1-Jan-2025)"
+    },
+    "tune2fs": {
+      "path": "bin/tune2fs",
+      "sha256": "d3777e745541d7ef03f711a761a3e49cdd898f7420f06ad33086d0b39b0b25cc",
+      "version": "tune2fs 1.47.2 (1-Jan-2025)"
+    }
+  },
+  "schema": 1,
+  "status": "built",
+  "version": "1.47.2"
+}

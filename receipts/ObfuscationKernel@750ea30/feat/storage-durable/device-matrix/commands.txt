@@ -1,0 +1,8 @@
+# kernel feat/storage-durable built at 6850bba (module ABI 85, UAPI 0.17.0);
+# the receipt commit 750ea30 adds only the hosted_suite.py classification of the Linux gate.
+# per profile A (triple T), debug, in wt/kernel-storage-durable (~/.cache/storage-durable/kernel_matrix.sh;
+# a failing step reruns once):
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b -j8 okernel_image && xmake test && xmake -b kernel-sdk
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0). xmake test boots the debug kernel, whose debug test
+# points include ext4/durable-power-cut-matrix (guest execution of the writer on a RAM disk, now in batches of
+# eight with page-cache write-back through the kernel allocator; 88 points). No step needed its rerun.

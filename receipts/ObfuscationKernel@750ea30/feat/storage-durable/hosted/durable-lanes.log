@@ -1,0 +1,34 @@
+compiled ext4-durable-test (sanitized)
+PASS round trip csum-htree/1024/batched: PASS durable write: 1031 transactions, 65640 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/1024/batched: PASS durable write: 1031 transactions, 65594 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/1024/batched: PASS durable write: 1031 transactions, 65742 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/2048/batched: PASS durable write: 1508 transactions, 30921 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/2048/batched: PASS durable write: 1508 transactions, 30933 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/2048/batched: PASS durable write: 1508 transactions, 30931 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/4096/batched: PASS durable write: 2877 transactions, 49384 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/4096/batched: PASS durable write: 2877 transactions, 49372 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/4096/batched: PASS durable write: 2877 transactions, 49380 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/4096/nocache: PASS durable write: 2875 transactions, 44975 device writes, 8629 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/4096/per-op: PASS durable write: 5222 transactions, 73338 device writes, 15670 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS foreign JBD2 replay (csum-v3): read-only refused, 2 transactions, revoke honoured, blocks equal to e2fsck replay
+PASS foreign JBD2 replay (no-checksum): read-only refused, 2 transactions, revoke honoured, blocks equal to e2fsck replay
+saved 25 committed-not-checkpointed images out of 75 commits
+PASS own-recovery/1024/per-op: 25 committed-not-checkpointed images; writer and e2fsck recover the same tree
+saved 10 committed-not-checkpointed images out of 10 commits
+PASS own-recovery/1024/batched: 10 committed-not-checkpointed images; writer and e2fsck recover the same tree
+saved 24 committed-not-checkpointed images out of 208 commits
+PASS own-recovery/4096/per-op: 24 committed-not-checkpointed images; writer and e2fsck recover the same tree
+PASS power-cut matrix: 250 cuts x policies, 883 recoveries matched a step boundary, 517 e2fsck -fn clean [1024-byte blocks; crash matrix mode=batched: 10 commits, 57 batched operations, 9 pages written back; crash matrix: 249 device operations, 77 steps]
+PASS power-cut matrix: 249 cuts x policies, 870 recoveries matched a step boundary, 510 e2fsck -fn clean [1024-byte blocks; crash matrix mode=nocache: 11 commits, 57 batched operations, 0 pages written back; crash matrix: 248 device operations, 77 steps]
+PASS power-cut matrix: 1309 cuts x policies, 4534 recoveries matched a step boundary, 2672 e2fsck -fn clean [1024-byte blocks; crash matrix mode=per-op: 75 commits, 75 batched operations, 0 pages written back; crash matrix: 1308 device operations, 77 steps]
+PASS power-cut matrix: 326 cuts x policies, 1151 recoveries matched a step boundary, 669 e2fsck -fn clean [4096-byte blocks; crash matrix mode=batched: 14 commits, 189 batched operations, 10 pages written back; crash matrix: 325 device operations, 210 steps]
+PASS power-cut matrix: 3627 cuts x policies, 12609 recoveries matched a step boundary, 7435 e2fsck -fn clean [4096-byte blocks; crash matrix mode=per-op: 208 commits, 208 batched operations, 0 pages written back; crash matrix: 3626 device operations, 210 steps]
+PASS durable enospc: 6796288 bytes before ENOSPC, 1 operations undone inside batches [1024/batched]; PASS durable enospc-verify: 3398144 bytes of big read back; e2fsck -fn clean
+PASS durable enospc: 6796288 bytes before ENOSPC, 1 operations undone inside batches [1024/nocache]; PASS durable enospc-verify: 3398144 bytes of big read back; e2fsck -fn clean
+PASS durable enospc: 6796288 bytes before ENOSPC, 1 operations undone inside batches [1024/per-op]; PASS durable enospc-verify: 3398144 bytes of big read back; e2fsck -fn clean
+PASS durable freeze: refused while referenced, sealed clean, writes refused afterwards [batched]; e2fsck -fn clean, journal empty
+PASS durable freeze: refused while referenced, sealed clean, writes refused afterwards [per-op]; e2fsck -fn clean, journal empty
+PASS rejected without writes: unsupported ext4 durable feature set [mke2fs -t ext4 defaults]
+PASS rejected without writes: ext4 superblock checksum mismatch [corrupt superblock checksum]
+PASS hosted durable ext4 lanes (scope=model; no guest or hardware)
+rc=0

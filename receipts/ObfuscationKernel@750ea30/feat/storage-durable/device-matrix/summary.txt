@@ -1,0 +1,12 @@
+start 2026-12-13T11:48:39+00:00 kernel=6850bba dirty=0
+x86_64 rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 4.418s
+i386 rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 6.535s
+aarch64 rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 3.770s
+arm32 rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 4.818s
+rv64 rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 4.608s
+rv32 rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 4.897s
+loongarch64 rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 3.259s
+mips rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 3.657s
+mips64 rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 3.829s
+ppc rc=0 abi="abi_version": 85 debug_test_points=88 100% tests passed, 0 test(s) failed out of 2, spent 3.199s
+done 2026-12-13T12:02:45+00:00

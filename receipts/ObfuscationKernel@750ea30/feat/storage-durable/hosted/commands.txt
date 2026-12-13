@@ -1,0 +1,29 @@
+# kernel feat/storage-durable at 6850bba (WT2.4 follow-up: D9 write-back, D10 batching, clean seal, Linux gate);
+# hosted lanes (scope=model unless noted; no device or hardware):
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/test_ext4_durable.py --sanitize --output <hosted-durable>   # ASan+UBSan
+#   durable-lanes.log: 11 round trips (9 batched+write-back, 1 nocache, 1 per-op), 2 foreign JBD2 replays,
+#   own-log recovery (25 per-op/1K, 10 batched/1K, 24 per-op/4K images), power-cut matrices in three policies,
+#   ENOSPC inside a batch (3 policies), freeze_clean (2 policies), 2 refusals.
+python3 -B scripts/make_ext4_durable_fixture.py --check        # PASS (guest workload hashes unchanged by the gate fixes)
+# legacy-profile regression (legacy-suite.tar.xz), one rerun allowed per script (none needed this round):
+python3 -B scripts/test_ext4_{fs,bounds,attributes,initial_attributes,gate_concurrency,maintained_times}.py [--output <dir>]
+python3 -B scripts/test_posix_ext4_truncate.py; python3 -B scripts/test_page_cache.py
+python3 -B scripts/check_ext4_layout.py                      # 8 modules, 20 partials, ok
+# SDK contracts from <dir>/ObfuscationKernel (git archive 6850bba) + <dir>/ObfuscationOS (git archive 5c2fd60):
+python3 -B tests/host/*_sdk_contract_tests.py; python3 -B tests/host/test_native_signal_export.py
+python3 -B tests/host/sdk_boot_archive_receipt_tests.py --exporter tools/export_sdk.py   # all 13 rc=0 (sdk-contracts)
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/hosted_suite.py --output <hosted-suite> --jobs 3   # hosted-suite-summary.json
+# Linux round trip (scope=hosted writer + pinned Linux kernel booted only in QEMU 10.2.0 TCG, no network):
+python3 -B scripts/test_ext4_linux_roundtrip.py --qemu <tc>/x86_64-elf/bin/qemu-system-x86_64 \
+    --linux-dir ~/.cache/storage-durable/linux-6.1-debian --output <linux-roundtrip> --seeds 2
+#   kernel package: Debian bookworm linux-image-6.1.0-50-amd64 6.1.176-1,
+#   https://deb.debian.org/debian/pool/main/l/linux-signed-amd64/linux-image-6.1.0-50-amd64_6.1.176-1_amd64.deb
+#   sha256 7b5597492a0a65aee61985a492e6bcc3f2cde830072a0e3b3d8c7e1b90279bd3 (= bookworm main/binary-amd64 Packages,
+#   whose Packages.xz sha256 9e0b5aab... matches InRelease; InRelease signature not verified, no Debian keyring here).
+#   linux-roundtrip/receipt.json: extracted vmlinuz/module hashes, initrd and init hashes, every command, results.
+#   Earlier attempts of this gate (same session) found and fixed: stale superblock free counts after replaying a
+#   Linux journal (34c88eb), the guest RTC a second ahead of the host (gate sets -rtc base two minutes back), a
+#   QEMU exit status race in the script (6850bba), one QEMU exit during firmware boot (host; restart now noted).
+# hosted suite at 750ea30: 149 passed, 1 failed, 76 not run. The failure, test_native_signal_runtime.py, was a host
+# gcc 13 internal compiler error (Segmentation fault in RTL pass ira, src/posix/fd.cpp, ppc target); rerun alone:
+#   native_signal_runtime-rerun.log (inside hosted-suite-logs.tar.xz): rc=0, all profiles PASS.
