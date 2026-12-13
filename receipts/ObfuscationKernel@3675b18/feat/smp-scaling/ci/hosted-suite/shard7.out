@@ -1,0 +1,25 @@
+/home/tab/.cache/smp-scaling/wp7c/logs/ci/shard7/fixtures/clean.img 30c1ab3b2c5a3e8f5573a390f4ccbb47d0332af2542851d342fb46eaf51214a1
+pass         6s test_cpu_hotplug_service.py
+pass         6s test_ext4_bounds.py
+pass         2s test_ext4_replay_shape.py
+pass         2s test_frame_allocator.py
+pass         3s test_kernel_entry_stack_pool.py
+pass        44s test_ext4_owned.py
+pass         1s test_linux_native_bridge.py
+pass        44s test_linux_chmod.py
+pass         0s test_mapping_view.py
+pass        58s test_deadline_heap.py
+pass        29s test_native_pipe_vector_signal.py
+pass        80s test_linux_umask.py
+pass        61s test_native_poll.py
+pass       151s test_file_attributes.py
+pass        84s test_native_thread_io.py
+pass       107s test_static_dispatch.py
+pass       160s test_process_resources.py
+pass         2s test_task_table.py
+pass         1s test_transmit_backlog.py
+pass       262s test_native_pipe_read_continuation.py
+pass         2s test_terminal_codec.py
+pass        82s test_wait_park_race.py
+pass       260s test_native_threads.py
+hosted suite shard 7/8: 23 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/ci/shard7

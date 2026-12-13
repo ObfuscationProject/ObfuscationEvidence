@@ -1,0 +1,26 @@
+== cpus 0
+PASS i386 OK_GROUP_TRANSITION scope=model checks=517655120 model_cpus=4 guest=0 hardware_smp=0
+PASS x86_64 OK_GROUP_TRANSITION scope=model checks=561138730 model_cpus=4 guest=0 hardware_smp=0
+PASS aarch64 OK_GROUP_TRANSITION scope=model checks=604595570 model_cpus=4 guest=0 hardware_smp=0
+PASS arm32 OK_GROUP_TRANSITION scope=model checks=393996474 model_cpus=4 guest=0 hardware_smp=0
+PASS rv64 OK_GROUP_TRANSITION scope=model checks=265753018 model_cpus=4 guest=0 hardware_smp=0
+PASS rv32 OK_GROUP_TRANSITION scope=model checks=335392356 model_cpus=4 guest=0 hardware_smp=0
+PASS loongarch64 OK_GROUP_TRANSITION scope=model checks=406238042 model_cpus=4 guest=0 hardware_smp=0
+PASS mips OK_GROUP_TRANSITION scope=model checks=295422671 model_cpus=4 guest=0 hardware_smp=0
+PASS mips64 OK_GROUP_TRANSITION scope=model checks=234842584 model_cpus=4 guest=0 hardware_smp=0
+PASS ppc OK_GROUP_TRANSITION scope=model checks=312396370 model_cpus=4 guest=0 hardware_smp=0
+real	24m48.287s
+== cpus 0-1
+PASS i386 OK_GROUP_TRANSITION scope=model checks=145954524 model_cpus=4 guest=0 hardware_smp=0
+PASS x86_64 OK_GROUP_TRANSITION scope=model checks=193630758 model_cpus=4 guest=0 hardware_smp=0
+PASS aarch64 OK_GROUP_TRANSITION scope=model checks=213227958 model_cpus=4 guest=0 hardware_smp=0
+PASS arm32 OK_GROUP_TRANSITION scope=model checks=12130548 model_cpus=4 guest=0 hardware_smp=0
+PASS rv64 OK_GROUP_TRANSITION scope=model checks=145872939 model_cpus=4 guest=0 hardware_smp=0
+PASS rv32 OK_GROUP_TRANSITION scope=model checks=108627505 model_cpus=4 guest=0 hardware_smp=0
+PASS loongarch64 OK_GROUP_TRANSITION scope=model checks=91676169 model_cpus=4 guest=0 hardware_smp=0
+PASS mips OK_GROUP_TRANSITION scope=model checks=195517034 model_cpus=4 guest=0 hardware_smp=0
+PASS mips64 OK_GROUP_TRANSITION scope=model checks=194549918 model_cpus=4 guest=0 hardware_smp=0
+PASS ppc OK_GROUP_TRANSITION scope=model checks=164327640 model_cpus=4 guest=0 hardware_smp=0
+real	10m11.522s
+
+[exited with code 0]

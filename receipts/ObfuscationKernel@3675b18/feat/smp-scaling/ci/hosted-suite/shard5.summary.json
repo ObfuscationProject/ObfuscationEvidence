@@ -1,0 +1,140 @@
+{
+  "shard": "5/8",
+  "toolchain_root": null,
+  "results": {
+    "archive": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "block_sessions": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "ext4_maintained_times": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 566
+    },
+    "kernel_services": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 90
+    },
+    "linux_directory": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 93
+    },
+    "linux_rename": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 98
+    },
+    "linux_sleep": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 92
+    },
+    "linux_stat_blocks_oracle": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "native_exec_arguments": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 575
+    },
+    "native_futex_operations": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 584
+    },
+    "native_job_control": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 101
+    },
+    "native_pipe_sigpipe": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 30
+    },
+    "native_pipe_vector_continuation": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 253
+    },
+    "native_sessions": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 29
+    },
+    "native_signal_mips_o32": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 5
+    },
+    "native_signal_wait_codec": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "native_wait_ownership": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 76
+    },
+    "net_core": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 7
+    },
+    "net_service_gate": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 4
+    },
+    "pending_signals": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 7
+    },
+    "realtime": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "runtime_frame_bridge": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "vfs_mount_preflight": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 29
+    },
+    "vfs_namespace": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    }
+  },
+  "not_run": {
+    "ext4_directory_mode": "quarantine",
+    "ext4_inode_lifetime": "inputs",
+    "linux_access_targets": "inputs",
+    "linux_chmod_provider": "inputs",
+    "linux_chmod_service": "inputs",
+    "linux_stat_service": "inputs",
+    "linux_udp_restart": "inputs",
+    "linux_udp_signal": "quarantine",
+    "linux_udp_sockname": "quarantine",
+    "mount_info_uapi_cross": "toolchain",
+    "native_poll_objects": "quarantine",
+    "native_runtime_frames": "inputs"
+  }
+}

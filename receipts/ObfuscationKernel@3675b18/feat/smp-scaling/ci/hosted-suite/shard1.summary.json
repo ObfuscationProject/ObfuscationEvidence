@@ -1,0 +1,114 @@
+{
+  "shard": "1/8",
+  "toolchain_root": null,
+  "results": {
+    "checked_vfs": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 146
+    },
+    "ext4_gate_concurrency": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 55
+    },
+    "futex_word": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "group_transition": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 77
+    },
+    "initial_child": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 143
+    },
+    "job_control_model": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 19
+    },
+    "linux_file_io_equivalence": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 80
+    },
+    "native_child_exit_lifecycle": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 45
+    },
+    "native_entry_stacks": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 50
+    },
+    "native_futex": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 302
+    },
+    "native_process_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 30
+    },
+    "native_signal_altstack_delivery": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "net_runtime": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 305
+    },
+    "owed_wakes": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "scheduler_waits": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 47
+    },
+    "slab": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "tty_open": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 17
+    },
+    "vfs_mount_snapshot": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 32
+    },
+    "wait_hash": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 71
+    }
+  },
+  "not_run": {
+    "ext4_namespace_completion": "inputs",
+    "ext4_namespace_journal": "inputs",
+    "ext4_namespace_recovery_binding": "inputs",
+    "ext4_orphan_access": "inputs",
+    "ext4_rename_relocation": "inputs",
+    "ext4_transaction": "quarantine",
+    "fat_fs": "inputs",
+    "linux_stat_copy_order": "inputs",
+    "native_loongarch64": "toolchain",
+    "native_restart_regressions": "inputs",
+    "power_uapi_cross": "toolchain"
+  }
+}

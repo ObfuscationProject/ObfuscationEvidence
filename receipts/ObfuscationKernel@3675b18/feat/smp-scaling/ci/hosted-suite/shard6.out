@@ -1,0 +1,27 @@
+/home/tab/.cache/smp-scaling/wp7c/logs/ci/shard6/fixtures/clean.img e8d36c7acdafe829642c69fd89b063b00bd552464c75ea004d0186890aa9ad99
+pass        25s test_console_input.py
+pass        43s test_child_autoreap_scheduler.py
+pass         4s test_linux_exec.py
+pass        72s test_linux_poll.py
+pass        25s test_linux_timers.py
+pass       132s test_fd_readiness.py
+pass         2s test_native_child_siginfo.py
+pass        25s test_native_child_exit_runtime.py
+pass       175s test_ext4_mounted.py
+pass         4s test_native_signal_delivery_x86_64.py
+pass        25s test_native_group_signal.py
+pass        12s test_native_signal_mips64_n64.py
+pass         5s test_native_syscall_restart.py
+pass        29s test_native_terminal_signal.py
+pass       234s test_checked_ownership.py
+pass         3s test_object_pool.py
+pass        27s test_native_tty.py
+pass        22s test_posix_ext4_truncate.py
+pass        25s test_shared_backend_capture.py
+pass         1s test_tsc_sync.py
+pass         1s test_uaccess.py
+pass         2s test_wait_registration.py
+pass        33s test_terminal_control.py
+pass       250s test_native_pipe_vector_origin.py
+pass       254s test_native_signal_runtime.py
+hosted suite shard 6/8: 25 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/ci/shard6

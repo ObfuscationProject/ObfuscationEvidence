@@ -1,0 +1,11 @@
+i386 release: build-ok 
+x86_64 release: build-ok 
+aarch64 release: build-ok 
+arm32 release: build-ok 
+rv64 release: build-ok 
+rv32 release: build-ok 
+loongarch64 release: build-ok 
+mips release: build-ok 
+mips64 release: build-ok 
+ppc release: build-ok 
+BUILD10 release fail=0

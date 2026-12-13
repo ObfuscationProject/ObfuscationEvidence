@@ -1,0 +1,12 @@
+CI follow-up (feat/smp-scaling, PR 23), 2026-12-13. Kernel 3675b18 (b946979 runtime split, 3675b18 housekeeping-turn test). OS a439ac4, module ABI 84.
+Mirrors .github/workflows/kernel.yml locally:
+  source-checks: python3 scripts/check_ext4_layout.py; python3 scripts/check_runtime_split.py (runtime.cpp 670, limit 671).
+  hosted-models: python3 -B scripts/test_<suite>.py --sanitize for the 16 matrix suites: 16/16.
+  hosted-suite: python3 -B scripts/hosted_suite.py --shard N/8 --jobs 4 --ext4-fixture, N=1..8: 168 passed, 1 failed
+    (shard 4 test_native_robust.py, arm32 g++ ICE in bits/wchar2.h), rerun pass.
+  build-and-test (~/.cache/smp-scaling/wp7c/ci_build.sh, local SysToolchain 0.1.0 + QEMU 10.2): per profile xmake f -m debug,
+    -b okernel, xmake test, xmake native-probe, -b kernel-sdk, --native_cow_fork=n -b okernel_image: 10/10 profiles, every step ok.
+Plus: ten-profile release builds 10/10; SMP gates g5 (x86_64, aarch64, rv64: uh2, uh4, r2 at 4 vCPU, rel4): 12/12, all check
+  counters 0 (rv64 rel4 rerun once after a python3 segfault in the harness); test_group_transition.py pinned with taskset to one
+  host CPU (before the fix: fails at group_transition_tests.cpp:550, 600000 secondary passes, 0 turns; after: 10/10) and to two
+  host CPUs (10/10).

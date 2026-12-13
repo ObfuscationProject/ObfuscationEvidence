@@ -1,0 +1,18 @@
+PASS i386 OK_GROUP_TRANSITION scope=model checks=4423016 model_cpus=4 guest=0 hardware_smp=0
+PASS x86_64 OK_GROUP_TRANSITION scope=model checks=2772465 model_cpus=4 guest=0 hardware_smp=0
+PASS aarch64 OK_GROUP_TRANSITION scope=model checks=3182461 model_cpus=4 guest=0 hardware_smp=0
+PASS arm32 OK_GROUP_TRANSITION scope=model checks=2372557 model_cpus=4 guest=0 hardware_smp=0
+PASS rv64 OK_GROUP_TRANSITION scope=model checks=7352091 model_cpus=4 guest=0 hardware_smp=0
+PASS rv32 OK_GROUP_TRANSITION scope=model checks=5907929 model_cpus=4 guest=0 hardware_smp=0
+Traceback (most recent call last):
+  File "/home/runner/work/ObfuscationKernel/ObfuscationKernel/scripts/test_group_transition.py", line 146, in <module>
+    main()
+  File "/home/runner/work/ObfuscationKernel/ObfuscationKernel/scripts/test_group_transition.py", line 46, in main
+    return run_suite(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/ObfuscationKernel/ObfuscationKernel/scripts/test_group_transition.py", line 127, in run_suite
+    output = run([binary], arch + '-run')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ObfuscationKernel/ObfuscationKernel/scripts/test_group_transition.py", line 74, in run
+    raise RuntimeError(label + ' failed; see retained log')
+RuntimeError: loongarch64-run failed; see retained log

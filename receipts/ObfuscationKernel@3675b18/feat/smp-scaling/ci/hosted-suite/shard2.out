@@ -1,0 +1,21 @@
+pass         0s test_display_input_uapi.py
+pass         1s test_firmware_handoff.py
+pass         3s test_block_cache.py
+pass         3s test_ext4_attributes.py
+pass        12s test_ext4_recovery.py
+pass        95s test_linux_fds.py
+pass        88s test_linux_paths.py
+pass       100s test_linux_openat.py
+pass       107s test_linux_mkdir.py
+pass        39s test_native_console_control.py
+pass        53s test_linux_stat.py
+pass        38s test_native_mount_info.py
+pass        39s test_native_pipe_write_signal.py
+pass       106s test_linux_positional.py
+pass        31s test_native_pty.py
+pass         2s test_page_cache.py
+pass         2s test_translation_windows.py
+pass        37s test_native_signal_target.py
+pass       395s test_native_futex_bucket.py
+pass       400s test_native_vm.py
+hosted suite shard 2/8: 20 passed, 0 failed, 4 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/ci/shard2

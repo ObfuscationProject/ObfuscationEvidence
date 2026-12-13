@@ -1,0 +1,25 @@
+pass         1s test_block_sessions.py
+pass         3s test_archive.py
+pass        90s test_kernel_services.py
+pass        93s test_linux_directory.py
+pass         3s test_linux_stat_blocks_oracle.py
+pass        98s test_linux_rename.py
+pass        92s test_linux_sleep.py
+pass       101s test_native_job_control.py
+pass        30s test_native_pipe_sigpipe.py
+pass       566s test_ext4_maintained_times.py
+pass       253s test_native_pipe_vector_continuation.py
+pass         5s test_native_signal_mips_o32.py
+pass         2s test_native_signal_wait_codec.py
+pass        29s test_native_sessions.py
+pass         7s test_net_core.py
+pass         4s test_net_service_gate.py
+pass         7s test_pending_signals.py
+pass         1s test_realtime.py
+pass         1s test_runtime_frame_bridge.py
+pass        29s test_vfs_mount_preflight.py
+pass         3s test_vfs_namespace.py
+pass        76s test_native_wait_ownership.py
+pass       575s test_native_exec_arguments.py
+pass       584s test_native_futex_operations.py
+hosted suite shard 5/8: 24 passed, 0 failed, 12 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/ci/shard5

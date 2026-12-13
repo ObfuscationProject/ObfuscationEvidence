@@ -1,0 +1,4 @@
+exec_quiesce rounds=4000 min_rounds=4000 waited=3999 released=3999 frozen_skips=11526 dispatches=305414398
+dispatch_acquire rounds=3000 min_rounds=3000 released=2993 acquire_skips=1252 user_skips=5446 locked=82757455 free=82758706
+housekeeping_turn passes=800000 min_passes=80000 cpu0=200000/0 turns=200000 skips=600000 released=40621 token_refusals=599998
+tests/host/group_transition_tests.cpp:550: turns[0].load() > 0 && all_turns > turns[0].load() && released_turns.load() > 0

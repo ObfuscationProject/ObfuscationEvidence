@@ -1,0 +1,12 @@
+head 3675b18
+i386: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+x86_64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+aarch64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+arm32: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+rv64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+rv32: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+loongarch64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+mips: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+mips64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+ppc: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+CI-BUILD fail=0
