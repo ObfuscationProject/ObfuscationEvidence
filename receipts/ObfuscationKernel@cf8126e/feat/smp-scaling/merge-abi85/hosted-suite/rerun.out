@@ -1,0 +1,9 @@
+pass       584s test_ext4_maintained_times.py
+pass       627s test_native_exec_arguments.py
+pass       650s test_native_futex_operations.py
+pass        80s test_native_wait_ownership.py
+pass        30s test_vfs_mount_preflight.py
+pass         3s test_vfs_namespace.py
+pass       258s test_native_pipe_vector_continuation.py
+pass       256s test_native_pipe_vector_origin.py
+hosted suite shard 1/1: 8 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/m2/shard-rerun

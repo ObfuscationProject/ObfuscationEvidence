@@ -1,0 +1,3 @@
+mips: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+mips64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+CI-BUILD fail=0

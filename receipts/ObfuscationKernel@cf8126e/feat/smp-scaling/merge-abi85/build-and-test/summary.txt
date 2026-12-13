@@ -1,0 +1,12 @@
+head 88a0e9c
+i386: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+x86_64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+aarch64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+arm32: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+rv64: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+rv32: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+loongarch64: configure=ok okernel=ok test=FAIL (no OK_TEST_PASS) 
+mips: configure=ok okernel=FAIL (no OK_TEST_PASS) 
+mips64: configure=ok okernel=FAIL (no OK_TEST_PASS) 
+ppc: configure=ok okernel=ok test=ok native-probe=ok sdk=ok cow-config=ok cow-image=ok 
+CI-BUILD fail=1

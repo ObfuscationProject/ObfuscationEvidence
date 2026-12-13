@@ -1,0 +1,20 @@
+pass         2s test_futex_word.py
+pass        53s test_ext4_gate_concurrency.py
+pass        20s test_job_control_model.py
+pass        78s test_group_transition.py
+pass        47s test_native_child_exit_lifecycle.py
+pass       145s test_checked_vfs.py
+pass       144s test_initial_child.py
+pass        81s test_linux_file_io_equivalence.py
+pass         3s test_native_signal_altstack_delivery.py
+pass        45s test_native_entry_stacks.py
+pass        26s test_native_process_signal.py
+pass         2s test_owed_wakes.py
+pass         3s test_slab.py
+pass        23s test_tty_open.py
+pass        52s test_scheduler_waits.py
+pass        31s test_vfs_mount_snapshot.py
+pass        75s test_wait_hash.py
+pass       335s test_native_futex.py
+pass       353s test_net_runtime.py
+hosted suite shard 1/8: 19 passed, 0 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/m2/shard1

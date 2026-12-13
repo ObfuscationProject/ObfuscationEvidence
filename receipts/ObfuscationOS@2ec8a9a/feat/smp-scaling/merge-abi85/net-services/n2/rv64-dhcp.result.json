@@ -1,0 +1,215 @@
+{
+  "architecture": "rv64",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/riscv64-elf/bin/qemu-system-riscv64",
+    "-M",
+    "virt",
+    "-m",
+    "512M",
+    "-bios",
+    "none",
+    "-kernel",
+    "/tmp/obfuscationos-netservices-39sn84zo/dhcp-kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb",
+    "-device",
+    "virtio-keyboard-device",
+    "-device",
+    "virtio-mouse-device",
+    "-drive",
+    "file=/tmp/obfuscationos-netservices-39sn84zo/dhcp-rootfs.simplefs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-device,drive=fsdisk",
+    "-global",
+    "virtio-mmio.force-legacy=false",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-device,rng=entropy0",
+    "-nic",
+    "none",
+    "-netdev",
+    "socket,id=net0,fd=4",
+    "-device",
+    "virtio-net-device,netdev=net0,mac=02:11:22:33:44:55"
+  ],
+  "dhcp": "netd: dhcp: bound server 192.0.2.1 lease 600",
+  "fixture": {
+    "admitted_files": {
+      "stage/bin/fetch": "a7d54c7169dd37b7c77d7dd16de58a428f33d2db8ab554fe214f4e82a685e27f",
+      "stage/bin/ip": "430eb59209d4e3705ac303a36f8782bbb389579cdf93085d75a3a94c5200b503",
+      "stage/bin/netd": "283cc592219760d389932ac84672f57fdf6860be29ca2b602707388a01a19b7d",
+      "stage/bin/resolve": "ba9d15723db207fcd9c7c13fe9f807b2d4c0515079a0b5bbccbffb3b107beff0",
+      "stage/bin/sntp": "0a3fb3764940a4e7d119238b4823179f450b74f198243c6b9a90be88829671af"
+    },
+    "architecture": "rv64",
+    "archive_sha256": "1001305617622b2d3311e5ca7b4a3c4406c52ac5aa506fde9fc76bb6f7029256",
+    "fixture": "net-services",
+    "mode": "debug",
+    "net_services_manifest_sha256": "8880cba5f1706f9706c359f61336dd8a4dceb65647e9a0a220963eeeeb1d3128",
+    "netd_conf_sha256": "28c2211ba57e4b3a207d6a1bb9ec14ef7008f17430af5bc3beab1e6db56fbeba",
+    "objcopy_sha256": "d99433b4fdf945e570f89b1dd07c0e354a314d54d06d8bc5845577dc04ed4671",
+    "schema": 1,
+    "staged": {
+      "/bin/fetch": "1b220e96bf580c72ec37eeeb86fd12d8e58636f2738c15e65497eac2d00bef7b",
+      "/bin/ip": "6d6cdead730e880eb610bfeaa34a1d8b73f305ed79ea688bb5dbe67427d2c143",
+      "/bin/netd": "f7a2bc41622ad9d75015c3315233d0c2efa482cf31599bd98e513ccba47849d8",
+      "/bin/resolve": "809bc948ecf4958f988d5ea6620284e1d35af9183a0798f7f500d65d73efceb5",
+      "/bin/sntp": "d53a746550c08dcf72ca62a5b7f242c817054236b62cd3bb933e36baf283ff52"
+    }
+  },
+  "inputs": {
+    "kernel": "a2c3443f77119c7dc27365ca0139baf648287eb9f8050b8278fc65096de5db35",
+    "package_manifest": "3a5a430e98e8a4208d2cff7e1f6c0c63e9e49d6a074c34f549d2eb0dd91bcdc7",
+    "peer": "d3b7d4986ca8c9bfe169e2b5d9fca36e59aef1252432bc17e0ed4f48a4be981a",
+    "probe_peer": "9540cbc3ff674d6d4f455ff851fe204cd9c670964731e1eb1a17995ca56f9159",
+    "qemu": "e4b2c1c318901bc7643d9cc6a2bad8e2bcfe1e5342a88ac09ab7d993cf5b5eaa",
+    "rootfs": "8f4aec417ad37e3aa4df769fc55ae40d676dabdb69005c16b292a6c9be8bfa3f",
+    "runner": "cddb6e70908bf8b9adbc7bd1aebbbd22d925284bdd25c5629ca7459bf86e230a"
+  },
+  "loss_percent": 0,
+  "markers": [
+    "OK_NET_LINK scope=hardware mac=02:11:22:33:44:55 ipv6=on",
+    "OK_NET_IPV6 scope=hardware link_local=fe80::11:22ff:fe33:4455 global=2001:db8:1:0:11:22ff:fe33:4455 router=fe80::52:55ff:fe00:201 mtu=1500",
+    "OK_NET_PROBE scope=hardware result=pass link=1 arp=0 ping4=0 ipv6=1 ping6=0 tcp=0",
+    "OK_NET_TX scope=hardware direct=2 queued=0 flushed=0 refused=0 dropped=0 pending=0",
+    "OK_NET_TX scope=hardware direct=2 queued=0 flushed=0 refused=0 dropped=0 pending=0",
+    "OK_NET_TX scope=hardware direct=2 queued=0 flushed=0 refused=0 dropped=0 pending=0",
+    "OK_NET_TX scope=hardware direct=4 queued=0 flushed=0 refused=0 dropped=0 pending=0",
+    "OK_NET_TX scope=hardware direct=5 queued=0 flushed=0 refused=0 dropped=0 pending=0",
+    "OK_NET_TX scope=hardware direct=6 queued=0 flushed=0 refused=0 dropped=0 pending=0",
+    "OK_NET_TX scope=hardware direct=7 queued=0 flushed=0 refused=0 dropped=0 pending=0",
+    "OK_NET_TX scope=hardware direct=8 queued=0 flushed=0 refused=0 dropped=0 pending=0"
+  ],
+  "payload_sha256": "dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db",
+  "peer": {
+    "arp_replies": 2,
+    "dhcp_ack": 1,
+    "dhcp_discover": 1,
+    "dhcp_inform": 0,
+    "dhcp_nak": 0,
+    "dhcp_offer": 1,
+    "dhcp_release": 0,
+    "dhcp_request": 1,
+    "dhcp_unicast_from_lease": 0,
+    "dns_answers": 6,
+    "dns_queries": 6,
+    "echo4_replies": 0,
+    "echo6_replies": 0,
+    "frames_in": 321,
+    "frames_out": 622,
+    "http_connections": 3,
+    "http_fast_retransmissions": 0,
+    "http_responses": 3,
+    "http_segments_sent": 291,
+    "http_served": [
+      {
+        "bytes": 49253,
+        "path": "/payload.bin",
+        "request": "GET /payload.bin HTTP/1.1"
+      },
+      {
+        "bytes": 49506,
+        "path": "/chunked.bin",
+        "request": "GET /chunked.bin HTTP/1.1"
+      },
+      {
+        "bytes": 49253,
+        "path": "/payload.bin",
+        "request": "GET /payload.bin HTTP/1.1"
+      }
+    ],
+    "http_timeouts": 0,
+    "ignored": 2,
+    "neighbour_advertisements": 0,
+    "neighbour_advertisements_http6": 1,
+    "ntp_requests": 1,
+    "router_advertisements": 1,
+    "service_dropped_in": 0,
+    "service_dropped_out": 0,
+    "service_reordered": 0,
+    "tcp_segments_dropped": 0,
+    "tcp_segments_in": 0,
+    "udp_unhandled": 0
+  },
+  "renew": false,
+  "reorder_percent": 0,
+  "required_method": "dhcp",
+  "schema": 1,
+  "scope": "qemu-device-execution",
+  "serial_sha256": "9b47b8a40c278d0c7fa70a27d245e949c215229a26f75d6aa51071042cd5f550",
+  "steps": [
+    {
+      "command": "/bin/netd -1",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=2 wait=2 selector=59 output=2146426484 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=50 physical_first=0x0000000087308000 physical_last=0x0000000087339000 owner=retained\nnetd: eth0 hwaddr 02:11:22:33:44:55 (kernel)\nnetd: dhcp: bound server 192.0.2.1 lease 600\nnetd: configured eth0 dhcp 192.0.2.50/24 gateway 192.0.2.1 dns 192.0.2.1 ntp 192.0.2.1 applied\n\nOK_NATIVE_FRAMES version=3 source=firmware used=69 total=101307 allocations=155 releases=86 pinned=0 user=53 objects=16 free=101232 pending=0 reserve=6445 user_limit=94856 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=53 copied=6 reused=6\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=3 releases=1 activations=1487 syscalls=1456 timers=0 faults=12 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=159 ticks=157 delivered=21 serviced=21 user_interrupts=19 spurious=0 controller_errors=0 lines=4:5,5:2,6:1,7:0,8:0,10:13\nOK_IRQ_EVENTS scope=hardware console=1:13:13:0 input=1:1:1:0 network=1:6:6:0 wakes=thread:0,timer:161,interrupt:2,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=2:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=157:90300:147455:3932159:4301600 user=0:0:0:0:0\nOK_NET_TX scope=hardware direct=2 queued=0 flushed=0 refused=0 dropped=0 pending=0\nOK_SMP_KERNEL scope=hardware debug=1 online=1 free_syscalls=1249 bkl_syscalls=208 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=1 bail_outs=35 bkl_acquired=6776 bkl_contended=0 lock_violations=0 max_lock_depth=6 cpu0=1249:0:0:6776:0:208\nOK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=657 clock_getres=0 read=7 write=3 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=657 file_io=6 fd=51 vfs=8 pipe=7 unix=327 tty=0 net=12 poll=2 futex=1 sleep=162 signal=10 timer=0 mm=0 cow_fault=12 process=3 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=5 wait=163 affinity=0 hotplug=0 other=5\nOK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=6 vfs=2 pipe=0 unix=0 tty=26 net=1 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0\nOK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=1 file_io=1 fd=1 vfs=1 pipe=1 unix=1 tty=0 net=1 poll=1 futex=1 sleep=1 signal=1 timer=0 mm=0 cow_fault=1 process=1 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=bind_platform_irq\nOK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=1 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6\nOK_SMP_LOCKS scope=hardware debug=1 task_table=19:0 task=5596:0 run_queue=3132:0 wait_hash=139:0 futex=0:0 ofd_table=1170:0 files=459:0 pipe=22:0 tty=15060:0 net_stack=8280:0 mm=17:0 vfs_namespace=21:0 ofd_position=7:0 fs_provider=0:0 ram_topology=57:0 page_pool=2076:0 frame=4406:0\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=0 steals=0 deadline_late_max_us=4465 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\nOK_SMP_MM scope=hardware mm_acquired=17 mm_contended=0 quiesce_rounds=0 kernel_windows=1662 cow_copied=6 cow_reused=6 retiring_rejects=0 protect_pages=34 uaccess_retries=0 uaccess_held=0\nOK_SMP_AUDIT scope=hardware passes=6 repairs=0 poll_ready=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=2 wait=2 selector=59 output=2146426484 format=status outcome=complete result=59 live=0\n",
+      "problem": null,
+      "seconds": 0.08,
+      "status": "pass",
+      "step": "netd"
+    },
+    {
+      "command": "/bin/ip addr",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=4 wait=4 selector=60 output=2146426484 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=47 physical_first=0x0000000087308000 physical_last=0x0000000087336000 owner=retained\n1: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP\n    link/ether 02:11:22:33:44:55 brd ff:ff:ff:ff:ff:ff\n    inet 192.0.2.50/24 brd 192.0.2.255 scope global eth0 (dhcp)\n    inet6 2001:db8:1:0:11:22ff:fe33:4455/64 scope global dynamic (autoconfigured)\n    inet6 fe80::11:22ff:fe33:4455/64 scope link\n\nOK_NATIVE_FRAMES version=3 source=firmware used=69 total=101307 allocations=218 releases=149 pinned=0 user=53 objects=16 free=101232 pending=0 reserve=6445 user_limit=94856 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=78 copied=9 reused=10\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=4 releases=2 activations=1582 syscalls=1532 timers=0 faults=19 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=161 ticks=157 delivered=35 serviced=35 user_interrupts=31 spurious=0 controller_errors=0 lines=4:5,5:3,6:1,7:0,8:0,10:26\nOK_IRQ_EVENTS scope=hardware console=1:26:26:0 input=1:1:1:0 network=1:6:6:0 wakes=thread:1,timer:163,interrupt:3,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=3:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=157:90300:147455:3932159:4301600 user=0:0:0:0:0\nOK_NET_TX scope=hardware direct=2 queued=0 flushed=0 refused=0 dropped=0 pending=0\nOK_SMP_KERNEL scope=hardware debug=1 online=1 free_syscalls=1300 bkl_syscalls=235 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=1 bail_outs=55 bkl_acquired=7186 bkl_contended=0 lock_violations=0 max_lock_depth=6 cpu0=1300:0:0:7186:0:235\nOK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=665 clock_getres=0 read=10 write=3 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=665 file_io=8 fd=68 vfs=9 pipe=9 unix=331 tty=0 net=21 poll=2 futex=2 sleep=164 signal=15 timer=0 mm=0 cow_fault=19 process=3 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=8 wait=167 affinity=0 hotplug=0 other=5\nOK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=6 vfs=2 pipe=0 unix=0 tty=46 net=1 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0\nOK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=1 file_io=1 fd=1 vfs=1 pipe=1 unix=1 tty=0 net=1 poll=1 futex=1 sleep=1 signal=1 timer=0 mm=0 cow_fault=1 process=1 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=bind_platform_irq\nOK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=1 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6\nOK_SMP_LOCKS scope=hardware debug=1 task_table=27:0 task=5930:0 run_queue=3328:0 wait_hash=167:0 futex=0:0 ofd_table=1265:0 files=525:0 pipe=29:0 tty=16170:0 net_stack=8802:0 mm=27:0 vfs_namespace=24:0 ofd_position=9:0 fs_provider=0:0 ram_topology=64:0 page_pool=3300:0 frame=6987:0\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=0 steals=0 deadline_late_max_us=7725 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\nOK_SMP_MM scope=hardware mm_acquired=27 mm_contended=0 quiesce_rounds=0 kernel_windows=1892 cow_copied=9 cow_reused=10 retiring_rejects=0 protect_pages=38 uaccess_retries=0 uaccess_held=0\nOK_SMP_AUDIT scope=hardware passes=6 repairs=0 poll_ready=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=4 wait=4 selector=60 output=2146426484 format=status outcome=complete result=60 live=0\n",
+      "problem": null,
+      "seconds": 0.046,
+      "status": "pass",
+      "step": "ip-addr"
+    },
+    {
+      "command": "/bin/ip route",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=5 wait=5 selector=61 output=2146426484 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=47 physical_first=0x0000000087308000 physical_last=0x0000000087336000 owner=retained\ndefault via 192.0.2.1 dev eth0 proto dhcp\n192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.50\n2001:db8:1::/64 dev eth0 proto ra\nfe80::/64 dev eth0 proto kernel\ndefault dev eth0 proto ra\n\nOK_NATIVE_FRAMES version=3 source=firmware used=69 total=101307 allocations=281 releases=212 pinned=0 user=53 objects=16 free=101232 pending=0 reserve=6445 user_limit=94856 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=103 copied=12 reused=14\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=5 releases=3 activations=1680 syscalls=1609 timers=0 faults=26 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=162 ticks=157 delivered=50 serviced=50 user_interrupts=45 spurious=0 controller_errors=0 lines=4:5,5:4,6:1,7:0,8:0,10:40\nOK_IRQ_EVENTS scope=hardware console=1:40:40:0 input=1:1:1:0 network=1:6:6:0 wakes=thread:2,timer:165,interrupt:3,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=4:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=157:90300:147455:3932159:4301600 user=0:0:0:0:0\nOK_NET_TX scope=hardware direct=2 queued=0 flushed=0 refused=0 dropped=0 pending=0\nOK_SMP_KERNEL scope=hardware debug=1 online=1 free_syscalls=1351 bkl_syscalls=262 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=1 bail_outs=75 bkl_acquired=7595 bkl_contended=0 lock_violations=0 max_lock_depth=6 cpu0=1351:0:0:7595:0:262\nOK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=673 clock_getres=0 read=13 write=3 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=673 file_io=10 fd=85 vfs=10 pipe=11 unix=335 tty=0 net=30 poll=2 futex=3 sleep=166 signal=20 timer=0 mm=0 cow_fault=26 process=3 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=11 wait=171 affinity=0 hotplug=0 other=5\nOK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=6 vfs=2 pipe=0 unix=0 tty=66 net=1 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0\nOK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=1 file_io=1 fd=1 vfs=1 pipe=1 unix=1 tty=0 net=1 poll=1 futex=1 sleep=1 signal=1 timer=0 mm=0 cow_fault=1 process=1 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=bind_platform_irq\nOK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=1 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6\nOK_SMP_LOCKS scope=hardware debug=1 task_table=36:0 task=6280:0 run_queue=3526:0 wait_hash=194:0 futex=0:0 ofd_table=1360:0 files=591:0 pipe=36:0 tty=17294:0 net_stack=9324:0 mm=37:0 vfs_namespace=27:0 ofd_position=11:0 fs_provider=0:0 ram_topology=71:0 page_pool=4524:0 frame=9568:0\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=0 steals=0 deadline_late_max_us=7725 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\nOK_SMP_MM scope=hardware mm_acquired=37 mm_contended=0 quiesce_rounds=0 kernel_windows=2123 cow_copied=12 cow_reused=14 retiring_rejects=0 protect_pages=42 uaccess_retries=0 uaccess_held=0\nOK_SMP_AUDIT scope=hardware passes=7 repairs=0 poll_ready=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=5 wait=5 selector=61 output=2146426484 format=status outcome=complete result=61 live=0\n",
+      "problem": null,
+      "seconds": 0.039,
+      "status": "pass",
+      "step": "ip-route"
+    },
+    {
+      "command": "/bin/resolve files.example.test localhost missing.example.test",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=6 wait=6 selector=62 output=2146426484 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=44 physical_first=0x0000000087308000 physical_last=0x0000000087333000 owner=retained\nfiles.example.test has address 192.0.2.100 (dns 192.0.2.1 ttl 300)\nfiles.example.test has IPv6 address 2001:db8:1::100 (dns 192.0.2.1 ttl 300)\nlocalhost has address 127.0.0.1 (hosts)\nresolve: missing.example.test: not found (NXDOMAIN from 192.0.2.1)\n\nOK_NATIVE_FRAMES version=3 source=firmware used=69 total=101307 allocations=344 releases=275 pinned=0 user=53 objects=16 free=101232 pending=0 reserve=6445 user_limit=94856 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=128 copied=15 reused=18\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=6 releases=4 activations=1932 syscalls=1786 timers=0 faults=33 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=166 ticks=157 delivered=122 serviced=122 user_interrupts=113 spurious=0 controller_errors=0 lines=4:10,5:8,6:1,7:0,8:0,10:103\nOK_IRQ_EVENTS scope=hardware console=1:103:103:0 input=1:1:1:0 network=1:10:10:0 wakes=thread:3,timer:170,interrupt:3,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=8:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=157:90300:147455:3932159:4301600 user=0:0:0:0:0\nOK_NET_TX scope=hardware direct=4 queued=0 flushed=0 refused=0 dropped=0 pending=0\nOK_SMP_KERNEL scope=hardware debug=1 online=1 free_syscalls=1452 bkl_syscalls=339 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=1 bail_outs=143 bkl_acquired=8620 bkl_contended=0 lock_violations=0 max_lock_depth=6 cpu0=1452:0:0:8620:0:339\nOK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=696 clock_getres=0 read=24 write=3 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=696 file_io=20 fd=108 vfs=17 pipe=13 unix=343 tty=0 net=42 poll=5 futex=4 sleep=170 signal=25 timer=0 mm=0 cow_fault=33 process=3 wait=0 affinity=0 hotplug=0 other=4\nOK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=14 wait=177 affinity=0 hotplug=0 other=5\nOK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=6 vfs=2 pipe=0 unix=0 tty=134 net=1 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0\nOK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=1 file_io=1 fd=1 vfs=1 pipe=1 unix=1 tty=0 net=1 poll=1 futex=1 sleep=1 signal=1 timer=0 mm=0 cow_fault=1 process=1 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=bind_platform_irq\nOK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=1 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6\nOK_SMP_LOCKS scope=hardware debug=1 task_table=46:0 task=7129:0 run_queue=4033:0 wait_hash=304:0 futex=0:0 ofd_table=1515:0 files=741:0 pipe=43:0 tty=20537:0 net_stack=10616:0 mm=47:0 vfs_namespace=36:0 ofd_position=24:0 fs_provider=0:0 ram_topology=91:0 page_pool=5715:0 frame=12083:0\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=0 steals=0 deadline_late_max_us=7725 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\nOK_SMP_MM scope=hardware mm_acquired=47 mm_contended=0 quiesce_rounds=0 kernel_windows=2711 cow_copied=15 cow_reused=18 retiring_rejects=0 protect_pages=46 uaccess_retries=0 uaccess_held=0\nOK_SMP_AUDIT scope=hardware passes=8 repairs=0 poll_ready=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=6 wait=6 selector=62 output=2146426484 format=status outcome=complete result=62 live=0\n",
+      "problem": null,
+      "seconds": 0.089,
+      "status": "pass",
+      "step": "resolve"
+    },
+    {
+      "command": "/bin/sntp",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=7 wait=7 selector=63 output=2146426484 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=46 physical_first=0x0000000087308000 physical_last=0x0000000087335000 owner=retained\nsntp: 192.0.2.1 stratum 2 offset +241.877 ms delay +4.226 ms\nsntp: clock set to 1797194225 (2026-12-13T20:37:05Z)\n\nOK_NATIVE_FRAMES version=3 source=firmware used=69 total=101307 allocations=407 releases=338 pinned=0 user=53 objects=16 free=101232 pending=0 reserve=6445 user_limit=94856 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=153 copied=18 reused=22\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=7 releases=5 activations=2007 syscalls=1850 timers=0 faults=40 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=166 ticks=157 delivered=126 serviced=126 user_interrupts=117 spurious=0 controller_errors=0 lines=4:11,5:9,6:1,7:0,8:0,10:105\nOK_IRQ_EVENTS scope=hardware console=1:114:113:0 input=1:1:1:0 network=1:11:11:0 wakes=thread:4,timer:171,interrupt:3,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=9:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=157:90300:147455:3932159:4301600 user=0:0:0:0:0\nOK_NET_TX scope=hardware direct=5 queued=0 flushed=0 refused=0 dropped=0 pending=0\nOK_SMP_KERNEL scope=hardware debug=1 online=1 free_syscalls=1496 bkl_syscalls=360 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=1 bail_outs=156 bkl_acquired=8935 bkl_contended=0 lock_violations=0 max_lock_depth=6 cpu0=1496:0:0:8935:0:360\nOK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=709 clock_getres=0 read=27 write=3 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=709 file_io=22 fd=117 vfs=18 pipe=15 unix=347 tty=0 net=46 poll=6 futex=5 sleep=172 signal=30 timer=0 mm=0 cow_fault=40 process=3 wait=0 affinity=0 hotplug=0 other=4\nOK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=17 wait=181 affinity=0 hotplug=0 other=6\nOK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=6 vfs=2 pipe=0 unix=0 tty=147 net=1 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0\nOK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=1 file_io=1 fd=1 vfs=1 pipe=1 unix=1 tty=0 net=1 poll=1 futex=1 sleep=1 signal=1 timer=0 mm=0 cow_fault=1 process=1 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=bind_platform_irq\nOK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=1 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6\nOK_SMP_LOCKS scope=hardware debug=1 task_table=54:0 task=7391:0 run_queue=4184:0 wait_hash=325:0 futex=0:0 ofd_table=1590:0 files=792:0 pipe=50:0 tty=21388:0 net_stack=11010:0 mm=57:0 vfs_namespace=39:0 ofd_position=27:0 fs_provider=0:0 ram_topology=98:0 page_pool=6928:0 frame=14642:0\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=0 steals=0 deadline_late_max_us=7725 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\nOK_SMP_MM scope=hardware mm_acquired=57 mm_contended=0 quiesce_rounds=0 kernel_windows=2907 cow_copied=18 cow_reused=22 retiring_rejects=0 protect_pages=50 uaccess_retries=0 uaccess_held=0\nOK_SMP_AUDIT scope=hardware passes=8 repairs=0 poll_ready=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=7 wait=7 selector=63 output=2146426484 format=status outcome=complete result=63 live=0\n",
+      "problem": null,
+      "seconds": 0.041,
+      "status": "pass",
+      "step": "sntp"
+    },
+    {
+      "command": "/bin/fetch -4 -s dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db http://files.example.test/payload.bin",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=8 wait=8 selector=64 output=2146426484 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=44 physical_first=0x0000000087308000 physical_last=0x0000000087333000 owner=retained\nfetch: connected to 192.0.2.100 port 80 (dns)\nfetch: HTTP 200 OK, 49152 bytes in 87 ms\nfetch: sha256 dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db verified\n\nOK_NATIVE_FRAMES version=3 source=firmware used=69 total=101307 allocations=469 releases=400 pinned=0 user=53 objects=16 free=101232 pending=0 reserve=6445 user_limit=94856 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=178 copied=21 reused=26\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=8 releases=6 activations=2408 syscalls=2136 timers=0 faults=47 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=167 ticks=157 delivered=235 serviced=235 user_interrupts=225 spurious=0 controller_errors=0 lines=4:115,5:12,6:1,7:0,8:0,10:107\nOK_IRQ_EVENTS scope=hardware console=1:235:233:0 input=1:1:1:0 network=1:115:115:0 wakes=thread:5,timer:179,interrupt:3,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=12:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=157:90300:147455:3932159:4301600 user=0:0:0:0:0\nOK_NET_TX scope=hardware direct=6 queued=0 flushed=0 refused=0 dropped=0 pending=0\nOK_SMP_KERNEL scope=hardware debug=1 online=1 free_syscalls=1593 bkl_syscalls=550 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=1 bail_outs=333 bkl_acquired=10613 bkl_contended=0 lock_violations=0 max_lock_depth=6 cpu0=1593:0:0:10613:0:550\nOK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=746 clock_getres=0 read=32 write=3 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=746 file_io=26 fd=131 vfs=21 pipe=17 unix=363 tty=0 net=50 poll=8 futex=6 sleep=180 signal=35 timer=0 mm=0 cow_fault=47 process=3 wait=0 affinity=0 hotplug=0 other=5\nOK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=20 wait=191 affinity=0 hotplug=0 other=6\nOK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=6 vfs=2 pipe=0 unix=0 tty=271 net=54 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0\nOK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=1 file_io=1 fd=1 vfs=1 pipe=1 unix=1 tty=0 net=1 poll=1 futex=1 sleep=1 signal=1 timer=0 mm=0 cow_fault=1 process=1 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=bind_platform_irq\nOK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=1 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6\nOK_SMP_LOCKS scope=hardware debug=1 task_table=64:0 task=8705:0 run_queue=4988:0 wait_hash=2223:0 futex=0:0 ofd_table=1825:0 files=979:0 pipe=57:0 tty=26825:0 net_stack=13090:0 mm=67:0 vfs_namespace=44:0 ofd_position=33:0 fs_provider=0:0 ram_topology=109:0 page_pool=8117:0 frame=17152:0\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=0 steals=0 deadline_late_max_us=7725 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\nOK_SMP_MM scope=hardware mm_acquired=67 mm_contended=0 quiesce_rounds=0 kernel_windows=3744 cow_copied=21 cow_reused=26 retiring_rejects=0 protect_pages=54 uaccess_retries=0 uaccess_held=0\nOK_SMP_AUDIT scope=hardware passes=10 repairs=0 poll_ready=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=8 wait=8 selector=64 output=2146426484 format=status outcome=complete result=64 live=0\n",
+      "problem": null,
+      "seconds": 0.164,
+      "status": "pass",
+      "step": "fetch-ipv4"
+    },
+    {
+      "command": "/bin/fetch -4 -s dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db http://www.example.test/chunked.bin",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=10 wait=10 selector=65 output=2146426484 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=44 physical_first=0x0000000087308000 physical_last=0x0000000087333000 owner=retained\nfetch: connected to 192.0.2.100 port 80 (dns)\nfetch: HTTP 200 OK, 49152 bytes (chunked) in 84 ms\nfetch: sha256 dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db verified\n\nOK_NATIVE_FRAMES version=3 source=firmware used=69 total=101307 allocations=531 releases=462 pinned=0 user=53 objects=16 free=101232 pending=0 reserve=6445 user_limit=94856 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=203 copied=24 reused=30\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=9 releases=7 activations=2920 syscalls=2420 timers=0 faults=54 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=170 ticks=157 delivered=459 serviced=459 user_interrupts=446 spurious=0 controller_errors=0 lines=4:219,5:15,6:1,7:0,8:0,10:224\nOK_IRQ_EVENTS scope=hardware console=1:462:351:0 input=1:1:1:0 network=1:219:219:0 wakes=thread:6,timer:187,interrupt:4,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=15:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=157:90300:147455:3932159:4301600 user=0:0:0:0:0\nOK_NET_TX scope=hardware direct=7 queued=0 flushed=0 refused=0 dropped=0 pending=0\nOK_SMP_KERNEL scope=hardware debug=1 online=1 free_syscalls=1690 bkl_syscalls=739 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=1 bail_outs=509 bkl_acquired=12740 bkl_contended=0 lock_violations=0 max_lock_depth=6 cpu0=1690:0:0:12740:0:739\nOK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=783 clock_getres=0 read=37 write=3 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=783 file_io=30 fd=145 vfs=24 pipe=19 unix=379 tty=0 net=54 poll=10 futex=7 sleep=188 signal=40 timer=0 mm=0 cow_fault=54 process=3 wait=0 affinity=0 hotplug=0 other=6\nOK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=23 wait=201 affinity=0 hotplug=0 other=6\nOK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=6 vfs=2 pipe=0 unix=0 tty=394 net=107 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0\nOK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=1 file_io=1 fd=1 vfs=1 pipe=1 unix=1 tty=0 net=1 poll=1 futex=1 sleep=1 signal=1 timer=0 mm=0 cow_fault=1 process=1 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=bind_platform_irq\nOK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=1 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6\nOK_SMP_LOCKS scope=hardware debug=1 task_table=75:0 task=10381:0 run_queue=6016:0 wait_hash=4153:0 futex=0:0 ofd_table=2060:0 files=1165:0 pipe=64:0 tty=33241:0 net_stack=15730:0 mm=77:0 vfs_namespace=49:0 ofd_position=39:0 fs_provider=0:0 ram_topology=120:0 page_pool=9306:0 frame=19662:0\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=0 steals=0 deadline_late_max_us=9260 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\nOK_SMP_MM scope=hardware mm_acquired=77 mm_contended=0 quiesce_rounds=0 kernel_windows=4576 cow_copied=24 cow_reused=30 retiring_rejects=0 protect_pages=58 uaccess_retries=0 uaccess_held=0\nOK_SMP_AUDIT scope=hardware passes=12 repairs=0 poll_ready=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=10 wait=10 selector=65 output=2146426484 format=status outcome=complete result=65 live=0\n",
+      "problem": null,
+      "seconds": 0.181,
+      "status": "pass",
+      "step": "fetch-chunked-cname"
+    },
+    {
+      "command": "/bin/fetch -6 -s dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db http://files.example.test/payload.bin",
+      "output": "OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=12 wait=12 selector=66 output=2146426484 format=status outcome=arm result=-11 live=1\n\nOK_NATIVE_IMAGE personality=linux source=firmware pages=44 physical_first=0x0000000087308000 physical_last=0x0000000087333000 owner=retained\nfetch: connected to 2001:db8:1::100 port 80 (dns)\nfetch: HTTP 200 OK, 49152 bytes in 70 ms\nfetch: sha256 dba163312de03d77c5ff85d74aa78cf196e259fca061316124b4bbf8b5ea90db verified\n\nOK_NATIVE_FRAMES version=3 source=firmware used=69 total=101307 allocations=593 releases=524 pinned=0 user=53 objects=16 free=101232 pending=0 reserve=6445 user_limit=94856 object_quarantine=0\nOK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0\nOK_NATIVE_COW version=1 shared=228 copied=27 reused=34\n\nOK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=3 reservations=10 releases=8 activations=3432 syscalls=2703 timers=0 faults=61 rejected=0 guards=mapped-canaries smp=0\nOK_IRQ_PLATFORM scope=hardware waits=174 ticks=157 delivered=685 serviced=685 user_interrupts=668 spurious=0 controller_errors=0 lines=4:322,5:18,6:1,7:0,8:0,10:344\nOK_IRQ_EVENTS scope=hardware console=1:582:471:0 input=1:1:1:0 network=1:322:322:0 wakes=thread:7,timer:195,interrupt:5,poll:0\nOK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=18:0 transmit=0:0\nOK_TIMER_LATENCY scope=hardware unit=ns idle=157:90300:147455:3932159:4301600 user=0:0:0:0:0\nOK_NET_TX scope=hardware direct=8 queued=0 flushed=0 refused=0 dropped=0 pending=0\nOK_SMP_KERNEL scope=hardware debug=1 online=1 free_syscalls=1784 bkl_syscalls=930 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=1 bail_outs=687 bkl_acquired=14875 bkl_contended=0 lock_violations=0 max_lock_depth=6 cpu0=1784:0:0:14875:0:930\nOK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=819 clock_getres=0 read=42 write=3 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0\nOK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=819 file_io=34 fd=159 vfs=27 pipe=21 unix=394 tty=0 net=58 poll=12 futex=8 sleep=195 signal=45 timer=0 mm=0 cow_fault=61 process=3 wait=0 affinity=0 hotplug=0 other=7\nOK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=26 wait=211 affinity=0 hotplug=0 other=6\nOK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=6 vfs=2 pipe=0 unix=0 tty=519 net=160 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0\nOK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=1 file_io=1 fd=1 vfs=1 pipe=1 unix=1 tty=0 net=1 poll=1 futex=1 sleep=1 signal=1 timer=0 mm=0 cow_fault=1 process=1 wait=0 affinity=0 hotplug=0 other=1\nOK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=bind_platform_irq\nOK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=1 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6\nOK_SMP_LOCKS scope=hardware debug=1 task_table=85:0 task=12035:0 run_queue=7047:0 wait_hash=6053:0 futex=0:0 ofd_table=2292:0 files=1352:0 pipe=71:0 tty=39705:0 net_stack=18380:0 mm=87:0 vfs_namespace=54:0 ofd_position=45:0 fs_provider=0:0 ram_topology=131:0 page_pool=10495:0 frame=22172:0\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=0 steals=0 deadline_late_max_us=9331 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\nOK_SMP_MM scope=hardware mm_acquired=87 mm_contended=0 quiesce_rounds=0 kernel_windows=5406 cow_copied=27 cow_reused=34 retiring_rejects=0 protect_pages=62 uaccess_retries=0 uaccess_held=0\nOK_SMP_AUDIT scope=hardware passes=14 repairs=0 poll_ready=0\nOK_NATIVE_CHILD_WAIT pid=58 tid=58 request=12 wait=12 selector=66 output=2146426484 format=status outcome=complete result=66 live=0\n",
+      "problem": null,
+      "seconds": 0.165,
+      "status": "pass",
+      "step": "fetch-ipv6"
+    }
+  ],
+  "verdict": "pass"
+}

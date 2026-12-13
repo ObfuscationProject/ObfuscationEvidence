@@ -1,0 +1,17 @@
+pass boot_memory
+pass e820_memory
+pass fdt_memory
+pass physical_map
+pass frame_allocator
+pass slab
+pass page_cache
+pass native_page_pool
+pass native_mapping_pages
+pass mapping_view
+pass native_vm
+pass process_resources
+pass irq_wait_time
+pass run_queues
+pass cpu_topology
+pass smp_locks
+HM-DONE

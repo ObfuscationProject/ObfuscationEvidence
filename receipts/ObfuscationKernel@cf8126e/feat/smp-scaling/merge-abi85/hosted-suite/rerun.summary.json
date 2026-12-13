@@ -1,0 +1,47 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "ext4_maintained_times": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 584
+    },
+    "native_exec_arguments": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 627
+    },
+    "native_futex_operations": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 650
+    },
+    "native_pipe_vector_continuation": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 258
+    },
+    "native_pipe_vector_origin": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 256
+    },
+    "native_wait_ownership": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 80
+    },
+    "vfs_mount_preflight": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 30
+    },
+    "vfs_namespace": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    }
+  },
+  "not_run": {}
+}

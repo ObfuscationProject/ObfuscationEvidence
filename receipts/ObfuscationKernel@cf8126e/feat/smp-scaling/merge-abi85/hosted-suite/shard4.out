@@ -1,0 +1,24 @@
+pass         1s test_e820_memory.py
+pass         1s test_clock_counter.py
+pass         2s test_fdt_memory.py
+pass         3s test_kernel_work.py
+pass        21s test_devfs_terminals.py
+pass        43s test_ext4_fs.py
+pass        41s test_linux_credentials.py
+pass         5s test_metadata_buffers.py
+pass        32s test_linux_udp_connected.py
+pass         1s test_native_mapping_pages.py
+pass         3s test_native_metadata.py
+pass         3s test_native_page_pool.py
+pass        34s test_native_pipe_signal.py
+pass        98s test_linux_process.py
+pass       119s test_linux_clock_set.py
+pass        43s test_native_poll_temporary_mask.py
+pass        67s test_run_queues.py
+pass         4s test_shutdown_coordinator.py
+pass        36s test_sysfs_cpu.py
+pass         1s test_tlb_tags.py
+pass       398s test_native_exec_eviction.py
+pass       388s test_native_syscall_origin.py
+pass       391s test_native_robust.py
+hosted suite shard 4/8: 23 passed, 0 failed, 4 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/m2/shard4

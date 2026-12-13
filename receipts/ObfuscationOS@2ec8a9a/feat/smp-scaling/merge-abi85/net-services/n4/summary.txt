@@ -1,0 +1,5 @@
+start 2026-12-13T20:48:10 os=2ec8a9a dirty=False kernel=88a0e9c arches=['ppc']
+ppc services-build rc=0 manifest=5594a75fd9ce576a166dbe59dafa110a75250e218affbd84b781fa4af3b90c43
+ppc dhcp rc=0 seconds=10 verdict=pass steps=8/8 unicast_renewals=0
+ppc dhcp-renew rc=0 seconds=24 verdict=pass steps=9/9 unicast_renewals=1
+done 2026-12-13T20:49:26 guest_failures=0

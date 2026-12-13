@@ -1,0 +1,32 @@
+[396427.124461] WSL (13239 - CaptureCrash): Capturing crash for pid: 136730, executable: !home!tab!.cache!net-config!hosted-suite!linux_udp_connected!project!bin!native_udp_binding, signal: 6, port: 50005
+[397369.623971] python3[18899]: segfault at 40000ba776c ip 00000000005e3199 sp 00007ffe66ba2bd0 error 6 in python3.12[1e3199,420000+2e4000] likely on CPU 7 (core 7, socket 0)
+[397369.626878] WSL (18908 - CaptureCrash): Capturing crash for pid: 173621, executable: !usr!bin!python3.12, signal: 11, port: 50005
+[449877.897663] python3[23670]: segfault at 40000ba776c ip 00000000005e3199 sp 00007fff3f6cce80 error 6 in python3.12[1e3199,420000+2e4000] likely on CPU 15 (core 15, socket 0)
+[449877.898714] WSL (23676 - CaptureCrash): Capturing crash for pid: 466029, executable: !usr!bin!python3.12, signal: 11, port: 50005
+2026-12-13T08:52:22+00:00
+aarch64 hot2 sdk export: python3 SIGSEGV -> rerun
+2026-12-13T09:03:24+00:00 arm32 cs1 OS configure: kernel_sdk.py validate python3 SIGSEGV (dmesg 450494.94 same ip 5e3199) -> rerun
+2026-12-13T09:32:36+00:00 hosted test_native_job_control.py: gcc-13 ICE (Segmentation fault, fwprop2, ext4_fs.cpp:135) -> rerun
+2026-12-13T09:35:11+00:00 xtest loongarch64 smp=1: qemu-system-loongarch64 SIGSEGV (returncode=-11) -> rerun
+2026-12-13T09:53:15+00:00 OS unittest discover: python3 SIGSEGV (core dumped) -> rerun; [453481.831832] python3[2284]: segfault at 40000ba7764 ip 00000000005d6a17 sp 00007fff0eb4aa70 error 6 in pyth
+2026-12-13T10:02:44+00:00 distro10 i386 OS configure: kernel_sdk.py validate python3 SIGSEGV -> rerun
+2026-12-13T12:03:37+00:00 g3 hosted test_native_exec_eviction.py: gcc ICE (shell.cpp:1210 Segmentation fault) -> rerun; g3 distro rv64: three python3 crashes -> rerun
+2026-12-13T16:51:21+00:00 g4 x86_64 off2: python3 segfault (segfault at 40000ba7764 ip 00000000005d6a17) in kernel_sdk.py assemble; gretry rerun passed (rc=0)
+2026-12-13T17:21:54+00:00 hosted-self-g4 test_native_futex_operations.py: aarch64-elf-g++ ICE 'src/rescue/shell/status.cpp:268:1: internal compiler error: Segmentation fault' (during RTL pass: fwprop2); rerun passed
+2026-12-13T17:38:24+00:00 hosted-self-g4 test_native_pipe_vector_origin.py: mips64 g++ ICE 'src/core/module.cpp:481:1: internal compiler error: Segmentation fault' (during RTL pass: fwprop1); rerun passed
+2026-12-13T18:39:51+00:00 ci shard4 test_native_robust.py: arm32 build g++ ICE '/usr/include/x86_64-linux-gnu/bits/wchar2.h:45:3: internal compiler error: Segmentation fault'; rerun passed
+2026-12-13T18:37:12+00:00 g5 rv64 rel4: python3 segfault (segfault at 40000ba776c ip 00000000005e3199); gretry rerun passed (rc=0)
+2026-12-13T19:45:45+00:00 g6 aarch64 uh4: python3 segfault (segfault at 765fc3ecf578 ip 0000000000555593) in the stress runner, rc=139; gretry rerun
+2026-12-13T20:08:57+00:00 g6 harness rerun (attempt 1): python3 segfault at 40000ba776c ip 00000000005e3199; the gate passed on rerun
+2026-12-13T20:08:08+00:00 g6 harness rerun (attempt 1): python3 segfault at 751fb719b578 ip 0000000000555593; the gate passed on rerun
+2026-12-13T19:54:57+00:00 g6 harness rerun (attempt 1): python3 segfault at 40000ba776c ip 00000000005e3199; the gate passed on rerun
+2026-12-13T19:59:04+00:00 g6 harness rerun (attempt 1): python3 segfault at 40000ba776c ip 00000000005e3199; the gate passed on rerun
+2026-12-13T19:59:37+00:00 g6 harness rerun (attempt 2): python3 segfault at 40000ba776c ip 00000000005e3199; the gate passed on rerun
+2026-12-13T19:45:45+00:00 g6 harness rerun (attempt 1): python3 segfault at 765fc3ecf578 ip 0000000000555593; the gate passed on rerun
+2026-12-13T19:56:28+00:00 g6 harness rerun (attempt 1): python3 segfault at 760d74402988 ip 0000000000555593; the gate passed on rerun
+2026-12-13T19:56:54+00:00 g6 harness rerun (attempt 2): python3 segfault at 40000ba776c ip 00000000005e3199; the gate passed on rerun
+2026-12-13T20:34 /tmp (root filesystem) filled up: g++ "No space left on device" (test_vfs_namespace, test_vfs_mount_preflight, test_native_exec_arguments, test_native_wait_ownership; ext4_maintained_times fclose failure) and the shared scratchpad build root kb/ was emptied (xtest x86_64 smp=2 and ci_build mips/mips64 lost their build dirs); all rerun
+2026-12-13 m2 shard5 test_native_pipe_vector_continuation: g++ ICE 'src/driver/driver.cpp:315:1: internal compiler error: Segmentation fault'; rerun
+2026-12-13 m2 shard5 test_native_futex_operations: g++ ICE 'src/user/runtime/net.cpp:38:1: internal compiler error: Segmentation fault'; rerun
+2026-12-13 m2 shard6 test_native_pipe_vector_origin: g++ ICE 'native_syscall_origin.hpp:305:38: internal compiler error: Segmentation fault'; rerun
+2026-12-13T20:45 netsvc ppc services-build: kernel_sdk.py validate exec failed twice (python3 segfaults in dmesg at the time); the same validation passes by hand; rerun

@@ -1,0 +1,21 @@
+head 88a0e9c
+i386 smp=1 PASS
+x86_64 smp=1 PASS
+aarch64 smp=1 PASS
+arm32 smp=1 PASS
+rv64 smp=1 PASS
+rv32 smp=1 PASS
+loongarch64 smp=1 PASS
+mips smp=1 PASS
+mips64 smp=1 PASS
+ppc smp=1 PASS
+x86_64 smp=2 FAIL
+grep: build.log: No such file or directory
+grep: build.log: No such file or directory
+x86_64 smp=4 PASS
+aarch64 smp=2 PASS
+aarch64 smp=4 PASS
+rv64 smp=2 PASS
+rv64 smp=4 PASS
+XTEST fail=1
+rerun x86_64 smp=2 (build dir wiped by an external scratchpad cleanup at 20:34): PASS

@@ -1,0 +1,15 @@
+Merge of main (net-config, ABI 84) and restack to module ABI 85 (feat/smp-scaling), 2026-12-13.
+Kernel 1dd9539 (merge 788ada8), 88a0e9c (ABI 85), cf8126e (docs). OS 394408b (merge 30bed7c), 2ec8a9a (requires 85). QEMU 10.2.0 TCG.
+- source-checks: check_ext4_layout.py ok; check_runtime_split.py runtime.cpp 670 (limit 671) ok.
+- builds: build10.sh debug+release: 20/20.
+- xmake test (xtest.sh, 16 lanes): 16/16 (x86_64 smp=2 rerun after its build dir was wiped, see host/crashes.txt).
+- SMP stress: gstream2.sh x86_64/aarch64/rv64 (g6): 24/24; repeats.sh 4 each at 4 vCPU: 12/12; all check counters 0;
+  harness reruns after python3 segfaults (gretry) listed in host/crashes.txt.
+- hosted suite as CI: hosted_suite.py --shard N/8 --jobs 4 --ext4-fixture: 161 passed + 8 failed (disk-full event and 3 gcc ICEs),
+  all 8 pass on rerun: 169/169.
+- hosted-models: 16 suites --sanitize: 16/16.
+- build-and-test mirror (ci_build.sh): 10/10 (mips, mips64 rerun after the build-root wipe).
+- SDK contract tests (tests/host/*sdk*tests.py, test_native_signal_export.py, sdk_boot_archive_receipt_tests.py with --exporter)
+  and OS tests/tools SDK tests, in a sibling workspace layout (git archive of both heads): all pass.
+OS receipts (ObfuscationOS@2ec8a9a/feat/smp-scaling/merge-abi85): test_net_services.py --require-dhcp and --require-dhcp --renew on
+  x86_64, arm32, rv64, ppc: 8/8 (renew runs: unicast_renewals=1); qemu-distro --require-native ten profiles: 10/10.

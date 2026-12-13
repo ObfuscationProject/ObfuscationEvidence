@@ -1,0 +1,20 @@
+/home/tab/.cache/smp-scaling/wp7c/logs/m2/shard8/fixtures/clean.img c603106ce7ca2842c1ccf67d0b2f9d6c52bd05ed279b4171f8ae84e2e3aee81a
+pass         0s test_deadlines.py
+pass         3s test_boot_memory.py
+pass        26s test_ext4_initial_attributes.py
+pass        61s test_ext4_owned_edges.py
+pass        70s test_descriptor_races.py
+pass         1s test_linux_user_abi.py
+pass        28s test_native_child_exit_exec_audit.py
+pass       102s test_ext4_mounted_create.py
+pass         6s test_native_signal_action.py
+pass         2s test_native_signal_frame_x86_64.py
+pass        28s test_native_pipe_blocking_write.py
+pass       108s test_linux_pipes.py
+pass        28s test_native_signal_wait.py
+pass         2s test_robust_futex.py
+pass        79s test_linux_seek.py
+pass         8s test_smp_locks.py
+pass       145s test_path_reference.py
+pass       258s test_native_sleep_interruption.py
+hosted suite shard 8/8: 18 passed, 0 failed, 9 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/m2/shard8
