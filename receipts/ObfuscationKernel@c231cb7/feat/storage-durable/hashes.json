@@ -1,0 +1,23 @@
+{
+  "device-matrix/commands.txt": "a7fe65a3b1f36b7146b75d8a3a07b31692d38ddb36dc3903b59601fdc9441b47",
+  "device-matrix/logs/aarch64.log.xz": "cb6b14b86a92a7b114efe1efa95f83d90fab4b81bd67ea411dde931877897785",
+  "device-matrix/logs/arm32.log.xz": "19241da8eb46ef062489d56f0c8b38ec8dbacadbeeadef377436b91dbc7267f8",
+  "device-matrix/logs/i386.log.xz": "04b6a7a0e38f8a0ddfd9cd07190444ea2bb7f23c36cc0545b79c733db77ada4a",
+  "device-matrix/logs/loongarch64.log.xz": "71545f626ac62b49ac5564f9b477f8207dc2f27d59274ecb2fb9d3b08494df32",
+  "device-matrix/logs/mips.log.xz": "737f0b4bdf8ea2dadfd4ed200cefbb9c0c59659ac63af00dcb7412cb31abc65c",
+  "device-matrix/logs/mips64.log.xz": "2a8393498b09f530db412aea05ed45708117d209a8c659a1177ab6005e28ae9c",
+  "device-matrix/logs/ppc.log.xz": "1aea5548bb465cc2d72b944efc963fcb8ef8f9a39f9587369dc2c6c51898394c",
+  "device-matrix/logs/rv32.log.xz": "e5b3c8210935e45be0881d672723c8bb4072b97b70246a82f0d244f928b37be4",
+  "device-matrix/logs/rv64.log.xz": "db2e2b2a443fe954de8c86834c0918f299cc6afebcc87838780f2f703d9e540a",
+  "device-matrix/logs/x86_64.log.xz": "3ae221791cbb856d1526955d6b02f73aadf4208fdc9517454b72d3db854a08d0",
+  "device-matrix/summary.txt": "38083057af1212a327ae1c0fb7b08b6dba23d3212dec9863af714678e1325225",
+  "hosted/commands.txt": "ae89a93aef6a79e871427e93dc1571cace9abe838983225135b703d491ef80b0",
+  "hosted/durable-lanes.log": "1effbbe6246eb4eddb5ab349455085e266edffdcc07e34d4a5f06f11f8bed4bb",
+  "hosted/hosted-suite-logs.tar.xz": "2fd453fd201317625a93eca18ba54fef9d73ddb77921d89c4bd879e5597c9f66",
+  "hosted/hosted-suite-summary.json": "4c774439ed51d7b1010bb1cca7af5a283e68cf2847272d4352272fe800b510fc",
+  "hosted/legacy-suite.tar.xz": "028e1d48210d51a054ae897bf10fad861ebb4e9e0c3e360028dbf20d85870a3f",
+  "hosted/linux-kernel-manifest.json": "075a6ac2abd74ccdc63c470d191afee2c076ca322ab71e2df3845ff085a244be",
+  "hosted/linux-roundtrip-receipt.json": "3b3be6fff659e636f7a689b7c02468023d43448faecf2741d129d91c5f65eddb",
+  "hosted/linux-roundtrip.tar.xz": "cf1e2c08bacb97439edc4ad424f4d69b308039d925141db188e21a2bdcfba64e",
+  "hosted/sdk-contracts.tar.xz": "8ab861c33265e3edcbcc8571aad41b7fb19f038c78dcf5a487c20a9072cdb409"
+}
