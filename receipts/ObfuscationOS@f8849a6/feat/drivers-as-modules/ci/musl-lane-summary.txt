@@ -1,0 +1,20 @@
+start 2026-12-13T20:37:52+00:00 os=f8849a6 dirty=0 kernel=5493255 lane=musl x86_64 arm32
+x86_64-configure rc=0 tries=1
+x86_64-port-musl rc=0 tries=1
+x86_64-port-busybox rc=0 tries=1
+x86_64-configure-userland rc=0 tries=1
+x86_64-kernel-sdk-check rc=0 tries=1
+x86_64-distro_image rc=255 tries=3
+x86_64-rootfs-ext4 rc=0 tries=1
+x86_64-qemu-distro-ext4 rc=0 tries=3
+x86_64-musl-shell rc=0 tries=1
+arm32-configure rc=0 tries=2
+arm32-port-musl rc=0 tries=1
+arm32-port-busybox rc=0 tries=1
+arm32-configure-userland rc=0 tries=1
+arm32-kernel-sdk-check rc=0 tries=1
+arm32-distro_image rc=0 tries=1
+arm32-rootfs-ext4 rc=0 tries=1
+arm32-qemu-distro-ext4 rc=0 tries=1
+arm32-musl-shell rc=0 tries=1
+done 2026-12-13T20:52:22+00:00

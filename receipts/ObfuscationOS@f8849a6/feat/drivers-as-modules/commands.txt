@@ -1,0 +1,32 @@
+# ObfuscationOS feat/drivers-as-modules, pre-PR, at f8849a6 (main 30bed7c merged in e1bdace; HEAD 4c46aa8 adds
+# docs/PLAN.md text only). Kernel SDKs from ObfuscationKernel feat/module-loader 5493255 (module ABI 86,
+# UAPI 0.17.0), built in the kernel worktree. <tc> = SysToolchain 0.1.0 archives (QEMU 10.2.0).
+# Host crashes: python3.12 SIGSEGV (in dmesg) inside xmake script steps, mostly `tools/kernel_sdk.py validate`;
+# every failed step was rerun, with the count of tries per step in the summaries and every attempt in the logs.
+#
+# ci/ -- .github/workflows/ci.yml reproduced (~/.cache/module-loader/os_ci.sh), --kernel_sdk=<kernel>/build/sdk/A/debug:
+#  distro, A in x86_64 arm32 ppc: configure; artifact-test; kernel-sdk-check; uapi-test; libc-test; compat-test
+#    (x86_64); distro_image; linux-driver-compat; rootfs-simplefs; rootfs-ext4;
+#    qemu-distro --fs=simplefs --require-native --timeout=90; tty-sessions-test --timeout=240;
+#    scripts/test_persistent_ext4.py (x86_64). All pass (some after python-crash reruns), except artifact-test:
+#    a single unittest discovery process over tests/tools segfaults in CPython on this host before it reports,
+#    in all three tries on each profile. Its exact test set was run instead one file per process with up to four
+#    tries (hosted/): x86_64 152 files, 148 OK first try or after crash retries, 3 OK after more retries
+#    (test_native_futex_signal, test_native_pipe_inherited_bounds, test_native_signal_production;
+#    unit-u1-retries.txt), test_linux_stat_oracle runs no tests (needs an oracle input, as on main);
+#    arm32 SDK 151/152 OK and ppc SDK 151/152 OK with the same no-test file.
+#  musl-userland, A in x86_64 arm32: tools/ports.py fetch (cached archives, SHA-256 checked); port-build musl and
+#    busybox; configure with --userland_build/--userland_manifest_sha256; kernel-sdk-check; distro_image;
+#    rootfs-ext4; qemu-distro --fs=ext4 --require-native --timeout=300; musl-shell-test --timeout=300.
+#    All pass, both musl-shell result.json status=pass. The x86_64 standalone distro_image step crashed in
+#    kernel_sdk.py validate in all three tries (python SIGSEGV, dmesg); the same target was then built by
+#    rootfs-ext4 and qemu-distro (pass after 2 crash reruns), which booted with acceptance=pass.
+#  kernel-sdk job: the kernel's `xmake -b kernel-sdk` for x86_64, arm32, ppc is in the kernel receipt (build lane).
+# device-matrix/ -- per profile (~/.cache/module-loader/os_matrix.sh): xmake f -c -y -m debug -a A
+#    --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug; kernel-sdk-check; driver-modules;
+#    qemu-distro --fs=simplefs --require-native (the task passes --native-profile on ppc). Ten of ten rc=0 with no
+#    reruns: acceptance=pass, three modules loaded, OK_DRIVER_MODULE code_sync=pass, the virtio-rng
+#    unload/reload cycle with unload_refusal=pass. okmod-sha256.txt hashes the 30 packaged modules.
+#    extra: rv64 qemu-distro --smp=4: OK_SMP cpus=4 online=4 and OK_DRIVER_MODULE code_sync=pass online_cpus=4
+#    (the remote fence.i path on three other harts), acceptance=pass, first try.
+# QEMU is emulated hardware; nothing here ran on a physical machine.

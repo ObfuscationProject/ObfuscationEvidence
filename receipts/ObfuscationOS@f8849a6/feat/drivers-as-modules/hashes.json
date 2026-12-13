@@ -1,0 +1,19 @@
+{
+  "ci/arm32-musl-shell-result.json": "4f5decd6a09cd9d762a8d5cebe1a50dad39bb195e457a3bfb8312c6d4eddbda0",
+  "ci/distro-lane-logs.tar.xz": "7b666a4e8e04cc1666220967bc863fdca00fc94382a9fad5a8652e5d2e41fd36",
+  "ci/distro-lane-summary.txt": "d282f2c732ff8fcb7aa65deeee9cb89db99bff8c5f2459a518eab2d1a3e42d0d",
+  "ci/musl-lane-logs.tar.xz": "6908fcd2301bb9a97d5cf4baf19508eb3571a4a72d7e4084a8e331a15f8e3b8d",
+  "ci/musl-lane-summary.txt": "2c7c62be74ff8dae98e49a8afb75f843dc1bed77c7f22c60f6bd148397359119",
+  "ci/x86_64-musl-shell-result.json": "c477ceed1bdec2e3313d58d79a9cee23eda9e1fe5af2ddd535ba5aa96852748e",
+  "commands.txt": "3e64de9f262b224483a86039f2933632835f775084a62281a011a85d7838b020",
+  "device-matrix/extra-summary.txt": "1a39025c20a70a8d3e875e8334836f76cfe68339f3ed7ac092bb89148736d92c",
+  "device-matrix/logs.tar.xz": "aaf1c9243ae8769f12cfe0b6493c95da557b1a91e22d2d1b5b1627efc38fcd3a",
+  "device-matrix/okmod-sha256.txt": "65eb763062f7e3539717342751293e9276be3ab05f2227814f5f50d4119786ec",
+  "device-matrix/rv64-smp4-distro.log.xz": "61001da6db431bfc72ae017bdf61e506b5fd4c328c487c6fa429d7655ab33967",
+  "device-matrix/summary.txt": "ffb369b7466ab1f9741867e08ccd613f14c94eed77b8575d1fc6d815101fc4cf",
+  "hosted/unit-logs.tar.xz": "80f981c7db6726eed24c7de12154c60b7e8a3cf950f96681882f996cdb76af86",
+  "hosted/unit-u1-retries.txt": "292c257943366735d6c1dd9ccd8cbfdae43ddd964b34901e538272cfbc8979cc",
+  "hosted/unit-u1-summary.txt": "02882f147c7580652499c0bb9593d9e73280bfc6369701b490e037934548fec1",
+  "hosted/unit-u2-arm32-summary.txt": "dfadde319e72bc9b0f61b758f72eaab98a320bb1dc034fcd9e31a40396af7d1e",
+  "hosted/unit-u3-ppc-summary.txt": "e87d6cd3dafad95a4ab74573b0826b68773cf116a93805802b1bbf2894a042e1"
+}
