@@ -1,0 +1,8 @@
+# kernel feat/storage-durable built at b5d7c02 (module ABI 85, UAPI 0.17.0);
+# the receipt commit 992ef0c adds only SDK-contract test fixes and docs on top (no kernel source change).
+# per profile A (triple T), debug, in wt/kernel-storage-durable (~/.cache/storage-durable/kernel_matrix.sh;
+# a failing step reruns once):
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b -j8 okernel_image && xmake test && xmake -b kernel-sdk
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0). xmake test boots the debug kernel, whose debug test
+# points include ext4/durable-power-cut-matrix (guest execution of the writer on a RAM disk; 87 -> 88 points).
+# No step needed its rerun. dirty=1 at the start was the then-untracked docs/qualification/EXT4_DURABLE_WRITER.md.

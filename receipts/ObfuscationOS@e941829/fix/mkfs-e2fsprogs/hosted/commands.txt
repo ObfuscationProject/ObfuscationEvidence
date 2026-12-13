@@ -1,0 +1,16 @@
+# OS fix/mkfs-e2fsprogs, hosted (no guest): tests/tools unittest discovery, one process per module
+# (~/.cache/storage-durable/unittest.sh x86_64 u1; host python3 segfaults (rc 139) are retried up to three times):
+OK_TEST_KERNEL_SDK=<kernel>/build/sdk/x86_64/debug OK_TEST_KERNEL_ARCH=x86_64 OK_TEST_KERNEL_MODE=debug OK_KERNEL_CHECKOUT=<kernel> \
+  python3 -B -m unittest <module>     # for every tests/tools/test_*.py, run at OS 5f33923/a0ad8aa
+# Real failure found: test_native_shutdown_storage (the hosted seam lacked durable_report); fixed by 68a500f and rerun OK.
+# Modules that segfaulted three times (host python3) are rerun individually; see unittest-x86_64-u1-summary.txt and
+# reruns.txt. test_linux_stat_oracle (no tests ran) and test_tool_discovery fail the same way on main's baseline
+# receipts (net-config u1).
+python3 -B -m unittest tests.tools.test_mkext4      # 6 tests: journalled/legacy formats, e2fsprogs admission
+python3 -B tools/ports.py validate                  # 3 ports, ok
+# Reruns (reruns.txt): test_native_signal_production, test_native_tty_sdk, test_native_shutdown_storage and
+# test_ports pass. test_native_futex_signal, test_native_poll_signal and test_native_process_signals kept dying with
+# SIGSEGV inside CPython (faulthandler: pure-Python frames in tools/native_futex_signal_evidence.py). The same module
+# also segfaulted in a git archive of OS main cab7ef1 and passed in archives of d42ed02 and in wt/os-net-config, so it
+# is environmental (host), not this branch; none of these files changed.
+python3 -B -m unittest test_ports                   # after dcf4e5d: 20 tests OK (the planned e2fsprogs port)

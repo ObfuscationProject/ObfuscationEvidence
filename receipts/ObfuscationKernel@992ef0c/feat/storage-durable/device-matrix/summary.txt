@@ -1,0 +1,12 @@
+start 2026-12-13T09:03:38+00:00 kernel=b5d7c02 dirty=1
+x86_64 rc=0 abi="abi_version": 85 debug_test_points=88 
+i386 rc=0 abi="abi_version": 85 debug_test_points=88 
+aarch64 rc=0 abi="abi_version": 85 debug_test_points=88 
+arm32 rc=0 abi="abi_version": 85 debug_test_points=88 
+rv64 rc=0 abi="abi_version": 85 debug_test_points=88 
+rv32 rc=0 abi="abi_version": 85 debug_test_points=88 
+loongarch64 rc=0 abi="abi_version": 85 debug_test_points=88 
+mips rc=0 abi="abi_version": 85 debug_test_points=88 
+mips64 rc=0 abi="abi_version": 85 debug_test_points=88 
+ppc rc=0 abi="abi_version": 85 debug_test_points=88 
+done 2026-12-13T09:22:21+00:00

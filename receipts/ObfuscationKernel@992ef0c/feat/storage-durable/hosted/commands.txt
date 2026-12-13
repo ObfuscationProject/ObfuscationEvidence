@@ -1,0 +1,26 @@
+# kernel feat/storage-durable; hosted lanes (scope=model unless noted; no guest, device or hardware):
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/test_ext4_durable.py --output <hosted-durable>       # at b5d7c02 (sources = HEAD)
+#   9 round trips (1/2/4 KiB x csum-htree, plain-journal, linux-like), 2 foreign JBD2 replays (debugfs jo/jw/jc,
+#   checksum v3 and none, with revoke), own-log recovery by writer and e2fsck -fy (25 + 23 committed-not-
+#   checkpointed images), power-cut matrices: 1 KiB 1274 cuts / 4430 recoveries / 2616 e2fsck -fn; 4 KiB 3592 cuts /
+#   12505 recoveries / 7373 e2fsck -fn; 2 refusals without writes. Log: durable-lanes.log.
+#   An earlier sanitized run (--sanitize, ASan+UBSan) of the same lanes before the collapse/zeroing fix also passed.
+python3 -B scripts/make_ext4_durable_fixture.py --check        # fixture header = mke2fs + workload + hosted reference; final image e2fsck -fn clean
+# legacy-profile regression (scripts that compile ext4_fs.cpp, now with the new units): legacy-suite.tar.xz
+python3 -B scripts/test_ext4_{fs,bounds,attributes,initial_attributes,gate_concurrency,maintained_times}.py [--output <dir>]
+python3 -B scripts/test_posix_ext4_truncate.py               # all rc=0
+python3 -B scripts/check_ext4_layout.py                      # 8 modules, 20 partials, ok
+# SDK contracts from a layout <dir>/ObfuscationKernel (git archive) + <dir>/ObfuscationOS (git archive) -> OS fix/mkfs-e2fsprogs:
+python3 -B tests/host/*_sdk_contract_tests.py; python3 -B tests/host/sdk_boot_archive_receipt_tests.py --exporter tools/export_sdk.py
+python3 -B tests/host/test_native_signal_export.py
+#   first pass at b5d7c02: native_tty failed (8 subtests still mutated '= 83;'), native_pty segfaulted (host python3)
+#   and on rerun failed one mutation ('version = 83'); both fixed by 2dd727b; reruns OK (the tty rerun segfaulted once,
+#   host python3, and passed on the next try). Logs: sdk-contracts.tar.xz.
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/hosted_suite.py --output <hosted-suite> --jobs 3   # see hosted-suite-summary.json
+#   at 992ef0c (kernel sources = b5d7c02): 146 passed, 4 failed, 75 not run (inputs/quarantine/no toolchain root or
+#   ext4 fixture). All four failures were host crashes and pass on rerun (reruns/):
+#     test_block_sessions.py   python3 SIGSEGV (-11) at start       -> rerun PASS (checks=127)
+#     test_linux_rename.py     g++ internal compiler error (SIGSEGV) -> rerun PASS
+#     test_native_futex.py     g++ ICE in the mips build             -> rerun PASS (ten profiles)
+#     test_native_syscall_origin.py  g++ crash in the loongarch64 build -> rerun PASS (ten profiles)
+#   test_ext4_durable.py ran inside the suite as a self runner and passed.

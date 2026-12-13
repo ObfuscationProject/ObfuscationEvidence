@@ -1,0 +1,2 @@
+operations=1315 steps=77 recoveries=1316 replayed=660 final_image=0x9ab7144bc1e85e57 final_tree=0x387f8510132768ab e2fsck=clean
+PASS durable fixture header matches mke2fs, the workload and the hosted reference

@@ -1,0 +1,22 @@
+{
+  "device-matrix/commands.txt": "3a7e6ead6c25292cf54de8e36d71a13504e250b02a34eb26a20c179b4566eca4",
+  "device-matrix/logs/aarch64.log.xz": "cc2af09fcc1c530236a9b01840c13dc06d2310db7688adc20cfed7e65efb063f",
+  "device-matrix/logs/arm32.log.xz": "19dd73bf8aa86ebeb02572d78de6a5afb2540a9ee6d0642b80dc53fb100ef7c9",
+  "device-matrix/logs/i386.log.xz": "514bd9797decbad3ca3650b4c08c7076695a11f6986da3a122ed5e6125d83c4b",
+  "device-matrix/logs/loongarch64.log.xz": "7f6f56d34c4eb006d0cc6a64f9bb3caa93628dabc56eb6d4efb41c3c7437df9a",
+  "device-matrix/logs/mips.log.xz": "7f0d6c16b62f0c6f99f0d88672a74193e6cebdd3f2652b32d34d279293301eee",
+  "device-matrix/logs/mips64.log.xz": "ae116abec6083d96f0e81d7bf0f44534ffa691f458c9a2db85c93b78701beca3",
+  "device-matrix/logs/ppc.log.xz": "f6fb7db24643476ab3eeb37f90dbf0c0951f7b7c5b2e786eda03980f5580ffb2",
+  "device-matrix/logs/rv32.log.xz": "8c1631b7510aad82caf56adfd96fd9eca1dbb07b4a7c8b5872ce1bd612d80f6b",
+  "device-matrix/logs/rv64.log.xz": "5d7e7c63622b5fc029aa8fd703dc34348d15ae7a65f5b12c0eb2b11af6da534f",
+  "device-matrix/logs/x86_64.log.xz": "5a5ec6dc644df9c1fed371fa51d68be1194e5282b56856908a6e2a4570223b11",
+  "device-matrix/summary.txt": "8ca4311169ff29e3ae336eaf636407fa05b57a17ad78efb15eb41ca5906774ce",
+  "hosted/commands.txt": "e18ec440c187c54e0cf5f284c0fa0437aae31eb13aae5fe2859dd74c2a729eb0",
+  "hosted/durable-lanes.log": "095a8dbadfb41b2be7f3e27a3f6c542be219b0f984ea36fc2c8f635995aaccb7",
+  "hosted/fixture-check.txt": "60ea097196af6552a08908d95dcc32b84f041367cc584fecdd100f3d2bc00e85",
+  "hosted/hosted-suite-logs.tar.xz": "fe4a9f927d0d1115a18189e1dc1e049ba324ec19bb0ffb623d95850167cd5949",
+  "hosted/hosted-suite-summary.json": "ad47d13c802e697c6732fcc00b35b77754a32cd0a20ed5d6844e68282691baed",
+  "hosted/legacy-suite-summary.txt": "573160da09155fd1d7b20eba0149f693522914fed3ea87e2b05e217952dbf113",
+  "hosted/reruns.tar.xz": "d3cddce6aed90f2d1e716f73610e086d9fb59eadd22ee103d9c56707b34bc27d",
+  "hosted/sdk-contracts.tar.xz": "e71487cfd4a50b4702daa614cb90fe2fddc158b33201a4513f20c82dbd2ccdf6"
+}

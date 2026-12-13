@@ -1,0 +1,22 @@
+compiled ext4-durable-test (optimised)
+PASS round trip csum-htree/1024: PASS durable write: 9636 transactions, 144466 device writes, 28912 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/1024: PASS durable write: 9636 transactions, 144490 device writes, 28912 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/1024: PASS durable write: 9636 transactions, 144514 device writes, 28912 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/2048: PASS durable write: 3834 transactions, 54232 device writes, 11506 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/2048: PASS durable write: 3834 transactions, 54234 device writes, 11506 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/2048: PASS durable write: 3834 transactions, 54228 device writes, 11506 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/4096: PASS durable write: 5222 transactions, 73334 device writes, 15670 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/4096: PASS durable write: 5222 transactions, 73340 device writes, 15670 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/4096: PASS durable write: 5222 transactions, 73338 device writes, 15670 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS foreign JBD2 replay (csum-v3): read-only refused, 2 transactions, revoke honoured, blocks equal to e2fsck replay
+PASS foreign JBD2 replay (no-checksum): read-only refused, 2 transactions, revoke honoured, blocks equal to e2fsck replay
+saved 25 committed-not-checkpointed images out of 73 commits
+PASS own-recovery/1024: 25 committed-not-checkpointed images; writer and e2fsck recover the same tree
+saved 23 committed-not-checkpointed images out of 206 commits
+PASS own-recovery/4096: 23 committed-not-checkpointed images; writer and e2fsck recover the same tree
+PASS power-cut matrix: 1274 cuts x policies, 4430 recoveries matched a step boundary, 2616 e2fsck -fn clean [1024-byte blocks; crash matrix: 1273 device operations, 73 steps]
+PASS power-cut matrix: 3592 cuts x policies, 12505 recoveries matched a step boundary, 7373 e2fsck -fn clean [4096-byte blocks; crash matrix: 3591 device operations, 206 steps]
+PASS rejected without writes: unsupported ext4 durable feature set [mke2fs -t ext4 defaults]
+PASS rejected without writes: ext4 superblock checksum mismatch [corrupt superblock checksum]
+PASS hosted durable ext4 lanes (scope=model; no guest or hardware)
+rc=0

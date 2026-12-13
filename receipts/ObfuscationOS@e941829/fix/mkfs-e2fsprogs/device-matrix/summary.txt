@@ -1,0 +1,88 @@
+## os-matrix-m1
+start 2026-12-13T09:47:16 os=68a500f dirty=False kernel=992ef0c arches=['x86_64', 'i386', 'aarch64', 'arm32', 'rv64', 'rv32', 'loongarch64', 'mips', 'mips64', 'ppc']
+x86_64 build rc=0
+x86_64 durable rc=1 RuntimeError: guest exited
+x86_64 persist rc=0 PASS scope=hardware arch=x86_64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+i386 build rc=0
+i386 durable rc=1 RuntimeError: guest exited
+i386 persist rc=0 PASS scope=hardware arch=i386 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+aarch64 build rc=0
+aarch64 persist rc=0 PASS scope=hardware arch=aarch64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+aarch64 durable rc=1 RuntimeError: round 0: needs_recovery was set but nothing was replayed
+arm32 build rc=0
+arm32 persist rc=0 PASS scope=hardware arch=arm32 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+rv64 build rc=0
+arm32 durable rc=0 PASS scope=hardware arch=arm32 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+rv64 persist rc=0 PASS scope=hardware arch=rv64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+rv64 durable rc=0 PASS scope=hardware arch=rv64 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+rv32 build rc=0
+rv32 persist rc=0 PASS scope=hardware arch=rv32 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+rv32 durable rc=0 PASS scope=hardware arch=rv32 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+loongarch64 build rc=255
+mips build rc=0
+mips persist rc=0 PASS scope=hardware arch=mips virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+mips durable rc=0 PASS scope=hardware arch=mips ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+mips64 build rc=255
+ppc build rc=255
+done 2026-12-13T09:59:07 failed=3 of 14
+loongarch64 build-retry rc=0 tries=0
+mips64 build-retry rc=0 tries=2
+ppc build-retry rc=0 tries=0
+
+## os-durable-m2
+start 2026-12-13T09:59:26 os=e941829 (scripts) images/kernels from os-matrix-m1 arches=['x86_64', 'i386', 'aarch64', 'arm32', 'rv64', 'rv32', 'loongarch64', 'mips', 'mips64', 'ppc']
+aarch64 durable rc=0 PASS scope=hardware arch=aarch64 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+  aarch64 round 0: killed after 1.14s, 10/40 creates survived, needs_recovery=1, replayed=1
+  aarch64 round 1: killed after 1.40s, 12/40 creates survived, needs_recovery=1, replayed=1
+  aarch64 round 2: killed after 1.13s, 8/40 creates survived, needs_recovery=1, replayed=1
+x86_64 durable rc=0 PASS scope=hardware arch=x86_64 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+  x86_64 round 0: killed after 1.17s, 7/40 creates survived, needs_recovery=1, replayed=1
+  x86_64 round 1: killed after 0.31s, 2/40 creates survived, needs_recovery=1, replayed=1
+  x86_64 round 2: killed after 0.27s, 1/40 creates survived, needs_recovery=1, replayed=1
+i386 durable rc=0 PASS scope=hardware arch=i386 ext4=journalled-durable rounds=3 kills=3 replays=2 prefix=atomic fsck=clean
+  i386 round 0: killed after 0.61s, 6/40 creates survived, needs_recovery=1, replayed=1
+  i386 round 1: killed after 1.44s, 21/40 creates survived, needs_recovery=1, replayed=1
+  i386 round 2: killed after 0.07s, 0/40 creates survived, needs_recovery=0, replayed=0
+rv64 durable rc=0 PASS scope=hardware arch=rv64 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+  rv64 round 0: killed after 0.76s, 3/40 creates survived, needs_recovery=1, replayed=1
+  rv64 round 1: killed after 1.35s, 11/40 creates survived, needs_recovery=1, replayed=1
+  rv64 round 2: killed after 1.47s, 12/40 creates survived, needs_recovery=1, replayed=1
+arm32 durable rc=0 PASS scope=hardware arch=arm32 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+  arm32 round 0: killed after 1.26s, 6/40 creates survived, needs_recovery=1, replayed=1
+  arm32 round 1: killed after 1.23s, 8/40 creates survived, needs_recovery=1, replayed=0
+  arm32 round 2: killed after 0.99s, 3/40 creates survived, needs_recovery=1, replayed=1
+rv32 durable rc=0 PASS scope=hardware arch=rv32 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+  rv32 round 0: killed after 0.73s, 3/40 creates survived, needs_recovery=1, replayed=1
+  rv32 round 1: killed after 0.92s, 1/40 creates survived, needs_recovery=1, replayed=1
+  rv32 round 2: killed after 0.87s, 7/40 creates survived, needs_recovery=1, replayed=1
+loongarch64 durable rc=0 PASS scope=hardware arch=loongarch64 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+  loongarch64 round 0: killed after 0.55s, 3/40 creates survived, needs_recovery=1, replayed=1
+  loongarch64 round 1: killed after 0.29s, 1/40 creates survived, needs_recovery=1, replayed=1
+  loongarch64 round 2: killed after 1.48s, 14/40 creates survived, needs_recovery=1, replayed=1
+mips64 durable rc=1 RuntimeError: guest exited
+  mips64 round 0: killed after 0.65s, 4/40 creates survived, needs_recovery=1, replayed=1
+mips durable rc=0 PASS scope=hardware arch=mips ext4=journalled-durable rounds=3 kills=3 replays=2 prefix=atomic fsck=clean
+  mips round 0: killed after 0.58s, 1/40 creates survived, needs_recovery=1, replayed=1
+  mips round 1: killed after 0.59s, 0/40 creates survived, needs_recovery=0, replayed=0
+  mips round 2: killed after 1.42s, 8/40 creates survived, needs_recovery=1, replayed=1
+ppc durable rc=0 PASS scope=hardware arch=ppc ext4=journalled-durable rounds=3 kills=3 replays=2 prefix=atomic fsck=clean
+  ppc round 0: killed after 1.21s, 11/40 creates survived, needs_recovery=1, replayed=1
+  ppc round 1: killed after 0.31s, 0/40 creates survived, needs_recovery=0, replayed=0
+  ppc round 2: killed after 1.02s, 5/40 creates survived, needs_recovery=1, replayed=1
+done 2026-12-13T10:05:17 failed=1 of 10
+
+## os-lanes-m3
+start 2026-12-13T10:05:53 os=e941829 (scripts) images/kernels from os-matrix-m1 lanes=[['loongarch64', 'persist'], ['mips64', 'persist'], ['ppc', 'persist'], ['mips64', 'durable']]
+loongarch64 persist rc=0 PASS scope=hardware arch=loongarch64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+ppc persist rc=0 PASS scope=hardware arch=ppc virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+mips64 persist rc=0 PASS scope=hardware arch=mips64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+mips64 durable rc=1 RuntimeError: guest exited
+done 2026-12-13T10:07:04 failed=1 of 4
+
+## os-lanes-m4
+start 2026-12-13T10:11:21 os=e941829 (scripts) images/kernels from os-matrix-m1 lanes=[['mips64', 'durable']]
+mips64 durable rc=0 PASS scope=hardware arch=mips64 ext4=journalled-durable rounds=3 kills=3 replays=3 prefix=atomic fsck=clean
+  mips64 round 0: killed after 0.65s, 4/40 creates survived, needs_recovery=1, replayed=1
+  mips64 round 1: killed after 0.48s, 2/40 creates survived, needs_recovery=1, replayed=1
+  mips64 round 2: killed after 0.63s, 2/40 creates survived, needs_recovery=1, replayed=1
+done 2026-12-13T10:13:12 failed=0 of 1
