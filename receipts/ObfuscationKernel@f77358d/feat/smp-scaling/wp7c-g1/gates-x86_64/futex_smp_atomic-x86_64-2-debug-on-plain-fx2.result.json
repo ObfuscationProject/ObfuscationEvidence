@@ -1,0 +1,92 @@
+{
+  "accelerator": "multi-threaded-tcg",
+  "allow_up": false,
+  "alternated": 19492,
+  "architecture": "x86_64",
+  "baseline_user_entries": {
+    "0": 655,
+    "1": 2451
+  },
+  "boot_seconds": 10.36,
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf/bin/qemu-system-x86_64",
+    "-m",
+    "512M",
+    "-drive",
+    "file=/home/tab/.cache/smp-scaling/wp7c/logs/g1/gates-x86_64/futex_smp_atomic-x86_64-2-debug-on-plain-fx2/kernel-input.bin,format=raw,if=ide",
+    "-boot",
+    "c",
+    "-vga",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-smp",
+    "2",
+    "-device",
+    "ramfb",
+    "-drive",
+    "file=/home/tab/.cache/smp-scaling/wp7c/logs/g1/gates-x86_64/futex_smp_atomic-x86_64-2-debug-on-plain-fx2/rootfs.ext4.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-name",
+    "futex-smp-atomic,debug-threads=on"
+  ],
+  "cpu_counters": {
+    "0": {
+      "ipis_received": 154,
+      "ipis_sent": 77,
+      "local_ticks": 0,
+      "shootdowns": 0,
+      "user_entries": 41754
+    },
+    "1": {
+      "ipis_received": 74,
+      "ipis_sent": 154,
+      "local_ticks": 1221,
+      "shootdowns": 0,
+      "user_entries": 25876
+    }
+  },
+  "cpus": 2,
+  "input_disk_sha256": "52dd45582aef87460ae203fcd49f81a06c92e0484954f06354afd2315f9676e4",
+  "kernel_sha256": "6e6f5a2d86f86234ecc3aeee427c03ae74d025f29b78f88a7e4e4ace143568f0",
+  "kernel_smp": "OK_SMP scope=hardware cpus=2 online=2 ap_start=sipi ipi=pass tsc=sync",
+  "kernel_smp_cpus": "OK_SMP_CPUS scope=hardware online=2 cpu0=41754:0:154:77:0 cpu1=25876:1221:74:154:0",
+  "mode": "debug",
+  "musl_manifest_sha256": "5d3cd4b44856aa2ef600b88dba25ecf9ac4570447f5778ba92f463baff9c91a3",
+  "online_cpus": 2,
+  "overlap_claim": "none: alternation only, not simultaneity",
+  "per_cpu_user_entries": "pass",
+  "physical": false,
+  "probe_manifest_sha256": "88f682994e06a56931caababb8f9d2c34c5984ee92ddd47e0bf8102145df260e",
+  "probe_seconds": 9.98,
+  "probe_sha256": "5227808adbd8a330dd37926d011ec9840ab426ee8d7491125f973f10d3e74764",
+  "probe_user_entries": {
+    "0": 41099,
+    "1": 23425
+  },
+  "qemu_sha256": "b9f7e439b72163515d87d998337771e39e291f1467d5feeebd4dadf5d554d916",
+  "result": "FUTEX_SMP_ATOMIC_PASS arch=x86_64 rounds=20000 user=323112199 flips=1059162479 alternated=19492",
+  "rounds": 20000,
+  "schema": 1,
+  "scope": "actual-static-musl-qemu-futex-smp-atomic",
+  "script_sha256": "7911c061c61749f9d60a6729877571ef441dacc7b0a2c9722f54beeea2949c74",
+  "sdk_manifest_sha256": "c124fe0b4a7151abb28444726556653eccdbdfb30510b890e63b4fb67ed8bac3",
+  "serial_sha256": "fdd7ed87f1ccd8e55988321d0e09e5bdedbc26a7af721719a25eebb3beec95ec",
+  "smp": true,
+  "status": "pass",
+  "tcg_threads": [
+    "CPU 0/TCG",
+    "CPU 1/TCG"
+  ],
+  "transcript_bytes": 724938
+}

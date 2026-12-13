@@ -1,0 +1,19 @@
+pass        28s test_linux_bootstrap.py
+pass         4s test_mount_info_uapi_cross.py
+pass         4s test_native_aarch64.py
+pass         9s test_native_arm32.py
+fail(1)     31s test_native_i386.py
+pass         6s test_native_loongarch64.py
+pass         6s test_native_mips.py
+pass         1s test_native_ppc.py
+pass         2s test_native_rv32.py
+pass         3s test_native_rv64.py
+pass         3s test_native_signal_frame_aarch64.py
+pass         6s test_native_x86_64.py
+pass       265s test_persistent_sync_cross.py
+pass        13s test_power_uapi_cross.py
+fail(1)     40s test_service_stack.py
+pass       197s test_shutdown_cross.py
+hosted suite shard 1/1: 14 passed, 2 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /home/tab/.cache/smp-scaling/wp7c/logs/hosted-tc
+FAILED test_native_i386.py: /home/tab/.cache/smp-scaling/wp7c/logs/hosted-tc/native_i386.log
+FAILED test_service_stack.py: /home/tab/.cache/smp-scaling/wp7c/logs/hosted-tc/service_stack.log

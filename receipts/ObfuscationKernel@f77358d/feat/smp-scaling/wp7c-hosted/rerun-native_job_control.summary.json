@@ -1,0 +1,12 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "native_job_control": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 164
+    }
+  },
+  "not_run": {}
+}

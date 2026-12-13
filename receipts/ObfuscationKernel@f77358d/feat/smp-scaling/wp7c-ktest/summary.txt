@@ -1,0 +1,22 @@
+i386 smp=1 PASS
+x86_64 smp=1 PASS
+aarch64 smp=1 PASS
+arm32 smp=1 PASS
+rv64 smp=1 PASS
+rv32 smp=1 PASS
+loongarch64 smp=1 FAIL
+[0m[1;38;5;1;1merror: [0m<no error object>[0m
+mips smp=1 PASS
+mips64 smp=1 PASS
+ppc smp=1 PASS
+x86_64 smp=2 PASS
+x86_64 smp=4 PASS
+aarch64 smp=2 PASS
+aarch64 smp=4 PASS
+rv64 smp=2 PASS
+rv64 smp=4 PASS
+XTEST fail=1
+loongarch64 smp=1 PASS (rerun)
+rv64 smp=1 PASS (1850cc3)
+rv64 smp=2 PASS (1850cc3)
+rv64 smp=4 PASS (1850cc3)

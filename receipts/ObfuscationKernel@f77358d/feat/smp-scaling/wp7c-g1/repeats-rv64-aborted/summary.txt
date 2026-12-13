@@ -1,0 +1,7 @@
+start 2026-12-13T09:03:18+00:00 head 5db17e99ea7ee44fb8ba6eb47c1418b8935d120c
+os-build-failed
+[kernel-sdk] rv64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv64/debug
+[0m[38;5;2;1m[100%]:[0m [38;5;2;1mbuild ok, spent 42.431s[0m
+[kernel-sdk] rv64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv64/debug
+[kernel-sdk] rv64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv64/debug
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/rv64/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv64/debug --arch rv64 --mode debug) failed(-1), unknown reason[0m

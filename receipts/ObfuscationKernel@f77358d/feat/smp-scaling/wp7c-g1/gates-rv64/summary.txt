@@ -1,0 +1,58 @@
+start 2026-12-13T08:39:22+00:00 head 5db17e99ea7ee44fb8ba6eb47c1418b8935d120c
+smp_stress rv64 smp=2 debug sections=on plain uh2 rc=0 116s
+pass multi-threaded-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=106.581 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 hotplug_cycles=72 pinned=18 racing=18 killed=7 killed_filed=2 refusals=5 
+OK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=2 clock=2 file_io=2 fd=2 vfs=2 pipe=2 unix=2 tty=2 net=2 poll=2 futex=2 sleep=2 signal=2 timer=0 mm=2 cow_fault=2 process=2 wait=0 affinity=2 hotplug=2 other=0
+OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+OK_SMP_HOTPLUG_USER scope=hardware requests=207 offline=85 online=85 noop=36 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=18 max_us=14232
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=1 dropped_done=0
+OK_SMP_KERNEL scope=hardware debug=1 online=2 free_syscalls=74429 bkl_syscalls=24118 free_steps=21788 free_concurrent=11651 free_witnessed=3074 max_free_parallel=2 bail_outs=12027 bkl_acquired=361534 bkl_contended=5656 lock_violations=0 max_lock_depth=6 cpu0=54671:4852:1028:350290:3473:16371 cpu1=19758:6799:2046:11244:2183:7747
+OK_SMP_HOTPLUG_USER scope=hardware requests=207 offline=85 online=85 noop=36 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=18 max_us=14232 OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=1 dropped_done=0
+smp_stress rv64 smp=4 debug sections=on plain uh4 rc=1 81s
+fail multi-threaded-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=71.707 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 hotplug_cycles=27 pinned=20 racing=20 killed=82 killed_filed=6 refusals=5 RuntimeError('user hotplug requirements failed: abandoned=0 dropped_waiting=17: no writer was killed while CPU 0 ran its request')
+OK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=3395 wait=3495 affinity=0 hotplug=0 other=19708
+OK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=1783 fd=44 vfs=18 pipe=5507 unix=0 tty=119 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=4356 cow_fault=0 process=0 wait=0 affinity=240 hotplug=0 other=0
+OK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=4 clock=4 file_io=4 fd=4 vfs=4 pipe=4 unix=4 tty=4 net=4 poll=4 futex=4 sleep=4 signal=4 timer=0 mm=4 cow_fault=4 process=4 wait=0 affinity=4 hotplug=4 other=0
+OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+OK_SMP_HOTPLUG_USER scope=hardware requests=351 offline=147 online=147 noop=40 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=20 max_us=39023
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=17 dropped_done=55
+futex_smp_atomic rv64 smp=2 debug sections=on plain fx2 rc=0 20s
+pass multi-threaded-tcg FUTEX_SMP_ATOMIC_PASS arch=rv64 rounds=20000 user=231092270 flips=476518412 alternated=19964 
+OK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=16 vfs=18 pipe=106 unix=0 tty=77 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=6 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=2 clock=2 file_io=1 fd=2 vfs=1 pipe=2 unix=2 tty=0 net=0 poll=1 futex=2 sleep=2 signal=2 timer=0 mm=1 cow_fault=2 process=2 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+OK_SMP_HOTPLUG_USER scope=hardware requests=0 offline=0 online=0 noop=0 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=0 max_us=0
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=0
+PASS rv64/debug smp=2: FUTEX_SMP_ATOMIC_PASS arch=rv64 rounds=20000 user=231092270 flips=476518412 alternated=19964
+smp_stress rv64 smp=2 release sections=on plain rel2 rc=0 111s
+pass multi-threaded-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=108.661 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 hotplug_cycles=85 pinned=21 racing=21 killed=3 killed_filed=1 refusals=5 
+OK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=2 clock=2 file_io=2 fd=2 vfs=2 pipe=2 unix=2 tty=2 net=2 poll=2 futex=2 sleep=2 signal=2 timer=0 mm=2 cow_fault=2 process=2 wait=0 affinity=2 hotplug=2 other=0
+OK_SMP_KERNEL_CHECKS scope=hardware debug=0 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=0
+OK_SMP_HOTPLUG_USER scope=hardware requests=208 offline=83 online=83 noop=42 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=22 max_us=18800
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=1
+OK_SMP_KERNEL scope=hardware debug=0 online=2 free_syscalls=74462 bkl_syscalls=22612 free_steps=18027 free_concurrent=8864 free_witnessed=2033 max_free_parallel=2 bail_outs=11539 bkl_acquired=382676 bkl_contended=3444 lock_violations=0 max_lock_depth=0 cpu0=58147:3273:628:375445:2140:18041 cpu1=16315:5591:1405:7231:1304:4571
+OK_SMP_HOTPLUG_USER scope=hardware requests=208 offline=83 online=83 noop=42 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=22 max_us=18800 OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=1
+smp_stress rv64 smp=4 release sections=on plain rel4 rc=0 201s
+pass multi-threaded-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=196.853 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 hotplug_cycles=15 pinned=11 racing=11 killed=47 killed_filed=2 refusals=5 
+OK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=4 clock=4 file_io=4 fd=4 vfs=4 pipe=4 unix=4 tty=4 net=4 poll=4 futex=4 sleep=4 signal=4 timer=0 mm=4 cow_fault=4 process=4 wait=0 affinity=4 hotplug=4 other=0
+OK_SMP_KERNEL_CHECKS scope=hardware debug=0 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=0
+OK_SMP_HOTPLUG_USER scope=hardware requests=219 offline=93 online=93 noop=22 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=11 max_us=604099
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=2 dropped_waiting=11 dropped_done=24
+OK_SMP_KERNEL scope=hardware debug=0 online=4 free_syscalls=77556 bkl_syscalls=60246 free_steps=63162 free_concurrent=24653 free_witnessed=5443 max_free_parallel=4 bail_outs=12537 bkl_acquired=197121 bkl_contended=10394 lock_violations=0 max_lock_depth=0 cpu0=18580:5207:993:132359:4560:6284 cpu1=17279:5716:1414:26063:1856:22568 cpu2=20445:6523:1494:22317:1931:18478 cpu3=21252:7207:1542:16382:2047:12916
+OK_SMP_HOTPLUG_USER scope=hardware requests=219 offline=93 online=93 noop=22 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=11 max_us=604099 OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=2 dropped_waiting=11 dropped_done=24
+smp_stress rv64 smp=2 debug sections=on hot hot2 rc=0 145s
+pass multi-threaded-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=135.812 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+OK_SMP_HOTPLUG scope=hardware cycles=1087 failures=0 cpu=1
+OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+OK_SMP_HOTPLUG_USER scope=hardware requests=0 offline=0 online=0 noop=0 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=6 max_us=0
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=0
+OK_SMP_KERNEL scope=hardware debug=1 online=2 free_syscalls=66721 bkl_syscalls=30140 free_steps=41007 free_concurrent=16654 free_witnessed=4319 max_free_parallel=2 bail_outs=10315 bkl_acquired=188816 bkl_contended=8853 lock_violations=0 max_lock_depth=6 cpu0=23974:5659:1240:154210:5286:5849 cpu1=42747:10995:3079:34606:3567:24291
+OK_SMP_HOTPLUG scope=hardware cycles=1087 failures=0 cpu=1
+smp_stress rv64 smp=2 debug sections=off plain off2 rc=0 145s
+pass multi-threaded-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=135.238 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 hotplug_cycles=26 pinned=7 racing=6 killed=6 killed_filed=1 refusals=5 
+OK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=7
+OK_SMP_HOTPLUG_USER scope=hardware requests=282 offline=135 online=135 noop=12 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=7 max_us=14531
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=0
+OK_SMP_KERNEL scope=hardware debug=1 online=2 free_syscalls=0 bkl_syscalls=96625 free_steps=0 free_concurrent=0 free_witnessed=0 max_free_parallel=0 bail_outs=0 bkl_acquired=210290 bkl_contended=103624 lock_violations=0 max_lock_depth=7 cpu0=0:0:0:140048:51536:65131 cpu1=0:0:0:70242:52088:31494
+OK_SMP_HOTPLUG_USER scope=hardware requests=282 offline=135 online=135 noop=12 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=7 max_us=14531 OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=0
+GATES-DONE 2026-12-13T09:03:04+00:00

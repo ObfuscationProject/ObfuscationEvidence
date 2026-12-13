@@ -1,0 +1,19 @@
+WP7c integration gate (feat/smp-scaling), 2026-12-13, QEMU 10.2.0 TCG (systoolchain 0.1.0).
+Kernel commits: 5db17e9 (WP7c + main merge af60e55 + ABI 84) for every lane; 1850cc3 (rv64 copy fix) for the
+rv64 re-gate (wp7c-g1/../g2 lanes listed below as g2), xmake test rv64 lanes and the i386/rv64 distro reruns;
+76f7f30 (BIOS fixture padding) for the native_i386/service_stack reruns; f77358d = docs only. OS a439ac4.
+Scripts (scratch, ~/.cache/smp-scaling): scale/gate.sh, scale/kbuild.sh, scale/distro.sh, scale/distro10.sh,
+wp7c/{gstream.sh,gstream2.sh,repeats.sh,gretry.sh,hunt.sh,hunt_base.sh,gate_dbg.sh,dbg/qemu-wrap.sh,dbg/sampler.py,
+build10.sh,xtest.sh,distro_retry.sh,osunit.sh,osunit_rerun.sh}.
+- wp7c-build10: build10.sh debug; build10.sh release            (ten profiles each, kbuild with -j 8)
+- wp7c-ktest: xtest.sh                                          (xmake test: ten at -smp 1; x86_64/aarch64/rv64 at 2, 4)
+- wp7c-g1/gates-<arch>: gstream.sh <arch> <os copy> g1          (W=5db17e9)
+- wp7c-g1/gates-{aarch64,arm32}-rerun: gate.sh reruns after python3 crashes
+- wp7c-g1/repeats-<arch>: repeats.sh <arch> ... 4|6               (4-vCPU debug --user-hotplug)
+- wp7c-g1/hunt-rv64*: hunt.sh rv64 ... 8|10|12                   (capture wrapper; qmp-h8 holds the hang's registers)
+- wp7c-base/hunt-rv64*: hunt_base.sh                              (kernel 639c451, OS cc9ec30)
+- wp7c-g2/*: gstream2.sh rv64, repeats.sh rv64 4, hunt.sh rv64 12 (W=1850cc3); repeats.sh aarch64 2, gate x86_64 -smp 1
+- wp7c-hosted: hosted_suite.py --jobs 6 (self); --toolchain-root ... --jobs 1 (toolchain runners); reruns
+- wp7c-distro10: distro10.sh; distro_retry.sh (python3 crash reruns)
+- wp7c-hang-*.serial.log.xz: the two rv64 timeouts' serial logs
+- wp7c-host/crashes.txt: every host crash (python3 segfault, gcc ICE, qemu segfault) and its rerun

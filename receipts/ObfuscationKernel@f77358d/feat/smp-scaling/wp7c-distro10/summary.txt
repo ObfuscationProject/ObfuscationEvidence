@@ -1,0 +1,44 @@
+i386 os-config-failed
+[kernel-sdk] i386/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/i386/debug
+[kernel-sdk] i386/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/i386/debug
+[kernel-sdk] i386/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/i386/debug
+[kernel-sdk] i386/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/i386/debug
+[0m[1;38;5;1;1merror: [0mexecv(python3 /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/i386/debug --arch i386 --mode debug) failed(-1), unknown reason[0m
+x86_64 smp=1 distro PASS
+aarch64 os-config-failed
+[kernel-sdk] aarch64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/aarch64/debug
+[kernel-sdk] aarch64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/aarch64/debug
+[kernel-sdk] aarch64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/aarch64/debug
+[kernel-sdk] aarch64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/aarch64/debug
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/aarch64/debug --arch aarch64 --mode debug) failed(-1), unknown reason[0m
+arm32 smp=1 distro PASS
+rv64 os-build-failed
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv64/debug --arch rv64 --mode debug) failed(-1), unknown reason[0m
+rv32 os-config-failed
+[0mchecking for linux_journal_image ... [38;5;1;1mno[0m
+[kernel-sdk] rv32/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv32/debug
+[kernel-sdk] rv32/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv32/debug
+[kernel-sdk] rv32/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv32/debug
+[0m[1;38;5;1;1merror: [0mexecv(python3 /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/rv32/debug --arch rv32 --mode debug) failed(-1), unknown reason[0m
+loongarch64 smp=1 distro PASS
+mips os-build-failed
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/mips/debug --arch mips --mode debug) failed(-1), unknown reason[0m
+mips64 smp=1 distro FAIL rc=255
+[kernel-sdk] mips64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/mips64/debug
+[kernel-sdk] mips64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/mips64/debug
+[kernel-sdk] mips64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/mips64/debug
+[0m[38;5;2;1m[100%]:[0m [38;5;2;1mbuild ok, spent 1.297s[0m
+[kernel-sdk] mips64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/mips64/debug
+[kernel-sdk] mips64/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/mips64/debug
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/mips64/debug --arch mips64 --mode debug) failed(-1), unknown reason[0m
+[0m[1;38;5;1;1merror: [0mexecv(xmake -y -b distro_image) failed(255), unknown reason[0m
+ppc smp=1 distro FAIL rc=255
+[kernel-sdk] ppc/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/ppc/debug
+[kernel-sdk] ppc/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/ppc/debug
+[0m[38;5;2;1m[100%]:[0m [38;5;2;1mbuild ok, spent 0.728s[0m
+[kernel-sdk] ppc/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/ppc/debug
+[kernel-sdk] ppc/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/ppc/debug
+[kernel-sdk] ppc/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/ppc/debug
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/ppc/debug --arch ppc --mode debug) failed(-1), unknown reason[0m
+[0m[1;38;5;1;1merror: [0mexecv(xmake -y -b distro_image) failed(255), unknown reason[0m
+DISTRO10 fail=1

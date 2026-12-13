@@ -1,0 +1,23 @@
+i386 smp=1 distro FAIL rc=255
+[0m[1;38;5;1;1merror: [0mexecv(python3 /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/i386/debug --arch i386 --mode debug) failed(-1), unknown reason[0m
+[0m[1;38;5;1;1merror: [0mexecv(xmake -y -b rootfs-simplefs) failed(255), unknown reason[0m
+RERUN i386 attempt=1 reason=harness-crash 2026-12-13T10:33:18+00:00
+i386 os-config-failed
+[0mchecking for service_graph_build ... [38;5;1;1mno[0m
+[0mchecking for native_tcp_peer_port ... [38;5;1;1mno[0m
+[0mchecking for musl_udp_connected_child_manifest_sha256 ... [38;5;1;1mno[0m
+[0mchecking for service_graph_manifest_sha256 ... [38;5;1;1mno[0m
+[0m[1;38;5;1;1merror: [0mexecv(python3 /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/i386/debug --arch i386 --mode debug) failed(-1), unknown reason[0m
+RERUN i386 attempt=2 reason=harness-crash 2026-12-13T10:33:23+00:00
+i386 os-config-failed
+[0mchecking for musl_udp_child_build ... [38;5;1;1mno[0m
+[0mchecking for musl_udp_musl_manifest_sha256 ... [38;5;1;1mno[0m
+[0m[1;38;5;1;1merror: [0mexecv(python3 -B /home/tab/.cache/smp-scaling/wp7c/os/distro/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/build/sdk/i386/debug --arch i386 --mode debug) failed(-1), unknown reason[0m
+RERUN i386 attempt=3 reason=harness-crash 2026-12-13T10:33:29+00:00
+aarch64 smp=1 distro PASS
+rv64 smp=1 distro PASS
+rv32 smp=1 distro PASS
+mips smp=1 distro PASS
+mips64 smp=1 distro PASS
+ppc smp=1 distro PASS
+DISTRO-RETRY-DONE
