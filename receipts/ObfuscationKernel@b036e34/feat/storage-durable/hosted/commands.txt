@@ -1,0 +1,29 @@
+# kernel feat/storage-durable at b036e34 (main 788ada8 merged at df7efc2; ABI 85 over net-config's 84;
+# inline_data 7a76b44; runtime split ratchet kept at b036e34). The GitHub workflow jobs, run locally:
+python3 scripts/check_ext4_layout.py          # source-checks: rc=0 (8 modules, 20 partials, ok)
+python3 scripts/check_runtime_split.py        # source-checks: rc=0 (runtime.cpp 671 lines, limit 671; was 672 after
+                                              # the merge, fixed in b036e34 without raising the limit)
+python3 -B scripts/test_<suite>.py --sanitize # hosted-models, 16 suites: 16 rc=0
+python3 -B scripts/hosted_suite.py --output <dir> --shard N/8 --jobs 4 --ext4-fixture   # hosted-suite, 8 shards
+#   (~/.cache/storage-durable/ci_kernel_hosted.sh; ci-hosted-logs.tar.xz, ci-hosted-summary.txt):
+#   shard 1: 16 passed, 1 failed, 11 not run - test_native_process_signal.py: host gcc 13 "internal compiler error:
+#            Segmentation fault" (/usr/include/c++/13/atomic:473); rerun alone rc=0.
+#   shard 2: 18/0/4  shard 3: 18/0/10  shard 4: 21/0/5  shard 5: 24/0/12  shard 6: 23/0/10  shard 8: 17/0/9
+#   shard 7: first run 11 passed, 7 failed - all "No space left on device" (the host disk filled up, other agents
+#            share it; freed by deleting this agent's old scratch outputs); rerun 18 passed, 0 failed, 10 not run.
+#   Total after the two reruns: 156 passed, 0 failed, 71 not run.
+# build-and-test (device-matrix/): 10/10 profiles rc=0, ABI 85, xmake test 2/2 each, native probes pass.
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/test_ext4_durable.py --sanitize --output <hosted-durable>   # rc=0,
+#   58 PASS lines (from a git archive of b036e34): all profiles incl. wide, uninit, modern, inline; power-cut
+#   matrices (cuts/recoveries/e2fsck clean): 1 KiB batched 252/891/517, nocache 247/862/500, per-op 1309/4534/2672,
+#   wide 252/891/517, uninit 250/883/517; 4 KiB batched 326/1151/669, per-op 3627/12609/7435; ENOSPC, freeze, age,
+#   EA blocks, orphan file, largedir, mke2fs defaults, inline-data (2), refusals.
+# SDK contracts from <dir>/ObfuscationKernel (git archive b036e34) + <dir>/ObfuscationOS (git archive 44aef91):
+python3 -B tests/host/*_sdk_contract_tests.py; python3 -B tests/host/test_native_signal_export.py
+python3 -B tests/host/sdk_boot_archive_receipt_tests.py --exporter tools/export_sdk.py   # 13 of 13 rc=0
+# Linux round trip (rt9, git archive of b036e34; pinned Debian 6.1.0-50-amd64 booted only in QEMU 10.2.0 TCG):
+python3 -B scripts/test_ext4_linux_roundtrip.py --qemu <tc>/x86_64-elf/bin/qemu-system-x86_64 \
+    --linux-dir ~/.cache/storage-durable/linux-6.1-debian --output <linux-roundtrip> --seeds 2
+#   passed: 7 profiles (csum-htree 4K/1K, plain-journal 4K, wide 1K/39 groups, uninit 4K, modern 4K, inline 4K),
+#   7 round trips + 14 dirty-journal replays. One guest restart: QEMU exited with -11 before PID 1
+#   (modern-4096-dirty-1-reread, host), restarted once and passed.

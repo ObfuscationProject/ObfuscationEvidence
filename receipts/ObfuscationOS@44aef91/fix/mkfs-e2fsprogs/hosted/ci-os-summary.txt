@@ -1,0 +1,27 @@
+start 2026-12-13T19:34:19+00:00 os=44aef91 kernel=b036e34
+distro-x86_64 FAIL rc=255: xmake -y -b artifact-test
+musl-x86_64 rerun-ok: xmake -y -b kernel-sdk-check
+musl-x86_64 rerun-ok: xmake -y -b distro_image
+musl-x86_64 PASS
+distro-arm32 FAIL rc=255: xmake -y -b artifact-test
+musl-arm32 PASS
+distro-ppc FAIL rc=255: xmake -y -b artifact-test
+done 2026-12-13T20:18:37+00:00
+distro-x86_64-rest rerun-ok: xmake f -c -y -m debug -a x86_64 --systoolchain_dir=/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf --kernel_sdk=/home/tab/.cache/storage-durable/ci-os-r4/sdk-x86_64
+distro-x86_64-rest FAIL rc=255: xmake -y -b kernel-sdk-check
+rest restarted 2026-12-13T20:20:32+00:00 (five tries per step)
+distro-x86_64-rest rerun-ok try=2: xmake -y -b linux-driver-compat
+distro-x86_64-rest rerun-ok try=2: xmake qemu-distro --fs=simplefs --require-native --timeout=90
+distro-x86_64-rest rerun-ok try=2: xmake tty-sessions-test --timeout=240
+distro-x86_64-rest PASS
+distro-arm32-rest rerun-ok try=2: xmake -y -b kernel-sdk-check
+distro-arm32-rest rerun-ok try=3: xmake -y -b libc-test
+distro-arm32-rest rerun-ok try=2: xmake qemu-distro --fs=simplefs --require-native --timeout=90
+distro-arm32-rest rerun-ok try=2: xmake tty-sessions-test --timeout=240
+distro-arm32-rest PASS
+distro-ppc-rest rerun-ok try=2: xmake -y -b libc-test
+distro-ppc-rest rerun-ok try=2: xmake -y -b linux-driver-compat
+distro-ppc-rest rerun-ok try=2: xmake -y -b rootfs-simplefs
+distro-ppc-rest rerun-ok try=2: xmake tty-sessions-test --timeout=240
+distro-ppc-rest PASS
+rest-done 2026-12-13T20:30:33+00:00

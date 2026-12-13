@@ -1,0 +1,22 @@
+{
+  "device-matrix/commands.txt": "c90edb2b6cc2dda05bf61284284c873cbee7bba362f897ae51cea8d75b51c76e",
+  "device-matrix/logs/aarch64.log.xz": "818926de009044cc119a608c2d0cb411f73ed8eb472955cee019e82813f5c3ad",
+  "device-matrix/logs/arm32.log.xz": "16cfd22334666550f3421d3fafaf3dfa50e3dbaf5ff9d7b67a4b0ebd0c95eb4b",
+  "device-matrix/logs/i386.log.xz": "97e2efa0011dc34b9d447b9442bdc64b627a0dc5eb2070f86960af7ee5625533",
+  "device-matrix/logs/loongarch64.log.xz": "10eeed5ed6a3874f41ec017b667c8c700d5938ac8bbd174ec1e42f039a388054",
+  "device-matrix/logs/mips.log.xz": "cab33db6ac228d9e2f888d47db4bbfe2d9387d5306ca4822edcbfe8db965de3c",
+  "device-matrix/logs/mips64.log.xz": "55df658a862cdecacfbc20211d87e01276ada693ddb8afbe42c692ae29057ee4",
+  "device-matrix/logs/ppc.log.xz": "b95a2ea6dc66a1d3d9d7de129728a8f562ac46f85d06f91cb84b452b46f2e67f",
+  "device-matrix/logs/rv32.log.xz": "d56e8e58035be5ca742bf943c1491b041c6d802b38aecccd02d959d05f432031",
+  "device-matrix/logs/rv64.log.xz": "6c589048c994dcdd01d9f3f0c683bbcba665f98d7a666d479356b5e49c2bdabb",
+  "device-matrix/logs/x86_64.log.xz": "7f14829b456c94d9e243a4782b60dd0a87058b4b40638d4eb889fc0c0a30ac7c",
+  "device-matrix/summary.txt": "1e3fe4fc34f0b4a9e7f579e60a99023e62a21ead22aed6663bec15106911001b",
+  "hosted/ci-hosted-logs.tar.xz": "3557c161bccaf679281613d0fd449faa2d4102f0d5b84ff0f15507af9d23c22a",
+  "hosted/ci-hosted-summary.txt": "992650d196dc6d4f13f5271fed09c29cec35a99b7a33365721b25313e3902138",
+  "hosted/commands.txt": "3ab2daff207e634a12a1c1e834a2e416a289fcfc514ba328819caf1e7b6b5cb7",
+  "hosted/durable-lanes.log": "6a9d7514e73e262e2a8ab40a48acaab3d96765e6c5e3906871d1d60ee234a5d1",
+  "hosted/linux-kernel-manifest.json": "075a6ac2abd74ccdc63c470d191afee2c076ca322ab71e2df3845ff085a244be",
+  "hosted/linux-roundtrip-receipt.json": "0b2126cd437197352d1ce51c5fa592d7d518ba957f98498240def5e2e13d0048",
+  "hosted/linux-roundtrip.tar.xz": "26612e0b9339aea236025d4fd8396134c7975a32e5f1b0839e87c0f58e0678a2",
+  "hosted/sdk-contracts.tar.xz": "8deb7cd82516a1d1c20c36c3789557d0a4508647dd02dcd3e4563ae740766a11"
+}

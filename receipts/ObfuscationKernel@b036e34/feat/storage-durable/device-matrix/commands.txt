@@ -1,0 +1,11 @@
+# kernel feat/storage-durable built at b036e34 (module ABI 85, UAPI 0.17.0);
+# the receipt commit is b036e34.
+# the GitHub build-and-test job per profile A (triple T), debug, in wt/kernel-storage-durable
+# (~/.cache/storage-durable/ci_kernel_build.sh; a failing step reruns once; none needed it):
+xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -y -b okernel && xmake test && \
+  xmake native-probe --output=build/native-probe && xmake -y -b kernel-sdk && \
+  xmake f -y -m debug -a A --systoolchain_dir=<tc>/T --native_cow_fork=n && xmake -y -b okernel_image
+# native-probe: OK_NATIVE_TEST_PASS / <ARCH>_NATIVE_PASS on every profile with a probe; mips64 has none
+# ('no QEMU execution probe for mips64 ... nothing to run'), as in CI.
+# <tc> = SysToolchain 0.1.0 release archives (QEMU 10.2.0). xmake test boots the debug kernel, whose debug test
+# points include ext4/durable-power-cut-matrix (88 points).

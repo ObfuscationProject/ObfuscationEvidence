@@ -1,0 +1,21 @@
+# OS fix/mkfs-e2fsprogs at 44aef91 (main 30bed7c merged; requires kernel ABI 85), hosted and the GitHub jobs:
+# tests/tools unittest discovery, one process per module (~/.cache/storage-durable/unittest.sh x86_64 u4; host
+# python3 crashes (rc 139/134) retried up to three times), kernel SDK from b036e34:
+OK_TEST_KERNEL_SDK=<kernel>/build/sdk/x86_64/debug OK_TEST_KERNEL_ARCH=x86_64 OK_TEST_KERNEL_MODE=debug OK_KERNEL_CHECKOUT=<kernel> \
+  python3 -B -m unittest <module>
+#   149 rc=0. test_linux_stat_oracle rc=5 "Ran 0 tests ... NO TESTS RAN" (as on main). test_native_pipe_inherited_bounds
+#   and test_native_signal_production: CPython "Fatal Python error: Segmentation fault" in pure-Python frames
+#   (tools/object_pressure_evidence.py:100 failure_line; tools/native_child_exit_guest.py:170 guest_events), 3 tries
+#   + 4 reruns each. Both modules passed in u2 and u3 earlier today; test_native_signal_production at the pre-merge
+#   commit e32a86a now segfaults the same way, so the host's python3 is degraded, not the merge.
+# GitHub OS jobs (~/.cache/storage-durable/ci_os.sh and ci_os_rest.sh; ci-os-logs.tar.xz, ci-os-summary.txt), against
+# the kernel SDKs exported at b036e34 (GitHub CI builds kernel main at ABI 84, which this branch refuses):
+#   distro x86_64 / arm32 / ppc: artifact-test (the whole discovery in one process) killed by the same CPython
+#     SIGSEGV (faulthandler: tools/native_child_exit_guest.py:170) on all three; the per-module run above is the
+#     substitute. The remaining steps (kernel-sdk-check, uapi-test, libc-test, compat-test on x86_64, distro_image,
+#     linux-driver-compat, rootfs-simplefs, rootfs-ext4, qemu-distro --fs=simplefs --require-native --timeout=90,
+#     tty-sessions-test --timeout=240, and on x86_64 test_persistent_ext4.py with /usr/bin/qemu-system-x86_64):
+#     PASS on all three, several steps after a retry of xmake's "execv(python3 ...) failed(-1)" (host python3).
+#   musl-userland x86_64 / arm32 (pinned musl 1.2.5 and BusyBox 1.37.0 via tools/ports.py fetch; port-build,
+#     staged full ext4 root (durable writer), qemu-distro --fs=ext4 --require-native --timeout=300,
+#     musl-shell-test --timeout=300): PASS on both.

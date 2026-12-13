@@ -1,0 +1,16 @@
+# OS fix/mkfs-e2fsprogs at 44aef91 (main 30bed7c merged); kernel SDKs exported per profile from kernel feat/storage-durable b036e34
+# (the kernel build-and-test job, ci_kernel_build.sh)
+# per profile A (triple T), debug, in wt/os-mkfs-e2fsprogs (~/.cache/storage-durable/os_matrix.py m10 ... ci4; builds rerun once):
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --e2fsprogs_build=<e2fs> --e2fsprogs_manifest_sha256=9d4d3eacff57455b7c074ab20c2339d6c0e8e26100101e4b2c4497c697ae0f76
+xmake -y -b kernel-sdk-check && xmake -y -b -j8 distro_image && xmake -y -b rootfs-ext4 && xmake -y -b rootfs-ext4-legacy
+# guest lanes on copies of the journalled rootfs-ext4 image, one kernel.bin copy per lane, three QEMU at a time:
+python3 -B scripts/test_persistent_ext4.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <kernel.bin> --rootfs <img> --out <dir> --timeout 240
+python3 -B scripts/test_durable_ext4.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <kernel.bin> --rootfs <img> --out <dir> --timeout 300 --rounds 3
+#   durable lane: baseline + 3 kill/replay rounds (page-cache write-back, batches), then an idle boot whose three
+#   staged creates must survive a kill by age (kernel housekeeping, 5 s batches), then `service-ctl halt`, which must
+#   print OK_STORAGE_SHUTDOWN ... writer=durable and leave the volume clean (no needs_recovery, journal start 0),
+#   e2fsck -fn clean, the halt-time create present. The halt step is no longer opt-in.
+# <tc> = SysToolchain 0.1.0 (QEMU 10.2.0); ppc uses the native e500v2 profile. Host e2fsck -fn is e2fsprogs 1.47.0.
+# m10 is a full rerun: the first attempt (m9) lost its x86_64 durable lane to "No space left on device" when the
+# shared host disk filled up and then stopped on the i386 image copy; this agent's old scratch outputs were deleted.
+# Result: failed=0 of 20 (10 persist, 10 durable with age=committed halt=clean-sealed).
