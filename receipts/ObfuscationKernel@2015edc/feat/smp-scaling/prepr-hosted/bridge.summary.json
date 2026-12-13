@@ -1,0 +1,12 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "linux_native_bridge": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    }
+  },
+  "not_run": {}
+}

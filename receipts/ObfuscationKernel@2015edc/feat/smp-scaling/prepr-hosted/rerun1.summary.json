@@ -1,0 +1,12 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "native_futex_operations": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 530
+    }
+  },
+  "not_run": {}
+}

@@ -1,0 +1,5 @@
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_pipe_vector_origin/mips64-build.log-[0m[1;38;5;1;1merror: [0mduring RTL pass: fwprop1
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_pipe_vector_origin/mips64-build.log-src/core/module.cpp: In member function ‘ok::Result<ok::ModuleImageInfo> ok::ModuleImageLoader::parse_okmod(std::span<const std::byte>, ok::arch::Architecture) const’:
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_pipe_vector_origin/mips64-build.log:src/core/module.cpp:481:1: internal compiler error: Segmentation fault
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_pipe_vector_origin/mips64-build.log-  481 | }
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_pipe_vector_origin/mips64-build.log-      | ^

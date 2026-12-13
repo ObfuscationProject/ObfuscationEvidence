@@ -1,0 +1,4 @@
+benign windows=271569 owed=270632 counted=0; control windows=19994 counted=19994
+OK_OWED_WAKES scope=model mode=release checks=18
+benign windows=224215 owed=223186 counted=0; control windows=19992 counted=19992
+OK_OWED_WAKES scope=model mode=debug checks=18

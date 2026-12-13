@@ -1,0 +1,7 @@
+ok  gates-rv64/smp_stress-rv64-2-debug-on-hot-hot2 status=pass checks_lines=1047 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-rv64/smp_stress-rv64-2-debug-on-plain-uh2 status=pass checks_lines=1223 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-rv64/smp_stress-rv64-4-debug-on-plain-r5 status=pass checks_lines=1271 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-rv64/smp_stress-rv64-4-debug-on-plain-r6 status=pass checks_lines=1228 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-rv64/smp_stress-rv64-4-debug-on-plain-r7 status=pass checks_lines=1224 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ok  gates-rv64/smp_stress-rv64-4-debug-on-plain-uh4 status=pass checks_lines=1249 nonzero=[] max_lock_depth=6 unqueued=['0'] free=ok
+ALL-OK

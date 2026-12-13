@@ -1,0 +1,12 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "native_pipe_vector_origin": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 208
+    }
+  },
+  "not_run": {}
+}

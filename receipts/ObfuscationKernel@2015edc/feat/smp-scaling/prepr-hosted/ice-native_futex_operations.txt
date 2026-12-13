@@ -1,0 +1,5 @@
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_futex_operations/native_futex_requeue_tests-aarch64-build.log-[0m[1;38;5;1;1merror: [0mduring RTL pass: fwprop2
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_futex_operations/native_futex_requeue_tests-aarch64-build.log-src/rescue/shell/status.cpp: In member function ‘ok::Status ok::KernelDebugShell::command_system(std::string_view)’:
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_futex_operations/native_futex_requeue_tests-aarch64-build.log:src/rescue/shell/status.cpp:268:1: internal compiler error: Segmentation fault
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_futex_operations/native_futex_requeue_tests-aarch64-build.log-  268 | }
+/home/tab/.cache/smp-scaling/wp7c/logs/hosted-self-g4/native_futex_operations/native_futex_requeue_tests-aarch64-build.log-      | ^

@@ -1,0 +1,22 @@
+{
+  "shard": "1/1",
+  "toolchain_root": "/home/tab/.cache/systoolchain-0.1.0/tc",
+  "results": {
+    "native_rv64": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 12
+    },
+    "service_stack": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 15
+    }
+  },
+  "not_run": {
+    "native_firmware_handoff": "inputs",
+    "native_object_isolation": "inputs",
+    "native_qualified_memory": "inputs",
+    "native_runtime_frames": "inputs"
+  }
+}

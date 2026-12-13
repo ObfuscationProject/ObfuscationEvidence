@@ -1,0 +1,16 @@
+RV64_NATIVE_BEGIN
+
+OK_RV64_KERNEL_FAULT hart=0x0000000000000000 cause=0x0000000000000003 epc=0x0000000080008ae8 tval=0x0000000080008ae8 ra=0x0000000080000050 sp=0x0000000080164000
+RV64_NATIVE_BEGIN
+RV64_NATIVE syscall=pass return=pass
+RV64_NATIVE timer=pass context=pass
+RV64_NATIVE protection=pass fp=pass
+RV64_NATIVE address_spaces=pass
+RV64_NATIVE copy_retired=pass
+RV64_NATIVE tlb_asid=16 churn=pass rollover=pass remap=pass
+RV64_NATIVE device_route=hart1 user_top_half=pass wake_ipi=pass
+RV64_NATIVE harts=2 start=pass local_timer=pass shootdown=pass remote_remap=pass idle_ipi=pass
+RV64_NATIVE idle_top_half=pass secondary_device_wait=pass spin_serve=pass
+RV64_NATIVE retarget_away=pass
+RV64_NATIVE free_poll_serve=pass
+RV64_NATIVE_PASS scope=hardware

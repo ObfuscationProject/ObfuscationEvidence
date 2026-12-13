@@ -1,0 +1,32 @@
+RV64_NATIVE_BEGIN
+RV64_NATIVE syscall=pass return=pass
+RV64_NATIVE timer=pass context=pass
+RV64_NATIVE protection=pass fp=pass
+RV64_NATIVE address_spaces=pass
+
+OK_RV64_KERNEL_FAULT hart=0x0000000000000000 cause=0x0000000000000005 epc=0x0000000080000170 tval=0x0000000000000008 ra=0x0000000080002176 sp=0x0000000080172bc0
+Traceback (most recent call last):
+  File "/media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/scripts/test_native_rv64.py", line 32, in main
+    result = subprocess.run(command, capture_output=True, text=True, timeout=20)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/home/tab/.cache/systoolchain-0.1.0/tc/riscv64-elf/bin/qemu-system-riscv64', '-machine', 'virt', '-m', '128M', '-smp', '2', '-bios', 'none', '-kernel', '/tmp/claude-1000/-media-data1-Project-System-ObfuscationProject/7c34ce11-1318-4f57-84c6-e43b04f58e14/scratchpad/nrv2/probe.elf', '-display', 'none', '-serial', 'stdio', '-monitor', 'none', '-no-reboot']' timed out after 20 seconds
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/scripts/test_native_rv64.py", line 75, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/media/data1/Project/System/ObfuscationProject/wt/kernel-smp-scaling/scripts/test_native_rv64.py", line 40, in main
+    raise RuntimeError("RV64 native hardware probe timed out") from error
+RuntimeError: RV64 native hardware probe timed out

@@ -1,0 +1,16 @@
+Pre-PR follow-ups (feat/smp-scaling), 2026-12-13. Kernel d66f8d9 (exact poll audit, rv64 copy probe, rv64 kernel fault report),
+59a0d99 (rv64 boot.S linkable without the execution backend; rv64 parts rerun), 2015edc (docs only). OS a439ac4 (unchanged, module ABI 84). QEMU 10.2.0 TCG.
+Scripts as in receipts/ObfuscationKernel@f77358d/feat/smp-scaling/wp7c-commands.txt:
+  gstream2.sh x86_64|aarch64|rv64 (log set g4); repeats.sh x3, 4 runs each (g4);
+  g4b: gretry.sh rv64 uh2, uh4, r5-r7 (4 vCPU), hot2 (--smp_hotplug_test=y) at 59a0d99;
+  build10.sh debug+release (JOBS=6) at d66f8d9, rv64 debug+release at 59a0d99;
+  xtest.sh (16 lanes), rv64 smp=1 lane rerun at 59a0d99;
+  hosted_suite.py --jobs 4 (self); --toolchain-root ... 16 toolchain runners --jobs 2; reruns: native_futex_operations,
+  native_pipe_vector_origin (gcc ICEs), linux_native_bridge, native_rv64 + service_stack (59a0d99).
+Results: builds 20/20 (+2/2 rv64 at 59a0d99); xmake test 16/16 (+rv64 smp=1 rerun pass); gates 24/24; repeats 12/12;
+  g4b 6/6; all check counters 0 incl. poll_audit_ready; hosted self 162 pass + 2 ICE failures, both pass on rerun;
+  toolchain 15/16 at d66f8d9 (service_stack: undefined reference to `ok_rv64_install_fault_vector', fixed in 59a0d99), 2/2 rerun at 59a0d99.
+Model: prepr-model/owed_wakes.log (race model), native_console_control.log (audit rounds 3 and 4),
+  negative-owed-check-disabled.x86_64-run.log (owed check disabled: fails at the deferral check),
+  native_rv64-serial.log (copy_retired=pass, kernel_fault_report=pass), native_rv64-fix-reverted.log (null check removed:
+  OK_RV64_KERNEL_FAULT cause=0x5 tval=0x8, probe times out).
