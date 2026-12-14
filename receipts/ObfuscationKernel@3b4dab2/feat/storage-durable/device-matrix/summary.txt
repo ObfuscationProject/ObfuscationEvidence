@@ -1,0 +1,12 @@
+start 2026-12-14T18:29:18+00:00 kernel=4725da0 dirty=0
+i386 rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 8.525s | probe: OK_NATIVE_TEST_PASS scope=hardware architecture=i386
+x86_64 rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 17.556s | probe: OK_NATIVE_TEST_PASS scope=hardware architecture=x86_64
+aarch64 rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 7.744s | probe: OK_NATIVE_TEST_PASS scope=hardware architecture=aarch64
+arm32 rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 8.439s | probe: include/ok/abi/linux_chmod_call.hpp:81:16: note: parameter passing for argument of type 'std::span<const long long unsig
+rv64 rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 10.555s | probe: RV64_NATIVE kernel_fault_report=pass
+rv32 rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 4.370s | probe: RV32_NATIVE_PASS scope=hardware
+loongarch64 rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 6.370s | probe: LOONG_NATIVE_PASS scope=hardware
+mips rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 6.866s | probe: MIPS_NATIVE_PASS scope=hardware
+mips64 rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 2.878s | probe: 100% tests passed, 0 test(s) failed out of 2, spent 2.878s
+ppc rc=0 abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 2.522s | probe: OK_NATIVE_TEST_PASS scope=hardware architecture=ppc
+done 2026-12-14T19:00:02+00:00

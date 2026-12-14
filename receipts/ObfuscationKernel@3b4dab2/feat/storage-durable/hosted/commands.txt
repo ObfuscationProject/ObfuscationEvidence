@@ -1,0 +1,37 @@
+# kernel feat/storage-durable restacked onto main 65fe7cc (smp-scaling, ABI 85) as module ABI 86. Merge c2a2621;
+# fixes 3167557 (writer and housekeeping off the BKL), 97aad06 + 9041aa5 (ABI 86), 4725da0 (begin_operation gate
+# fix), 232e4d0 (main's contract-test changes restored), 5316b34 (interleave lane), 8bcac1f/4b224b3 (Linux gate
+# script), 8d9b9b3 (docs), 3b4dab2 (Linux gate init drains the console). Kernel sources are identical from 4725da0 on (later commits touch tools/, tests/,
+# scripts/ and docs/ only).
+# GitHub workflow jobs, run locally (~/.cache/storage-durable/ci_kernel_hosted.sh r5, ci_kernel_build.sh r5):
+python3 scripts/check_ext4_layout.py          # rc=0
+python3 scripts/check_runtime_split.py        # rc=0 (runtime.cpp 671 lines, limit 671; no limit raised)
+python3 -B scripts/test_<suite>.py --sanitize # hosted-models: 15 suites rc=0
+python3 -B scripts/test_native_vm.py --sanitize --arch A,B   # native_vm in its five two-profile jobs: 5 rc=0
+python3 -B scripts/hosted_suite.py --output <dir> --shard N/8 --jobs 4 --ext4-fixture   # 8 shards:
+#   20/0/11, 20/0/4, 18/0/10, 23/0/5, 24/0/12, 25/0/10, 23/0/10, 18/0/9 (passed/failed/not run):
+#   171 passed, 0 failed, 71 not run; no reruns needed.
+# build-and-test (device-matrix/, at 4725da0): 10/10 rc=0, ABI 86, xmake test 2/2 each, native probes pass
+#   (mips64 has none), eager fork fallback builds.
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/test_ext4_durable.py --sanitize --output <hosted-durable>  # 5316b34
+#   rc=0, 61 PASS lines (adds the six-worker interleave lane in three policies).
+# SDK contracts, kernel 232e4d0 + OS b3e19cf archives: 13/13 rc=0.
+# Linux round trip (pinned Debian 6.1.0-50-amd64 in QEMU 10.2.0 TCG): see linux-roundtrip-receipt.json and the
+#   note at the end of this file.
+# 4-vCPU durable runs and the SMP stress probe: smp-4vcpu.tar.xz (see the OS receipt for the commands).
+
+# Linux round trip, run from a git archive of 3b4dab2 (TMPDIR on /media/data1, one QEMU at a time):
+python3 -B scripts/test_ext4_linux_roundtrip.py --qemu <tc>/x86_64-elf/bin/qemu-system-x86_64 \
+  --output ~/.cache/storage-durable/linux-rt10 --seeds 2
+#   rc=0: 7 round trips, 14 dirty-journal replays (7 formats x 2 seeds), 7 durable-write summaries, 29 PASS lines.
+#   One guest restart, recorded in the receipt: "Linux guest exited early, code -11
+#   (plain-journal-4096-dirty-0.log)" - the host QEMU process died with SIGSEGV before PID 1 ran; the rerun passed.
+# Earlier attempts, kept as linux-roundtrip-attempt{1..4}.tar.xz:
+#   1 (4b224b3 base): the csum-htree/1024 write guest stopped after its tree print (no OK_LINUX_EXIT).
+#   2: modern-4096-dirty-1-reread, same symptom.
+#   3 (4b224b3, the gate drains the pipe after QEMU exits): "RuntimeError: Linux guest did not exit cleanly,
+#      QEMU exit status 0 (plain-journal-4096-dirty-0-reread.log)".
+#   4: "RuntimeError: Linux guest did not exit cleanly, QEMU exit status 0 (wide-1024-dirty-1-reread.log)"; the
+#      serial log ends at "OK_TREE_END before lines=3545" and "OK": the guest powered off before the UART sent
+#      OK_LINUX_EXIT. 3b4dab2 makes the init tcdrain the console and wait 300 ms before reboot(RB_POWER_OFF);
+#      attempt 5 (above) passed. No attempt showed a tree or e2fsck mismatch.

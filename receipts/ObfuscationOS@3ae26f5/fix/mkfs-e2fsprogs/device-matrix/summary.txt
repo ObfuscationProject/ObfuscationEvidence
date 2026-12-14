@@ -1,0 +1,30 @@
+start 2026-12-14T19:14:25 os=8c46c5a dirty=False kernel=232e4d0 arches=['x86_64', 'i386', 'aarch64', 'arm32', 'rv64', 'rv32', 'loongarch64', 'mips', 'mips64', 'ppc']
+x86_64 build rc=0
+x86_64 persist rc=0 PASS scope=hardware arch=x86_64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+x86_64 durable rc=0 PASS scope=hardware arch=x86_64 ext4=journalled-durable rounds=3 kills=3 replays=1 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+i386 build rc=0
+i386 persist rc=0 PASS scope=hardware arch=i386 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+aarch64 build rc=0
+i386 durable rc=0 PASS scope=hardware arch=i386 ext4=journalled-durable rounds=3 kills=3 replays=0 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+arm32 build rc=255
+aarch64 persist rc=0 PASS scope=hardware arch=aarch64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+aarch64 durable rc=0 PASS scope=hardware arch=aarch64 ext4=journalled-durable rounds=3 kills=3 replays=1 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+rv64 build rc=0
+rv64 persist rc=0 PASS scope=hardware arch=rv64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+rv64 durable rc=0 PASS scope=hardware arch=rv64 ext4=journalled-durable rounds=3 kills=3 replays=0 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+rv32 build rc=0
+rv32 persist rc=0 PASS scope=hardware arch=rv32 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+rv32 durable rc=0 PASS scope=hardware arch=rv32 ext4=journalled-durable rounds=3 kills=3 replays=0 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+loongarch64 build rc=0
+loongarch64 persist rc=0 PASS scope=hardware arch=loongarch64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+loongarch64 durable rc=0 PASS scope=hardware arch=loongarch64 ext4=journalled-durable rounds=3 kills=3 replays=1 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+mips build rc=0
+mips persist rc=0 PASS scope=hardware arch=mips virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+mips durable rc=0 PASS scope=hardware arch=mips ext4=journalled-durable rounds=3 kills=3 replays=1 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+mips64 build rc=0
+mips64 persist rc=0 PASS scope=hardware arch=mips64 virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+mips64 durable rc=0 PASS scope=hardware arch=mips64 ext4=journalled-durable rounds=3 kills=3 replays=0 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+ppc build rc=0
+ppc persist rc=0 PASS scope=hardware arch=ppc virtio=read-write-flush ext4=root-exec-reboot rename=pass hardlink=pass symlink=pass fsck=clean
+ppc durable rc=0 PASS scope=hardware arch=ppc ext4=journalled-durable rounds=3 kills=3 replays=0 prefix=atomic fsck=clean writeback=page-cache age=committed halt=clean-sealed
+done 2026-12-14T19:37:37 failed=0 of 18

@@ -1,0 +1,21 @@
+# OS fix/mkfs-e2fsprogs at 8c46c5a (OS main f0ac25f, smp-scaling, merged at 270bdb8; ABI 86 required at 39e59fb;
+# main's test_kernel_sdk.py changes restored at b3e19cf); kernel SDKs exported per profile by the kernel
+# build-and-test job at 4725da0 (ci_kernel_build.sh r5; kernel sources unchanged up to the receipt commit).
+# per profile A (triple T), debug, in wt/os-mkfs-e2fsprogs (~/.cache/storage-durable/os_matrix.py m11 ... ci5):
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --e2fsprogs_build=<e2fs> --e2fsprogs_manifest_sha256=9d4d3eacff57455b7c074ab20c2339d6c0e8e26100101e4b2c4497c697ae0f76
+xmake -y -b kernel-sdk-check && xmake -y -b -j8 distro_image && xmake -y -b rootfs-ext4 && xmake -y -b rootfs-ext4-legacy
+python3 -B scripts/test_persistent_ext4.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <kernel.bin> --rootfs <img> --out <dir> --timeout 240
+python3 -B scripts/test_durable_ext4.py --arch A --qemu <tc>/T/bin/<qemu> --kernel <kernel.bin> --rootfs <img> --out <dir> --timeout 300 --rounds 3
+# Two QEMU at a time (the module-loader agent shares the host). m11: 18/18 for nine profiles; the arm32 build
+# failed twice in xmake's execv(python3 tools/kernel_sdk.py validate) failed(-1) (host python3), so arm32 reran
+# alone as m12 (os-matrix-m12.tar.xz): 2/2. Total 20/20 (10 persist, 10 durable with age=committed
+# halt=clean-sealed).
+# 4 vCPUs (smp-4vcpu.tar.xz): test_durable_ext4.py --cpus 4 on x86_64, aarch64, rv64 (OS 3ae26f5 script), with the
+# m11 kernel.bin and rootfs.ext4.img: all PASS first try - online=4, free_syscalls 2193 / 5206 / 4022,
+# lock-check reports 53 / 96 / 103 all 0, lock_violations=0, halt clean-sealed.
+# SMP stress probe (tests/musl/smp_stress.c, test_smp_stress.py --ext4-format journalled --smp 4) on x86_64 failed
+# twice with EIO from file writes ("SMP_STRESS_FAIL arch=x86_64 reason=worker-0-round-15-line-302-errno-5",
+# "...round-19-line-298-errno-5"). It fails the same way with --smp 1 and with the legacy image
+# ("worker-0-round-28-line-302-errno-5"), and on kernel main 65fe7cc + OS main f0ac25f with the legacy image at
+# --smp 1 ("worker-0-round-7-line-691-errno-5"): a pre-existing failure on main on this host, not the durable
+# writer. The probe was therefore not the 4-vCPU evidence; the aarch64 and rv64 probe runs were stopped.

@@ -1,0 +1,66 @@
+compiled ext4-durable-test (sanitized)
+PASS round trip csum-htree/1024/batched: PASS durable write: 1031 transactions, 65604 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/1024/batched: PASS durable write: 1031 transactions, 65634 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/1024/batched: PASS durable write: 1031 transactions, 65722 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip wide/1024/batched: PASS durable write: 1031 transactions, 65690 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip uninit/1024/batched: PASS durable write: 1031 transactions, 65630 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip modern/1024/batched: PASS durable write: 1031 transactions, 65654 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip inline/1024/batched: PASS durable write: 1031 transactions, 65638 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/2048/batched: PASS durable write: 1508 transactions, 30963 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/2048/batched: PASS durable write: 1508 transactions, 30937 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/2048/batched: PASS durable write: 1508 transactions, 30925 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip wide/2048/batched: PASS durable write: 1508 transactions, 30937 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip uninit/2048/batched: PASS durable write: 1508 transactions, 30951 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip modern/2048/batched: PASS durable write: 1508 transactions, 30951 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip inline/2048/batched: PASS durable write: 1508 transactions, 30943 device writes, 4528 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/4096/batched: PASS durable write: 2877 transactions, 49378 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip plain-journal/4096/batched: PASS durable write: 2877 transactions, 49378 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/4096/batched: PASS durable write: 2877 transactions, 49370 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip wide/4096/batched: PASS durable write: 2877 transactions, 49374 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip uninit/4096/batched: PASS durable write: 2877 transactions, 49374 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip modern/4096/batched: PASS durable write: 2877 transactions, 49392 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip inline/4096/batched: PASS durable write: 2877 transactions, 49384 device writes, 8635 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip linux-like/1024/batched/300M: PASS durable write: 1031 transactions, 65544 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip wide/1024/batched/300M: PASS durable write: 1031 transactions, 65592 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip uninit/1024/batched/300M: PASS durable write: 1031 transactions, 65558 device writes, 3097 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/4096/nocache: PASS durable write: 2875 transactions, 44979 device writes, 8629 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS round trip csum-htree/4096/per-op: PASS durable write: 5222 transactions, 73336 device writes, 15670 flushes; e2fsck -fn clean after write, debugfs, -D and extend
+PASS foreign JBD2 replay (csum-v3): read-only refused, 2 transactions, revoke honoured, blocks equal to e2fsck replay
+PASS foreign JBD2 replay (no-checksum): read-only refused, 2 transactions, revoke honoured, blocks equal to e2fsck replay
+saved 25 committed-not-checkpointed images out of 75 commits
+PASS own-recovery/1024/per-op: 25 committed-not-checkpointed images; writer and e2fsck recover the same tree
+saved 10 committed-not-checkpointed images out of 10 commits
+PASS own-recovery/1024/batched: 10 committed-not-checkpointed images; writer and e2fsck recover the same tree
+saved 24 committed-not-checkpointed images out of 208 commits
+PASS own-recovery/4096/per-op: 24 committed-not-checkpointed images; writer and e2fsck recover the same tree
+PASS power-cut matrix: 252 cuts x policies, 891 recoveries matched a step boundary, 517 e2fsck -fn clean [1024-byte blocks; crash matrix mode=batched: 10 commits, 57 batched operations, 9 pages written back; crash matrix: 251 device operations, 77 steps]
+PASS power-cut matrix: 247 cuts x policies, 862 recoveries matched a step boundary, 500 e2fsck -fn clean [1024-byte blocks; crash matrix mode=nocache: 11 commits, 57 batched operations, 0 pages written back; crash matrix: 246 device operations, 77 steps]
+PASS power-cut matrix: 1309 cuts x policies, 4534 recoveries matched a step boundary, 2672 e2fsck -fn clean [1024-byte blocks; crash matrix mode=per-op: 75 commits, 75 batched operations, 0 pages written back; crash matrix: 1308 device operations, 77 steps]
+PASS power-cut matrix: 252 cuts x policies, 891 recoveries matched a step boundary, 517 e2fsck -fn clean [1024-byte blocks wide; crash matrix mode=batched: 10 commits, 57 batched operations, 9 pages written back; crash matrix: 251 device operations, 77 steps]
+PASS power-cut matrix: 250 cuts x policies, 883 recoveries matched a step boundary, 517 e2fsck -fn clean [1024-byte blocks uninit; crash matrix mode=batched: 10 commits, 57 batched operations, 9 pages written back; crash matrix: 249 device operations, 77 steps]
+PASS power-cut matrix: 326 cuts x policies, 1151 recoveries matched a step boundary, 669 e2fsck -fn clean [4096-byte blocks; crash matrix mode=batched: 14 commits, 189 batched operations, 10 pages written back; crash matrix: 325 device operations, 210 steps]
+PASS power-cut matrix: 3627 cuts x policies, 12609 recoveries matched a step boundary, 7435 e2fsck -fn clean [4096-byte blocks; crash matrix mode=per-op: 208 commits, 208 batched operations, 0 pages written back; crash matrix: 3626 device operations, 210 steps]
+PASS durable enospc: 6796288 bytes before ENOSPC, 1 operations undone inside batches [1024/batched]; PASS durable enospc-verify: 3398144 bytes of big read back; e2fsck -fn clean
+PASS durable enospc: 6796288 bytes before ENOSPC, 1 operations undone inside batches [1024/nocache]; PASS durable enospc-verify: 3398144 bytes of big read back; e2fsck -fn clean
+PASS durable enospc: 6796288 bytes before ENOSPC, 1 operations undone inside batches [1024/per-op]; PASS durable enospc-verify: 3398144 bytes of big read back; e2fsck -fn clean
+PASS durable freeze: refused while referenced, sealed clean, writes refused afterwards [batched]; e2fsck -fn clean, journal empty
+PASS durable freeze: refused while referenced, sealed clean, writes refused afterwards [per-op]; e2fsck -fn clean, journal empty
+PASS durable age: idle batch committed at 5 s by the housekeeping hook, overwrite written home, failing hook reported once and dropped (2 commits) [batched]; e2fsck -fn clean
+PASS durable age: idle batch committed at 5 s by the housekeeping hook, overwrite written home, failing hook reported once and dropped (2 commits) [nocache]; e2fsck -fn clean
+PASS durable attributes: EA-carrying files written, truncated, renamed and released [csum-htree/4096]; attributes kept, e2fsck -fn clean
+PASS durable attributes: EA-carrying files written, truncated, renamed and released [wide/1024]; attributes kept, e2fsck -fn clean
+PASS durable attributes: EA-carrying files written, truncated, renamed and released [uninit/4096]; attributes kept, e2fsck -fn clean
+PASS orphan-file/4096: an orphan-file entry reclaimed like e2fsck -fy, orphan_present cleared, e2fsck -fn clean
+PASS orphan-file/1024: an orphan-file entry reclaimed like e2fsck -fy, orphan_present cleared, e2fsck -fn clean
+PASS durable largedir: 350000 links in one directory, every 97th removed, lookups across the tree [csum-htree/1024; indirect levels 2]; e2fsck -fn clean
+PASS durable largedir: 350000 links in one directory, every 97th removed, lookups across the tree [plain-journal/1024; indirect levels 2]; e2fsck -fn clean
+PASS inline-data/4096: 15 nodes read inline, files and directories converted on change, e2fsck -fn clean
+PASS inline-data/1024: 15 nodes read inline, files and directories converted on change, e2fsck -fn clean
+PASS durable interleave: 480 file cycles from 6 interleaved workers [batched]; e2fsck -fn clean
+PASS durable interleave: 480 file cycles from 6 interleaved workers [nocache]; e2fsck -fn clean
+PASS durable interleave: 480 file cycles from 6 interleaved workers [per-op]; e2fsck -fn clean
+PASS mke2fs defaults round trip: PASS durable write: 2877 transactions, 49376 device writes, 8635 flushes; e2fsck -fn clean [has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum]
+PASS rejected without writes: unsupported ext4 durable feature set [bigalloc]
+PASS rejected without writes: ext4 superblock checksum mismatch [corrupt superblock checksum]
+PASS hosted durable ext4 lanes (scope=model; no guest or hardware)
+rc=0
