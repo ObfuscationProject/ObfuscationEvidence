@@ -1,0 +1,9 @@
+loaded aarch64 pass=10 fail=0
+loaded arm32 pass=10 fail=0
+loaded rv64 pass=10 fail=0
+loaded rv32 pass=10 fail=0
+loaded loongarch64 pass=10 fail=0
+loaded mips pass=10 fail=0
+loaded mips64 pass=10 fail=0
+loaded ppc pass=10 fail=0
+REPEAT-DONE

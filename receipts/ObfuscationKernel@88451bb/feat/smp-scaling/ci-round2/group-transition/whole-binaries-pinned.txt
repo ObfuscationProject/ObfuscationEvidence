@@ -1,0 +1,21 @@
+cpus=16 i386 PASS 262s housekeeping_turn passes=632183 min_passes=80000 cpu0=20000/0 turns=20003 skips=612180 released=4061 token_refusals=612177 
+cpus=16 x86_64 PASS 262s housekeeping_turn passes=632185 min_passes=80000 cpu0=20000/0 turns=20003 skips=612182 released=4061 token_refusals=612177 
+cpus=16 aarch64 PASS 224s housekeeping_turn passes=632185 min_passes=80000 cpu0=20000/0 turns=20003 skips=612182 released=4061 token_refusals=612177 
+cpus=16 arm32 PASS 196s housekeeping_turn passes=632184 min_passes=80000 cpu0=20000/0 turns=20003 skips=612181 released=4061 token_refusals=612177 
+cpus=16 rv64 PASS 193s housekeeping_turn passes=632185 min_passes=80000 cpu0=20000/0 turns=20003 skips=612182 released=4061 token_refusals=612177 
+cpus=16 rv32 PASS 199s housekeeping_turn passes=632185 min_passes=80000 cpu0=20000/0 turns=20003 skips=612182 released=4061 token_refusals=612177 
+cpus=16 loongarch64 PASS 239s housekeeping_turn passes=632185 min_passes=80000 cpu0=20000/0 turns=20003 skips=612182 released=4061 token_refusals=612177 
+cpus=16 mips PASS 241s housekeeping_turn passes=632185 min_passes=80000 cpu0=20000/0 turns=20003 skips=612182 released=4061 token_refusals=612177 
+cpus=16 mips64 PASS 242s housekeeping_turn passes=632185 min_passes=80000 cpu0=20000/0 turns=20003 skips=612182 released=4061 token_refusals=612177 
+cpus=16 ppc PASS 254s housekeeping_turn passes=632185 min_passes=80000 cpu0=20000/0 turns=20003 skips=612182 released=4062 token_refusals=612177 
+cpus=16,17 i386 PASS 92s housekeeping_turn passes=95990 min_passes=80000 cpu0=20000/0 turns=20001 skips=75989 released=4061 token_refusals=75977 
+cpus=16,17 x86_64 PASS 144s housekeeping_turn passes=199568 min_passes=80000 cpu0=19970/30 turns=19971 skips=179597 released=4057 token_refusals=179536 
+cpus=16,17 aarch64 PASS 124s housekeeping_turn passes=99973 min_passes=80000 cpu0=20000/0 turns=20001 skips=79972 released=4061 token_refusals=79901 
+cpus=16,17 arm32 PASS 127s housekeeping_turn passes=97031 min_passes=80000 cpu0=844/19156 turns=19716 skips=77315 released=4005 token_refusals=77082 
+cpus=16,17 rv64 PASS 92s housekeeping_turn passes=620685 min_passes=80000 cpu0=20000/0 turns=20001 skips=600684 released=4061 token_refusals=591415 
+cpus=16,17 rv32 PASS 90s housekeeping_turn passes=162201 min_passes=80000 cpu0=20000/0 turns=20001 skips=142200 released=4061 token_refusals=140002 
+cpus=16,17 loongarch64 PASS 2s housekeeping_turn passes=270969 min_passes=80000 cpu0=20000/0 turns=20001 skips=250968 released=4061 token_refusals=250865 
+cpus=16,17 mips PASS 141s housekeeping_turn passes=386653 min_passes=80000 cpu0=15352/4648 turns=23850 skips=362803 released=4858 token_refusals=355715 
+cpus=16,17 mips64 PASS 122s housekeeping_turn passes=164400 min_passes=80000 cpu0=20000/0 turns=20001 skips=144399 released=4061 token_refusals=138254 
+cpus=16,17 ppc PASS 142s housekeeping_turn passes=259132 min_passes=80000 cpu0=19807/193 turns=19808 skips=239324 released=4018 token_refusals=239255 
+FULL-DONE

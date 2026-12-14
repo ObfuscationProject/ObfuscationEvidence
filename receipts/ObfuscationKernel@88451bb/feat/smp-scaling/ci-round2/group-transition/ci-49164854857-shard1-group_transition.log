@@ -1,0 +1,22 @@
+PASS i386 OK_GROUP_TRANSITION scope=model checks=4372412 model_cpus=4 guest=0 hardware_smp=0
+PASS x86_64 OK_GROUP_TRANSITION scope=model checks=5608323 model_cpus=4 guest=0 hardware_smp=0
+PASS aarch64 OK_GROUP_TRANSITION scope=model checks=7006234 model_cpus=4 guest=0 hardware_smp=0
+PASS arm32 OK_GROUP_TRANSITION scope=model checks=6880337 model_cpus=4 guest=0 hardware_smp=0
+PASS rv64 OK_GROUP_TRANSITION scope=model checks=5561940 model_cpus=4 guest=0 hardware_smp=0
+PASS rv32 OK_GROUP_TRANSITION scope=model checks=9552215 model_cpus=4 guest=0 hardware_smp=0
+exec_quiesce rounds=4000 min_rounds=4000 waited=602 released=602 frozen_skips=1393 dispatches=2935455
+dispatch_acquire rounds=3000 min_rounds=3000 released=1073 acquire_skips=143 user_skips=2004 locked=2030238 free=2030380
+housekeeping_turn passes=80000 min_passes=80000 cpu0=0/20000 turns=19999 skips=60001 released=4061 token_refusals=49150
+tests/host/group_transition_tests.cpp:561: turns[0].load() > 0 && all_turns > turns[0].load() && released_turns.load() > 0
+Traceback (most recent call last):
+  File "/home/runner/work/ObfuscationKernel/ObfuscationKernel/scripts/test_group_transition.py", line 149, in <module>
+    main()
+  File "/home/runner/work/ObfuscationKernel/ObfuscationKernel/scripts/test_group_transition.py", line 46, in main
+    return run_suite(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/ObfuscationKernel/ObfuscationKernel/scripts/test_group_transition.py", line 130, in run_suite
+    output = run([binary], arch + '-run')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ObfuscationKernel/ObfuscationKernel/scripts/test_group_transition.py", line 77, in run
+    raise RuntimeError(label + ' failed; see retained log')
+RuntimeError: loongarch64-run failed; see retained log

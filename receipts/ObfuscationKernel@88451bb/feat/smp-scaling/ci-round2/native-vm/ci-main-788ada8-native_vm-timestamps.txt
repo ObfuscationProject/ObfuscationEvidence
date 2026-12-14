@@ -1,0 +1,6 @@
+2026-12-13T18:31:16.9256228Z ##[group]Run python3 -B scripts/test_native_vm.py --sanitize
+2026-12-13T18:32:24.7762892Z PASS: native VM transaction tests (hosted backend model)
+2026-12-13T18:32:24.8172710Z PASS: native VM transaction tests (hosted backend model)
+2026-12-13T18:33:31.2610096Z PASS: native VM transaction tests (hosted backend model)
+2026-12-13T18:33:31.3005325Z PASS: native VM transaction tests (hosted backend model)
+2026-12-13T18:33:31.5647343Z Cleaning up orphan processes

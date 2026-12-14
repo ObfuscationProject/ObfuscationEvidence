@@ -1,0 +1,12 @@
+2026-12-13T21:27:56.0913065Z ##[group]Run python3 -B scripts/test_native_vm.py --sanitize
+2026-12-13T21:30:26.7343348Z PASS i386 hosted native VM transactions
+2026-12-13T21:32:53.6844192Z PASS x86_64 hosted native VM transactions
+2026-12-13T21:35:19.0638225Z PASS aarch64 hosted native VM transactions
+2026-12-13T21:37:45.9643719Z PASS arm32 hosted native VM transactions
+2026-12-13T21:40:13.1027519Z PASS rv64 hosted native VM transactions
+2026-12-13T21:42:42.4679174Z PASS rv32 hosted native VM transactions
+2026-12-13T21:45:07.9967993Z PASS loongarch64 hosted native VM transactions
+2026-12-13T21:47:35.1525380Z PASS mips hosted native VM transactions
+2026-12-13T21:50:01.1794029Z PASS mips64 hosted native VM transactions
+2026-12-13T21:52:31.3805472Z PASS ppc hosted native VM transactions
+2026-12-13T21:52:31.6837971Z Cleaning up orphan processes

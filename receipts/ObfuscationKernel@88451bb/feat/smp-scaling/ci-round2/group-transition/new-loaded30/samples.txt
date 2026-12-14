@@ -1,0 +1,3 @@
+loaded i386 first: housekeeping_turn passes=205597 min_passes=80000 cpu0=20000/0 turns=20001 skips=185596 released=4061 token_refusals=181350
+loaded x86_64 first: housekeeping_turn passes=425916 min_passes=80000 cpu0=19959/41 turns=19960 skips=405956 released=4058 token_refusals=400948
+loaded aarch64 first: housekeeping_turn passes=260568 min_passes=80000 cpu0=1/200567 turns=19998 skips=240570 released=4065 token_refusals=240553

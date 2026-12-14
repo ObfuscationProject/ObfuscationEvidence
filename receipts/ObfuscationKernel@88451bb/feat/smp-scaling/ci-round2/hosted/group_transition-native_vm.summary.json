@@ -1,0 +1,17 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "group_transition": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 73
+    },
+    "native_vm": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 76
+    }
+  },
+  "not_run": {}
+}

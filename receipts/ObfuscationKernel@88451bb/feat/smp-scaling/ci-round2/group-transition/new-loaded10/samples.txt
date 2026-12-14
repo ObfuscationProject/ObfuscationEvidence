@@ -1,0 +1,8 @@
+loaded aarch64 first: housekeeping_turn passes=620233 min_passes=80000 cpu0=20000/0 turns=20001 skips=600232 released=4061 token_refusals=598891
+loaded arm32 first: housekeeping_turn passes=169047 min_passes=80000 cpu0=6/19994 turns=3996 skips=165051 released=802 token_refusals=163568
+loaded rv64 first: housekeeping_turn passes=620181 min_passes=80000 cpu0=20000/0 turns=20001 skips=600180 released=4061 token_refusals=599372
+loaded rv32 first: housekeeping_turn passes=227165 min_passes=80000 cpu0=1/167164 turns=19999 skips=207166 released=4065 token_refusals=207160
+loaded loongarch64 first: housekeeping_turn passes=232141 min_passes=80000 cpu0=12/19988 turns=17958 skips=214183 released=3651 token_refusals=212812
+loaded mips first: housekeeping_turn passes=168898 min_passes=80000 cpu0=5/19995 turns=2728 skips=166170 released=558 token_refusals=165178
+loaded mips64 first: housekeeping_turn passes=333022 min_passes=80000 cpu0=19985/15 turns=19986 skips=313036 released=4059 token_refusals=311195
+loaded ppc first: housekeeping_turn passes=387537 min_passes=80000 cpu0=22/19978 turns=12010 skips=375527 released=2437 token_refusals=373428

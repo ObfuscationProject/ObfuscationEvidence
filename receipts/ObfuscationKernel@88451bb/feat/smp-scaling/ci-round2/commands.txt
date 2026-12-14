@@ -1,0 +1,11 @@
+CI round 2 (PR 23), kernel 55c694c (native_vm), 54285c0 (group_transition), 88451bb (docs). 2026-12-14.
+native_vm: CI logs show ~73 s per sanitized compile; main runs 2 compiles (x86_64, cow + eager), the branch 20 (ten profiles
+  since fe4d291). Local compile cost per build: main 43 s, branch 47-48 s (time_nvm.sh). Fix: --jobs pool (default 4) and three
+  CI matrix groups. Local: full run 4m24s (par4.log, was ~16 min serial); groups 103/102/101 s (grp-*.log), 40/40 runs PASS.
+group_transition: repeat.sh runs the housekeeping model per profile under taskset: cpu1 (CPU 22), cpu2 (22-23), loaded (20-23 with
+  four busy loops). Fixed (54285c0): cpu1 3000/3000, cpu2 3000/3000, loaded 140/140 (2 profiles x 30 + 8 x 10).
+  Pre-fix (cf8126e, old300): cpu1 3000/3000, cpu2 2919/3000 (81 failures, every profile, CPU 0 starved).
+  Intermediate attempts: r200 (nudge-only, 1 failure in 4000), plus the hold-off without CPU 0 overtime (4 failures in 3000).
+  Whole binaries (all models) pinned to CPU 16 and to 16-17, ten profiles each: 20/20.
+  CI shard 1 (hosted_suite --shard 1/8 --jobs 4 --ext4-fixture) under taskset -c 8-11: 19/19.
+  hosted_suite --only group_transition --only native_vm --ext4-fixture: 2/2. Source checks: ok (runtime.cpp 670).
