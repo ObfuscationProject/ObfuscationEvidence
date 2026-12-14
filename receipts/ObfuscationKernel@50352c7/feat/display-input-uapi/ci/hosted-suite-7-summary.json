@@ -1,0 +1,108 @@
+{
+  "shard": "7/8",
+  "toolchain_root": null,
+  "results": {
+    "ext4_bounds": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 7
+    },
+    "ext4_owned": {
+      "kind": "fixture",
+      "status": "pass",
+      "seconds": 37
+    },
+    "ext4_replay_shape": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "file_attributes": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 98
+    },
+    "frame_allocator": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "kernel_entry_stack_pool": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "linux_chmod": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 37
+    },
+    "linux_native_bridge": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "linux_umask": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 58
+    },
+    "mapping_view": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 0
+    },
+    "native_pipe_read_continuation": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 209
+    },
+    "native_pipe_vector_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 23
+    },
+    "native_poll": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 47
+    },
+    "native_thread_io": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 58
+    },
+    "native_threads": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 207
+    },
+    "process_resources": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 102
+    },
+    "static_dispatch": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 65
+    },
+    "terminal_codec": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    }
+  },
+  "not_run": {
+    "ext4_first_data": "inputs",
+    "ext4_namespace_owner_regressions": "inputs",
+    "jbd2": "inputs",
+    "linux_bootstrap": "toolchain",
+    "linux_dynamic_exec_x86_64": "inputs",
+    "linux_runtime": "inputs",
+    "native_child_wait_signal": "quarantine",
+    "native_mips": "toolchain",
+    "native_object_isolation": "inputs",
+    "ppc_tlb": "inputs"
+  }
+}

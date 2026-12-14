@@ -1,0 +1,32 @@
+# ObfuscationOS feat/display-input-drivers, pre-PR, at b6a3e82 (merge of feat/drivers-as-modules 4c46aa8, which carries
+# main 30bed7c). Kernel SDKs from ObfuscationKernel feat/display-input-uapi 50352c7 (module ABI 87 over 86 over main's
+# 84; UAPI 0.17.0), exported by the kernel receipt's build lane in the kernel worktree. <tc> = SysToolchain 0.1.0 archives
+# (QEMU 10.2.0). Outputs and TMPDIR on /media/data1 (local orchestration /media/data1/tab-work/display-input/bin/).
+#
+# ci/ -- .github/workflows/ci.yml reproduced (os_ci.sh, a copy of the drivers-as-modules agent's script pointed at this
+#   worktree), --kernel_sdk=<kernel>/build/sdk/A/debug; each failing step retries up to three times:
+#  distro, A in x86_64 arm32 ppc: configure; artifact-test; kernel-sdk-check; uapi-test; libc-test; compat-test
+#    (x86_64); distro_image; linux-driver-compat; rootfs-simplefs; rootfs-ext4;
+#    qemu-distro --fs=simplefs --require-native --timeout=90; tty-sessions-test --timeout=240;
+#    scripts/test_persistent_ext4.py (x86_64, host QEMU as in CI). 37/37 steps pass first try, artifact-test included
+#    (the single unittest discovery over tests/tools completed on all three SDKs; no python crash this time).
+#  musl-userland, A in x86_64 arm32: ports fetch (cached, SHA-256 checked); port-build musl and busybox; configure with
+#    the userland build; kernel-sdk-check; distro_image; rootfs-ext4; qemu-distro --fs=ext4 --require-native
+#    --timeout=300; musl-shell-test --timeout=300. 18/18 steps pass first try; both musl-shell result.json status=pass.
+#  Aborted first attempt (ci/aborted-nohup-run.tar.xz): the first run was started under nohup, so SIGHUP was ignored in
+#    every child; artifact-test then failed twice in four test_oksh job-control tests that expect SIGHUP to end leftover
+#    jobs (they reported 1280 instead of SIGHUP). test_oksh passes on its own with SIGHUP default (on this head and on
+#    feat/drivers-as-modules), so that run was stopped and the whole distro and musl lanes were rerun from the start
+#    without nohup (ci/summary.txt). This was the harness, not the code.
+#  kernel-sdk job: the kernel's `xmake -b kernel-sdk` for x86_64, arm32, ppc is in the kernel receipt (build lane).
+# device-matrix/ -- the ten-profile seat0/display-input gate (os_matrix.sh): xmake f -c -y -m debug -a A
+#    --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug; kernel-sdk-check; driver-modules (9 modules);
+#    xmake qemu-distro --fs=simplefs --require-native --timeout=240 (regression lane); scripts/test_display_input.py
+#    (--native-profile on ppc). Ten of ten PASS with no reruns: acceptance=pass, OK_DRIVER_MODULE code_sync=pass, and
+#    the seat0 test (displays with present/vblank/blocking read/poll, virtio-gpu0 at 800x600, isolation, screendumps,
+#    input from every device including PS/2 and USB where present, the rescue chord's revocation with the i8042
+#    returned and ramfb back on the rescue console). Coverage per profile is in docs/DRIVER_MODULES.md.
+#    extra: rv64 qemu-distro --smp=4 (rv64-smp4.log.xz): OK_SMP cpus=4 online=4, OK_DRIVER_MODULE code_sync=pass
+#    online_cpus=4 after all nine modules (display, input and USB included), acceptance=pass, first try.
+# SDK contract tests on clean git archives of both heads: see the kernel receipt (sdk-contracts/).
+# QEMU is emulated hardware; nothing here ran on a physical machine.

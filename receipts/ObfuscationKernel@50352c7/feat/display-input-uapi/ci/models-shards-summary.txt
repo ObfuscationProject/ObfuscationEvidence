@@ -1,0 +1,26 @@
+start 2026-12-13T21:40:36+00:00 kernel=50352c7 dirty=0 lanes=models shards
+model-boot_memory rc=0 tries=1
+model-e820_memory rc=0 tries=1
+model-fdt_memory rc=0 tries=1
+model-physical_map rc=0 tries=1
+model-frame_allocator rc=0 tries=1
+model-slab rc=0 tries=1
+model-page_cache rc=0 tries=1
+model-native_page_pool rc=0 tries=1
+model-native_mapping_pages rc=0 tries=1
+model-mapping_view rc=0 tries=1
+model-native_vm rc=0 tries=1
+model-process_resources rc=0 tries=1
+model-irq_wait_time rc=0 tries=1
+model-run_queues rc=0 tries=1
+model-cpu_topology rc=0 tries=1
+model-smp_locks rc=0 tries=1
+shard 1 rc=0 hosted suite shard 1/8: 16 passed, 0 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/display-input/ci-k1m/hosted-suite-1
+shard 2 rc=0 hosted suite shard 2/8: 19 passed, 0 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/display-input/ci-k1m/hosted-suite-2
+shard 3 rc=0 hosted suite shard 3/8: 17 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/display-input/ci-k1m/hosted-suite-3
+shard 4 rc=0 hosted suite shard 4/8: 21 passed, 0 failed, 4 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/display-input/ci-k1m/hosted-suite-4
+shard 5 rc=0 hosted suite shard 5/8: 24 passed, 0 failed, 12 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/display-input/ci-k1m/hosted-suite-5
+shard 6 rc=0 hosted suite shard 6/8: 23 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/display-input/ci-k1m/hosted-suite-6
+shard 7 rc=0 hosted suite shard 7/8: 18 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/display-input/ci-k1m/hosted-suite-7
+shard 8 rc=0 hosted suite shard 8/8: 18 passed, 0 failed, 9 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/display-input/ci-k1m/hosted-suite-8
+done 2026-12-13T22:30:54+00:00

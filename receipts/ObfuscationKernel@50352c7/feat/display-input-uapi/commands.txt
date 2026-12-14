@@ -1,0 +1,25 @@
+# ObfuscationKernel feat/display-input-uapi, pre-PR, at 50352c7 (module ABI 87 over feat/module-loader's 86, which sits on
+# main's 84 after merge b83bc45; UAPI 0.17.0). feat/smp-scaling and feat/storage-durable both claim ABI 85 and
+# feat/module-loader 86; the final numbers are restacked at merge. <tc> = SysToolchain 0.1.0 release archives (QEMU
+# 10.2.0); xmake uses --systoolchain_dir=<tc>/<triple> instead of the CI package (the same archives).
+# Outputs and TMPDIR on /media/data1 (local orchestration /media/data1/tab-work/display-input/bin/kernel_ci.sh, a copy of
+# the module-loader agent's script pointed at this worktree; each failing step retries up to three times).
+#
+# ci/ -- .github/workflows/kernel.yml reproduced:
+#  source-checks: python3 scripts/check_ext4_layout.py; python3 scripts/check_runtime_split.py (runtime.cpp 670 lines,
+#    limit 671 = main's, 1/1 includes) -- pass.
+#  build-and-test, ten profiles (build-lane-summary.txt, build-lane-logs.tar.xz):
+#    xmake f -c -y -m debug -a A; xmake -y -b okernel; xmake test; xmake native-probe --output=build/native-probe;
+#    xmake -y -b kernel-sdk; xmake f -y -m debug -a A --native_cow_fork=n; xmake -y -b okernel_image
+#    70/70 steps plus the 2 source checks pass first try; xmake test 2/2 (profile, booted QEMU debug kernel) on each
+#    profile; native-probe passes on the nine profiles with a probe (mips64 has none in CI either).
+#  hosted-models: python3 -B scripts/test_<suite>.py --sanitize for the 16 CI suites -- 16/16 pass first try.
+#  hosted-suite: python3 -B scripts/hosted_suite.py --output <o> --shard I/8 --jobs 4 --ext4-fixture, I=1..8:
+#    156 passed, 0 failed (models-shards-summary.txt, hosted-suite-*-summary.json, models-shards-logs.tar.xz).
+#    These two lanes ran under nohup (SIGHUP ignored); no kernel runner depends on host SIGHUP (only a docstring in
+#    test_native_job_control.py names the guest signal).
+# sdk-contracts/ -- clean layout ObfuscationKernel=git archive 50352c7 + ObfuscationOS=git archive b6a3e82:
+#    11 *_sdk_contract_tests.py all OK, sdk_boot_archive_receipt 18/18, test_native_signal_export 27/27, no reruns.
+#    Every stale-ABI refusal set and spot check refuses 84, 85, 86 and 88.
+# The ten-profile seat0/display-input guest gates run the distro images built against these SDKs: see the
+# ObfuscationOS receipt (device-matrix/). QEMU is emulated hardware; nothing here ran on a physical machine.
