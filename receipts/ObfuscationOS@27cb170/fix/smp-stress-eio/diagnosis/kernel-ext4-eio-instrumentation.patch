@@ -1,0 +1,98 @@
+diff --git a/include/ok/fs/ext4/layout.hpp b/include/ok/fs/ext4/layout.hpp
+index 3176f0d..08be366 100644
+--- a/include/ok/fs/ext4/layout.hpp
++++ b/include/ok/fs/ext4/layout.hpp
+@@ -19,6 +19,7 @@
+ 
+ namespace ok::fs
+ {
++void dbg_latch(std::string_view where, std::string_view msg);
+ 
+ inline constexpr usize ext4_superblock_offset = 1024;
+ inline constexpr u16 ext4_superblock_magic = 0xef53;
+@@ -347,7 +348,10 @@ class Ext4FileSystem final
+         ~NamespaceMutation()
+         {
+             if (active && !committed && fs.write_sequence_ != writes)
++            {
++                if (!fs.failed_) dbg_latch("mutation", "uncommitted namespace mutation");
+                 fs.failed_ = true;
++            }
+         }
+         Ext4FileSystem &fs;
+         u64 writes;
+diff --git a/src/fs/ext4_fs.cpp b/src/fs/ext4_fs.cpp
+index d204fea..eebf912 100644
+--- a/src/fs/ext4_fs.cpp
++++ b/src/fs/ext4_fs.cpp
+@@ -3,8 +3,17 @@
+ #include "ok/arch/realtime.hpp"
+ #include "ok/smp/lock.hpp"
+ 
++namespace ok::user::native::runtime_detail { void emit_line(std::string_view); void emit(std::string_view); }
+ namespace ok::fs
+ {
++void dbg_latch(std::string_view where, std::string_view msg)
++{
++    ok::user::native::runtime_detail::emit_line("DBG_EXT4_LATCH where=");
++    ok::user::native::runtime_detail::emit(where);
++    ok::user::native::runtime_detail::emit(" msg=");
++    ok::user::native::runtime_detail::emit(msg);
++    ok::user::native::runtime_detail::emit("\n");
++}
+ namespace
+ {
+ u16 r16(const std::byte *p)
+@@ -105,6 +114,7 @@ Status Ext4FileSystem::drain_detached()
+         if (failed_) return Status::io_error("ext4 I/O failed; cleanup is quarantined");
+         if (auto status = destroy(number); !status)
+         {
++            dbg_latch("destroy", status.message());
+             smp::ScopedSpinLock guard(identity_lock_);
+             failed_ = true;
+             return status;
+@@ -606,6 +616,7 @@ Status Ext4FileSystem::io_status(Status status) const
+ {
+     if (!status.ok())
+     {
++        if (!failed_) dbg_latch("io_status", status.message());
+         failed_ = true;
+         return Status::io_error(status.message());
+     }
+@@ -637,6 +648,7 @@ void Ext4FileSystem::restore_dirty_marker(std::array<std::byte, 1024> &super)
+     // A failed clean-marker write/flush may have reached the device partially.
+     // Quarantine the mount and make a best-effort durable dirty-marker repair.
+     // A permanently failed medium cannot promise persistence of this repair.
++    if (!failed_) dbg_latch("dirty_marker", "restore");
+     failed_ = true;
+     dirty_ = true;
+     w16(super.data() + 58, 0);
+@@ -1334,6 +1346,7 @@ Ext4Node *Ext4FileSystem::node(u32 ino, std::string_view name)
+     smp::ScopedSpinLock guard(identity_lock_);
+     if (!ino || ino > inodes_)
+     {
++        if (!failed_) dbg_latch("node", "bad ino");
+         failed_ = true;
+         return nullptr;
+     }
+diff --git a/src/syscall/linux.cpp b/src/syscall/linux.cpp
+index a15c1eb..69d5b59 100644
+--- a/src/syscall/linux.cpp
++++ b/src/syscall/linux.cpp
+@@ -1,5 +1,6 @@
+ #include "ok/syscall/linux.hpp"
+ 
++namespace ok::user::native::runtime_detail { void emit_line(std::string_view); void emit(std::string_view); }
+ namespace ok::syscall
+ {
+ 
+@@ -84,6 +85,9 @@ i64 ErrnoMapper::errno_for(Status status)
+         return linux_EAGAIN;
+     case StatusCode::not_initialized:
+     case StatusCode::io_error:
++        ok::user::native::runtime_detail::emit_line("DBG_EIO msg=");
++        ok::user::native::runtime_detail::emit(status.message());
++        ok::user::native::runtime_detail::emit("\n");
+         return linux_EIO;
+     }
+     return linux_EIO;

@@ -1,0 +1,9 @@
+fix/smp-stress-eio, 2026-12-14. Kernel main 65fe7cc, unchanged: the SMP stress EIO was the OS Virtio block
+driver's 5 s request deadline (fix in ObfuscationOS 27cb170; diagnosis and runs in
+receipts/ObfuscationOS@27cb170/fix/smp-stress-eio/). This receipt re-validates the standalone kernel the OS
+consumer was tested against.
+- ten-profile xmake test (ktest.sh -> kbuild.sh <arch> 1 test: xmake f -m debug --systoolchain_dir SysToolchain
+  0.1.0 --qemu_binary its QEMU 10.2.0 --qemu_smp=1; xmake -b okernel_image; xmake test), two lanes at a time:
+  10/10 OK_TEST_PASS (i386 x86_64 aarch64 arm32 rv64 rv32 loongarch64 mips mips64 ppc). No host-crash reruns.
+- SDK exports (x86_64, aarch64, rv64 debug, smp_unlocked=y) consumed by the OS runs: build/sdk/<arch>/debug of
+  wt/kernel-smp-stress-eio at 65fe7cc.

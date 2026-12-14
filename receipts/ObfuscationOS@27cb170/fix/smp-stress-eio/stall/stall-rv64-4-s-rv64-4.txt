@@ -1,0 +1,9 @@
+STALL_SHIM fdatasync call=150 sleeping 6000ms
+STALL_SHIM fdatasync call=300 sleeping 6000ms
+STALL_SHIM fdatasync call=450 sleeping 6000ms
+STALL_SHIM fdatasync call=600 sleeping 6000ms
+STALL_SHIM fdatasync call=750 sleeping 6000ms
+STALL_SHIM fdatasync call=900 sleeping 6000ms
+STALL_SHIM fdatasync call=1050 sleeping 6000ms
+STALL_SHIM fdatasync call=1200 sleeping 6000ms
+STALL_SHIM fdatasync call=1350 sleeping 6000ms

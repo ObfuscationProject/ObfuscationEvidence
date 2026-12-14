@@ -1,0 +1,9 @@
+$ python3 -B scripts/test_virtio_poll.py --kernel-sdk <kernel 65fe7cc x86_64 debug SDK>  (OS 27cb170)
+VIRTIO_POLL_PASS scope=model elapsed=pass deadline_tie=pass clock_error=pass overflow=pass interrupt_wait=pass signalled_wait=pass host_stall=pass
+rc=0
+$ ... --sanitize
+VIRTIO_POLL_PASS scope=model elapsed=pass deadline_tie=pass clock_error=pass overflow=pass interrupt_wait=pass signalled_wait=pass host_stall=pass
+rc=0
+# with block_request_deadline_ns set back to 5 s (not committed):
+/media/data1/Project/System/ObfuscationProject/wt/os-smp-stress-eio/tests/drivers/virtio_poll_tests.cpp:68:49: error: static assertion failed
+rc=1

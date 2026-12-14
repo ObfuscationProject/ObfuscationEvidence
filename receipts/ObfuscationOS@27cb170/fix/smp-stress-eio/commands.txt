@@ -1,0 +1,42 @@
+fix/smp-stress-eio, 2026-12-14. OS 27cb170 (fix) + 9a72476 (docs) over main f0ac25f; kernel main 65fe7cc unchanged
+(paired worktree wt/kernel-smp-stress-eio exports the SDK; wt/os-smp-stress-eio consumes it with --kernel_sdk).
+QEMU 10.2.0 TCG (SysToolchain 0.1.0), debug, prebuilt musl 1.2.5, tests/musl/smp_stress.c, 6 workers x 40 rounds.
+
+Symptom: SMP_STRESS_FAIL ... worker-0-round-7-line-691-errno-5 (main, legacy ext4, --smp 1) and lines 298/302,
+rounds 15-28 (storage-durable branch): open(O_CREAT) / fsync returned EIO.
+
+Diagnosis
+- The five reported failures (storage-durable scratch, 19:44-19:59 UTC) used the same kernel/OS sources, musl and
+  probe as main. Rerunning those exact artifacts here passes (diagnosis/repro-attempt-theirs-1-t1), as do main with
+  the acceptance image (repro1) and with the production image (p1). The host kernel log of that quarter hour shows
+  python3 and qemu-system-x86_64 segfaults and WSL crash captures: a loaded host, not a deterministic guest bug.
+- Kernel instrumentation (diagnosis/kernel-ext4-eio-instrumentation.patch, not committed) logs each EIO's Status
+  message and the first ext4 failed_ latch. An LD_PRELOAD shim (tools/stall.c) sleeps 6 s before every 150th host
+  fdatasync/fsync of QEMU. With it, main fails exactly like the reports (diagnosis/instrumented-main-stall6):
+    DBG_EXT4_LATCH where=io_status msg=Virtio block completion timed out
+    DBG_EIO msg=Virtio block completion timed out
+    DBG_EIO msg=Virtio block is not ready   (every later request)
+    SMP_STRESS_FAIL arch=x86_64 reason=worker-0-round-5-line-302-errno-5
+- Root cause: drivers/virtio/block.cpp gave each request 5 s on the guest monotonic clock (host time under TCG).
+  A host flush stalling past it timed the request out; the driver retires the device permanently (static queue,
+  possible late DMA) and ext4 latches its write failure, so every later create/write/fsync is EIO. SMP-independent.
+
+Fix (27cb170): requests wait up to detail::block_request_deadline_ns = 120 s (drivers/virtio/poll.hpp); probe and
+reset register polls keep 5 s. Regression test next to the helpers: tests/drivers/virtio_poll_tests.cpp
+(host_stall: a 6 s interrupt-wait stall and a 30 s polling stall complete under the request deadline and fail under
+5 s; a never-completing device fails at the deadline). virtio-poll-model.txt: pass, pass with ASan/UBSan, and a
+compile failure (static_assert) with the deadline set back to 5 s.
+
+Runs (summary-matrix.txt; tools/matrix.sh, gate.sh, prod.sh, control.sh)
+- gates/: strict gate (gate.sh: --smp-sections on, --native_init_acceptance image, kernel smp_unlocked=y SDK),
+  x86_64, aarch64, rv64 at 1 and 4 vCPUs, twice each: 12/12 pass, every OK_SMP_KERNEL_CHECKS counter 0.
+- stall/: production image (no acceptance, as in the reports) with 6 s stalls in every 150th host fdatasync,
+  the three profiles at 1 and 4 vCPUs: 6/6 pass, 6-9 stalls per run (stall-*.txt list each injected stall).
+- control/: OS main f0ac25f, production image, clean kernel SDK, x86_64 1 vCPU, same injection: fails at its
+  first stall, SMP_STRESS_FAIL ... worker-0-round-5-line-300-errno-5.
+- diagnosis/instrumented-fix-*: the fix under 6 s stalls (1 vCPU) and 20 s stalls every 100th flush (4 vCPU),
+  instrumented kernel: pass, no ext4 latch.
+Host crashes during these runs: none (no reruns).
+Kernel ten-profile xmake test at 65fe7cc: receipts/ObfuscationKernel@65fe7cc/fix/smp-stress-eio/.
+Serial transcripts are kept for control/ and diagnosis/ only; each result.json records serial_sha256 of its run
+(full transcripts: /media/data1/tab-work/smp-stress-eio/logs on the test host).

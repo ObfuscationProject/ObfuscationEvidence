@@ -1,0 +1,11 @@
+ktest x86_64 rc=0 OK_TEST_PASS arch=x86_64
+ktest i386 rc=0 OK_TEST_PASS arch=i386
+ktest arm32 rc=0 OK_TEST_PASS arch=arm32
+ktest aarch64 rc=0 OK_TEST_PASS arch=aarch64
+ktest rv64 rc=0 OK_TEST_PASS arch=rv64
+ktest rv32 rc=0 OK_TEST_PASS arch=rv32
+ktest mips rc=0 OK_TEST_PASS arch=mips
+ktest loongarch64 rc=0 OK_TEST_PASS arch=loongarch64
+ktest ppc rc=0 OK_TEST_PASS arch=ppc
+ktest mips64 rc=0 OK_TEST_PASS arch=mips64
+done

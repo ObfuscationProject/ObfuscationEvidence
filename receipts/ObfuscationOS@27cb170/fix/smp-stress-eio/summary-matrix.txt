@@ -1,0 +1,20 @@
+gate x86_64 smp=1 m-x86_64-1a rc=0 pass single-vcpu-tcg SMP_STRESS_PASS arch=x86_64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=156.979 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate x86_64 smp=4 m-x86_64-4a rc=0 pass multi-threaded-tcg SMP_STRESS_PASS arch=x86_64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=104.797 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate x86_64 smp=1 m-x86_64-1b rc=0 pass single-vcpu-tcg SMP_STRESS_PASS arch=x86_64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=162.209 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate x86_64 smp=4 m-x86_64-4b rc=0 pass multi-threaded-tcg SMP_STRESS_PASS arch=x86_64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=71.537 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+stall x86_64 smp=1 s-x86_64-1 rc=0 stalls=8 prod x86_64 smp=1 debug s-x86_64-1 rc=0 accelerator=single-vcpu-tcg
+stall x86_64 smp=4 s-x86_64-4 rc=0 stalls=9 prod x86_64 smp=4 debug s-x86_64-4 rc=0 accelerator=multi-threaded-tcg
+gate aarch64 smp=1 m-aarch64-1a rc=0 pass single-vcpu-tcg SMP_STRESS_PASS arch=aarch64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=160.873 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate aarch64 smp=4 m-aarch64-4a rc=0 pass multi-threaded-tcg SMP_STRESS_PASS arch=aarch64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=125.266 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate aarch64 smp=1 m-aarch64-1b rc=0 pass single-vcpu-tcg SMP_STRESS_PASS arch=aarch64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=182.775 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate aarch64 smp=4 m-aarch64-4b rc=0 pass multi-threaded-tcg SMP_STRESS_PASS arch=aarch64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=141.462 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+stall aarch64 smp=1 s-aarch64-1 rc=0 stalls=6 prod aarch64 smp=1 debug s-aarch64-1 rc=0 accelerator=single-vcpu-tcg
+stall aarch64 smp=4 s-aarch64-4 rc=0 stalls=9 prod aarch64 smp=4 debug s-aarch64-4 rc=0 accelerator=multi-threaded-tcg
+gate rv64 smp=1 m-rv64-1a rc=0 pass single-vcpu-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=165.932 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate rv64 smp=4 m-rv64-4a rc=0 pass multi-threaded-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=98.979 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate rv64 smp=1 m-rv64-1b rc=0 pass single-vcpu-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=165.010 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+gate rv64 smp=4 m-rv64-4b rc=0 pass multi-threaded-tcg SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=82.967 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 
+stall rv64 smp=1 s-rv64-1 rc=0 stalls=7 prod rv64 smp=1 debug s-rv64-1 rc=0 accelerator=single-vcpu-tcg
+stall rv64 smp=4 s-rv64-4 rc=0 stalls=9 prod rv64 smp=4 debug s-rv64-4 rc=0 accelerator=multi-threaded-tcg
+done x86_64 aarch64 rv64
+control x86_64 smp=1 os=f0ac25f rc=1 stalls=1 RuntimeError: stress probe failed: SMP_STRESS_FAIL arch=x86_64 reason=worker-0-round-5-line-300-errno-5
