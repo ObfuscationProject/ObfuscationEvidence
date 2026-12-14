@@ -1,0 +1,27 @@
+start 2026-12-14T20:55:16+00:00 os=archive-8a4ad9e kernel=355d0be
+rv64-configure rc=0 tries=1
+rv64-build rc=0 tries=1
+rv64-rootfs rc=0 tries=1
+rv64-rootfs-ext4 rc=0 tries=1
+rv64-qemu-distro-smp4 rc=0 tries=2
+rv64-probe rc=0 tries=1
+rv64-smp-stress-4 rc=0 tries=1
+rv64 OK_DRIVER_MODULE code_sync=pass online_cpus=4 | OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+aarch64-configure rc=0 tries=1
+aarch64-build rc=0 tries=1
+aarch64-rootfs rc=0 tries=1
+aarch64-rootfs-ext4 rc=0 tries=1
+aarch64-qemu-distro-smp4 rc=0 tries=1
+aarch64-probe rc=0 tries=1
+aarch64-smp-stress-4 rc=0 tries=1
+aarch64 OK_DRIVER_MODULE code_sync=pass online_cpus=4 | OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+x86_64-configure rc=0 tries=1
+x86_64-build rc=0 tries=1
+x86_64-rootfs rc=0 tries=1
+x86_64-rootfs-ext4 rc=0 tries=1
+x86_64-qemu-distro-smp4 rc=0 tries=1
+x86_64-port-musl rc=0 tries=1
+x86_64-probe rc=0 tries=1
+x86_64-smp-stress-4 rc=0 tries=1
+x86_64 OK_DRIVER_MODULE code_sync=pass online_cpus=4 | OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+done 2026-12-14T21:11:33+00:00

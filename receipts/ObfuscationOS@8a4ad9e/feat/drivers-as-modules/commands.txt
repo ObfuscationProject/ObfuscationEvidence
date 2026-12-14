@@ -1,0 +1,38 @@
+# ObfuscationOS feat/drivers-as-modules at 8a4ad9e: OS main f0ac25f (smp-scaling, consumes module ABI 85) merged
+# in e59cabe and moved to consume ABI 87; 48598c7 refuses modules that keep private copies of kernel state;
+# 8a4ad9e acquires the network driver at boot under the kernel lock. Kernel SDKs: an exact copy of the ten
+# SDKs ObfuscationKernel feat/module-loader 355d0be exported (sdk-355d0be, module ABI 87, UAPI 0.17.0).
+# <tc> = SysToolchain 0.1.0 archives (QEMU 10.2.0). Runs were detached with nohup; every failed step was rerun
+# and every attempt is in the logs. Host crashes are python3.12 SIGSEGV (dmesg; "execv ... failed" in xmake
+# script steps, "dumped core" in unit runs). At most two QEMU instances ran at once.
+#
+# smp/ -- the SMP gates on the three SMP profiles, from `git archive 8a4ad9e`: qemu-distro --fs=simplefs
+#    --require-native --smp=4, then scripts/test_smp_stress.py --smp 4 (static musl probe on scratch ext4,
+#    6 workers x 40 rounds; requires every OK_SMP_KERNEL_CHECKS counter and lock_violations at 0):
+#    rv64, aarch64, x86_64 all pass: OK_DRIVER_MODULE code_sync=pass online_cpus=4, SMP_STRESS_PASS and
+#    OK_SMP_KERNEL_CHECKS lock_violations=0 bkl_asserts=0 and every other counter 0. One rerun: rv64
+#    qemu-distro (python crash in kernel_sdk.py validate). The run before 8a4ad9e counted bkl_asserts=1 at
+#    module.acquire_device on rv64 (the network driver acquired lazily from a free UDP call), fixed by 8a4ad9e.
+# device-matrix/ -- ten profiles from `git archive 8a4ad9e`: configure --kernel_sdk=<sdk>; kernel-sdk-check;
+#    driver-modules; qemu-distro --fs=simplefs --require-native (the task passes --native-profile on ppc).
+#    10/10 rc=0, no reruns: acceptance=pass, three modules loaded, OK_DRIVER_MODULE code_sync=pass, the
+#    virtio-rng unload/reload cycle with unload_refusal=pass (driver-lines.txt); okmod-sha256.txt hashes the
+#    30 packaged modules.
+# ci/ -- .github/workflows/ci.yml reproduced against the SDK copies:
+#  distro, x86_64 arm32 ppc (worktree at 8a4ad9e): kernel-sdk-check, uapi-test, libc-test, compat-test
+#    (x86_64), distro_image, linux-driver-compat, rootfs-simplefs, rootfs-ext4, qemu-distro --timeout=90,
+#    tty-sessions-test --timeout=240, test_persistent_ext4.py (x86_64): all pass first try.
+#    artifact-test in that lane is not evidence: under nohup SIGHUP is ignored and inherited, and
+#    test_oksh's job-control tests then fail (reproduced: `nohup python3 -m unittest ... test_oksh` fails 5,
+#    plain passes); the lane's arm32/ppc runs were stopped on purpose (distro-lane-notes.txt).
+#  artifact-test, x86_64 arm32 ppc, from `git archive 8a4ad9e`, SIGHUP at its default (sighup_default.py):
+#    xmake f -c -m debug -a A --kernel_sdk=<sdk> && xmake -b artifact-test -- 3/3 pass first try.
+#  musl-userland, x86_64 arm32: ports.py fetch (cached, SHA-256 checked); port-build musl and busybox;
+#    configure with --userland_build/--userland_manifest_sha256; kernel-sdk-check; distro_image; rootfs-ext4;
+#    qemu-distro --fs=ext4 --require-native --timeout=300; musl-shell-test --timeout=300 -- all pass first try,
+#    both musl-shell result.json status=pass.
+#  kernel-sdk job: the kernel's xmake -b kernel-sdk per profile is in the kernel receipt (build lane).
+# hosted/ -- the tests/tools files one per process (up to four tries, against the x86_64, arm32 and ppc SDK
+#    copies): 151/152 OK on each; test_linux_stat_oracle runs no tests (needs an oracle input, as on main).
+#    Reruns after core dumps: x86_64 test_kernel_sdk, test_native_pipe_inherited_bounds, test_native_pipe_signal.
+# QEMU is emulated hardware; nothing here ran on a physical machine.

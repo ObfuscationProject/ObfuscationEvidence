@@ -1,0 +1,1 @@
+2026-12-14T21:40:24+00:00 the nohup-launched lane's arm32 and ppc artifact-test runs are stopped on purpose (SIGHUP ignored under nohup fails test_oksh job control); artifact-test is taken from osart-a1 (SIGHUP default)

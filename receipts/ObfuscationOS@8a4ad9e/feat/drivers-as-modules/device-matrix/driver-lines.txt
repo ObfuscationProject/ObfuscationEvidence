@@ -1,0 +1,10 @@
+x86_64 OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+i386 OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+aarch64 OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+arm32 OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+rv64 OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+rv32 OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+loongarch64 OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+mips OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+mips64 OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 
+ppc OK_DRIVER_MODULE code_sync=pass online_cpus=1 OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass 

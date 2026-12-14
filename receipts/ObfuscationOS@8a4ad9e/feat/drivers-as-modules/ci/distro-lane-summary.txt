@@ -1,0 +1,37 @@
+start 2026-12-14T20:55:16+00:00 os=8a4ad9e dirty=0 kernel=355d0be lane=distro x86_64 arm32 ppc
+x86_64-configure rc=0 tries=1
+x86_64-artifact-test rc=255 tries=3
+x86_64-kernel-sdk-check rc=0 tries=1
+x86_64-uapi-test rc=0 tries=1
+x86_64-libc-test rc=0 tries=1
+x86_64-compat-test rc=0 tries=1
+x86_64-distro_image rc=0 tries=1
+x86_64-linux-driver-compat rc=0 tries=1
+x86_64-rootfs-simplefs rc=0 tries=1
+x86_64-rootfs-ext4 rc=0 tries=1
+x86_64-qemu-distro rc=0 tries=1
+x86_64-tty-sessions rc=0 tries=1
+x86_64-persistent-ext4 rc=0 tries=1
+arm32-configure rc=0 tries=1
+arm32-artifact-test rc=255 tries=3
+arm32-kernel-sdk-check rc=0 tries=1
+arm32-uapi-test rc=0 tries=1
+arm32-libc-test rc=0 tries=1
+arm32-distro_image rc=0 tries=1
+arm32-linux-driver-compat rc=0 tries=1
+arm32-rootfs-simplefs rc=0 tries=1
+arm32-rootfs-ext4 rc=0 tries=1
+arm32-qemu-distro rc=0 tries=1
+arm32-tty-sessions rc=0 tries=1
+ppc-configure rc=0 tries=1
+ppc-artifact-test rc=255 tries=3
+ppc-kernel-sdk-check rc=0 tries=1
+ppc-uapi-test rc=0 tries=1
+ppc-libc-test rc=0 tries=1
+ppc-distro_image rc=0 tries=1
+ppc-linux-driver-compat rc=0 tries=1
+ppc-rootfs-simplefs rc=0 tries=1
+ppc-rootfs-ext4 rc=0 tries=1
+ppc-qemu-distro rc=0 tries=1
+ppc-tty-sessions rc=0 tries=1
+done 2026-12-14T21:49:31+00:00
