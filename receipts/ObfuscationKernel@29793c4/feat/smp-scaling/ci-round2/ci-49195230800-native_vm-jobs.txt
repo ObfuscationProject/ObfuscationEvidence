@@ -1,0 +1,7 @@
+source-checks completed success 2026-12-14T02:00:47Z 2026-12-14T02:00:58Z
+hosted-models (process_resources) in_progress  2026-12-14T02:03:13Z 0001-01-01T00:00:00Z
+hosted-models (native_vm, --arch i386,x86_64) completed success 2026-12-14T02:02:44Z 2026-12-14T02:06:25Z
+hosted-models (native_vm, --arch mips64,ppc) in_progress  2026-12-14T02:06:11Z 0001-01-01T00:00:00Z
+hosted-models (native_vm, --arch rv64,rv32) queued  2026-12-14T01:58:27Z 0001-01-01T00:00:00Z
+hosted-models (native_vm, --arch loongarch64,mips) queued  2026-12-14T01:58:27Z 0001-01-01T00:00:00Z
+hosted-models (native_vm, --arch aarch64,arm32) queued  2026-12-14T01:58:27Z 0001-01-01T00:00:00Z

@@ -1,0 +1,4 @@
+29793c4: ci splits native_vm into five two-profile jobs (four builds in one parallel round).
+Local: --arch mips64,ppc --sanitize 53 s. CI run 49195230800: (native_vm, --arch i386,x86_64) 02:02:44 -> 02:06:25 (3m41s incl. setup);
+main 788ada8 single-profile native_vm job: 18:30:26 -> 18:33:31 (3m05s). Three-group layout (88451bb, run 49194488852): 4m56s per job.
+The group_transition and other validation receipts are under ObfuscationKernel@88451bb/feat/smp-scaling/ci-round2.
