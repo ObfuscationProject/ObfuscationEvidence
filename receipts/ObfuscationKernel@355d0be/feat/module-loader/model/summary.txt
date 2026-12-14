@@ -1,0 +1,3 @@
+kernel=355d0be dirty=0
+test_module_loader --sanitize: rc=0 module loader model: pass (0 failures)
+test_qemu_runner: rc=0 Ran 42 tests in 0.308s OK

@@ -1,0 +1,4 @@
+rv64 smp4 rc=0 OK_SMP scope=hardware cpus=4 online=4 ap_start=clint-msip ipi=pass OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass 
+aarch64 smp4 rc=0 OK_SMP scope=hardware cpus=4 online=4 ap_start=psci-hvc ipi=pass OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass 
+x86_64 smp4 rc=0 OK_SMP scope=hardware cpus=4 online=4 ap_start=sipi ipi=pass tsc=sync OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass 
+done 2026-12-14T19:47:00+00:00

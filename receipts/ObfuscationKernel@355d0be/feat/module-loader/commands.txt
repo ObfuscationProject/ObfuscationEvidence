@@ -1,0 +1,39 @@
+# ObfuscationKernel feat/module-loader at 355d0be: main 65fe7cc (smp-scaling, module ABI 85) merged in 4788009,
+# restacked to module ABI 87 (86 is feat/storage-durable's), UAPI 0.17.0. <tc> = SysToolchain 0.1.0 archives
+# (QEMU 10.2.0); xmake uses --systoolchain_dir=<tc>/<triple>. Runs were detached with nohup (SIGHUP ignored);
+# every failed step was rerun and every attempt is in the logs. At most two QEMU instances ran at once.
+#
+# Branch commits after the merge: f0e3241 (loader under the BKL with check_bkl("module.*"); code publication
+# reaches every CPU on x86_64, aarch64, rv64: generation + IPI + cpuid/isb/fence.i at the kernel lock, the return
+# from user mode, every IPI, every IRQ handler call and device acquisition; OK_SMP_CODE_SYNC boot check),
+# da9cd53 (exports wait_for_line and the lock machinery's shared state, bound by load-time preemption),
+# 355d0be (replaces the preemption with OK_KERNEL_STATE: extern in module builds, imported from the kernel).
+# Superseded runs, not receipted: f0e3241 (CI build lane 72/72 first try; ten-profile matrix and SMP boots pass)
+# and da9cd53 (matrix: loongarch64 OK_TEST_FAIL "module relocation value is out of range": a PC-relative
+# reference from module memory at 0x7000 to kernel state near 0x946e0000, which 355d0be fixes).
+#
+# ci/ -- .github/workflows/kernel.yml reproduced:
+#  source-checks: check_ext4_layout.py; check_runtime_split.py (runtime.cpp 670/671 lines, 1/1 includes;
+#    no limit changed) -- pass.
+#  build-and-test, ten profiles: xmake f -c -y -m debug -a A; xmake -y -b okernel; xmake test;
+#    xmake native-probe --output=build/native-probe; xmake -y -b kernel-sdk;
+#    xmake f -y -m debug -a A --native_cow_fork=n; xmake -y -b okernel_image -- 72/72 pass; one rerun:
+#    i386 kernel-sdk (python3 crash in export_sdk.py, execv failed).
+#  hosted-models: the 15 single suites and native_vm as CI's five two-profile jobs (--arch i386,x86_64 ...
+#    mips64,ppc), all with --sanitize -- 20/20 pass first try.
+#  hosted-suite: hosted_suite.py --shard I/8 --jobs 4 --ext4-fixture, I=1..8 -- 170 passed, 0 failed,
+#    71 not run (inputs, quarantine, no toolchain root), no reruns.
+# device-matrix/ -- ten profiles: xmake f -c ... && xmake -b -j10 okernel_image && xmake test && xmake -b kernel-sdk
+#    (all rc=0, abi_version 87, no reruns); each kernel.bin booted by scripts/qemu_test.py, full guest output kept:
+#    OK_MODULE_LOADER scope=hardware on all ten with shared_state=pass (the provider module reaches the kernel's
+#    smp::spin_service), code_sync=pass, execute, the four refusals, unload, reload, file and frames=balanced
+#    (module-loader-lines.txt). --smp 4 on rv64, aarch64 and x86_64: OK_SMP cpus=4 online=4 ipi=pass and
+#    OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass (smp-guest-summary.txt).
+# model/ -- scripts/test_module_loader.py --toolchain-root <tc> --sanitize: fixtures on ten profiles
+#    byte-identical to GNU ld (LoongArch GOT-indirect sites checked by decoding against the loader's slot),
+#    far-import stubs decode to the imports; 0 failures. tests/qemu runner 42/42.
+# hosted/sdk-contracts.tar.xz -- layout ObfuscationKernel=git archive 355d0be + ObfuscationOS=git archive 48598c7
+#    (8a4ad9e changes only OS boot code and docs): 11 *_sdk_contract_tests.py OK, receipt model 18/18,
+#    test_native_signal_export 27/27, test_module_exports 2/2, no reruns.
+# The OS receipt (ObfuscationOS@8a4ad9e) holds the SMP stress gates whose OK_SMP_KERNEL_CHECKS counters are 0.
+# QEMU is emulated hardware; nothing here ran on a physical machine.
