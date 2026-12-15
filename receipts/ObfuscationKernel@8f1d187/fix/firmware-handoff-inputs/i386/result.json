@@ -1,0 +1,280 @@
+{
+  "arch": "i386",
+  "status": "pass",
+  "scope": "actual-QEMU captured arguments, bounded source mapping, typed discovery; allocator unqualified",
+  "commands": [
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-gcc",
+      "-ffreestanding",
+      "-fno-pic",
+      "-fno-pie",
+      "-I/media/data1/tab-work/firmware-handoff/final/i386/sources/include",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/i386/sources/src/arch/i386/boot.S",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/boot.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-g++",
+      "-std=c++23",
+      "-mno-sse",
+      "-mno-sse2",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/firmware-handoff/final/i386/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_I386",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=i386",
+      "-DOK_PROBE_PROTOCOL=bios_e820",
+      "-DOK_PROBE_WINDOW_START=20480ULL",
+      "-DOK_PROBE_WINDOW_END=23568ULL",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/i386/sources/probe.cpp",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/probe.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-g++",
+      "-std=c++23",
+      "-mno-sse",
+      "-mno-sse2",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/firmware-handoff/final/i386/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_I386",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=i386",
+      "-DOK_PROBE_PROTOCOL=bios_e820",
+      "-DOK_PROBE_WINDOW_START=20480ULL",
+      "-DOK_PROBE_WINDOW_END=23568ULL",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/i386/sources/src/boot/raw_handoff.cpp",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/capture.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-g++",
+      "-std=c++23",
+      "-mno-sse",
+      "-mno-sse2",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/firmware-handoff/final/i386/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_I386",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=i386",
+      "-DOK_PROBE_PROTOCOL=bios_e820",
+      "-DOK_PROBE_WINDOW_START=20480ULL",
+      "-DOK_PROBE_WINDOW_END=23568ULL",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/i386/sources/src/boot/fdt.cpp",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/fdt.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-g++",
+      "-nostdlib",
+      "-static",
+      "-Wl,--build-id=none",
+      "-Wl,-T,/media/data1/tab-work/firmware-handoff/final/i386/sources/src/arch/i386/linker.ld",
+      "/media/data1/tab-work/firmware-handoff/final/i386/boot.o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/probe.o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/capture.o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/fdt.o",
+      "-lgcc",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/probe.elf"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-objcopy",
+      "-O",
+      "binary",
+      "/media/data1/tab-work/firmware-handoff/final/i386/probe.elf",
+      "/media/data1/tab-work/firmware-handoff/final/i386/payload.bin"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-gcc",
+      "-m32",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/i386/sources/src/arch/x86_64/boot16.S",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/boot16.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-ld",
+      "-m",
+      "elf_i386",
+      "-Ttext",
+      "0x7c00",
+      "--oformat",
+      "binary",
+      "/media/data1/tab-work/firmware-handoff/final/i386/boot16.o",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/i386/boot16.bin"
+    ]
+  ],
+  "qemu": [
+    "/usr/bin/qemu-system-i386",
+    "-m",
+    "128M",
+    "-drive",
+    "file=/media/data1/tab-work/firmware-handoff/final/i386/kernel.bin,format=raw,if=ide",
+    "-boot",
+    "c",
+    "-vga",
+    "none",
+    "-cpu",
+    "max",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none"
+  ],
+  "source_sha256": {
+    "run_native.py": "c38108aaeda13a0530d0aac957d082e4ae2887f966cd9be2f4f5159e6fbdf25d",
+    "build-profiles.json": "45ccd09cc6ed1f078f75cf0c981105879c9b563b5cd9390ec8c2728c9f8babff",
+    "src/boot/raw_handoff.cpp": "4b87445b9184259742f7f4d3793785d2deb504cf09554c14e7d7337d5a7cc1e6",
+    "src/boot/fdt.cpp": "1bd9194b06b50a56e23de2642b07db3dddf51ae9bb9368a2f4afa2c3428144b2",
+    "src/arch/i386/boot.S": "d520e5ab5f9f15e9ad498994a6b4e466db9c3ef6b640da2dc419e3ca06560719",
+    "src/arch/i386/linker.ld": "01434a47d2f072b3ae059f3792631004d2f5fbc3812cf0dd7acce7f2ac5e9700",
+    "include/ok/boot/firmware_handoff.hpp": "7ed6784a0a428daea91803ddcc2f4c1e032852d7f2d17cd4b05a74a5d8e8557f",
+    "probe.cpp": "8a6bdb31fc71e350ddf98c26f909e8c7ee7c228951e6cde6fbe7945ddb6cc966",
+    "include/ok/arch/arch.hpp": "dea8eff24a87fe3bbac669c7903fc0805d1fcf7e716c1a0905db38e5caf34998",
+    "include/ok/arch/native.hpp": "4172bf9f974016b1746c3963d5326ade1cd5a3b358ef356c7b77ca1668f18d54",
+    "include/ok/arch/profiles.hpp": "a1e5f1ec2b9ff2ed17ed74cde6940af5a8996cee1cecbfc03ff2ed371a818108",
+    "include/ok/arch/types.hpp": "7682e88a177f8fb8780eecdded618e8191122f2a1f4fa631c72f202d2f59fb57",
+    "include/ok/boot/cpu_topology.hpp": "8fb1ce739cbc029d4e33166bd9d8df92ad832d67c9a934eb6217a87245e6bd42",
+    "include/ok/boot/e820.hpp": "cf5642c8a97a7baaf77b6261681e1443c6b8227d14d412b0299c9501e8b40f48",
+    "include/ok/boot/fdt.hpp": "36d1feb756b30dbab32feeb00571c4622127051e1f995494919e11f7016fd4b5",
+    "include/ok/boot/loader_tables.hpp": "5e27e45b7bdc04d83b809f97f78849204830872e89877471e39ed0d6c9dc99dd",
+    "include/ok/boot/raw_handoff.hpp": "cdfe160c9b5c5382c21fe437e9935f177a5cc4d989c5da9b5d2011cdc0adcb93",
+    "include/ok/core/types.hpp": "5dd34c21d7cbe36658784fa72f7b5d15ca569660ce96528a8ec7382c4e2c1ab5",
+    "include/ok/smp/smp.hpp": "47d3d9bfb291042403d14dfb14bb6bf6111cc3fdc6e2ca13cd447895d24bf3b4",
+    "src/arch/x86_64/boot16.S": "d422dfe7c839760c8b2b51c74272f17ba0a9cd4d992a259289717a4b1e46f144"
+  },
+  "tools_sha256": {
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-gcc": "244337908892bf564c3b354223cf066b26b08cc3ce90bc6dd4e4a8860d0781a7",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-g++": "b3e3c451c5fb8c42fabfb0ee364ddd4726839f176fd99213aac2aab70dfa0bb6",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-ld": "db7679439725470fdbfc351006523b3757f85e0a0b6c12d3f0feee7a0e57b405",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/i386-elf/bin/i386-elf-objcopy": "29527d27e8310ba87e86f6400589e3444cd24b69993ea5bf4cf2bc851f731b16"
+  },
+  "qemu_sha256": "28fa14f1c45fca7422e3ec5737768b33b705de2f31014a76e658d4263464a6a5",
+  "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+  "artifact_sha256": {
+    "probe.elf": "cb646d85a5641123dc91f5deea1a5029f6f28a66a2bb83c6a4b3d742a413693b",
+    "kernel.bin": "92ff800e23a6116d42e6b6b28f04a82d669341fb78ea489b6d6bc796b8a00ec9",
+    "serial.log": "28486dc47404013724ca58bbf46321005da2fd65c5ce931ef720f87283f45b96",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "facts": {
+    "raw": [
+      "0x30323845",
+      "0x5000",
+      "0x0",
+      "0x0"
+    ],
+    "reason": "none",
+    "reads": [
+      [
+        20480,
+        16
+      ],
+      [
+        20480,
+        160
+      ]
+    ],
+    "allocator_qualified": false,
+    "e820_records": [
+      [
+        0,
+        654336,
+        1,
+        1
+      ],
+      [
+        654336,
+        1024,
+        2,
+        1
+      ],
+      [
+        983040,
+        65536,
+        2,
+        1
+      ],
+      [
+        1048576,
+        133038080,
+        1,
+        1
+      ],
+      [
+        134086656,
+        131072,
+        2,
+        1
+      ],
+      [
+        4294705152,
+        262144,
+        2,
+        1
+      ]
+    ],
+    "source_storage": [
+      20480,
+      3088
+    ],
+    "decoded_bytes": 160
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "arch": "mips64",
+  "status": "pass",
+  "scope": "actual-QEMU captured arguments, bounded source mapping, typed discovery; allocator unqualified",
+  "commands": [
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-gcc",
+      "-march=mips64r2",
+      "-mabi=64",
+      "-G0",
+      "-ffreestanding",
+      "-fno-pic",
+      "-fno-pie",
+      "-I/media/data1/tab-work/firmware-handoff/final/mips64/sources/include",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/sources/src/arch/mips64/boot.S",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/boot.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-g++",
+      "-std=c++23",
+      "-march=mips64r2",
+      "-mabi=64",
+      "-G0",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/firmware-handoff/final/mips64/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_MIPS64",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=mips64",
+      "-DOK_PROBE_PROTOCOL=malta_prom",
+      "-DOK_PROBE_WINDOW_START=0ULL",
+      "-DOK_PROBE_WINDOW_END=536870912ULL",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/sources/probe.cpp",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/probe.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-g++",
+      "-std=c++23",
+      "-march=mips64r2",
+      "-mabi=64",
+      "-G0",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/firmware-handoff/final/mips64/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_MIPS64",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=mips64",
+      "-DOK_PROBE_PROTOCOL=malta_prom",
+      "-DOK_PROBE_WINDOW_START=0ULL",
+      "-DOK_PROBE_WINDOW_END=536870912ULL",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/sources/src/boot/raw_handoff.cpp",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/capture.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-g++",
+      "-std=c++23",
+      "-march=mips64r2",
+      "-mabi=64",
+      "-G0",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/firmware-handoff/final/mips64/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_MIPS64",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=mips64",
+      "-DOK_PROBE_PROTOCOL=malta_prom",
+      "-DOK_PROBE_WINDOW_START=0ULL",
+      "-DOK_PROBE_WINDOW_END=536870912ULL",
+      "-c",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/sources/src/boot/fdt.cpp",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/fdt.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-g++",
+      "-march=mips64r2",
+      "-mabi=64",
+      "-G0",
+      "-nostdlib",
+      "-static",
+      "-Wl,--build-id=none",
+      "-Wl,-T,/media/data1/tab-work/firmware-handoff/final/mips64/sources/src/arch/mips64/linker.ld",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/boot.o",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/probe.o",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/capture.o",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/fdt.o",
+      "-lgcc",
+      "-o",
+      "/media/data1/tab-work/firmware-handoff/final/mips64/probe.elf"
+    ]
+  ],
+  "qemu": [
+    "/usr/bin/qemu-system-mips64",
+    "-M",
+    "malta",
+    "-cpu",
+    "MIPS64R2-generic",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/tab-work/firmware-handoff/final/mips64/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none"
+  ],
+  "source_sha256": {
+    "run_native.py": "c38108aaeda13a0530d0aac957d082e4ae2887f966cd9be2f4f5159e6fbdf25d",
+    "build-profiles.json": "45ccd09cc6ed1f078f75cf0c981105879c9b563b5cd9390ec8c2728c9f8babff",
+    "src/boot/raw_handoff.cpp": "4b87445b9184259742f7f4d3793785d2deb504cf09554c14e7d7337d5a7cc1e6",
+    "src/boot/fdt.cpp": "1bd9194b06b50a56e23de2642b07db3dddf51ae9bb9368a2f4afa2c3428144b2",
+    "src/arch/mips64/boot.S": "8a06a98d0d02b51682fd0729c1134b23e927b76d81272b3f57840aa2f4bce83d",
+    "src/arch/mips64/linker.ld": "6be1cd0bd0db5201eda6ba52628acd2d9a784c5037ec86fd23fa6c2a3e4c2bd3",
+    "include/ok/boot/firmware_handoff.hpp": "7ed6784a0a428daea91803ddcc2f4c1e032852d7f2d17cd4b05a74a5d8e8557f",
+    "probe.cpp": "8a6bdb31fc71e350ddf98c26f909e8c7ee7c228951e6cde6fbe7945ddb6cc966",
+    "include/ok/arch/arch.hpp": "dea8eff24a87fe3bbac669c7903fc0805d1fcf7e716c1a0905db38e5caf34998",
+    "include/ok/arch/native.hpp": "4172bf9f974016b1746c3963d5326ade1cd5a3b358ef356c7b77ca1668f18d54",
+    "include/ok/arch/profiles.hpp": "a1e5f1ec2b9ff2ed17ed74cde6940af5a8996cee1cecbfc03ff2ed371a818108",
+    "include/ok/arch/types.hpp": "7682e88a177f8fb8780eecdded618e8191122f2a1f4fa631c72f202d2f59fb57",
+    "include/ok/boot/cpu_topology.hpp": "8fb1ce739cbc029d4e33166bd9d8df92ad832d67c9a934eb6217a87245e6bd42",
+    "include/ok/boot/e820.hpp": "cf5642c8a97a7baaf77b6261681e1443c6b8227d14d412b0299c9501e8b40f48",
+    "include/ok/boot/fdt.hpp": "36d1feb756b30dbab32feeb00571c4622127051e1f995494919e11f7016fd4b5",
+    "include/ok/boot/loader_tables.hpp": "5e27e45b7bdc04d83b809f97f78849204830872e89877471e39ed0d6c9dc99dd",
+    "include/ok/boot/raw_handoff.hpp": "cdfe160c9b5c5382c21fe437e9935f177a5cc4d989c5da9b5d2011cdc0adcb93",
+    "include/ok/core/types.hpp": "5dd34c21d7cbe36658784fa72f7b5d15ca569660ce96528a8ec7382c4e2c1ab5",
+    "include/ok/smp/smp.hpp": "47d3d9bfb291042403d14dfb14bb6bf6111cc3fdc6e2ca13cd447895d24bf3b4",
+    "include/ok/user/native_signal_config.hpp": "379465d10b0b03f7238f152108ac5224d9c21e1274d2250feb74022e627b521b"
+  },
+  "tools_sha256": {
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-gcc": "5caf3bb184b5c17337e156682b122d0a7245922562d0b4571799572b455d9a99",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-g++": "de4ff6c81e7dd4cf42e400c91e2d29420fad780a2717cd062fc37f61078b74de",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-ld": "c33e992731d6dbb809b249c397a5b56eea249ebd3513f201ffa8e85b1d7beee3",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips64-elf/bin/mips64-elf-objcopy": "d879303f90a0bcb590ffd540ba4cda181431b9dfa054bb00fcbc5104e072877a"
+  },
+  "qemu_sha256": "b32e9360993ce4a2508cf05965f245a17ac79f3446c48ae6661322e43e2b3042",
+  "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+  "artifact_sha256": {
+    "probe.elf": "8576533b980d65cb337e28d20305ce0bf9dc41aa88a6192d4cad364cb3d65109",
+    "kernel.bin": "8576533b980d65cb337e28d20305ce0bf9dc41aa88a6192d4cad364cb3d65109",
+    "serial.log": "19a1500f6f0686db236a6b85bea2e5b8cb915ba6ba4c0c3273549b355b9bee8e",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "facts": {
+    "raw": [
+      "0x2",
+      "0xffffffff80002000",
+      "0xffffffff80002008",
+      "0x10000000"
+    ],
+    "reason": "none",
+    "reads": [
+      [
+        8200,
+        8
+      ],
+      [
+        8768,
+        256
+      ],
+      [
+        9024,
+        256
+      ],
+      [
+        8208,
+        8
+      ],
+      [
+        9280,
+        256
+      ],
+      [
+        9536,
+        256
+      ],
+      [
+        8216,
+        8
+      ],
+      [
+        9792,
+        256
+      ],
+      [
+        10048,
+        256
+      ],
+      [
+        8224,
+        8
+      ],
+      [
+        10304,
+        256
+      ],
+      [
+        10560,
+        256
+      ],
+      [
+        8232,
+        8
+      ]
+    ],
+    "allocator_qualified": false,
+    "board_ram": [
+      [
+        0,
+        268435456
+      ]
+    ],
+    "board_reserved": [
+      [
+        0,
+        4096
+      ]
+    ],
+    "board_devices": [
+      [
+        268435456,
+        268435456
+      ]
+    ],
+    "source_storage": [
+      8192,
+      2433
+    ],
+    "decoded_bytes": 2088
+  }
+}
