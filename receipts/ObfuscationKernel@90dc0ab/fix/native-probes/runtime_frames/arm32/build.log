@@ -1,0 +1,18 @@
+In file included from /media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/include/ok/boot/qemu_entry_memory.hpp:3,
+                 from /media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/include/ok/boot/qemu_runtime_frames.hpp:2,
+                 from /media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/probe.cpp:1:
+/media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/include/ok/boot/qualified_memory.hpp: In function 'ok::Status ok::boot::qualify_boot_memory(const FirmwareMemory&, std::span<const LoadedReservation>, const ManagedMemoryPolicy&, QualifiedBootMemory&, QualifiedBootMemory&)':
+/media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/include/ok/boot/qualified_memory.hpp:104:15: note: parameter passing for argument of type 'std::span<const ok::boot::LoadedReservation>' changed in GCC 7.1
+  104 | inline Status qualify_boot_memory(const FirmwareMemory &source, std::span<const LoadedReservation> loaded,
+      |               ^~~~~~~~~~~~~~~~~~~
+/media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/include/ok/boot/qemu_entry_memory.hpp: In function 'ok::Status ok::boot::qemu_entry_memory_plan(const FirmwareMemory&, PhysicalRange, std::span<const LoadedReservation>, ok::u64, QemuEntryMemoryPlan&) [with ok::arch::Architecture A = ok::arch::Architecture::arm32]':
+/media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/include/ok/boot/qemu_entry_memory.hpp:19:8: note: parameter passing for argument of type 'std::span<const ok::boot::LoadedReservation>' changed in GCC 7.1
+   19 | Status qemu_entry_memory_plan(const FirmwareMemory &source, PhysicalRange linked_image,
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+In function 'ok::Status ok::boot::qemu_runtime_memory_plan(const FirmwareMemory&, PhysicalRange, std::span<const LoadedReservation>, ok::u64, QemuEntryMemoryPlan&) [with ok::arch::Architecture A = ok::arch::Architecture::arm32]',
+    inlined from 'void memory_probe(const ok::boot::FirmwareMemory&, bool)' at /media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/probe.cpp:126:91:
+/media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/arm32/sources/include/ok/boot/qemu_runtime_frames.hpp:16:48: note: parameter passing for argument of type 'std::span<const ok::boot::LoadedReservation>' changed in GCC 7.1
+   16 |     if (auto status = qemu_entry_memory_plan<A>(source, linked_image, extras, maximum_pages, candidate); !status)
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: warning: _clzsi2.o: missing .note.GNU-stack section implies executable stack
+/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker

@@ -1,0 +1,2 @@
+/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/x86_64-elf/bin/../lib/gcc/x86_64-elf/14.2.0/../../../../x86_64-elf/bin/ld: warning: /media/data1/tab-work/native-probes/final-90dc0ab/runtime_frames/x86_64/user.o: missing .note.GNU-stack section implies executable stack
+/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/x86_64-elf/bin/../lib/gcc/x86_64-elf/14.2.0/../../../../x86_64-elf/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker

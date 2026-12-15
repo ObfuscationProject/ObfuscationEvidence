@@ -1,0 +1,14 @@
+In file included from /media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/arm32/sources/include/ok/boot/qemu_entry_memory.hpp:3,
+                 from /media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/arm32/sources/probe.cpp:1:
+/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/arm32/sources/include/ok/boot/qualified_memory.hpp: In function 'ok::Status ok::boot::qualify_boot_memory(const FirmwareMemory&, std::span<const LoadedReservation>, const ManagedMemoryPolicy&, QualifiedBootMemory&, QualifiedBootMemory&)':
+/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/arm32/sources/include/ok/boot/qualified_memory.hpp:104:15: note: parameter passing for argument of type 'std::span<const ok::boot::LoadedReservation>' changed in GCC 7.1
+  104 | inline Status qualify_boot_memory(const FirmwareMemory &source, std::span<const LoadedReservation> loaded,
+      |               ^~~~~~~~~~~~~~~~~~~
+/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/arm32/sources/include/ok/boot/qemu_entry_memory.hpp: In function 'ok::Status ok::boot::qemu_entry_memory_plan(const FirmwareMemory&, PhysicalRange, std::span<const LoadedReservation>, ok::u64, QemuEntryMemoryPlan&) [with ok::arch::Architecture A = ok::arch::Architecture::arm32]':
+/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/arm32/sources/include/ok/boot/qemu_entry_memory.hpp:19:8: note: parameter passing for argument of type 'std::span<const ok::boot::LoadedReservation>' changed in GCC 7.1
+   19 | Status qemu_entry_memory_plan(const FirmwareMemory &source, PhysicalRange linked_image,
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/arm32/sources/probe.cpp: In function 'void memory_probe(const ok::boot::FirmwareMemory&, bool)':
+/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/arm32/sources/probe.cpp:100:89: note: parameter passing for argument of type 'std::span<const ok::boot::LoadedReservation>' changed in GCC 7.1
+  100 |     auto status = discovered ? qemu_entry_memory_plan<arch::Architecture::OK_PROBE_ARCH>(source,{physical,last-first},{},1024,plan)
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

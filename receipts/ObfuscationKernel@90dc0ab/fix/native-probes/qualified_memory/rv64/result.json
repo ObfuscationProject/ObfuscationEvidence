@@ -1,0 +1,279 @@
+{
+  "arch": "rv64",
+  "status": "pass",
+  "scope": "actual-QEMU entry firmware normalization and reversible page writes; allocator disabled",
+  "commands": [
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-gcc",
+      "-mcmodel=medany",
+      "-ffreestanding",
+      "-fno-pic",
+      "-fno-pie",
+      "-I/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/include",
+      "-c",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/src/arch/rv64/boot.S",
+      "-o",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/boot.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-g++",
+      "-std=c++23",
+      "-mcmodel=medany",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_RV64",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=rv64",
+      "-DOK_PROBE_PROTOCOL=riscv_fdt",
+      "-DOK_PROBE_WINDOW_START=2147483648ULL",
+      "-DOK_PROBE_WINDOW_END=2684354560ULL",
+      "-c",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/probe.cpp",
+      "-o",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/probe.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-g++",
+      "-std=c++23",
+      "-mcmodel=medany",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_RV64",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=rv64",
+      "-DOK_PROBE_PROTOCOL=riscv_fdt",
+      "-DOK_PROBE_WINDOW_START=2147483648ULL",
+      "-DOK_PROBE_WINDOW_END=2684354560ULL",
+      "-c",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/src/boot/raw_handoff.cpp",
+      "-o",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/capture.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-g++",
+      "-std=c++23",
+      "-mcmodel=medany",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-stack-protector",
+      "-fno-use-cxa-atexit",
+      "-fno-threadsafe-statics",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-asynchronous-unwind-tables",
+      "-frtti",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fno-builtin",
+      "-Werror",
+      "-fstack-usage",
+      "-I/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/include",
+      "-DOK_KERNEL_FREESTANDING",
+      "-DOK_ARCH_TARGET_RV64",
+      "-DOK_ENABLE_TEST_POINTS",
+      "-DOK_PROBE_ARCH=rv64",
+      "-DOK_PROBE_PROTOCOL=riscv_fdt",
+      "-DOK_PROBE_WINDOW_START=2147483648ULL",
+      "-DOK_PROBE_WINDOW_END=2684354560ULL",
+      "-c",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/src/boot/fdt.cpp",
+      "-o",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/fdt.o"
+    ],
+    [
+      "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-g++",
+      "-nostdlib",
+      "-static",
+      "-Wl,--build-id=none",
+      "-Wl,-T,/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/sources/src/arch/rv64/linker.ld",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/boot.o",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/probe.o",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/capture.o",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/fdt.o",
+      "-lgcc",
+      "-o",
+      "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/probe.elf"
+    ]
+  ],
+  "qemu": [
+    "/usr/bin/qemu-system-riscv64",
+    "-M",
+    "virt",
+    "-m",
+    "512M",
+    "-bios",
+    "none",
+    "-kernel",
+    "/media/data1/tab-work/native-probes/final-90dc0ab/qualified_memory/rv64/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none"
+  ],
+  "source_sha256": {
+    "run_native.py": "ef6ac1629cf736f75c754e51edc4024e687faf0b4c80d6ba0a2d1cc7be861c7d",
+    "test_native_firmware_handoff.py": "b003b137e13366baf0f31945f6590144b8f79df2064ac9acbc46633fd8459400",
+    "build-profiles.json": "45ccd09cc6ed1f078f75cf0c981105879c9b563b5cd9390ec8c2728c9f8babff",
+    "src/boot/raw_handoff.cpp": "4b87445b9184259742f7f4d3793785d2deb504cf09554c14e7d7337d5a7cc1e6",
+    "src/boot/fdt.cpp": "1bd9194b06b50a56e23de2642b07db3dddf51ae9bb9368a2f4afa2c3428144b2",
+    "src/arch/rv64/boot.S": "73c07d48906672a7370b0f7ce7e2b8651813d91aad72168c94ef88ea01f7556d",
+    "src/arch/rv64/linker.ld": "fab790860bddc01a5489d5316406e41f839d679e5efa0cf06e4cac8e2396aef4",
+    "include/ok/boot/firmware_handoff.hpp": "7ed6784a0a428daea91803ddcc2f4c1e032852d7f2d17cd4b05a74a5d8e8557f",
+    "probe.cpp": "e153c503efdfb782447cc12f9a41053196a35b0ad15a94fb0a8034b1acb8e5b8",
+    "include/ok/boot/qualified_memory.hpp": "4c26e7914ec0e7fb79226961a4af31df9a2ed629db9433ce904a81402cb62b28",
+    "include/ok/boot/qemu_entry_memory.hpp": "6a57c07c158af78ab7d34b32c1f04974b7d74a2c7c183b388833c311ef5b0287",
+    "include/ok/arch/arch.hpp": "dea8eff24a87fe3bbac669c7903fc0805d1fcf7e716c1a0905db38e5caf34998",
+    "include/ok/arch/native.hpp": "4172bf9f974016b1746c3963d5326ade1cd5a3b358ef356c7b77ca1668f18d54",
+    "include/ok/arch/profiles.hpp": "a1e5f1ec2b9ff2ed17ed74cde6940af5a8996cee1cecbfc03ff2ed371a818108",
+    "include/ok/arch/types.hpp": "7682e88a177f8fb8780eecdded618e8191122f2a1f4fa631c72f202d2f59fb57",
+    "include/ok/boot/cpu_topology.hpp": "8fb1ce739cbc029d4e33166bd9d8df92ad832d67c9a934eb6217a87245e6bd42",
+    "include/ok/boot/e820.hpp": "cf5642c8a97a7baaf77b6261681e1443c6b8227d14d412b0299c9501e8b40f48",
+    "include/ok/boot/fdt.hpp": "36d1feb756b30dbab32feeb00571c4622127051e1f995494919e11f7016fd4b5",
+    "include/ok/boot/loader_tables.hpp": "5e27e45b7bdc04d83b809f97f78849204830872e89877471e39ed0d6c9dc99dd",
+    "include/ok/boot/raw_handoff.hpp": "cdfe160c9b5c5382c21fe437e9935f177a5cc4d989c5da9b5d2011cdc0adcb93",
+    "include/ok/core/fixed.hpp": "c39e7da6a6a95104d1173d4e737b06569accda25a4f4072d5726f90b69d13577",
+    "include/ok/core/types.hpp": "5dd34c21d7cbe36658784fa72f7b5d15ca569660ce96528a8ec7382c4e2c1ab5",
+    "include/ok/smp/smp.hpp": "47d3d9bfb291042403d14dfb14bb6bf6111cc3fdc6e2ca13cd447895d24bf3b4"
+  },
+  "tools_sha256": {
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-gcc": "62d06fbfbb955a5e94b7cca176cc9370d7f02cbe56368bf950af2722eecf433d",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-g++": "46fd48372694bbe067296016367cdcda43300cc93fec172df24dfe8ba576dbab",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-ld": "1c2f5d9fc89eec3a980433b9b703572f34553279b853502d5c8a0fd9ca8f0e9f",
+    "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/riscv64-elf/bin/riscv64-elf-objcopy": "fab2da53a7bd7c5d3cfe8927a88ba694799b14bbf5ec473d78b407415cc11b19"
+  },
+  "qemu_sha256": "49b77f94862a9ae0e6e31d031a31cce9a668d647b5e827d706bf1e9951e96710",
+  "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+  "artifact_sha256": {
+    "probe.elf": "73fab4e9caaf96975b2fd8c0a2d9ad36ece2c1c18bb4980b9924a441ed165f26",
+    "kernel.bin": "73fab4e9caaf96975b2fd8c0a2d9ad36ece2c1c18bb4980b9924a441ed165f26",
+    "serial.log": "535fa268b249ce2dfd982fa9e3a86d123212fa8c2c0df31577d96afb1a35773a",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "facts": {
+    "raw": [
+      "0x0",
+      "0x9fe00000",
+      "0x1028",
+      "0x0"
+    ],
+    "reason": "none",
+    "reads": [
+      [
+        2682257408,
+        40
+      ],
+      [
+        2682257408,
+        4342
+      ]
+    ],
+    "allocator_qualified": false,
+    "fdt_ram": [
+      [
+        2147483648,
+        536870912
+      ]
+    ],
+    "fdt_reservations": [],
+    "source_storage": [
+      2682257408,
+      4342
+    ],
+    "decoded_bytes": 4342,
+    "memory": {
+      "qualified": true,
+      "pages": 1024,
+      "touched": 1024,
+      "policy": [
+        2147483648,
+        536870912,
+        4294967296
+      ],
+      "image": [
+        2147483648,
+        1159168
+      ],
+      "managed": [
+        [
+          2148642816,
+          4194304
+        ]
+      ],
+      "excluded": [
+        [
+          2147483648,
+          1159168,
+          0
+        ],
+        [
+          2682257408,
+          4342,
+          0
+        ],
+        [
+          2152837120,
+          529420288,
+          4
+        ],
+        [
+          2682261750,
+          3850,
+          3
+        ],
+        [
+          2682265600,
+          2088960,
+          4
+        ]
+      ]
+    }
+  },
+  "elf_load_extents": {
+    "virtual": [
+      2147483648,
+      1159168
+    ],
+    "physical": [
+      2147483648,
+      1159168
+    ],
+    "identity": true
+  }
+}
