@@ -1,0 +1,10 @@
+RNG_SHIM read=1 count=16
+RNG_SHIM read=2 count=16 stalled
+RNG_SHIM read=3 count=256
+RNG_SHIM read=4 count=256 stalled
+RNG_SHIM read=5 count=88
+RNG_SHIM read=6 count=16 stalled
+RNG_SHIM read=7 count=16
+RNG_SHIM read=8 count=256 stalled
+RNG_SHIM read=9 count=256
+RNG_SHIM read=10 count=88 stalled

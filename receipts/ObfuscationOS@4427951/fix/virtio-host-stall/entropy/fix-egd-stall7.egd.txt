@@ -1,0 +1,14 @@
+EGD request=1 bytes=16 t=597133.082
+EGD request=2 bytes=16 t=597133.090
+EGD request=3 bytes=255 stalled t=597133.091
+EGD request=4 bytes=1 t=597140.091
+EGD request=5 bytes=255 t=597140.092
+EGD request=6 bytes=1 stalled t=597140.092
+EGD request=7 bytes=88 t=597147.092
+EGD request=8 bytes=16 t=597147.148
+EGD request=9 bytes=16 stalled t=597147.152
+EGD request=10 bytes=255 t=597154.154
+EGD request=11 bytes=1 t=597154.154
+EGD request=12 bytes=255 stalled t=597154.154
+EGD request=13 bytes=1 t=597161.154
+EGD request=14 bytes=88 t=597161.154

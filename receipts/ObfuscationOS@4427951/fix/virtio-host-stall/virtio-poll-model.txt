@@ -1,0 +1,3 @@
+VIRTIO_POLL_PASS scope=model elapsed=pass deadline_tie=pass clock_error=pass overflow=pass interrupt_wait=pass signalled_wait=pass host_stall=pass wait_subject=pass entropy_stall=pass transmit_stall=pass transmit_outstanding=pass
+VIRTIO_POLL_PASS scope=model elapsed=pass deadline_tie=pass clock_error=pass overflow=pass interrupt_wait=pass signalled_wait=pass host_stall=pass wait_subject=pass entropy_stall=pass transmit_stall=pass transmit_outstanding=pass
+regression check (request_deadline_ns set to 5 s, static_assert removed): Assertion failed at virtio_poll_tests.cpp:75 (block host stall), exit 134

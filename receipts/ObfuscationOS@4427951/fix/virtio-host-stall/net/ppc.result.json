@@ -1,0 +1,978 @@
+{
+  "architecture": "ppc",
+  "commands": [
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-g++",
+        "-std=c++23",
+        "-msoft-float",
+        "-msdata=none",
+        "-ffreestanding",
+        "-fno-exceptions",
+        "-fno-stack-protector",
+        "-fno-use-cxa-atexit",
+        "-fno-threadsafe-statics",
+        "-fno-pic",
+        "-fno-pie",
+        "-fno-asynchronous-unwind-tables",
+        "-frtti",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-DOK_KERNEL_FREESTANDING",
+        "-DOK_NATIVE_SIGNAL_RUNTIME",
+        "-DOK_ARCH_TARGET_PPC",
+        "-DOK_NATIVE_COW_FORK",
+        "-DOK_ENABLE_TEST_POINTS",
+        "-DOK_LOCK_DEBUG",
+        "-fno-builtin",
+        "-Werror",
+        "-Wframe-larger-than=1024",
+        "-I",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/include",
+        "-I",
+        "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-host-stall",
+        "-c",
+        "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-host-stall/drivers/virtio/net.cpp",
+        "-o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/net.o"
+      ],
+      "returncode": 0,
+      "stderr": "driver.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "driver.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-ar",
+        "t",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/lib/libokernel_boot.a"
+      ],
+      "returncode": 0,
+      "stderr": "boot-members.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "boot-members.stdout",
+      "stdout_sha256": "bd9842e0c22a8b4ceb3bf139f8c8d4affb87c462e3c4c8e0f6c8634b21a33d3a"
+    },
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-ar",
+        "p",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/lib/libokernel_boot.a",
+        "boot.S.o"
+      ],
+      "returncode": 0,
+      "stderr": "boot-extract.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "boot-extract.stdout",
+      "stdout_sha256": "4321c50b9d737f2901a3b9035264d98cc18a3166011457c851e95bfbe9a48067"
+    },
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-g++",
+        "-std=c++23",
+        "-msoft-float",
+        "-msdata=none",
+        "-ffreestanding",
+        "-fno-exceptions",
+        "-fno-stack-protector",
+        "-fno-use-cxa-atexit",
+        "-fno-threadsafe-statics",
+        "-fno-pic",
+        "-fno-pie",
+        "-fno-asynchronous-unwind-tables",
+        "-frtti",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-DOK_KERNEL_FREESTANDING",
+        "-DOK_NATIVE_SIGNAL_RUNTIME",
+        "-DOK_ARCH_TARGET_PPC",
+        "-DOK_NATIVE_COW_FORK",
+        "-DOK_ENABLE_TEST_POINTS",
+        "-DOK_LOCK_DEBUG",
+        "-fno-builtin",
+        "-Werror",
+        "-Wframe-larger-than=1024",
+        "-I",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/include",
+        "-I",
+        "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-host-stall",
+        "-c",
+        "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-host-stall/tests/drivers/virtio_net_probe.cpp",
+        "-o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/exchange.o"
+      ],
+      "returncode": 0,
+      "stderr": "exchange-compile.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "exchange-compile.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-g++",
+        "-msoft-float",
+        "-msdata=none",
+        "-nostdlib",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/boot/linker.ld",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/boot.o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/net.o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/exchange.o",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/lib/libokernel.a",
+        "-lgcc",
+        "-o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/exchange.elf"
+      ],
+      "returncode": 0,
+      "stderr": "exchange-link.stderr",
+      "stderr_sha256": "33ddeb5be016adc6b22bde7b04f649cff2d47d2f09e6f5c77b8796b7b60e3cea",
+      "stdout": "exchange-link.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-g++",
+        "-std=c++23",
+        "-msoft-float",
+        "-msdata=none",
+        "-ffreestanding",
+        "-fno-exceptions",
+        "-fno-stack-protector",
+        "-fno-use-cxa-atexit",
+        "-fno-threadsafe-statics",
+        "-fno-pic",
+        "-fno-pie",
+        "-fno-asynchronous-unwind-tables",
+        "-frtti",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-DOK_KERNEL_FREESTANDING",
+        "-DOK_NATIVE_SIGNAL_RUNTIME",
+        "-DOK_ARCH_TARGET_PPC",
+        "-DOK_NATIVE_COW_FORK",
+        "-DOK_ENABLE_TEST_POINTS",
+        "-DOK_LOCK_DEBUG",
+        "-fno-builtin",
+        "-Werror",
+        "-Wframe-larger-than=1024",
+        "-I",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/include",
+        "-I",
+        "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-host-stall",
+        "-DOK_NET_ABSENT",
+        "-c",
+        "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-host-stall/tests/drivers/virtio_net_probe.cpp",
+        "-o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/absent.o"
+      ],
+      "returncode": 0,
+      "stderr": "absent-compile.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "absent-compile.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-g++",
+        "-msoft-float",
+        "-msdata=none",
+        "-nostdlib",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/boot/linker.ld",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/boot.o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/net.o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/absent.o",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/lib/libokernel.a",
+        "-lgcc",
+        "-o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/absent.elf"
+      ],
+      "returncode": 0,
+      "stderr": "absent-link.stderr",
+      "stderr_sha256": "33ddeb5be016adc6b22bde7b04f649cff2d47d2f09e6f5c77b8796b7b60e3cea",
+      "stdout": "absent-link.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-g++",
+        "-std=c++23",
+        "-msoft-float",
+        "-msdata=none",
+        "-ffreestanding",
+        "-fno-exceptions",
+        "-fno-stack-protector",
+        "-fno-use-cxa-atexit",
+        "-fno-threadsafe-statics",
+        "-fno-pic",
+        "-fno-pie",
+        "-fno-asynchronous-unwind-tables",
+        "-frtti",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-DOK_KERNEL_FREESTANDING",
+        "-DOK_NATIVE_SIGNAL_RUNTIME",
+        "-DOK_ARCH_TARGET_PPC",
+        "-DOK_NATIVE_COW_FORK",
+        "-DOK_ENABLE_TEST_POINTS",
+        "-DOK_LOCK_DEBUG",
+        "-fno-builtin",
+        "-Werror",
+        "-Wframe-larger-than=1024",
+        "-I",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/include",
+        "-I",
+        "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-host-stall",
+        "-DOK_NET_LEGACY",
+        "-c",
+        "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-host-stall/tests/drivers/virtio_net_probe.cpp",
+        "-o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/legacy.o"
+      ],
+      "returncode": 0,
+      "stderr": "legacy-compile.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "legacy-compile.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-g++",
+        "-msoft-float",
+        "-msdata=none",
+        "-nostdlib",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/boot/linker.ld",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/boot.o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/net.o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/legacy.o",
+        "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug/lib/libokernel.a",
+        "-lgcc",
+        "-o",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/legacy.elf"
+      ],
+      "returncode": 0,
+      "stderr": "legacy-link.stderr",
+      "stderr_sha256": "33ddeb5be016adc6b22bde7b04f649cff2d47d2f09e6f5c77b8796b7b60e3cea",
+      "stdout": "legacy-link.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "driver_sha256": "e23d826ae5387faefacab1be03d014ad6f7f3e4ea7d97074f775060759331455",
+  "executions": [
+    {
+      "accepted": true,
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/qemu-system-ppc",
+        "-M",
+        "ppce500",
+        "-m",
+        "256M",
+        "-kernel",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/exchange.bin",
+        "-display",
+        "none",
+        "-serial",
+        "stdio",
+        "-monitor",
+        "none",
+        "-no-reboot",
+        "-nic",
+        "none",
+        "-netdev",
+        "socket,id=net0,fd=4",
+        "-device",
+        "virtio-net-pci,netdev=net0,mac=02:11:22:33:44:55,disable-legacy=on"
+      ],
+      "elf_sha256": "ec3bde31384ea4ab11199b282237c68085b9d680e42b4e309710cca990afd1b5",
+      "executed": true,
+      "external_capture": "exchange.peer.bin",
+      "external_capture_sha256": "afb1b38ec104c1c8d256c04e17f1c3aab5b71af736b5be635192347641a80e49",
+      "frames": [
+        {
+          "bytes": 1514,
+          "received_sha256": "8c5d3c8ffed5df561a1e72a5e686dac930cbfd301432c9ec40fecfc2f5daafa3",
+          "sequence": 0,
+          "transmitted_sha256": "6600f31052acd0e242e53d8d35056d881eb9c0f85867ceecf34e3ea19c6ae259"
+        },
+        {
+          "bytes": 61,
+          "received_sha256": "d9a5e657adda02602ffd32dfb4239635577a7915e626bdc102cd94967335b105",
+          "sequence": 1,
+          "transmitted_sha256": "5a44cf6e5aadb14878830665c28dafa1f6c47522d1e073528539d1ab6270e8cb"
+        },
+        {
+          "bytes": 62,
+          "received_sha256": "7ee16d11354f672a6bf31b03c942ab263b26295e7c9c76c539c59f05a53dd45a",
+          "sequence": 2,
+          "transmitted_sha256": "163ea43ec425f67b368e01a5e739a686c8f965642d9401b633c1f5a8755a97bf"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "e57227130e684dc93fa878cd5e797681ade7219fb95e847fb7fb09f6ebadad14",
+          "sequence": 3,
+          "transmitted_sha256": "ec3e520f2113bde4837b41b086803c19b1a2934a572b043f8de4f277b2bf77d8"
+        },
+        {
+          "bytes": 64,
+          "received_sha256": "f88e300bf0282a36af42acd7a44e386974386d91d02ab00f034e467447783386",
+          "sequence": 4,
+          "transmitted_sha256": "e7034946420c833783fdd9c8a1fe2962c3003d20e9861baa62d221f2cc266e98"
+        },
+        {
+          "bytes": 65,
+          "received_sha256": "4f3d0a4cec9db77346fa3d0d8436c239f920b90631c2de4b47e0f2ca75683e7d",
+          "sequence": 5,
+          "transmitted_sha256": "f36690ebf533c36ce7c868a8af9617cedf274824fdd3c5a2dc04493e43df6e74"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "0e56502068504c9163425bbec6ca4f7592df0a2344d43360623dd6f8e7b25c9d",
+          "sequence": 6,
+          "transmitted_sha256": "ebe80f5374c350060d12458d32e5488f9e75df564bae874ebff089fcbb81520b"
+        },
+        {
+          "bytes": 67,
+          "received_sha256": "50697bc61827e6dc63ff678022217e9a2c065a484d168a017c783488a9de5220",
+          "sequence": 7,
+          "transmitted_sha256": "cc0745fd81ab0a32d1087e198a8b41a0ac9ab943435063805588d95f6e811540"
+        },
+        {
+          "bytes": 68,
+          "received_sha256": "c9b9ad0df064a2dfe43db52a59f2d6617c522bcbb039718bd76528d7d694b382",
+          "sequence": 8,
+          "transmitted_sha256": "ebc33b918bbb85a679429b7286f16a44362c3a6512ea10a9ea0e578ad5b067db"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "dbf14363e07f17ecb8b264850eaf76380f5028253fb36133638760ea30c55cdd",
+          "sequence": 9,
+          "transmitted_sha256": "1a53cb215a497cd6570392d1203f887cb34d6017e0531a8b4a87cb974c7fb967"
+        },
+        {
+          "bytes": 70,
+          "received_sha256": "bbea8d5de303cb8c7f1ef01f767ab492e6cb50b725ac1c2d2fe031d8b5f43ed7",
+          "sequence": 10,
+          "transmitted_sha256": "c3a9effb4ff3c81ed6f43d39cab565c9cb27273deb23cf6bc8a373f11303abb5"
+        },
+        {
+          "bytes": 71,
+          "received_sha256": "628dba6d8ec0b7f10c1a94e9864a97207c2bca74a67381e71e6c38cb71f853ac",
+          "sequence": 11,
+          "transmitted_sha256": "ebcd866f4037c33e72878113853ccdcc5413c10e89dc43e9ef1d60e8bebb5423"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "ef56beb24db3a360223eb0535982d8420e503f1301ae7db515d036104749b1ce",
+          "sequence": 12,
+          "transmitted_sha256": "6bda75997f0776217f6d0b05f46f2da6960dff41022d8542dfb72dd3b473d3b4"
+        },
+        {
+          "bytes": 73,
+          "received_sha256": "faab3edb438aa57ef828defcb03bb8ad7c0fac8fea18d3d353d37074e0ba6eb0",
+          "sequence": 13,
+          "transmitted_sha256": "6914f8910c18ecf2f3e615ed85d944911a210926390408f49a1325f54639ce61"
+        },
+        {
+          "bytes": 74,
+          "received_sha256": "c97316aa6955ca80e36c8caa4b5237f84d4b45bab2a8c0225df8e3944fdfefd8",
+          "sequence": 14,
+          "transmitted_sha256": "7f31c7c35f3a85e686c69ede99f6b4dc0693971b206928dae22d33f35fd4d901"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "074e66ca39bc17041a3399cf7e3c612a415ed364b1661542b943290080060e6b",
+          "sequence": 15,
+          "transmitted_sha256": "facb9c12ea6cd4feffb769a3d93ffbb63848b7bf506d9019e63fa0f90ae465ee"
+        },
+        {
+          "bytes": 76,
+          "received_sha256": "c5945e6e74718d3f0a293b8fb800b33ef8487dedb23aa319373d28fe20942b84",
+          "sequence": 16,
+          "transmitted_sha256": "504acf506d9f7da4bdbaa8d42f93c5e6f73d434278c00871c75423916900104d"
+        },
+        {
+          "bytes": 77,
+          "received_sha256": "ba30bcf43633c04baf2b099246faeaec99e5b3f4e4195ece61dcbe853796c8d3",
+          "sequence": 17,
+          "transmitted_sha256": "c9a309cecad7c26d672f1e4ec52b9ae70fe16a0dfe3ee69438e6e78676f4651f"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "95f10322de92d21a698c0668f06167890a33951ce8132603ee0e4d5330b49352",
+          "sequence": 18,
+          "transmitted_sha256": "f1c95aaad01b890f605c16233dd13977436d70610810e842b79f26cb3c71ec1b"
+        },
+        {
+          "bytes": 79,
+          "received_sha256": "5e334b3724ce49bb872cbd81f4b670faf3db2f4c0b5cd2df96c0da6c53b2e01d",
+          "sequence": 19,
+          "transmitted_sha256": "905e49fd2e4ae2353ec950705377adb167bc9c3d10512f559ba35110eef91448"
+        },
+        {
+          "bytes": 80,
+          "received_sha256": "ef2dd99294208cb969c2d93291303d5c0251abb26d27c7b298b6b2fdc344ae4f",
+          "sequence": 20,
+          "transmitted_sha256": "19d6eade297ed2fd53472297afe3a541efb5e92e0c3f33e5e5f7175cb6b91c74"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "e56b3ceed75ab5478d90b4a7c3d84bbacd3945208fb526b2767faa45f7cc00f1",
+          "sequence": 21,
+          "transmitted_sha256": "0b326fe947e28d61407231ae82937f373c435a43e6c754034b43bcf10c101c67"
+        },
+        {
+          "bytes": 82,
+          "received_sha256": "e40b6f9dc2d9f9b4d8a72ca752fe37112995a247ffc47f5945f5ca30fad58e7a",
+          "sequence": 22,
+          "transmitted_sha256": "65db48a16fabec9b7e53d4efd8bee6bf886edda401d43a0251938208c4845348"
+        },
+        {
+          "bytes": 83,
+          "received_sha256": "df6f6435b21f6c6ce054e2f9ddc548d9006729796a9ddb488d87efcf270d6349",
+          "sequence": 23,
+          "transmitted_sha256": "7781084d042f24eb6affb40462456092407d573112d19fc290d46bdcee8e9337"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "817b13ae535008e3628b4eb65cf42ebdd1124a1ed3fff122e0fafe0582188fc0",
+          "sequence": 24,
+          "transmitted_sha256": "75775f27cf06c2884ef51f9103491c6efe7d0f33540cd5252b3f7a7206ac13c3"
+        },
+        {
+          "bytes": 85,
+          "received_sha256": "3b9bd1c1635bc6cfccdfd3a4578c3beead75419acb74bc75d49b9a25f2628b0f",
+          "sequence": 25,
+          "transmitted_sha256": "a595b2443d6935689bd62ad0be138bc0ca23a357b75f7ccd4e20dffb6103e55e"
+        },
+        {
+          "bytes": 86,
+          "received_sha256": "a8a2138f0c79aa02ce18d1082bf8a3bc5bbdd36bd56549feed5d18dd8b755d49",
+          "sequence": 26,
+          "transmitted_sha256": "649995c2b4b032c3dedcb47ba122ccd073d5ccb3e7f7c6cb8d64272f69a6d2e4"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "793e8bd8758b4b5a38f371754aa8aa3a0f988b59e9e2c0ac70c71fc682d8dccd",
+          "sequence": 27,
+          "transmitted_sha256": "a5d85307cb53f439334d291bf30bedc7b56ee8fc4edc1d90751cd76517859e3c"
+        },
+        {
+          "bytes": 88,
+          "received_sha256": "74434baf65a70fc95c7baff30f155c170f4aa17f15906d35e22fc962a4939854",
+          "sequence": 28,
+          "transmitted_sha256": "67cde630f6f1aa21536cb26a7c88aa3083d74cbafd37b1bc5c9266ab27446241"
+        },
+        {
+          "bytes": 89,
+          "received_sha256": "caa66c0003dc0d2c1e875e3d83ddb910004eca36b59f48ac356e8e5db076183c",
+          "sequence": 29,
+          "transmitted_sha256": "35274cc801829683e5e3bf6c851dd4c7463045f969547afa90956729a72868c5"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "cb4539dbc6c1e5421ad889e738a33370af7c72515183d011d5a18c5f800442c8",
+          "sequence": 30,
+          "transmitted_sha256": "d6317487a0cae770512747064caf5fd698734c497b31b0aeca8754c0818ceec3"
+        },
+        {
+          "bytes": 91,
+          "received_sha256": "b8c20b3ef03c80b562618a7f70e182e0d4e22f5b68f707788bba29b302453ce6",
+          "sequence": 31,
+          "transmitted_sha256": "ebed679c9a816bbc8c691d6a80966bdd3685246b25cea71884273da2a26956a4"
+        },
+        {
+          "bytes": 92,
+          "received_sha256": "904cbb422826b3d90fdc976a2e1d6afa1bccf93052240e97dbe478b30a82a0d8",
+          "sequence": 32,
+          "transmitted_sha256": "76694f994dda21649b6df3683686eedff9a70fe691e6852a31528069a52f1008"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "89992a9e8b04a2e8dc176674dda8646b40bb1c7de1d7a1a1d5b67f032f386c85",
+          "sequence": 33,
+          "transmitted_sha256": "5e83ad42d3647e4c358041dd47d020ea94b745e4cff34141a11a3f07214c4c80"
+        },
+        {
+          "bytes": 94,
+          "received_sha256": "aff994417391f978d082c702e1a93d24a04abac1f5103edb671c608fe6f03111",
+          "sequence": 34,
+          "transmitted_sha256": "2269f7d1c223adef82e511befc38ce439b92858b63daa3bdaf8a8261bcde6eef"
+        },
+        {
+          "bytes": 95,
+          "received_sha256": "c7638fccf288b89fc157034c04609e316641c2411cc4af0961898f73a54e96b3",
+          "sequence": 35,
+          "transmitted_sha256": "55020773dc1e2bc5bcd30696141febff05ca731312b4d20d3a51ed3fa8d823a0"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "57643774e85e9874d41a3ff923e9d34604d80f1ba8d2cf20a995d4efb35e8f18",
+          "sequence": 36,
+          "transmitted_sha256": "00be04396d8b74710629a76d8f1685cd3853efac083cb56338bc02f20a2b8eb1"
+        },
+        {
+          "bytes": 97,
+          "received_sha256": "31d96dba6ca6a39227dc7d251fc1393efaaf5449f9d219be3411b9effa0dc0fd",
+          "sequence": 37,
+          "transmitted_sha256": "e0173cc2ae29beda6f3eff92eeb28ab916dbfa0f3c14f807b2553fe8546d93a2"
+        },
+        {
+          "bytes": 98,
+          "received_sha256": "4abf4eb550ca83a17b00399960d5530f0e26c11fd572baaea2f9ca3f5cc074ec",
+          "sequence": 38,
+          "transmitted_sha256": "77923399e8b7d9ddcae592695c13e74166664c8558af3d5ac6d3cdfcfc78353b"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "2d70d2839351f7f2843662f8818f7039e31f8160dc286c7447eb09924946ffcc",
+          "sequence": 39,
+          "transmitted_sha256": "30f8cd3a794701c214889bbf19676569f421f6fd10a2a8b31f35dce8c1f5f0c7"
+        },
+        {
+          "bytes": 100,
+          "received_sha256": "a9c0f768a1609dc61d2178d0b65ee3f2c72d0ca3a0961e984b0f6db5724dbf4e",
+          "sequence": 40,
+          "transmitted_sha256": "a1647311cbdb31f944b30ebac0f32a1c8206b9c7fb5be97723bc4699bdbe4337"
+        },
+        {
+          "bytes": 101,
+          "received_sha256": "38124d31873f9bf1e57c5a2b79fc3dfb86f78958d72cd432d09a35f747e4a261",
+          "sequence": 41,
+          "transmitted_sha256": "e99b1ebbdb7635919e0faa135bf9cb77b4d1d4cdf513fe15df21b171c93a1c13"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "defdeecc9228279ec34dde14907567e95e7659c414d7ef06a282c0000c6d136e",
+          "sequence": 42,
+          "transmitted_sha256": "0ac54fe37020f6146a81516df5bff8a2b963d06d324e1de5bee6973f3cdbfa27"
+        },
+        {
+          "bytes": 103,
+          "received_sha256": "4f91430a429afd5ec7eeba2b2ea2db4c6389154db1795a90ca89afeb62fb2ced",
+          "sequence": 43,
+          "transmitted_sha256": "f504a3caa74b5d1caad4bf97f9a1094d5a04d97c498cc65c1eab680a8198b7dd"
+        },
+        {
+          "bytes": 104,
+          "received_sha256": "22c91b28208f9bb6e6a19b495467f3cd73e969ce6ee7e36a1f00bf564eb121e5",
+          "sequence": 44,
+          "transmitted_sha256": "cd441b57d57fcf3a2ad83e85147cff80443639f234ef4629a822b7faed781d2e"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "ce73cf896d923e43c5278ca00eb21c6389ace0de7a1e6440378d3d5354951413",
+          "sequence": 45,
+          "transmitted_sha256": "775c106807d8e104f99bb3f2a2cffb382a288f4e887eec382e167b295cb0528f"
+        },
+        {
+          "bytes": 106,
+          "received_sha256": "c1025449be120ea8a20d9a12236ebfd8c313f508004f261cb76b30d21643ff6e",
+          "sequence": 46,
+          "transmitted_sha256": "d5f02dee6310b3e4f5e4a84a7a767567039c78dd4215839b096a395ab0405d11"
+        },
+        {
+          "bytes": 107,
+          "received_sha256": "e519c9742630e96059a821f71d0e2e74252bcdc6d4dce10c2dca63ff7736660b",
+          "sequence": 47,
+          "transmitted_sha256": "b3ce7a9d2d0baaea09d4add78ccb2a6d276877e7e9cf0fe18f107a9681925634"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "ea36dd01168a26d4dc410e6fad2513734613d58377ba88479c1b7d022ee0a9a7",
+          "sequence": 48,
+          "transmitted_sha256": "22f9be3c589cdb77abf5922c8ba062b0e910b57b9ede981859d867bf398f0e67"
+        },
+        {
+          "bytes": 109,
+          "received_sha256": "c0a2e617b6a303daf33a637f52ef0c04515660706f18fabe63a8fa77eb2fe875",
+          "sequence": 49,
+          "transmitted_sha256": "6532bc43594277c53f9141a77d896975f01bf68e8b5b5ef912b3bf7f642b77fc"
+        },
+        {
+          "bytes": 110,
+          "received_sha256": "14a089d61e4a3ebbcb7548994e4c4f8dc6d78ccdbbfa80dd1d082f1205cab2df",
+          "sequence": 50,
+          "transmitted_sha256": "edad3b4edfdaa40637bf48072f19b6633633ddd31144ef612aa5ad98137a68aa"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "bd90bbbc55588d12ebbc6b95a1ebc46bce1680a3217ae9a9626c127d8c2532f3",
+          "sequence": 51,
+          "transmitted_sha256": "615e38aa3fc2fc1fe776c62b4aa0a72c3e9551c24a51be204e4dc843e84419c5"
+        },
+        {
+          "bytes": 112,
+          "received_sha256": "54314a92a8568c38f5f23a4fde1494b1b664fbae77972ccb8983179a4c3a0ca5",
+          "sequence": 52,
+          "transmitted_sha256": "2fcfb37b62082888fc203d09a324a3e62e431b8556b1f15ba4d53e087234650b"
+        },
+        {
+          "bytes": 113,
+          "received_sha256": "d64cb05ccad941ebdfb867fba5ca950813d93a2a18947d5e3ba1b79b26dcbab6",
+          "sequence": 53,
+          "transmitted_sha256": "c3aa973c5ef02381ed1f95030261ce68cfa2970eee7eec1f9b4fa5bec7a7a4f1"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "a7b8b4e53f83d870cd8a7cd898dd37543fe62dd0d85711710cb0252dbbd344ad",
+          "sequence": 54,
+          "transmitted_sha256": "93d738a8e5a6a4c0054d75734048f78dd22040f1622bc778fd5a330bfc8fb1df"
+        },
+        {
+          "bytes": 115,
+          "received_sha256": "dcfbc3eb7c301bc31ee6c3b3c30c5384e3bfcd861ccb016dff7312c2a11b222b",
+          "sequence": 55,
+          "transmitted_sha256": "83a5a009e50da48aaac4db0a4bbfa61603b5add7252e4e052eb6024014a5b897"
+        },
+        {
+          "bytes": 116,
+          "received_sha256": "f60ec358c474773dea68e3c0a56a92e4fa4b1786319d49c6faf352894ec3ce5f",
+          "sequence": 56,
+          "transmitted_sha256": "7c859edf91e2c956543cc702b04615eb6eda541478e307da98568809fcc7fcdc"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "50cbe82142d0539cc1f8fdf5cd818a05523eeedef2224800961400ca1a08fb0e",
+          "sequence": 57,
+          "transmitted_sha256": "a2b839e412e155fb5b1c89513cd34fd5cf20b9af1b81cc94a9b32eb74044fbcd"
+        },
+        {
+          "bytes": 118,
+          "received_sha256": "59b5b95d81f6375d271fb3fe7e491039bd8c464ec27be4102bff78435a26db27",
+          "sequence": 58,
+          "transmitted_sha256": "e40cc0ee4e488dc76255d922219ca2a2dd3817f89c5d67ba279f3ab55ad870dc"
+        },
+        {
+          "bytes": 119,
+          "received_sha256": "600650dd54a952ede2422f511cfe318f852475d705c793a9d226bccc6fb712cf",
+          "sequence": 59,
+          "transmitted_sha256": "1dec4e639372f0443328e82a9cae7c0203bb5ae25b84dfd77e5325d6c3888d65"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "312194f5d409c090ea20e5e5d2d840d49b6d874e87a856d8af9812289effa55c",
+          "sequence": 60,
+          "transmitted_sha256": "5e2ac09d5cf86640740a5da1181a6fb9c998f5020d93f1703d41c17b650373f7"
+        },
+        {
+          "bytes": 121,
+          "received_sha256": "4b5ea64003fe54624bee4490d61343cfa643d5879bdc23b628d5e56be47f99e8",
+          "sequence": 61,
+          "transmitted_sha256": "d72457c2c93ea6c3baac3b03a03a6503c64202697610df84b8a8e8f032c6eeb1"
+        },
+        {
+          "bytes": 122,
+          "received_sha256": "5ac0d41c4f501ae9981eeac829660aaa68c960dec877f91cef15915ced0e4f6e",
+          "sequence": 62,
+          "transmitted_sha256": "e838df8408e0251d4100a02bf1477a139c1b795d37c8ebc1fe09fbfc9a67ff5d"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "0b8a6881e8c9a0cc2c519b9a5d00fc1ffdfe7052e268a478470de8c3613c0238",
+          "sequence": 63,
+          "transmitted_sha256": "ca3754eb43e26164bd828140f087060d27d1c11cd5335e987454c30d80d8e85f"
+        },
+        {
+          "bytes": 124,
+          "received_sha256": "46154782346ff9adf16a95fc12f8a3899befb194275232d802fa0b8e32a32bbf",
+          "sequence": 64,
+          "transmitted_sha256": "1440fa201c13bd7ea4ccd7343d749c588f58b90c34cf3613ef1957e84e5e8564"
+        },
+        {
+          "bytes": 125,
+          "received_sha256": "a01b5971f3a462652670de486fc8bafc1eb8e2a9c6f78fc8f2c18599f1c9caf1",
+          "sequence": 65,
+          "transmitted_sha256": "e854236793309ace64b757780b9d49dd580da68dde3c26dfb4d54eed466b88f0"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "71a8a389563ff9a3549effa31a9db2a85b0338d490934721adc434f6a79b9d05",
+          "sequence": 66,
+          "transmitted_sha256": "934537e7d4e3532b459ad5b899e0e9cc2be89d88c6883201a3f60f5d3f06a102"
+        },
+        {
+          "bytes": 127,
+          "received_sha256": "43cc262d452e8933808c6b30ce24d298814b83b2cfa17e04bd3ef475f6b087c8",
+          "sequence": 67,
+          "transmitted_sha256": "91305527f6ad95b4f57a196be9708f67f30826792c9d50f12ede3edf28efed63"
+        },
+        {
+          "bytes": 128,
+          "received_sha256": "3cf7a3ec45747bb85f856e8ed9a193e76a42aa499608d0ea2cb0e280b74312d6",
+          "sequence": 68,
+          "transmitted_sha256": "f734b547474ce0e62898d2cea571175ad3f60eb8b5fd48e3cc25508769b484d1"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "463e8f878d5d1015a575997894028468cc51a2012d7274d142f6c23e11d62049",
+          "sequence": 69,
+          "transmitted_sha256": "18e9c69b6a5a1c633beb14b0d809704b14ffc8e87ab7eaadd1bf4bab6d1597a3"
+        },
+        {
+          "bytes": 130,
+          "received_sha256": "9f25f823a0982d4182c785bac9b699303c8d13b44103c7d76180a8d1c08ab475",
+          "sequence": 70,
+          "transmitted_sha256": "4ec446ff87d0c4bcb039cd7690ed1b0f7908ce7b23f9ed14a3c48ca7e4547662"
+        },
+        {
+          "bytes": 131,
+          "received_sha256": "5a9fe51fc423822d5b2764bb9d197fc95987d9681eeb24f148969c8749a0b0ba",
+          "sequence": 71,
+          "transmitted_sha256": "828925c456d2013f942fdf05b1b49690c7272bca496eb7f14fec9ac5e7c5e25c"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "c59401687c334191e23e1ebb626d86e54b9d5b57462d60949244ef7888bb4c07",
+          "sequence": 72,
+          "transmitted_sha256": "30d2ff2afa2a81073f7b09cfedd017eb6490238f14a76343e7e46ff28e6da741"
+        },
+        {
+          "bytes": 133,
+          "received_sha256": "a72513be5769eceda0754393491b65b950e740f69fedad59b366671d2eb3ae2e",
+          "sequence": 73,
+          "transmitted_sha256": "4b2c4c195d672d71ca10a90e7a8ca7e6f71e1473c9c928a46c649c20d53f15a8"
+        },
+        {
+          "bytes": 134,
+          "received_sha256": "03b17f395758a0c9cda81276222fe792fafb7e054fa869e766b0c1ec87dc3617",
+          "sequence": 74,
+          "transmitted_sha256": "d89d7f756ea7440e77c73c65e30faed08c6d05d99cea9fac3b56d2febd640cc1"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "738d52a2eeabe9141043c48a5bfd300c76486289a0ff01525e9f6f6237247fc2",
+          "sequence": 75,
+          "transmitted_sha256": "550ff3ad48140470d15c6832f9f21285e41a6c7f5f479438aa6d78eec45fd031"
+        },
+        {
+          "bytes": 136,
+          "received_sha256": "9f237d6a51a4025eae1dd2496600f4adbde529ef65947017079f0ec1e3562986",
+          "sequence": 76,
+          "transmitted_sha256": "580ae6026df4bf19df18bfa7ebb9f1b30f1e89c40fd14cff80c70501f473cfca"
+        },
+        {
+          "bytes": 137,
+          "received_sha256": "c1d7c3812f8377e669b06b5e3852a953435ae03163416bc8178ce1f73f0948dc",
+          "sequence": 77,
+          "transmitted_sha256": "a6636fb8c2082b9c9e9f9ee3a21fa483c3d6868ddfa0fe572b3a515e62719083"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "c66e2ce40901829f2c06e06943767697fc81cc3a3a96f6da78b86d0bddf4aa3c",
+          "sequence": 78,
+          "transmitted_sha256": "ae294bfbce8938bbaabd3f1b3729feaa18a0aefeba79c0fde108d56596f9588c"
+        },
+        {
+          "bytes": 139,
+          "received_sha256": "0e6544daeb0b995fd0fc2f2332b6dda7b5c460fa74033fc4684cf43d49abbe92",
+          "sequence": 79,
+          "transmitted_sha256": "d17f557cd6da03a9cf1f6de6fca8d6cb98a06bf6a192f495d5137ca855f1bbdc"
+        },
+        {
+          "bytes": 140,
+          "received_sha256": "5900570326ef28f423b4b8f54c64d4b662ca5c14738bde1046ccf51fe1156a1e",
+          "sequence": 80,
+          "transmitted_sha256": "f56194855e1d751413f7c169803cc7844372f59c0cb26196f4ec4f7d45b23aa7"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "ded38455c4e9d3ad3d4827f9eafcb818328f99d507671359b3c2914c0534058e",
+          "sequence": 81,
+          "transmitted_sha256": "3cb1ba4c85a0ef1f3387435a0d92a1a384f0c089844f999d1c702108cdc83104"
+        },
+        {
+          "bytes": 142,
+          "received_sha256": "cdf57c73294ef754f8278a339bd2f45f6205cf3db9955fb4c26cc5016c16bdad",
+          "sequence": 82,
+          "transmitted_sha256": "9228932e3595d07d79663418fafc14fea9d4e3a3ecdb796c9ae78fe954cff70a"
+        },
+        {
+          "bytes": 143,
+          "received_sha256": "9d741c6990614447a24ef685372353d653485ce228f07c418a199b19d506e483",
+          "sequence": 83,
+          "transmitted_sha256": "e3818c409942629b40213f467f1e7f93137586866d94c7608e4b5d065d1cd9f9"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "daa856ce525a32c06a1bef35f7e35b79cd98b2ee706bea720ce75bb003e1c700",
+          "sequence": 84,
+          "transmitted_sha256": "4641e59e42cf7341b23c66c925da406a5994f38690f38439a72cc64eb133e851"
+        },
+        {
+          "bytes": 145,
+          "received_sha256": "60f8bd6f993ed06ccbe709adaf6ed80005a4704911e435e5dac3e68890ae11a4",
+          "sequence": 85,
+          "transmitted_sha256": "5f8dcf25e331886712fec928f97996cd6c0548e16d8fb443b1ffa605ac8ff8f3"
+        },
+        {
+          "bytes": 146,
+          "received_sha256": "de1ff0e955bc1e43a7df8ae43261a08b2e805b5c4ab3c06c7a5145b215343b6e",
+          "sequence": 86,
+          "transmitted_sha256": "d3d02bac5120b554e963184b691129dca061680ecec2243af31f9767232e7641"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "7801a48180cbb673d4e979e0e6542e553aad57d89e00516bf06911eb89d34b42",
+          "sequence": 87,
+          "transmitted_sha256": "9911a251bf60324050d8757334d80b3b7de6b837cb41a3e05cd48e0ac4e3a372"
+        },
+        {
+          "bytes": 148,
+          "received_sha256": "d634a688a6175dadb1fe038bfc4d48f2addb1052a54aaf4ab87af0f3abd68321",
+          "sequence": 88,
+          "transmitted_sha256": "d59dd4c9680c596b48d33123fe8b08692166f16547c9aad04b297d1a569ab6d2"
+        },
+        {
+          "bytes": 149,
+          "received_sha256": "4df918d85d66d5727d845c045614adae8147812b6595171fa6ad8a47d116e6ff",
+          "sequence": 89,
+          "transmitted_sha256": "24343f80ebe14b280e7601742a53fd1fa0c650aa61aaea2274429fd3dbc48fd5"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "46f8fc46620e7e50a50e70fe379befce47871274c72729215e0b4282cab02e13",
+          "sequence": 90,
+          "transmitted_sha256": "c189f4da4973f63e39e984d565134a110c28fc44266133aad1657c000bac9d36"
+        },
+        {
+          "bytes": 151,
+          "received_sha256": "660078f1e2a5d2f1ff968eca548083f5a11e02a09ddb02a28c773f5960935451",
+          "sequence": 91,
+          "transmitted_sha256": "f1d6ca8127ba24efcdb5030e86eeca6df099074d040ba7327bbfbce9d96d832c"
+        },
+        {
+          "bytes": 152,
+          "received_sha256": "e92efc30287f6979eaed3b2f08e32acbcc26c2cd1927f80d31830027e9fab113",
+          "sequence": 92,
+          "transmitted_sha256": "9511bc64ba238c0313c2700a4c3d00c1f4540fc14af96172d2c4fabc2be7dcd9"
+        },
+        {
+          "bytes": 1514,
+          "received_sha256": "bd0d2614550c80eb15c11e955edc498b263ccb5e49c6f316c7da25029c019721",
+          "sequence": 93,
+          "transmitted_sha256": "1a158bbe9628006cea5293fb1bad7d45336d6a9b76d37eed65b897c95f492cef"
+        },
+        {
+          "bytes": 154,
+          "received_sha256": "e7b5e8489421ef36dd71cb4a86e75aa6363924c7caf3985822647491c6e9c0c3",
+          "sequence": 94,
+          "transmitted_sha256": "b53c30cfecf03e54fa6b5b83727266553d11decc31057fff8af30d1e1764d8f0"
+        },
+        {
+          "bytes": 155,
+          "received_sha256": "9219788ed666d4ea685ec1b8c27f8ce681fa3006e4e625119aa7b080c89fe078",
+          "sequence": 95,
+          "transmitted_sha256": "61c997f86826741664044f95adacf5e15cf57c1ee69880244e5c1b3f5ebcc1a8"
+        }
+      ],
+      "image_sha256": "ec3bde31384ea4ab11199b282237c68085b9d680e42b4e309710cca990afd1b5",
+      "returncode": 0,
+      "scenario": "exchange",
+      "serial_log": "exchange.serial.log",
+      "serial_sha256": "6e09f4d3ae5b19c5b7664230ae66d494badfd972640176e10bf50ef8f10d742d"
+    },
+    {
+      "accepted": true,
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/qemu-system-ppc",
+        "-M",
+        "ppce500",
+        "-m",
+        "256M",
+        "-kernel",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/absent.bin",
+        "-display",
+        "none",
+        "-serial",
+        "stdio",
+        "-monitor",
+        "none",
+        "-no-reboot",
+        "-nic",
+        "none"
+      ],
+      "elf_sha256": "ddba5480e6e381d4bb520ae4eda5e03881f68814d8631b7fa9f29ff3153de30a",
+      "executed": true,
+      "external_capture": "absent.peer.bin",
+      "external_capture_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frames": [],
+      "image_sha256": "ddba5480e6e381d4bb520ae4eda5e03881f68814d8631b7fa9f29ff3153de30a",
+      "returncode": 0,
+      "scenario": "absent",
+      "serial_log": "absent.serial.log",
+      "serial_sha256": "edbebac032766adba4afef6d58e4b282a12bcb29a00e6c239f6bbc09fce18464"
+    },
+    {
+      "accepted": true,
+      "argv": [
+        "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/qemu-system-ppc",
+        "-M",
+        "ppce500",
+        "-m",
+        "256M",
+        "-kernel",
+        "/media/data1/tab-work/virtio-host-stall/logs/net-ppc/legacy.bin",
+        "-display",
+        "none",
+        "-serial",
+        "stdio",
+        "-monitor",
+        "none",
+        "-no-reboot",
+        "-nic",
+        "none",
+        "-netdev",
+        "socket,id=net0,fd=4",
+        "-device",
+        "virtio-net-pci,netdev=net0,mac=02:11:22:33:44:55,disable-modern=on"
+      ],
+      "elf_sha256": "e2c79b8d6bc190b2917cc38be3bbb14770a9c07e7bd8658b4c07bfb6d34a3bae",
+      "executed": true,
+      "external_capture": "legacy.peer.bin",
+      "external_capture_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frames": [],
+      "image_sha256": "e2c79b8d6bc190b2917cc38be3bbb14770a9c07e7bd8658b4c07bfb6d34a3bae",
+      "returncode": 0,
+      "scenario": "legacy",
+      "serial_log": "legacy.serial.log",
+      "serial_sha256": "4ba42304afa3e5e520834a10f67b9d11d523c3dbde2f582e6349758e6b1bbfd9"
+    }
+  ],
+  "ip_acceptance": false,
+  "irq_acceptance": false,
+  "mode": "debug",
+  "physical_acceptance": false,
+  "schema": 1,
+  "scope": "SDK-only polling modern Virtio PCI NIC",
+  "sdk": "/media/data1/Project/System/ObfuscationProject/wt/kernel-virtio-host-stall/build/sdk/ppc/debug",
+  "sdk_manifest_sha256": "46851df284a001a925b325eebe9f97d733a6109350964eb657e06b73daa6112a",
+  "socket_acceptance": false,
+  "source_sha256": {
+    "drivers/virtio/net.cpp": "7699183c9d0cad8736f4f0d745d7104bf54398e0901f786a8bf6d2acf823692b",
+    "drivers/virtio/net.hpp": "364478389b9e0905a9eae3dc971e7661d4429d73c82dc5c85f4f19b25d80e81f",
+    "drivers/virtio/net_queue.hpp": "870ba7d036b29625bb2050149ef5bee1a760f23ad6c6c66126d531807d251c9a",
+    "drivers/virtio/poll.hpp": "b81e34d24bd08d0e772fa1adcbefc9c6d374a9c8db74b6eb072eda8aa55955f4",
+    "scripts/test_virtio_net.py": "2dc8b1396d167d7b76565cb7048cee0a778d2a92318a04e3b48cf920e11d30da",
+    "tests/drivers/virtio_net_probe.cpp": "55b6acd874425196e24ec654a3898634c47a5a7563e1787c9aec42547e8d279f",
+    "tools/kernel_sdk.py": "d185734390559e79896a6a13f6acc93bce8eb3483e9432c979440237f02fa9aa"
+  },
+  "status": "passed-native-pci",
+  "tool_sha256": {
+    "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-ar": "15ff778f7711b436934cc17714971638574c872c2fe334a4015882ab00c6c5d6",
+    "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-g++": "429af3b07328446cbd19b8982eec1a6fb436358d5e6e0218a015e883c95714a7",
+    "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/powerpc-eabi-objcopy": "fcc1fcdcadb0e5e4257dd57118252f1c15734434fd673de2d59826b8581f5c09"
+  }
+}

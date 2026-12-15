@@ -1,0 +1,36 @@
+fix/virtio-host-stall, 2026-12-15. OS 4427951 over fix/smp-stress-eio 9a72476 (27cb170 block deadline); kernel 65fe7cc
+unchanged. Paired worktrees wt/os-virtio-host-stall and wt/kernel-virtio-host-stall (kernel branch has no commits; it
+exported the arm32 and ppc SDKs); x86_64 and aarch64 SDKs from wt/kernel-smp-stress-eio (same kernel 65fe7cc, ABI 85).
+QEMU 10.2.0 TCG (SysToolchain 0.1.0), debug, prebuilt musl 1.2.5. At most two QEMU instances at once.
+
+Change: RNG requests (was 5 s) and synchronous net TX completions (was 2 s) wait up to detail::request_deadline_ns
+(120 s, renamed from block_request_deadline_ns); reset polls keep 5 s / 2 s. An RNG timeout still retires the source
+(single static descriptor and DMA buffer). A net TX timeout no longer retires the link (the TX ledger keeps the
+descriptor and frame; a later poll_transmit() reaps a late completion). Wait helpers take a WaitSubject so failures
+name the device and wait.
+
+Model (virtio-poll-model.txt): scripts/test_virtio_poll.py pass, pass with ASan/UBSan; with the deadline set back to
+5 s the block host-stall assertion fails (exit 134).
+
+Net probe (net/, tools/net.sh -> scripts/test_virtio_net.py): x86_64 and ppc (PCI), aarch64 and arm32 (MMIO): pass
+(96 frames compared by the external peer, absent and legacy scenarios).
+
+Entropy boot (entropy/, scripts/test_static_entropy.py --rng virtio, x86_64, two static-musl getrandom runs):
+- fix-plain: pass.
+- fix-stall7 / control-stall7 (tools/entropy.sh, LD_PRELOAD tools/rngstall.c: every 2nd read of QEMU's rng-random
+  /dev/urandom sleeps 7 s): both pass. rng-random reads in QEMU's main loop under the BQL, so the stall freezes the
+  vCPU as well and the completion is present when the guest next checks its clock. This replay does not reach the
+  guest deadline and is kept only as a negative result.
+- EGD replay (tools/entropy-egd.sh, tools/qemu-egd wrapper swaps the backend for rng-egd on tools/egd_server.py,
+  which answers every 3rd request late without blocking QEMU, so the guest clock runs on during the stall):
+  control-egd-stall7 (OS 9a72476, RNG 5 s): FAIL at the first 7 s stall (request 3), the RNG retires,
+    OK_STATIC_ENTROPY_RUNNER child_exit=unexpected, 3 requests total, ~16 s run.
+  fix-egd-plain (no delay): pass, 14 requests.
+  fix-egd-stall7 (4 of 14 requests answered 7 s late): pass.
+  fix-egd-lost (request 3 answered after 600 s, i.e. never in the run): the source retires after the 120 s deadline
+    (run 130 s versus 14 s plain), runner child_exit=unexpected: a stopped device is still bounded.
+A net TX host stall was not replayed in QEMU (QEMU completes a TX once the socket backend accepts it; the probe's
+socket buffers never fill); the hosted model covers it.
+The x86_64 distro kernel.bin of the committed tree (sha256 29340bd6...) is the one every fix-* entropy run used;
+4427951 differs from the tested tree only in an rng.cpp comment and doc wrapping.
+Full logs: /media/data1/tab-work/virtio-host-stall/logs on the test host.

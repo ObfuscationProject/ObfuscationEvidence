@@ -1,0 +1,7 @@
+#!/bin/bash
+# QEMU wrapper: replace the rng-random entropy backend with rng-egd on $EGD_SOCKET.
+real=${QEMU_REAL:?}; args=()
+for a in "$@"; do
+  if [[ $a == rng-random,id=entropy0,* ]]; then args+=("rng-egd,id=entropy0,chardev=egd0"); else args+=("$a"); fi
+done
+exec "$real" "${args[@]}" -chardev socket,id=egd0,path=${EGD_SOCKET:?}
