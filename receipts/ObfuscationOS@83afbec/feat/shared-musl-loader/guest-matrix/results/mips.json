@@ -1,0 +1,48 @@
+{
+  "scope": "qemu-guest-execution",
+  "architecture": "mips",
+  "status": "pass",
+  "loader": "/lib/ld-musl-mips.so.1",
+  "checks": {
+    "dynamic": "pass",
+    "dlopen": "pass",
+    "pthread": "pass",
+    "missing_interpreter": "pass",
+    "native_after": "pass",
+    "dynamic_again": "pass"
+  },
+  "inputs": {
+    "kernel": "257b37faf2f4d40fd546939ef1c8d13c116b036aa3e52afcb8c619aa39267521",
+    "rootfs": "2de6b964e15d24e50094912daa750abafbcc61d064705485a508723b4c4ae444",
+    "qemu": "dcb47565cda9d322fb8c67166d14f3d56221e7c2b7629156c0dad2ac6463c7cd",
+    "shared_musl_manifest": "f823e809d49bd1fbd7fc51cba8e3f2492cb7a0657adf00a1a13bbd34dc2d4a85",
+    "runner": "aa6907b4a4f088d692b59a8af5bfdf02b40bd043d96a539306ab4b8fb70e1889"
+  },
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/mips-elf/bin/qemu-system-mips",
+    "-M",
+    "malta",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/tab-work/shared-musl-loader/runs/mips-final/kernel-input.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/media/data1/tab-work/shared-musl-loader/runs/mips-final/rootfs.ext4.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0"
+  ],
+  "root_timestamps": "maintained",
+  "passed": 6,
+  "serial_sha256": "370a6e7e626d32e3b0d66ff63e851a10c6bba51f07f9cdcd0920a0bff7331067"
+}

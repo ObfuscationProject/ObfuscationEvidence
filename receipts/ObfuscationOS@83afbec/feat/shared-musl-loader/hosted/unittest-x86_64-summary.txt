@@ -1,0 +1,4 @@
+FAIL: test_synthetic_abnormal_exit_after_success_is_refused (test_fat_media_runner.FatMediaRunnerTests.test_synthetic_abnormal_exit_after_success_is_refused)
+Ran 1441 tests in 1441.727s
+FAILED (failures=1, skipped=35)
+rerun test_fat_media_runner.py alone: Ran 7 tests OK

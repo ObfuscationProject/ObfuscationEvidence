@@ -1,0 +1,7 @@
+{
+  "status": "built-not-executed",
+  "architecture": "rv64",
+  "mode": "debug",
+  "loader_path": "/lib/ld-musl-riscv64.so.1",
+  "target_executed": false
+}

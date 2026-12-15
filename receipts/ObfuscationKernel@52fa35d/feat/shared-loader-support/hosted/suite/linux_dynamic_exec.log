@@ -1,0 +1,11 @@
+PASS model dynamic ELF admission i386
+PASS model dynamic ELF admission x86_64
+PASS model dynamic ELF admission aarch64
+PASS model dynamic ELF admission arm32
+PASS model dynamic ELF admission rv64
+PASS model dynamic ELF admission rv32
+PASS model dynamic ELF admission loongarch64
+PASS model dynamic ELF admission mips
+PASS model dynamic ELF admission mips64
+PASS model dynamic ELF admission ppc
+PASS model dynamic ELF admission on ten profiles

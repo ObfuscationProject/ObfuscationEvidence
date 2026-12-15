@@ -1,0 +1,12 @@
+start 2026-12-15T11:14:24+00:00 kernel=52fa35d dirty=0
+x86_64 ok abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 10.649s
+arm32 ok abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 13.654s
+ppc ok abi="abi_version": 86 100% tests passed, 0 test(s) failed out of 2, spent 6.087s
+i386 ok abi="abi_version": 86 
+aarch64 ok abi="abi_version": 86 
+rv64 ok abi="abi_version": 86 
+rv32 ok abi="abi_version": 86 
+loongarch64 ok abi="abi_version": 86 
+mips ok abi="abi_version": 86 
+mips64 ok abi="abi_version": 86 
+done 2026-12-15T11:18:54+00:00

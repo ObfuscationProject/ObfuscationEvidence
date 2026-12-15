@@ -1,0 +1,7 @@
+[0m[2mchecking for the c++ compiler (cxx) ... [38;5;2;1mx86_64-linux-gnu-g++-13[0m
+[0m[38;5;2;1m[ 23%]:[0m [2m[38;5;5;1m<codec-admission>[0m compiling.release tests/host/native_signal_frame_mips64_n64_admission.cpp[0m
+/usr/bin/x86_64-linux-gnu-g++-13 -c -std=c++23 -Iinclude -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o build/.objs/codec-admission/linux/x86_64/release/tests/host/native_signal_frame_mips64_n64_admission.cpp.o tests/host/native_signal_frame_mips64_n64_admission.cpp
+[0m[2mchecking for the linker (ld) ... [38;5;2;1mx86_64-linux-gnu-g++-13[0m
+[0m[38;5;2;1m[ 47%]:[0m [2m[38;5;5;1m<codec-admission>[0m [38;5;5;1mlinking.release codec-admission[0m
+/usr/bin/x86_64-linux-gnu-g++-13 -o artifacts/codec-admission build/.objs/codec-admission/linux/x86_64/release/tests/host/native_signal_frame_mips64_n64_admission.cpp.o -fsanitize=address,undefined -no-pie
+[0m[38;5;2;1m[100%]:[0m [2m[38;5;2;1mbuild ok, spent 2.872s[0m

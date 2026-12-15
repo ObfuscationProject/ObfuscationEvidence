@@ -1,0 +1,14 @@
+[0mchecking for /usr/bin/x86_64-linux-gnu-g++-13 ... [38;5;2;1mok[0m
+[0m[2mchecking for the c++ compiler (cxx) ... [38;5;2;1mx86_64-linux-gnu-g++-13[0m
+[0mchecking for /usr/bin/x86_64-linux-gnu-g++-13 ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-fPIC) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-std=c++23) ... [38;5;2;1mok[0m
+[0m[38;5;2;1m[ 23%]:[0m [2m[38;5;5;1m<codec>[0m compiling.release tests/host/native_signal_frame_mips64_n64_tests.cpp[0m
+/usr/bin/x86_64-linux-gnu-g++-13 -c -std=c++23 -Iinclude -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o build/.objs/codec/linux/x86_64/release/tests/host/native_signal_frame_mips64_n64_tests.cpp.o tests/host/native_signal_frame_mips64_n64_tests.cpp
+[0m[2mchecking for flags (-MMD -MF) ... [38;5;2;1mok[0m
+[0mchecking for /usr/bin/x86_64-linux-gnu-g++-13 ... [38;5;2;1mok[0m
+[0m[2mchecking for the linker (ld) ... [38;5;2;1mx86_64-linux-gnu-g++-13[0m
+[0m[2mchecking for flags (-fPIC) ... [38;5;2;1mok[0m
+[0m[38;5;2;1m[ 47%]:[0m [2m[38;5;5;1m<codec>[0m [38;5;5;1mlinking.release codec[0m
+/usr/bin/x86_64-linux-gnu-g++-13 -o artifacts/codec build/.objs/codec/linux/x86_64/release/tests/host/native_signal_frame_mips64_n64_tests.cpp.o -fsanitize=address,undefined -no-pie
+[0m[38;5;2;1m[100%]:[0m [2m[38;5;2;1mbuild ok, spent 4.43s[0m
