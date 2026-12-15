@@ -1,0 +1,38 @@
+start 2026-12-15T04:26:00+00:00 os=archive-9446df3 kernel=f97e3aa
+x86_64-configure rc=0 tries=1
+x86_64-build rc=0 tries=2
+x86_64-rootfs rc=0 tries=1
+x86_64-rootfs-ext4 rc=0 tries=1
+x86_64-qemu-distro-smp4 rc=0 tries=2
+x86_64-port-musl rc=0 tries=1
+x86_64-probe rc=0 tries=1
+x86_64-smp-stress-4-legacy rc=0 tries=1
+x86_64 legacy | PASS x86_64/debug smp=4: SMP_STRESS_PASS arch=x86_64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=365.846 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 | 
+x86_64-smp-stress-4-journalled rc=0 tries=1
+x86_64 journalled | PASS x86_64/debug smp=4: SMP_STRESS_PASS arch=x86_64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=444.537 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 | 
+x86_64 distro-smp4 | OK_DRIVER_MODULE code_sync=pass online_cpus=4
+aarch64-configure rc=0 tries=1
+aarch64-build rc=0 tries=1
+aarch64-rootfs rc=0 tries=1
+aarch64-rootfs-ext4 rc=0 tries=1
+aarch64-qemu-distro-smp4 rc=0 tries=2
+aarch64-port-musl rc=0 tries=1
+aarch64-probe rc=0 tries=1
+aarch64-smp-stress-4-legacy rc=0 tries=1
+aarch64 legacy | PASS aarch64/debug smp=4: SMP_STRESS_PASS arch=aarch64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=164.700 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 | 
+aarch64-smp-stress-4-journalled rc=0 tries=1
+aarch64 journalled | PASS aarch64/debug smp=4: SMP_STRESS_PASS arch=aarch64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=248.021 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 | 
+aarch64 distro-smp4 | OK_DRIVER_MODULE code_sync=pass online_cpus=4
+rv64-configure rc=0 tries=2
+rv64-build rc=0 tries=1
+rv64-rootfs rc=0 tries=1
+rv64-rootfs-ext4 rc=0 tries=1
+rv64-qemu-distro-smp4 rc=0 tries=2
+rv64-port-musl rc=0 tries=1
+rv64-probe rc=0 tries=1
+rv64-smp-stress-4-legacy rc=0 tries=1
+rv64 legacy | PASS rv64/debug smp=4: SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=230.859 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 | 
+rv64-smp-stress-4-journalled rc=0 tries=1
+rv64 journalled | PASS rv64/debug smp=4: SMP_STRESS_PASS arch=rv64 workers=6 rounds=40 files=480 messages=960 forks=480 seconds=268.962 metadata=240 pipes=240 ptys=240 udp=0 udp_nolink=240 mm=30 | 
+rv64 distro-smp4 | OK_DRIVER_MODULE code_sync=pass online_cpus=4
+done 2026-12-15T05:06:51+00:00

@@ -1,0 +1,54 @@
+# ObfuscationKernel feat/module-loader at f97e3aa: main 608d891 (storage-durable, module ABI 86) merged into
+# 355d0be with `git merge origin/main` (no rebase). Module ABI 87 over main's 86 (refuses 84, 85, 86 and 88);
+# UAPI 0.17.0. Paired OS: ObfuscationOS feat/drivers-as-modules 9446df3 (receipt ObfuscationOS@9446df3).
+# <tc> = SysToolchain 0.1.0 archives (QEMU 10.2.0) at ~/.cache/systoolchain-0.1.0/tc; xmake uses
+# --systoolchain_dir=<tc>/<triple>. TMPDIR and all run output under /media/data1/tab-work/module-loader-abi87.
+# Runs were background jobs of the agent shell with SIGHUP at its default (no nohup). Every step reruns once on
+# failure (scripts/env.sh `step`); every attempt is in the logs. At most two of this run's QEMU instances at once.
+#
+# Merge (f97e3aa): 36 conflicted files, all lines both sides had bumped from ABI 85. A hunk whose branch side
+# equals main's with 86 read as 87 kept the branch side (main's other edits on the line survive); the other
+# hunks changed only ABI numbers on main's side and keep the branch's 87 refusal lists. The PTY and TTY SDK
+# contract tests' stale-generation loops, narrowed to (86, 88) by the previous restack, refuse 84, 85, 86, 88
+# again. test_point.cpp includes module_loader_checks.hpp and ext4_durable_checks.hpp. modules.md: ABI87
+# entry (against ABI86, 608d891) above main's ABI86 entry; docs/PLAN.md records 87 over main's 86.
+# Check: for every file both sides changed, `git diff 608d891 f97e3aa` equals `git diff 65fe7cc 355d0be` with
+# 8[4-8] normalised, except the refusal-list lines above and the two docs (no main contract-test change lost).
+#
+# ci/build-lane-* -- kernel.yml build-and-test per profile, in wt/kernel-module-loader (scripts/kernel_build.sh):
+#   xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T; xmake -y -b okernel; xmake test;
+#   xmake native-probe --output=build/native-probe; xmake -y -b kernel-sdk;
+#   xmake f -y -m debug -a A ... --native_cow_fork=n; xmake -y -b okernel_image
+#   10 profiles x 7 steps = 70/70 rc=0, no reruns; xmake test 2/2 on each (the booted debug kernel's test points
+#   include ext4/durable-power-cut-matrix and module-loader); every SDK manifest abi_version 87.
+#   The exported SDKs (build/sdk/A/debug) were copied to /media/data1/tab-work/module-loader-abi87/sdk/A/debug;
+#   sdk-hashes.json hashes every file. The OS receipt validates against exactly these.
+# device-matrix/ -- each profile's debug kernel.bin (copied right after `xmake test`; kernel-bin-sha256.txt)
+#   booted again with scripts/qemu_test.py from a git archive of f97e3aa, full guest output kept
+#   (scripts/kernel_guest.sh): 10/10 rc=0, no reruns. OK_MODULE_LOADER scope=hardware on all ten with
+#   shared_state=pass code_sync=pass execute=pass, dependency/live/unresolved/abi refusals pass, unload, reload,
+#   file=pass, frames=balanced (module-loader-lines.txt). --smp 4 on rv64, aarch64, x86_64: rc=0, OK_SMP
+#   cpus=4 online=4 ipi=pass and OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass.
+# ci/hosted-* -- from git archives of f97e3aa (and OS 3faf040 as the SDK consumer; 9446df3 only changes
+#   modules/boot/storage.cpp), scripts/kernel_hosted.sh:
+#   source-checks: check_ext4_layout.py rc=0; check_runtime_split.py rc=0 (runtime.cpp 671 lines, limit 671,
+#     includes 1/1; no limit changed).
+#   hosted-models: the 15 suites with --sanitize and native_vm --sanitize in CI's five two-profile jobs:
+#     20/20 rc=0 first try.
+#   module-loader model: scripts/test_module_loader.py --toolchain-root <tc> --sanitize: ten profiles
+#     byte-identical to GNU ld, far stubs decode, 0 failures; scripts/test_module_exports.py 2/2;
+#     tests/qemu/test_qemu_runner.py 42/42.
+#   SDK contract tests: the 11 tests/host/*_sdk_contract_tests.py, sdk_boot_archive_receipt_tests.py
+#     --exporter tools/export_sdk.py (18), test_native_signal_export.py (27), module_exports_tests.py (2):
+#     14 files, 109 tests, all OK, none skipped. (The first receipt-test invocation omitted the required
+#     --exporter argument, an argparse usage error in my harness, rc=2; rerun with it passed.)
+#   storage durable lane: scripts/test_ext4_durable.py --sanitize: rc=0, 61 PASS lines (round trips with
+#     e2fsck -fn clean, foreign JBD2 replay, own-recovery, power-cut matrices, interleaved workers).
+#   hosted-suite: hosted_suite.py --shard N/8 --jobs 4 --ext4-fixture, N=1..8 (scripts/kernel_hosted.sh shards):
+#     final 172 passed, 0 failed, 72 not run (inputs, quarantine, no toolchain root), per shard
+#     20/0/11, 21/0/5, 18/0/10, 23/0/5, 24/0/12, 25/0/10, 23/0/10, 18/0/9. Two reruns (hosted-suite-reruns.txt):
+#     shard 1 try 1: test_ext4_durable.py hit the suite's 3600 s per-runner timeout under host load ~50
+#       (its log holds only PASS lines up to the kill); the shard rerun passed (2835 s).
+#     shard 2 try 1: test_linux_fds.py, g++ internal compiler error (Segmentation fault) compiling
+#       src/user/runtime/net.cpp; `hosted_suite.py --only linux_fds` passed.
+# QEMU is emulated hardware; nothing here ran on a physical machine.

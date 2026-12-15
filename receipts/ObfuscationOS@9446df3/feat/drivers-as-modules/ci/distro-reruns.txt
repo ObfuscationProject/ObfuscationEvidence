@@ -1,0 +1,7 @@
+x86_64-artifact-test try1 failed; rerun rc=255
+x86_64-uapi-test try1 failed; rerun rc=0
+arm32-artifact-test try1 failed; rerun rc=255
+arm32-tty-sessions try1 failed; rerun rc=0
+ppc-configure try1 failed; rerun rc=0
+ppc-artifact-test try1 failed; rerun rc=255
+ppc-qemu-distro try1 failed; rerun rc=0

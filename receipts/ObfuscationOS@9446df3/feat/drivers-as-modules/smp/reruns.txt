@@ -1,0 +1,5 @@
+x86_64-build try1 failed; rerun rc=0
+x86_64-qemu-distro-smp4 try1 failed; rerun rc=0
+aarch64-qemu-distro-smp4 try1 failed; rerun rc=0
+rv64-configure try1 failed; rerun rc=0
+rv64-qemu-distro-smp4 try1 failed; rerun rc=0

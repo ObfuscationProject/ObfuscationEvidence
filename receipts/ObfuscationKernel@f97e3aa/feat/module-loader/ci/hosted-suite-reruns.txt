@@ -1,0 +1,2 @@
+shard 2 try1: test_linux_fds.py g++ internal compiler error (Segmentation fault) compiling src/user/runtime/net.cpp; rerun with --only linux_fds
+shard 1 try1: test_ext4_durable.py timeout 3600s under host load (log ends mid-run with only PASS lines); rerun

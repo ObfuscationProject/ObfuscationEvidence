@@ -1,0 +1,59 @@
+# ObfuscationOS feat/drivers-as-modules at 9446df3: OS main b6b03c1 (mkfs-e2fsprogs, consumes kernel module ABI
+# 86) merged into 8a4ad9e with `git merge origin/main` (3faf040, no rebase); the branch keeps requiring SDK ABI 87.
+# 9446df3 fixes a semantic conflict the textual merge left: main's durable-root shutdown (admission and clean
+# seal) called the statically linked os::drivers::{preflight,stop}_virtio_block_shutdown, which this branch
+# replaced with the virtio-blk module; both now go through the published BlockDriver owning the device, as the
+# journalled-root path already did. At 3faf040 storage.cpp did not compile (i386 qemu-distro build error and
+# test_native_shutdown_storage FAILED); those superseded runs are not receipted.
+# Kernel SDKs: the ten SDKs exported by ObfuscationKernel feat/module-loader f97e3aa (module ABI 87, UAPI
+# 0.17.0), /media/data1/tab-work/module-loader-abi87/sdk/A/debug; file hashes in the kernel receipt's
+# sdk-hashes.json. <tc> = SysToolchain 0.1.0 archives (QEMU 10.2.0). Every lane ran from a fresh
+# `git archive 9446df3` copy (scripts/os_copy.sh), TMPDIR on /media/data1, SIGHUP at its default (no nohup;
+# test steps also through sighup_default.py). A failing step reruns once (scripts/env.sh `step`); every attempt
+# is in the logs. Host crashes seen: python3.12 SIGSEGV (dmesg; xmake "execv(python3 ...) failed(-1)", unittest
+# rc=139). At most two of this run's QEMU instances at once.
+#
+# device-matrix/ -- ten profiles (scripts/os_matrix.sh): configure --kernel_sdk=<sdk>; kernel-sdk-check;
+#   driver-modules; qemu-distro --fs=simplefs --require-native --timeout=240 (the task adds --native-profile on
+#   ppc). 10/10 pass: acceptance=pass, virtio-blk/net/rng loaded as modules, OK_DRIVER_MODULE code_sync=pass,
+#   virtio-rng load/unload/reload and unload_refusal=pass. okmod-sha256.txt hashes the 30 packaged modules.
+#   Reruns (all python3 failed(-1) in kernel_sdk.py validate): x86_64 configure, rv64 and loongarch64 qemu-distro.
+# smp/ -- x86_64, aarch64, rv64 (scripts/os_smp.sh): distro_image, rootfs-simplefs, rootfs-ext4,
+#   qemu-distro --smp=4 (OK_DRIVER_MODULE code_sync=pass online_cpus=4 on all three), musl port, the static
+#   probe, then scripts/test_smp_stress.py --smp 4 with --ext4-format legacy and journalled (durable writer,
+#   OK_STORAGE writer=durable): 6/6 SMP_STRESS_PASS (6 workers x 40 rounds, metadata/pipes/ptys 240,
+#   udp_nolink 240, mm 30), OK_SMP_CPUS online=4, every OK_SMP_KERNEL_CHECKS counter 0 (lock_violations=0
+#   bkl_asserts=0 ...). The errno-5 virtio-blk flush-stall signature did not occur. Reruns (python3
+#   failed(-1)): x86_64 build, rv64 configure, qemu-distro-smp4 on all three.
+# ci/distro-* -- ci.yml distro job, x86_64 arm32 ppc (scripts/os_ci.sh distro): kernel-sdk-check, uapi-test,
+#   libc-test, compat-test (x86_64), distro_image, linux-driver-compat, rootfs-simplefs, rootfs-ext4,
+#   qemu-distro --timeout=90, tty-sessions-test --timeout=240, test_persistent_ext4.py (x86_64): all pass.
+#   Reruns (python3 failed(-1)): x86_64 uapi-test, arm32 tty-sessions, ppc configure, ppc qemu-distro.
+#   The lane's `xmake -b artifact-test` failed twice on each profile: xmake shows only a stderr fragment, and
+#   the same command run directly (below) shows the whole-suite python process dying with SIGSEGV.
+# ci/artifact-test-* -- artifact-test's own command (xmake/targets.lua) run directly so the unittest output is
+#   kept: OK_TEST_KERNEL_SDK=<sdk> OK_TEST_KERNEL_ARCH=A OK_TEST_KERNEL_MODE=debug
+#   python3 -B -m unittest discover -s tests/tools -p 'test_*.py' (scripts/os_artifact.sh):
+#   x86_64 Ran 1437, OK (skipped=35) on try 2 (try 1 rc=139); ppc Ran 1437, OK (skipped=35) first try;
+#   arm32 rc=139 on both tries (python segfault before a verdict), so arm32 is covered per file below.
+# hosted/ -- the same tests one file per process (scripts/os_unit.sh), a crashed file rerun:
+#   x86_64: 151/152 OK, test_linux_stat_oracle runs no tests (needs an oracle input, as on main); three files
+#     crashed twice with rc=139 and passed on a third/fourth try (test_native_child_exit_pressure_guest,
+#     test_native_process_signals, test_native_signal_production); single crashes are in the reruns file.
+#   arm32: 151/152 OK, the same oracle file runs no tests, no crashes.
+# ci/musl-* -- ci.yml musl-userland job, x86_64 arm32 (scripts/os_ci.sh musl): ports.py fetch (SHA-256
+#   checked), port-build musl and busybox, configure --userland_build/--userland_manifest_sha256,
+#   kernel-sdk-check, distro_image, rootfs-ext4 (journalled; the durable writer serves the root),
+#   qemu-distro --fs=ext4 --require-native --timeout=300, musl-shell-test --timeout=300.
+#   x86_64: all pass first try, musl-shell result.json status=pass.
+#   arm32: everything up to qemu-distro-ext4 passes; musl-shell-test at CI's --timeout=300 failed with
+#   "timeout waiting for the guest" on every attempt that reached the guest (the guest still progressing:
+#   16 of 54 OK_MUSL_SH_CHECK lines, then 0 under heavier load).
+# musl-arm32-investigation/ -- why arm32 musl-shell times out:
+#   maincheck-c1: control on unmodified main, kernel 608d891 arm32 SDK + OS b6b03c1 (scripts/main_check.sh):
+#     musl-shell --timeout=300 failed on try 1 (guest), passed on try 2.
+#   muslab-r1: alternating main/branch at --timeout=300 (scripts/musl_ab.sh): 4/4 "timeout waiting for the
+#     guest" (2 main, 2 branch), all before the first check.
+#   muslab-r2: the same with MUSL_TIMEOUT=900, two rounds: 4/4 pass, all 54 checks (main 2, branch 2). The arm32 TCG guest needs about 300 s on this loaded host on main as well; the failure is
+#     the CI timeout margin on this host, not a branch regression. Not run on a GitHub runner.
+# QEMU is emulated hardware; nothing here ran on a physical machine.

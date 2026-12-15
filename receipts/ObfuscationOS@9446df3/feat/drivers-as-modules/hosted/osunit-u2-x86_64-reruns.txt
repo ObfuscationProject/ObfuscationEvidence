@@ -1,0 +1,13 @@
+test_console_receipt_admission try 1 rc=139 no verdict
+test_native_child_exit_lineage_guest try 1 rc=139 no verdict
+test_native_child_exit_pressure_guest try 1 rc=139 no verdict
+test_native_child_exit_pressure_guest try 2 rc=139 no verdict
+test_native_futex_signal try 1 rc=139 no verdict
+test_native_pipe_signal try 1 rc=139 no verdict
+test_native_pipe_write try 1 rc=139 no verdict
+test_native_poll_signal try 1 rc=139 no verdict
+test_native_poll_temporary_mask try 1 rc=139 no verdict
+test_native_process_signals try 1 rc=139 no verdict
+test_native_process_signals try 2 rc=139 no verdict
+test_native_signal_production try 1 rc=139 no verdict
+test_native_signal_production try 2 rc=139 no verdict

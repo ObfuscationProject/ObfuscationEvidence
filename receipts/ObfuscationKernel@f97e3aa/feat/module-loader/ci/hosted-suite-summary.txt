@@ -1,0 +1,12 @@
+start 2026-12-15T03:12:10+00:00 kernel=f97e3aa os=3faf040 lanes=shards
+shard 1 rc=1 hosted suite shard 1/8: 19 passed, 1 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-1
+shard 2 rc=1 hosted suite shard 2/8: 20 passed, 1 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-2
+shard 3 rc=0 hosted suite shard 3/8: 18 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-3
+shard 4 rc=0 hosted suite shard 4/8: 23 passed, 0 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-4
+shard 5 rc=0 hosted suite shard 5/8: 24 passed, 0 failed, 12 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-5
+shard 6 rc=0 hosted suite shard 6/8: 25 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-6
+shard 7 rc=0 hosted suite shard 7/8: 23 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-7
+shard 8 rc=0 hosted suite shard 8/8: 18 passed, 0 failed, 9 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-8
+done 2026-12-15T05:49:05+00:00
+rerun linux_fds (shard 2; try 1 g++ ICE segfault in src/user/runtime/net.cpp) rc=0 hosted suite shard 1/1: 1 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/rerun-linux_fds
+shard 1 rerun rc=0 hosted suite shard 1/8: 20 passed, 0 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/module-loader-abi87/khosted-s1/hosted-suite-1

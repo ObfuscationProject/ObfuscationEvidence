@@ -1,0 +1,52 @@
+start 2026-12-15T03:52:49+00:00 os=archive-9446df3 kernel=f97e3aa sdk=/media/data1/tab-work/module-loader-abi87/sdk
+i386-configure rc=0 tries=1
+i386-kernel-sdk-check rc=0 tries=1
+i386-driver-modules rc=0 tries=1
+i386-qemu-distro rc=0 tries=1
+i386 acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+x86_64-configure rc=0 tries=2
+x86_64-kernel-sdk-check rc=0 tries=1
+x86_64-driver-modules rc=0 tries=1
+x86_64-qemu-distro rc=0 tries=1
+x86_64 acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+aarch64-configure rc=0 tries=1
+aarch64-kernel-sdk-check rc=0 tries=1
+aarch64-driver-modules rc=0 tries=1
+aarch64-qemu-distro rc=0 tries=1
+aarch64 acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+arm32-configure rc=0 tries=1
+arm32-kernel-sdk-check rc=0 tries=1
+arm32-driver-modules rc=0 tries=1
+arm32-qemu-distro rc=0 tries=1
+arm32 acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+rv64-configure rc=0 tries=1
+rv64-kernel-sdk-check rc=0 tries=1
+rv64-driver-modules rc=0 tries=1
+rv64-qemu-distro rc=0 tries=2
+rv64 acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+rv32-configure rc=0 tries=1
+rv32-kernel-sdk-check rc=0 tries=1
+rv32-driver-modules rc=0 tries=1
+rv32-qemu-distro rc=0 tries=1
+rv32 acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+loongarch64-configure rc=0 tries=1
+loongarch64-kernel-sdk-check rc=0 tries=1
+loongarch64-driver-modules rc=0 tries=1
+loongarch64-qemu-distro rc=0 tries=2
+loongarch64 acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+mips-configure rc=0 tries=1
+mips-kernel-sdk-check rc=0 tries=1
+mips-driver-modules rc=0 tries=1
+mips-qemu-distro rc=0 tries=1
+mips acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+mips64-configure rc=0 tries=1
+mips64-kernel-sdk-check rc=0 tries=1
+mips64-driver-modules rc=0 tries=1
+mips64-qemu-distro rc=0 tries=1
+mips64 acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+ppc-configure rc=0 tries=1
+ppc-kernel-sdk-check rc=0 tries=1
+ppc-driver-modules rc=0 tries=1
+ppc-qemu-distro rc=0 tries=1
+ppc acceptance_pass=1 drivers=[code_sync=pass online_cpus=1;name=virtio-blk state=loaded;name=virtio-net state=loaded;name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass;name=virtio-rng state=loaded;]
+done 2026-12-15T04:25:38+00:00
