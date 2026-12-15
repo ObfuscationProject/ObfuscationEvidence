@@ -1,0 +1,153 @@
+{
+  "architecture": "i386",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "passed",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/i386-elf/bin/qemu-system-i386",
+    "-m",
+    "512M",
+    "-drive",
+    "file=/media/data1/Project/System/ObfuscationProject/wt/os-display-input-drivers/build/i386/debug/distro/kernel.bin,format=raw,if=ide",
+    "-boot",
+    "c",
+    "-vga",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-cpu",
+    "max",
+    "-device",
+    "ramfb,id=ramfb0",
+    "-drive",
+    "file=/media/data1/tab-work/display-input/tmp/ok-seat-5cm67_lq/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-device",
+    "virtio-gpu-pci,id=gpu0",
+    "-device",
+    "virtio-keyboard-pci,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-gpu-pci,id=gpu1",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd,bus=xhci.0,id=usbkbd,display=gpu1",
+    "-device",
+    "usb-mouse,bus=xhci.0,id=usbmouse",
+    "-qmp",
+    "unix:/media/data1/tab-work/display-input/tmp/ok-seat-5cm67_lq/qmp.sock,server=on,wait=off"
+  ],
+  "displays": [
+    {
+      "node": "/dev/display0",
+      "device": "virtio-gpu0",
+      "mode": "640x480",
+      "sequence": 104
+    },
+    {
+      "node": "/dev/display1",
+      "device": "ramfb0",
+      "mode": "640x480",
+      "sequence": 115
+    }
+  ],
+  "mode_set": {
+    "modes": 3,
+    "mode": "800x600"
+  },
+  "screendumps": {
+    "virtio-gpu0": {
+      "colours": {
+        "top_left": [
+          255,
+          0,
+          0
+        ],
+        "top_right": [
+          0,
+          255,
+          0
+        ],
+        "bottom_left": [
+          0,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          255,
+          0
+        ]
+      },
+      "pattern": true,
+      "size": [
+        800,
+        600
+      ]
+    },
+    "ramfb0": {
+      "colours": {
+        "top_left": [
+          255,
+          0,
+          0
+        ],
+        "top_right": [
+          0,
+          255,
+          0
+        ],
+        "bottom_left": [
+          0,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          255,
+          0
+        ]
+      },
+      "pattern": true,
+      "size": [
+        640,
+        480
+      ]
+    }
+  },
+  "input": {
+    "virtio-input0": {
+      "type": 1,
+      "code": 30
+    },
+    "ps2-keyboard0": {
+      "type": 1,
+      "code": 48
+    },
+    "ps2-mouse0": {
+      "type": 2,
+      "code": 0
+    },
+    "usb-keyboard0": {
+      "type": 1,
+      "code": 46
+    },
+    "usb-mouse0": {
+      "type": 2,
+      "code": 0
+    }
+  },
+  "revocation": {
+    "rescue_input": "returned"
+  },
+  "rescue_reclaim": true
+}

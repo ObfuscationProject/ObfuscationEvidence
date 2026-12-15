@@ -1,0 +1,112 @@
+{
+  "shard": "8/8",
+  "toolchain_root": null,
+  "results": {
+    "boot_memory": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "deadlines": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 0
+    },
+    "descriptor_races": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 70
+    },
+    "display_seat": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 16
+    },
+    "ext4_initial_attributes": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 31
+    },
+    "ext4_mounted_create": {
+      "kind": "fixture",
+      "status": "pass",
+      "seconds": 98
+    },
+    "ext4_owned_edges": {
+      "kind": "fixture",
+      "status": "pass",
+      "seconds": 54
+    },
+    "linux_pipes": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 112
+    },
+    "linux_seek": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 91
+    },
+    "linux_user_abi": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "native_child_exit_exec_audit": {
+      "kind": "self",
+      "status": "fail(1)",
+      "seconds": 32
+    },
+    "native_pipe_blocking_write": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 35
+    },
+    "native_signal_action": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 7
+    },
+    "native_signal_frame_x86_64": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "native_signal_wait": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 35
+    },
+    "native_sleep_interruption": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 312
+    },
+    "path_reference": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 160
+    },
+    "robust_futex": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "smp_locks": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 9
+    }
+  },
+  "not_run": {
+    "ext4_completion": "inputs",
+    "ext4_orphan_reclaim_plan": "inputs",
+    "linux_owned_stat_bootstrap_targets": "inputs",
+    "linux_stat_provider": "inputs",
+    "native_ppc": "toolchain",
+    "native_signal_exec": "quarantine",
+    "persistent_sync": "inputs",
+    "persistent_sync_cross": "toolchain",
+    "shutdown_cross": "toolchain"
+  }
+}

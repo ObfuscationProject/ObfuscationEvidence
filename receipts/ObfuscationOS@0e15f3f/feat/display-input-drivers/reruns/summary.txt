@@ -1,0 +1,5 @@
+start 2026-12-15T04:42:23+00:00 os=0e15f3f kernel=3219b9a crashes=136
+arm32 artifact-test rc=255 tries=6
+ppc artifact-test rc=0 tries=2
+mips64 seat rc=0 tries=1 PASS scope=hardware arch=mips64 displays=['virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=n/a
+done 2026-12-15T06:07:46+00:00 crashes=145

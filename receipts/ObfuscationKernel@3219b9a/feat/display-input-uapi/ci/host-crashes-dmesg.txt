@@ -1,0 +1,12 @@
+[579790.929608] WSL (30430 - CaptureCrash): Capturing crash for pid: 29, executable: !tmp!s2-control-elvklzof!content_tests, signal: 11, port: 50005
+[579790.934823] WSL (30433 - CaptureCrash): Capturing crash for pid: 28, executable: !tmp!s2-control-elvklzof!content_tests, signal: 11, port: 50005
+[579791.068468] WSL (30471 - CaptureCrash): Capturing crash for pid: 30, executable: !tmp!s2-control-elvklzof!simulation_tests, signal: 11, port: 50005
+[579791.099773] WSL (30478 - CaptureCrash): Capturing crash for pid: 31, executable: !tmp!s2-control-elvklzof!simulation_tests, signal: 11, port: 50005
+[579793.919334] WSL (30803 - CaptureCrash): Capturing crash for pid: 3404401, executable: !usr!bin!python3.12, signal: 11, port: 50005
+[579820.782700] WSL (1127 - CaptureCrash): Capturing crash for pid: 3401054, executable: !usr!bin!python3.12, signal: 11, port: 50005
+[580114.965590] WSL (16585 - CaptureCrash): Capturing crash for pid: 3417915, executable: !usr!bin!python3.12, signal: 11, port: 50005
+[580388.063197] WSL (25139 - CaptureCrash): Capturing crash for pid: 3430008, executable: !home!tab!.cache!systoolchain-0.1.0!tc!x86_64-elf!bin!qemu-system-x86_64, signal: 11, port: 50005
+[580524.290617] WSL (689 - CaptureCrash): Capturing crash for pid: 3435518, executable: !usr!bin!python3.12, signal: 11, port: 50005
+[589831.438499] WSL (18171 - CaptureCrash): Capturing crash for pid: 841538, executable: !usr!bin!python3.12, signal: 11, port: 50005
+[590056.758783] WSL (25692 - CaptureCrash): Capturing crash for pid: 841855, executable: !usr!bin!python3.12, signal: 11, port: 50005
+[590257.938979] WSL (32607 - CaptureCrash): Capturing crash for pid: 849428, executable: !usr!bin!python3.12, signal: 11, port: 50005

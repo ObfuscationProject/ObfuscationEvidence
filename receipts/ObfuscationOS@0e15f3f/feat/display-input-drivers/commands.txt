@@ -1,0 +1,49 @@
+# ObfuscationOS feat/display-input-drivers at 0e15f3f: merge 220c327 of feat/drivers-as-modules 8a4ad9e (module ABI 87
+# over main's smp-scaling), restacked to require module ABI 88 (27397dd). Kernel SDKs from ObfuscationKernel
+# feat/display-input-uapi 3219b9a (module ABI 88; UAPI 0.17.0), exported by the kernel receipt's build lane in the
+# kernel worktree. <tc> = SysToolchain 0.1.0 archives (QEMU 10.2.0). Outputs and TMPDIR on /media/data1
+# (orchestration /media/data1/tab-work/display-input/bin/). No lane ran under nohup.
+#
+# Host: WSL logged repeated segfaults of python3, gcc and QEMU processes during this run (other agents' processes
+# included); every step that failed that way was rerun and every attempt stays in the logs.
+#
+# ci/ -- .github/workflows/ci.yml reproduced (os_ci.sh), --kernel_sdk=<kernel>/build/sdk/A/debug; each failing step
+#   retries up to three times:
+#  distro, A in x86_64 arm32 ppc: configure; artifact-test; kernel-sdk-check; uapi-test; libc-test; compat-test
+#    (x86_64); distro_image; linux-driver-compat; rootfs-simplefs; rootfs-ext4; qemu-distro --fs=simplefs
+#    --require-native --timeout=90; tty-sessions-test --timeout=240; scripts/test_persistent_ext4.py (x86_64).
+#    Every step passes; arm32 libc-test and rootfs-simplefs passed on try 2 (the first tries died in
+#    kernel_sdk.py with failed(-1), a python3 segfault). artifact-test on arm32 and ppc failed all three tries in
+#    ci/: the python3 running the unittest discovery over tests/tools segfaulted (faulthandler: inside re.fullmatch in
+#    tools/pipe_vector_guest_protocol.py / native_futex_events.py during test_native_child_lifecycle_remaining). The
+#    same discovery on an untouched git archive of feat/drivers-as-modules 8a4ad9e also segfaults, and the module
+#    passes on its own three times out of three: the crash is the host, not this branch. See reruns/ below.
+#  musl-userland, A in x86_64 arm32: port-build musl and busybox; configure with the userland build;
+#    kernel-sdk-check; distro_image; rootfs-ext4; qemu-distro --fs=ext4 --require-native --timeout=300;
+#    musl-shell-test --timeout=300. Every step passes first try; both musl-shell result.json status=pass.
+#  kernel-sdk job: the kernel's `xmake -b kernel-sdk` for x86_64, arm32, ppc is in the kernel receipt (build lane).
+# device-matrix/ -- the ten-profile seat0/display-input gate (os_matrix.sh): xmake f -c -y -m debug -a A
+#    --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug; kernel-sdk-check; driver-modules;
+#    xmake qemu-distro --fs=simplefs --require-native --timeout=240; scripts/test_display_input.py (--native-profile
+#    on ppc). Nine profiles PASS (host-crash reruns: rv64 2, rv32 1, mips 3, ppc 1, all python3 failed(-1) in
+#    kernel_sdk.py); mips64's seat test failed because QEMU itself exited with SIGSEGV during boot (qemu_exit=-11,
+#    after the module loader check), which the crash signature did not catch; rerun in reruns/.
+# smp4/ -- --smp 4 on x86_64, aarch64 and rv64 (smp_lane.sh): the seat0 test with --smp 4 (every CPU online,
+#    OK_DRIVER_MODULE code_sync=pass online_cpus=4, every OK_SMP_KERNEL_CHECKS counter 0 including bkl_asserts,
+#    lock_violations and poll_audit_ready) and scripts/test_smp_stress.py --mode debug --smp 4 (tools/build_musl_probe.py
+#    of tests/musl/smp_stress.c; rootfs-stage tree; musl ports built per profile). 6/6 PASS first try; no EIO
+#    (the known worker-0-round-7-line-691-errno-5 did not occur). x86_64-stress-dry-run.tar.xz is the same stress run
+#    before the final heads (kernel 3219b9a, OS 61e9573 tree, copied SDK), also PASS.
+# superseded-61e9573.tar.xz -- the first pass of these OS lanes at 61e9573: its --smp 4 seat test on x86_64 failed
+#    in the harness (the kernel's one-shot OK_NATIVE interrupt=preempted diagnostic landed inside seatprobe's KEY_A
+#    line); 0e15f3f makes the harness rejoin such lines, and every OS lane was rerun on 0e15f3f.
+# reruns/ (rerun_d.sh, same heads): mips64 seat0 test PASS first try (displays virtio-gpu0; ps2, usb and virtio-input
+#    inputs; revocation with the i8042 returned). ppc artifact-test PASS on try 2 (try 1: the discovery python3
+#    segfaulted again). arm32 artifact-test: the single-process discovery segfaulted on all six tries at the same point
+#    (each try matches one more WSL crash capture). Every tests/tools module run in its own process on arm32 passes:
+#    138 modules first try; 14 more pass with artifact-test's environment (OK_TEST_KERNEL_SDK/ARCH/MODE, which the
+#    per-module loop first omitted); test_linux_stat_oracle defines no unittest cases (0 tests, as in the discovery).
+#    discovery-segfault-evidence.tar.xz: the faulthandler traces, the same segfault on an untouched
+#    feat/drivers-as-modules 8a4ad9e archive, and the crashing module passing alone three times.
+# SDK contract tests on clean git archives of both heads: see the kernel receipt (sdk-contracts/).
+# QEMU is emulated hardware; nothing here ran on a physical machine.

@@ -1,0 +1,20 @@
+{
+  "ci/build-lane-logs.tar.xz": "9e6a5823ac6e07cab49481c37e84a0081010bea7732b1e200a0b5466f7cc0faf",
+  "ci/build-lane-summary.txt": "38c98ac6321528a6f941edba92dfffc405fcc6bd601db841f3aad0d73d5233f2",
+  "ci/host-crashes-dmesg.txt": "78b0d778a8160274bea79e8be37e523a65df71f61280e86c416d5bbd6fd183fb",
+  "ci/hosted-suite-1-summary.json": "763ad99408caca9a2f0e0af5fa40d577f3b557c42486aa338b2a09fd5ff6f3a7",
+  "ci/hosted-suite-2-summary.json": "32dca8e356f20284b4b45523bdf101953b6e91166d770d42da49a8c17546c089",
+  "ci/hosted-suite-3-summary.json": "767eecb90921bc49f1db8a2011590b25f4a0dfe2df2b95ddb48566b2fcd07fed",
+  "ci/hosted-suite-4-summary.json": "b0d786fac18e9eabdce0cb1664e8d41bdc627bb396512cebce8ee9e990e1a8bf",
+  "ci/hosted-suite-5-summary.json": "ebb624a4ae2eb34c8db7d7a0dc17341ccc34dff1ec9dc607acde1fd4b9af5bf8",
+  "ci/hosted-suite-6-summary.json": "690703629ab47ab8cee8b8af6278105b7b2d6b5403256b1707d641fbcf0cff67",
+  "ci/hosted-suite-7-summary.json": "67e81b3e540858a6eab7430735ec951632874a6c46a6b1471f79443718ce135e",
+  "ci/hosted-suite-8-rerun-summary.json": "222b6af0865c6404551d7da29015eaf60a85a0eacc95c712d43504961fb66902",
+  "ci/hosted-suite-8-summary.json": "85bc08b611a1ba73620b11bb4b1a1e74cc2754d2bee3d6374ceaef814eb33cfe",
+  "ci/models-shards-logs.tar.xz": "f95782be08d60c87a2be437e3d5f964c89018d9f961963838fcd500f30663b92",
+  "ci/models-shards-summary.txt": "7ad88b7e16426eb6404e7471f325b16a4b8002835b8e34e3ed3d6dbe7130c914",
+  "ci/rerun-exec-audit-result.json": "52cc334aba8fb883b9f4d30ae616cb9076bea92db97d530b4c884b7f930348f9",
+  "commands.txt": "1c3d2d5bcf1ce40b11cb35f52fe49ff33552dbf1a96631bf48bdb1b66b678dfa",
+  "sdk-contracts/logs.tar.xz": "629207f9ebfe1f176524fe536338afe899b40ee2e3fd1b876021495438e9150c",
+  "sdk-contracts/summary.txt": "82a06fd74a080423bd0b9227466974921391dca68f071e25c4d1e279a93e0921"
+}

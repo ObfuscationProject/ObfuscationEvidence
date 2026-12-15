@@ -1,0 +1,30 @@
+# ObfuscationKernel feat/display-input-uapi at 3219b9a: merge 315ac86 of feat/module-loader 355d0be (module ABI 87 over
+# main's 85 with smp-scaling), restacked to module ABI 88 (46f1df8); UAPI 0.17.0. <tc> = SysToolchain 0.1.0 release
+# archives (QEMU 10.2.0); xmake uses --systoolchain_dir=<tc>/<triple> instead of the CI package (the same archives).
+# Outputs and TMPDIR on /media/data1 (orchestration /media/data1/tab-work/display-input/bin/kernel_ci.sh; each failing
+# step retries up to three times). No lane ran under nohup.
+#
+# Locking: seat0 (lease, dumb buffers, present/vblank, input queues, revocation record) stays big-kernel-lock state.
+# Free ioctl and poll calls on display/input/seat descriptors bail out to the lock (read and file mmap already did);
+# display_service runs in housekeeping under the lock; every display entry point calls check_bkl("display.*").
+# ThreadWaitReason::device_read (17, after smp-scaling's cpu_hotplug=16) is a channel reason: blocking reads and polls
+# of display/input nodes wait on (device_read, node key); the service pass wakes each readable node under an owed-wake
+# mark, and poll readiness is read at the last pass's time so the exact poll audit never sees unwoken readiness.
+#
+# ci/ -- .github/workflows/kernel.yml reproduced:
+#  source-checks: check_ext4_layout.py; check_runtime_split.py (runtime.cpp 670 lines, limit 671 unchanged) -- pass.
+#  build-and-test, ten profiles (build-lane-summary.txt): xmake f -c -y -m debug -a A; xmake -y -b okernel; xmake test;
+#    xmake native-probe --output=build/native-probe; xmake -y -b kernel-sdk; --native_cow_fork=n okernel_image.
+#    70/70 steps plus the 2 source checks pass first try.
+#  hosted-models: the 15 single suites plus native_vm as the five two-profile jobs (--arch i386,x86_64 ... mips64,ppc),
+#    python3 -B scripts/test_<suite>.py --sanitize -- 20/20 pass first try.
+#  hosted-suite: scripts/hosted_suite.py --shard I/8 --jobs 4 --ext4-fixture, I=1..8: 170 passed, 1 failed in the first
+#    pass. The failure was a host crash: gcc 13 segfaulted (internal compiler error, ext4/txn.hpp:787) compiling
+#    test_ext4_owned_edges in shard 8. Shard 8 rerun: test_ext4_owned_edges passed; test_native_child_exit_exec_audit
+#    (passed in the first pass) then failed with a killed compile of scheduler.cpp (empty error); its standalone rerun
+#    passed. The host logged python3 and compiler segfaults throughout (host-crashes-dmesg.txt).
+# sdk-contracts/ -- clean layout ObfuscationKernel=git archive 3219b9a + ObfuscationOS=git archive 0e15f3f:
+#    11 *_sdk_contract_tests.py OK, sdk_boot_archive_receipt 18/18, test_native_signal_export 27/27. Every stale-ABI
+#    refusal set and spot check refuses 84, 85, 86, 87 and 89.
+# The seat0 guest gates (ten profiles, plus --smp 4 on x86_64, aarch64 and rv64 with test_smp_stress.py) run the
+# distro images built against these SDKs: see the ObfuscationOS receipt. QEMU is emulated hardware.
