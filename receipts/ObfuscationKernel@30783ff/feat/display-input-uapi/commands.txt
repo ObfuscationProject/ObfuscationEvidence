@@ -1,0 +1,26 @@
+# ObfuscationKernel feat/display-input-uapi at 30783ff: merge e895ec4 of the restacked feat/module-loader f97e3aa
+# (355d0be plus main 608d891, storage-durable at ABI 86; module-loader at ABI 87) into the ABI 88 branch (3219b9a).
+# Module ABI stays 88 (refusals 84-87 and 89); UAPI 0.17.0. <tc> = SysToolchain 0.1.0 archives (QEMU 10.2.0).
+# Outputs and TMPDIR on /media/data1 (orchestration /media/data1/tab-work/display-input/bin/kernel_ci.sh; each failing
+# step retries up to three times). No lane ran under nohup.
+#
+# Merge: conflicts only in the native PTY/TTY contract tests (this branch's refusal sets kept) and modules.md (ABI88
+# entry rebased on f97e3aa above the restacked ABI87 entry). storage-durable's storage housekeeping runs in CPU 0's
+# main loop outside the BKL (fs_provider gate); the runtime's housekeeping, where seat0's display_service runs, still
+# takes the BKL through its HousekeepingTurn. No lock rank, kernel_state.hpp or export-table change came in; the
+# native PTY harness source list gained the durable ext4 units next to the seat0 sources. runtime.cpp is at 671 lines
+# (limit 671 unchanged) after module-loader's release_idle_tables line.
+#
+# ci/ -- .github/workflows/kernel.yml reproduced:
+#  source-checks: check_ext4_layout.py; check_runtime_split.py (671/671) -- pass.
+#  build-and-test, ten profiles: 70/70 steps plus the 2 source checks pass; x86_64 kernel-sdk passed on try 2 (try 1:
+#    "cannot copy file build/.gens/okernel_image/.../boot16.bin, file not found" while the hosted model lane ran in
+#    the same worktree at the same time; the retry exported and verified the SDK).
+#  hosted-models: 15 single suites plus native_vm as the five two-profile jobs -- 20/20 first try.
+#  storage durable lane: python3 -B scripts/test_ext4_durable.py --sanitize -- pass first try.
+#  hosted-suite: hosted_suite.py --shard I/8 --jobs 4 --ext4-fixture, I=1..8 -- 173 passed, 0 failed.
+# sdk-contracts/ -- clean layout ObfuscationKernel=git archive 30783ff + ObfuscationOS=git archive 3a12ed6:
+#    11 *_sdk_contract_tests.py OK, sdk_boot_archive_receipt 18/18, test_native_signal_export 27/27; every stale-ABI
+#    refusal set and spot check refuses 84, 85, 86, 87 and 89.
+# The guest gates (ten-profile seat0 with qemu-distro, --smp 4 seat0 and SMP stress on x86_64, aarch64 and rv64)
+# run the distro images built against these SDKs: see the ObfuscationOS receipt. QEMU is emulated hardware.

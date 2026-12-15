@@ -1,0 +1,27 @@
+# ObfuscationOS feat/display-input-drivers at 3a12ed6: merge of the restacked feat/drivers-as-modules 9446df3 (main
+# b6b03c1 with storage-durable; the durable-root shutdown seals through the published BlockDriver) into the ABI 88
+# branch (0e15f3f). No conflicts; main's renamed rehashed-profile refusal test now names this branch's sets. Kernel
+# SDKs from ObfuscationKernel feat/display-input-uapi 30783ff (module ABI 88; UAPI 0.17.0), exported by the kernel
+# receipt's build lane. <tc> = SysToolchain 0.1.0 archives (QEMU 10.2.0). Outputs and TMPDIR on /media/data1
+# (orchestration /media/data1/tab-work/display-input/bin/). No lane ran under nohup. The host logged no new crash
+# captures during this run.
+#
+# ci/ -- .github/workflows/ci.yml reproduced (os_ci.sh), --kernel_sdk=<kernel>/build/sdk/A/debug:
+#  distro, A in x86_64 arm32 ppc: configure; artifact-test (the OS unit tests: unittest discovery over tests/tools
+#    against the exported SDK); kernel-sdk-check; uapi-test; libc-test; compat-test (x86_64); distro_image;
+#    linux-driver-compat; rootfs-simplefs; rootfs-ext4 (journalled by default now); qemu-distro --fs=simplefs
+#    --require-native --timeout=90; tty-sessions-test --timeout=240; scripts/test_persistent_ext4.py (x86_64).
+#    Every step passes first try, artifact-test included on all three profiles.
+#  musl-userland, A in x86_64 arm32: port-build musl and busybox; configure with the userland build;
+#    kernel-sdk-check; distro_image; rootfs-ext4; qemu-distro --fs=ext4 --require-native --timeout=300;
+#    musl-shell-test --timeout=300. Every step passes first try; arm32 musl-shell finished inside CI's 300 s, so the
+#    900 s fallback the script carries was not used.
+# device-matrix/ -- the ten-profile gate (os_matrix.sh): configure against <kernel>/build/sdk/A/debug;
+#    kernel-sdk-check; driver-modules; xmake qemu-distro --fs=simplefs --require-native --timeout=240 (the ten-profile
+#    qemu-distro lane: acceptance=pass on all ten); scripts/test_display_input.py (--native-profile on ppc).
+#    Ten of ten PASS with no reruns.
+# smp4/ -- --smp 4 on x86_64, aarch64 and rv64 (smp_lane.sh): seat0 test with --smp 4 (code_sync=pass online_cpus=4,
+#    every OK_SMP_KERNEL_CHECKS counter 0) and scripts/test_smp_stress.py --mode debug --smp 4. 6/6 PASS first try;
+#    the known worker-0-round-7-line-691-errno-5 EIO did not occur.
+# SDK contract tests on clean git archives of both heads: see the kernel receipt (sdk-contracts/).
+# QEMU is emulated hardware; nothing here ran on a physical machine.
