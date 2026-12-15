@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "repository": "ObfuscationOS",
+  "commit": "d8fb9cc23957b2c0ee1dc760f30e307cdc43fdbc",
+  "branch": "feat/packages-installer",
+  "campaign": "device-matrix",
+  "date": "2026-12-15",
+  "scope": "WT3.4 packages, debug, single-CPU QEMU 10.2 TCG, journalled ext4 root on the kernel's durable writer (kernel main ddd5c61 SDK, module ABI 86): scripts/test_packages.py (6 boots: install, power cut, upgrade, rollback, interrupted switches and recover) and scripts/test_installer.py (recovery image bootstrap onto a blank journalled volume, then boot of the installed root).",
+  "claims": [
+    "aarch64-installer: pass (2 boots)",
+    "aarch64-packages: pass (6 boots)",
+    "arm32-installer: pass (2 boots)",
+    "arm32-packages: pass (6 boots)",
+    "i386-installer: pass (2 boots)",
+    "i386-packages: pass (6 boots)",
+    "loongarch64-installer: pass (2 boots)",
+    "loongarch64-packages: pass (6 boots)",
+    "mips-installer: pass (2 boots)",
+    "mips-packages: pass (6 boots)",
+    "mips64-installer: pass (2 boots)",
+    "mips64-packages: pass (6 boots)",
+    "ppc-installer: pass (2 boots)",
+    "ppc-packages: pass (6 boots)",
+    "rv32-installer: pass (2 boots)",
+    "rv32-packages: pass (6 boots)",
+    "rv64-installer: pass (2 boots)",
+    "rv64-packages: pass (6 boots)",
+    "x86_64-installer: pass (2 boots)",
+    "x86_64-packages: pass (6 boots)"
+  ],
+  "not_failed_claims_missing": [],
+  "not_claimed": [
+    "physical hardware",
+    "SMP guests",
+    "release mode",
+    "guest mke2fs (the blank volume is made on the host)",
+    "service-ctl halt on the recovery image",
+    "network repositories, dependencies, key rotation"
+  ],
+  "host_faults": [
+    "matrix-f1: the ppc image build lost python3 processes to SIGSEGV (a known host fault) twice; rebuilt and passed in matrix-f2",
+    "matrix-f1: the loongarch64 recovery boot ended when qemu-system-loongarch64 died with SIGSEGV (dmesg); rerun passed in matrix-f2",
+    "matrix-m1 (earlier, pre-recovery code): x86_64 and mips builds lost python3 to SIGSEGV and were rerun"
+  ],
+  "kernel": {
+    "repository": "ObfuscationKernel",
+    "commit": "ddd5c61",
+    "module_abi": 86,
+    "sdk": "debug, exported from a detached worktree"
+  },
+  "results": {
+    "aarch64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f1"
+    },
+    "aarch64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f1"
+    },
+    "arm32-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f1"
+    },
+    "arm32-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f1"
+    },
+    "i386-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f1"
+    },
+    "i386-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f1"
+    },
+    "loongarch64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f2"
+    },
+    "loongarch64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f2"
+    },
+    "mips-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f1"
+    },
+    "mips-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f1"
+    },
+    "mips64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f1"
+    },
+    "mips64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f1"
+    },
+    "rv32-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f1"
+    },
+    "rv32-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f1"
+    },
+    "rv64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f1"
+    },
+    "rv64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f1"
+    },
+    "x86_64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f1"
+    },
+    "x86_64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f1"
+    },
+    "ppc-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "f2"
+    },
+    "ppc-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "f2"
+    }
+  }
+}

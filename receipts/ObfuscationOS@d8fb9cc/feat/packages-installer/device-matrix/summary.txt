@@ -1,0 +1,40 @@
+## matrix-f1
+start 2026-12-15T10:56:29 os=d8fb9cc dirty=False arches=['x86_64', 'arm32', 'ppc', 'aarch64', 'rv64', 'i386', 'rv32', 'loongarch64', 'mips', 'mips64'] lanes=['installer', 'packages']
+x86_64 build rc=0 packages=e manifest=7cd2257aac3c3e9b
+x86_64 installer rc=0 seconds=21 [installer] x86_64: pass (2 boots)
+x86_64 packages rc=0 seconds=60 [packages] x86_64: pass (6 boots)
+arm32 build rc=0 packages=e manifest=d9d2cac9bb1c6fe8
+arm32 installer rc=0 seconds=24 [installer] arm32: pass (2 boots)
+arm32 packages rc=0 seconds=62 [packages] arm32: pass (6 boots)
+ppc build rc=255 packages=e manifest=a7f798468f4618f6
+aarch64 build rc=0 packages=e manifest=fe8b8df8011d66bc
+aarch64 installer rc=0 seconds=27 [installer] aarch64: pass (2 boots)
+aarch64 packages rc=0 seconds=63 [packages] aarch64: pass (6 boots)
+rv64 build rc=0 packages=e manifest=529abc84f7102c64
+rv64 installer rc=0 seconds=22 [installer] rv64: pass (2 boots)
+rv64 packages rc=0 seconds=50 [packages] rv64: pass (6 boots)
+i386 build rc=0 packages=e manifest=e9487e098a3603f8
+i386 installer rc=0 seconds=29 [installer] i386: pass (2 boots)
+i386 packages rc=0 seconds=73 [packages] i386: pass (6 boots)
+rv32 build rc=0 packages=e manifest=27bed588203a3be9
+rv32 installer rc=0 seconds=33 [installer] rv32: pass (2 boots)
+rv32 packages rc=0 seconds=96 [packages] rv32: pass (6 boots)
+loongarch64 build rc=0 packages=e manifest=8e0a767801e7d5b8
+loongarch64 installer rc=1 seconds=12 [installer] loongarch64: fail (1 boots): guest exited
+loongarch64 packages rc=0 seconds=67 [packages] loongarch64: pass (6 boots)
+mips build rc=0 packages=e manifest=3b99018a9d27e86e
+mips installer rc=0 seconds=31 [installer] mips: pass (2 boots)
+mips packages rc=0 seconds=85 [packages] mips: pass (6 boots)
+mips64 build rc=0 packages=e manifest=b7febf8e1502bb60
+mips64 installer rc=0 seconds=23 [installer] mips64: pass (2 boots)
+mips64 packages rc=0 seconds=51 [packages] mips64: pass (6 boots)
+done 2026-12-15T11:20:24 failed=1 of 18
+## matrix-f2
+start 2026-12-15T11:20:31 os=d8fb9cc dirty=True arches=['ppc', 'loongarch64'] lanes=['installer', 'packages']
+ppc build rc=0 packages=e manifest=a7f798468f4618f6
+ppc installer rc=0 seconds=15 [installer] ppc: pass (2 boots)
+ppc packages rc=0 seconds=37 [packages] ppc: pass (6 boots)
+loongarch64 build rc=0 packages=e manifest=8e0a767801e7d5b8
+loongarch64 installer rc=0 seconds=12 [installer] loongarch64: pass (2 boots)
+loongarch64 packages rc=0 seconds=33 [packages] loongarch64: pass (6 boots)
+done 2026-12-15T11:23:03 failed=0 of 4

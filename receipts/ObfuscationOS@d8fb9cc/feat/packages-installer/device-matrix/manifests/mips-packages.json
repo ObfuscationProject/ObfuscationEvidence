@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "name": "packages",
+  "architecture": "mips",
+  "mode": "debug",
+  "programs": [
+    "pkg"
+  ],
+  "musl_manifest_sha256": "691c66875d2fefdb5b0d10a663a719ef87543772f5bf4ac0f324eaae03e9005c",
+  "musl_build": "/home/tab/.cache/net-services/musl-mips-debug",
+  "toolchain": {
+    "family": "elf-fallback",
+    "triple": "mips-elf",
+    "linux_target": "mips-linux-musl",
+    "bindir": "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips-elf/bin",
+    "compiler": "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/mips-elf/bin/mips-elf-gcc",
+    "tool_sha256": {
+      "gcc": "5d09ffe9230c7cb70695e90bd679dc30ab65199e6046b0ab2f6e95a988850bf0",
+      "ar": "469ee8cd2ad1349d9ea443f29e2e0cce3cacfb0c241296c5e068ae33766a4ede",
+      "ranlib": "701e68c613d33a8f49d6ac41b1780c79f522406cfb47bac8e1661ccb1c8d9cd4",
+      "strip": "7c619ca70627350dae43853ba93b49eb3d236bc309f2359247124af12101fcf8",
+      "nm": "1c0acaafeedc663186209aa405ad9bad591cf4812ce2438d318bafd143097be9",
+      "objcopy": "de15f0ae8a31d01c71798a024348debc255fcbc7965a873206fbc1e477735d18",
+      "objdump": "b226d8ff5ae3907f061fce6e29f6e875b5681d89f7b71bfb90b898b4a791d320",
+      "readelf": "00c604605ed6e213cdba84a2fa4921fb5ba8a09f8242283eea71d2e81af3036a",
+      "as": "fe32a241ec7ef9c74a915bfdc37b0da94b5b1b29bf185ec3b51fecfa8a89f559",
+      "ld": "0f1ef17fedcac778a752d59735b4cbc37dae2f41f4f8591958e8912a098a28ad"
+    },
+    "version": "14.2.0"
+  },
+  "frontend": null,
+  "compiler_runtime_supplement": null,
+  "cflags": [
+    "-std=c11",
+    "-D_GNU_SOURCE",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-stack-protector",
+    "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+    "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+    "-g"
+  ],
+  "sources": {
+    "lib/okpkg/src/crypto.c": "3cb1e3e148be8bf7412b13ffd4d02e079b85d82413d6189d8e804cca0fdf5c44",
+    "lib/okpkg/src/format.c": "6593927553432685c9f36aa0f308dba11ed7f24b1f027ff17b710a34a8ed1340",
+    "lib/okpkg/src/text.c": "c4fb63a5bbfc207f2585fda92179fc97e6c13f66150ae3142d3d465e86e06f4b",
+    "lib/netproto/src/sha256.c": "27d60a586e8cbba4091ce8d5f38acb7f1af97a719eedf9144e60cb1c167c6306",
+    "lib/okpkg/include/okpkg/okpkg.h": "e1ece166506ddb9ad89adaf5b42b6fa6573f6f3b3d8ec954913252872638f01c",
+    "lib/netproto/include/netproto/netproto.h": "7503a6df2b71298756095ec43c5462e0e37e1e716673ed97847a4045fcd9109e",
+    "apps/pkg/pkg.c": "ce97065b8c9da0fea2c8cac3b18e090c48ee89ccfb6fd8097c36fdd5eb232284",
+    "apps/pkg/greet.c": "ad6bfb89f69780e190535cce041c7c260aedfcc975e4399e43798c6fc399fa28"
+  },
+  "driver_sha256": "57411ee6c7c09b9d2ada1a74e6d78a2f8f0ad28b96b3f2e9487663bd30b326fc",
+  "linker_script_sha256": "e9a73f781a3ae72e96396e49d4c608ba196995a08e6d1a59b96e2a057804f4bc",
+  "okpkg_sha256": "ef1fc9eced7333d7787ce04c8bab10d8eb8831c961b2aed30a9e3c1f801a73ff",
+  "personality": {
+    "elf_osabi": 3,
+    "name": "linux"
+  },
+  "qualification": "cross-build-only",
+  "key": {
+    "id": "4e743d1087f30abb",
+    "public": "8af72c2860c7d80b3abe413b4c10c1611885f5bafa205bc8f0dfc72d9e98c411",
+    "source": "generated"
+  },
+  "repositories": [
+    "repo1",
+    "repo2",
+    "badhash",
+    "badsig"
+  ],
+  "packages": {
+    "greet-1.0": {
+      "sha256": "f187b550627cc413250c4fa22f33e4378ce894bfec25c7d0affb05a6e86a2a05",
+      "exports": [
+        "bin/greet"
+      ]
+    },
+    "greet-2.0": {
+      "sha256": "50f64c319ec66f5b90fd1be19717fb7064510ab559d1cb45f722ffa09766a8bf",
+      "exports": [
+        "bin/greet",
+        "bin/greet-extra"
+      ]
+    }
+  },
+  "commands": [
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/src/crypto.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/lib_okpkg_src_crypto.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/src/format.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/lib_okpkg_src_format.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/src/text.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/lib_okpkg_src_text.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/src/sha256.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/lib_netproto_src_sha256.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-DOKPKG_ARCH=\"mips\"",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/apps/pkg/pkg.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/apps_pkg_pkg.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/lib_okpkg_src_crypto.o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/lib_okpkg_src_format.o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/lib_okpkg_src_text.o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/lib_netproto_src_sha256.o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/apps_pkg_pkg.o",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/stage/bin/pkg"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-DGREET_VERSION=\"1.0\"",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/apps/pkg/greet.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/greet-1.0.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/greet-1.0.o",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/programs/greet-1.0"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-DGREET_VERSION=\"2.0\"",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/apps/pkg/greet.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/greet-2.0.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/driver.json",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/objects/greet-2.0.o",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-mips-e/programs/greet-2.0"
+    ]
+  ],
+  "status": "built-not-executed",
+  "executed": false,
+  "files": {
+    "stage/bin/pkg": "4325880d37ab8e780274c81238da55b1a95e1328d251fa9ce78d1f552284fd15",
+    "stage/etc/pkg/keys/4e743d1087f30abb.pub": "377dae46d6f8ad322c0b3a6c6d70ec121084ca83934d05e32746f703f5628a64",
+    "stage/srv/badhash/INDEX": "bb80271dfb3ebab66eaaef76eacc54ae93afe9ea6668444bc8fc2ba6aca34842",
+    "stage/srv/badhash/INDEX.sig": "3f1ef5c169e34d85299f39b4fa916cafd5e79796157b1e102037a778e7333394",
+    "stage/srv/badhash/greet-1.0.okpkg": "f187b550627cc413250c4fa22f33e4378ce894bfec25c7d0affb05a6e86a2a05",
+    "stage/srv/badhash/greet-2.0.okpkg": "4fdba8754ab6ef8970bd3c29dcdae349af4d9b8011ac74eb568724346f32ee90",
+    "stage/srv/badsig/INDEX": "2e7e8577a5e8cb336ca8be67cd92220e939db9dd5c37def46e14f40f3ec81455",
+    "stage/srv/badsig/INDEX.sig": "3f1ef5c169e34d85299f39b4fa916cafd5e79796157b1e102037a778e7333394",
+    "stage/srv/badsig/greet-1.0.okpkg": "f187b550627cc413250c4fa22f33e4378ce894bfec25c7d0affb05a6e86a2a05",
+    "stage/srv/badsig/greet-2.0.okpkg": "50f64c319ec66f5b90fd1be19717fb7064510ab559d1cb45f722ffa09766a8bf",
+    "stage/srv/repo1/INDEX": "aa805f5de7111dbeea6f7163313f0703898a9859d6167ce037e3d75bc8a8f622",
+    "stage/srv/repo1/INDEX.sig": "a12435f96aa837f08bf2e066299a8a794963fe37451a23e2403c17661589d07c",
+    "stage/srv/repo1/greet-1.0.okpkg": "f187b550627cc413250c4fa22f33e4378ce894bfec25c7d0affb05a6e86a2a05",
+    "stage/srv/repo2/INDEX": "bb80271dfb3ebab66eaaef76eacc54ae93afe9ea6668444bc8fc2ba6aca34842",
+    "stage/srv/repo2/INDEX.sig": "3f1ef5c169e34d85299f39b4fa916cafd5e79796157b1e102037a778e7333394",
+    "stage/srv/repo2/greet-1.0.okpkg": "f187b550627cc413250c4fa22f33e4378ce894bfec25c7d0affb05a6e86a2a05",
+    "stage/srv/repo2/greet-2.0.okpkg": "50f64c319ec66f5b90fd1be19717fb7064510ab559d1cb45f722ffa09766a8bf"
+  },
+  "elf": {
+    "pkg": {
+      "class": 32,
+      "byte_order": "big",
+      "machine": 8,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    },
+    "greet-1.0": {
+      "class": 32,
+      "byte_order": "big",
+      "machine": 8,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    },
+    "greet-2.0": {
+      "class": 32,
+      "byte_order": "big",
+      "machine": 8,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    }
+  }
+}
