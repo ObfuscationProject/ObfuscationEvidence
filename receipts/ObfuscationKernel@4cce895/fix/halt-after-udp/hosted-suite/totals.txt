@@ -1,8 +1,9 @@
 Hosted suite, eight shards (hosted_suite.py --shard I/8 --jobs 4 --ext4-fixture, no --toolchain-root), db41ec5:
 shard 1: 19 passed; test_ext4_durable.py hit the suite's 3600 s runner timeout with every lane so far PASS (host
          load ~26). It builds no src/core unit (ext4, page cache, memory sources only), so this change cannot reach
-         it; rerun directly without the timeout: see shard-1-ext4_durable-rerun.out. It passed in the GitHub
-         hosted-suite (1) job of run 49793223622 on 4cce895.
+         it; rerun directly without the timeout (shard-1-ext4_durable-rerun.out): 37 PASS lines, stopped by hand
+         (SIGTERM, the final "exited -15") after ~75 min inside the 4096-byte per-op power-cut matrix. It passed in
+         the GitHub hosted-suite (1) job of run 49793223622 on 4cce895.
 shard 2: 20 passed + test_native_futex_bucket.py after one rerun (gcc ICE, Segmentation fault, in its rv64 build) = 21
 shard 3: 18   shard 4: 24 (test_native_power_dispatch.py: 15 modes)   shard 5: 24   shard 6: 25   shard 7: 23
 shard 8: 19

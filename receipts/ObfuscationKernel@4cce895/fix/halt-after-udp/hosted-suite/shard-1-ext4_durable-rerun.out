@@ -39,3 +39,6 @@ PASS power-cut matrix: 1309 cuts x policies, 4534 recoveries matched a step boun
 PASS power-cut matrix: 252 cuts x policies, 891 recoveries matched a step boundary, 517 e2fsck -fn clean [1024-byte blocks wide; crash matrix mode=batched: 10 commits, 57 batched operations, 9 pages written back; crash matrix: 251 device operations, 77 steps]
 PASS power-cut matrix: 252 cuts x policies, 891 recoveries matched a step boundary, 517 e2fsck -fn clean [1024-byte blocks uninit; crash matrix mode=batched: 10 commits, 57 batched operations, 9 pages written back; crash matrix: 251 device operations, 77 steps]
 PASS power-cut matrix: 326 cuts x policies, 1151 recoveries matched a step boundary, 669 e2fsck -fn clean [4096-byte blocks; crash matrix mode=batched: 14 commits, 189 batched operations, 10 pages written back; crash matrix: 325 device operations, 210 steps]
+$ /media/data1/tab-work/halt-after-udp/suite/shard-1-ext4-durable-rerun/ext4-durable-test /media/data1/tab-work/halt-after-udp/suite/shard-1-ext4-durable-rerun/crash-4096-per-op.img crash /media/data1/tab-work/halt-after-udp/suite/shard-1-ext4-durable-rerun/crash-4096-per-op
+FAIL: /media/data1/tab-work/halt-after-udp/suite/shard-1-ext4-durable-rerun/ext4-durable-test exited -15
+rc=1

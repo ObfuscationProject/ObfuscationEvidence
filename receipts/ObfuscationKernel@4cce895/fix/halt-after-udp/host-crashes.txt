@@ -4,3 +4,4 @@
 2026-12-16T12:07:29+00:00 gate arm32 installer attempt 1 failed: 'pkg: error: write /target/bin/pkg: I/O error' during bootstrap (virtio-blk request EIO under host load; this OS branch lacks the 5 s deadline fix 27cb170 of fix/smp-stress-eio) -> rerun
 2026-12-16T12:08:34+00:00 hosted-suite shard 2 native_futex_bucket rv64-build: gcc internal compiler error (Segmentation fault, src/core/module.cpp:1305 during GIMPLE pass ealias) -> rerun with --only
 2026-12-16T12:13:55+00:00 hosted-suite shard 1 test_ext4_durable.py: suite timeout after 3601 s (all lanes so far PASS; host load ~26) -> rerun directly without the suite timeout
+2026-12-16T13:38:22+00:00 test_ext4_durable.py rerun stopped by hand after ~75 min, still inside the 4096-byte per-op power-cut matrix with every completed lane PASS (no FAIL); it builds no src/core unit, and the GitHub hosted-suite (1) job passed it on 4cce895
