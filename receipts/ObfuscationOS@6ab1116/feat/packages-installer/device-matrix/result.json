@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "repository": "ObfuscationOS",
+  "commit": "6ab1116c5cb2b654971487d2a8a416bc9915dca5",
+  "branch": "feat/packages-installer",
+  "campaign": "device-matrix",
+  "date": "2026-12-16",
+  "scope": "WT3.4 after merging OS main c1ae377 (drivers-as-modules, ABI 87) and origin/feat/display-input-drivers 3a12ed6 (ABI 88), against the debug Kernel SDK of kernel main 92d4885 (module ABI 88): scripts/test_packages.py (6 boots) and scripts/test_installer.py on the host-made blank volume (2 boots), each installer boot now ending with service-ctl halt that must seal the durable volume (/target on the recovery image) clean. QEMU 10.2 TCG, debug, one vCPU.",
+  "claims": [
+    "aarch64-installer: pass (2 boots)",
+    "aarch64-packages: pass (6 boots)",
+    "arm32-installer: pass (2 boots)",
+    "arm32-packages: pass (6 boots)",
+    "i386-installer: pass (2 boots)",
+    "i386-packages: pass (6 boots)",
+    "loongarch64-installer: pass (2 boots)",
+    "loongarch64-packages: pass (6 boots)",
+    "mips-installer: pass (2 boots)",
+    "mips-packages: pass (6 boots)",
+    "mips64-installer: pass (2 boots)",
+    "mips64-packages: pass (6 boots)",
+    "ppc-installer: pass (2 boots)",
+    "ppc-packages: pass (6 boots)",
+    "rv32-installer: pass (2 boots)",
+    "rv32-packages: pass (6 boots)",
+    "rv64-installer: pass (2 boots)",
+    "rv64-packages: pass (6 boots)",
+    "x86_64-installer: pass (2 boots)",
+    "x86_64-packages: pass (6 boots)"
+  ],
+  "not_failed_claims_missing": [],
+  "not_claimed": [
+    "physical hardware",
+    "SMP guests",
+    "release mode",
+    "guest mke2fs (the blank volume is made on the host)",
+    "service-ctl halt on the recovery image",
+    "network repositories, dependencies, key rotation"
+  ],
+  "host_faults": [
+    "matrix-f1: the ppc image build lost python3 processes to SIGSEGV (a known host fault) twice; rebuilt and passed in matrix-f2",
+    "matrix-f1: the loongarch64 recovery boot ended when qemu-system-loongarch64 died with SIGSEGV (dmesg); rerun passed in matrix-f2",
+    "matrix-m1 (earlier, pre-recovery code): x86_64 and mips builds lost python3 to SIGSEGV and were rerun"
+  ],
+  "kernel": {
+    "repository": "ObfuscationKernel",
+    "commit": "92d4885",
+    "module_abi": 88,
+    "sdk": "debug, exported from the detached worktree wt/kernel-main-sdk-pkg"
+  },
+  "notes": [
+    "run in a detached gate worktree at 6ab1116 while development continued in the branch worktree"
+  ],
+  "results": {
+    "aarch64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "aarch64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "arm32-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "arm32-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "i386-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "i386-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "loongarch64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "loongarch64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "mips-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "mips-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "mips64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "mips64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "ppc-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "ppc-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "rv32-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "rv32-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "rv64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "rv64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    },
+    "x86_64-installer": {
+      "result": "pass",
+      "boots": 2,
+      "run": "g1"
+    },
+    "x86_64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "g1"
+    }
+  }
+}

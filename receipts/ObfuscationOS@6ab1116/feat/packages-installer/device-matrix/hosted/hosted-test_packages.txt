@@ -1,0 +1,27 @@
+# OS d8fb9cc, host cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+test_bootstrap_lays_down_system_packages (tests.tools.test_packages.HostedPackages.test_bootstrap_lays_down_system_packages) ... ok
+test_ed25519_matches_reference (tests.tools.test_packages.HostedPackages.test_ed25519_matches_reference) ... ok
+test_fault_at_every_step_recovers (tests.tools.test_packages.HostedPackages.test_fault_at_every_step_recovers)
+A fault before the commit point (the rename of cur) is undone by ... ok
+test_formatter (tests.tools.test_packages.HostedPackages.test_formatter) ... ok
+test_install_upgrade_rollback_remove (tests.tools.test_packages.HostedPackages.test_install_upgrade_rollback_remove) ... ok
+test_installer_from_recovery_tree (tests.tools.test_packages.HostedPackages.test_installer_from_recovery_tree)
+What the recovery image does, on the host: bootstrap the base ... ok
+test_parsers_agree_with_reference (tests.tools.test_packages.HostedPackages.test_parsers_agree_with_reference) ... ok
+test_refusals (tests.tools.test_packages.HostedPackages.test_refusals) ... ok
+test_sha512_matches_hashlib (tests.tools.test_packages.HostedPackages.test_sha512_matches_hashlib) ... ok
+test_versions_paths_names (tests.tools.test_packages.HostedPackages.test_versions_paths_names) ... ok
+test_against_cryptography_module (tests.tools.test_packages.PythonFormat.test_against_cryptography_module) ... ok
+test_non_canonical_s_is_refused (tests.tools.test_packages.PythonFormat.test_non_canonical_s_is_refused) ... ok
+test_pack_refusals (tests.tools.test_packages.PythonFormat.test_pack_refusals) ... ok
+test_package_round_trip (tests.tools.test_packages.PythonFormat.test_package_round_trip) ... ok
+test_rfc8032_vectors (tests.tools.test_packages.PythonFormat.test_rfc8032_vectors) ... ok
+test_version_order (tests.tools.test_packages.PythonFormat.test_version_order) ... ok
+test_admit_checks_pin_and_inventory (tests.tools.test_packages.RecoveryTree.test_admit_checks_pin_and_inventory) ... ok
+test_recovery_tree_and_repository (tests.tools.test_packages.RecoveryTree.test_recovery_tree_and_repository) ... ok
+test_signing_key_must_match (tests.tools.test_packages.RecoveryTree.test_signing_key_must_match) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 61.386s
+
+OK

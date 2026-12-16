@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "name": "e2fsprogs",
+  "version": "1.47.2",
+  "license": "GPL-2.0-only",
+  "archive_sha256": "08242e64ca0e8194d9c1caad49762b19209a06318199b63ce74ae4ef2d74e63c",
+  "descriptor_sha256": "3da8e7a432cefffa87eadd380231d056ca7aa8ffa7072a5b648bb84c853cd763",
+  "architecture": "aarch64",
+  "mode": "debug",
+  "toolchain": {
+    "family": "elf-fallback",
+    "triple": "aarch64-elf",
+    "linux_target": "aarch64-linux-musl",
+    "bindir": "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/aarch64-elf/bin",
+    "compiler": "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/aarch64-elf/bin/aarch64-elf-gcc",
+    "tool_sha256": {
+      "gcc": "4a03f582a26bb2caf62cd68a08550732dfd0cebedb83fb4e187f5a726efe3e70",
+      "ar": "00e08fbd294bc7ae0f6c11580169246fcc7aa1a18a2aac4c87a7e323522e8db1",
+      "ranlib": "f8e7851e6701b290de51ccf05a5bdff5a3ba6e1c2fdc7f23c8ddeae1fc6add96",
+      "strip": "5daab71270f0d71ede5bbc21da6ee145fd1b01e69212b2ae21a17aa4913d3921",
+      "nm": "c51f09166876083f7b1fe66fc662be67e07cdbfd55250bbb504c1ed9b6632ab2",
+      "objcopy": "02befd460ef411e14ebae5c116b103ccc466c32b9a64a985465da79d68a9d35f",
+      "objdump": "959651cfd6d64c14751ffc0e10b236b94ef336d8a1c658326a9a3063a6c4b7f4",
+      "readelf": "e5be221c9d3b4f55173dcd70d14e5a978dfeed5f286ca7871a49ee104431b0e0",
+      "as": "239edbc5a4601bcee667bb705dc0e80cd6e1a8178e8e5054f740fc5ba475ba27",
+      "ld": "bd5d8123d9d0ddf22be83ae2dfa3aea901f342c6d67fa8f3d1adef7b64d736e7"
+    },
+    "version": "14.2.0"
+  },
+  "frontend": null,
+  "musl_manifest_sha256": "f27528b7349d6badc0276b574d3f223cc145985ad3bee292d9ce84bd2e633b22",
+  "musl_build": "/home/tab/.cache/net-services/musl-aarch64-debug",
+  "compiler_runtime_supplement": null,
+  "configure": [
+    "--disable-nls",
+    "--disable-fsck",
+    "--disable-uuidd",
+    "--disable-fuse2fs",
+    "--disable-e2initrd-helper",
+    "--disable-imager",
+    "--disable-defrag",
+    "--without-libarchive",
+    "--disable-elf-shlibs",
+    "--disable-bsd-shlibs",
+    "--disable-debugfs",
+    "--disable-tls",
+    "--disable-rpath",
+    "--without-pthread"
+  ],
+  "cppflags": [
+    "-D_LARGEFILE64_SOURCE"
+  ],
+  "configure_cache": {
+    "ac_cv_func_lseek64": "yes"
+  },
+  "shims": {
+    "e2fsprogs/include/linux/unistd.h": "b9360523d4823035be5ac26a2514682b7e9952806d2f75958b3d280bae7e3d45"
+  },
+  "patches": {
+    "e2fsprogs/patches/0001-unix_io-retry-partial-transfers.patch": "9a7f3eecaf92c840d26efc8651e83ea6bb3ae3801499b18dc827dc4057bcdb77"
+  },
+  "linker_script_sha256": "e9a73f781a3ae72e96396e49d4c608ba196995a08e6d1a59b96e2a057804f4bc",
+  "driver_sha256": "57411ee6c7c09b9d2ada1a74e6d78a2f8f0ad28b96b3f2e9487663bd30b326fc",
+  "host_compiler": {
+    "path": "/usr/bin/gcc",
+    "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+  },
+  "personality": {
+    "elf_osabi": 3,
+    "name": "linux"
+  },
+  "qualification": "cross-build-only",
+  "commands": [
+    [
+      "patch",
+      "-p1",
+      "--forward",
+      "--batch",
+      "--no-backup-if-mismatch",
+      "-d",
+      "/media/data1/tab-work/packages-installer/.e2fsprogs-stage-frxmn5um/source/e2fsprogs-1.47.2",
+      "-i",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/ports/e2fsprogs/patches/0001-unix_io-retry-partial-transfers.patch"
+    ],
+    [
+      "env",
+      "CC=/media/data1/tab-work/packages-installer/.e2fsprogs-stage-frxmn5um/driver/cc",
+      "BUILD_CC=/usr/bin/gcc",
+      "AR=/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/aarch64-elf/bin/aarch64-elf-ar",
+      "RANLIB=/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/aarch64-elf/bin/aarch64-elf-ranlib",
+      "STRIP=/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/aarch64-elf/bin/aarch64-elf-strip",
+      "CFLAGS=-g -O2",
+      "CPPFLAGS=-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/ports/e2fsprogs/include -D_LARGEFILE64_SOURCE",
+      "ac_cv_func_lseek64=yes",
+      "/media/data1/tab-work/packages-installer/.e2fsprogs-stage-frxmn5um/source/e2fsprogs-1.47.2/configure",
+      "--host=aarch64-linux-musl",
+      "--build=x86_64-pc-linux-gnu",
+      "--prefix=/usr",
+      "--disable-nls",
+      "--disable-fsck",
+      "--disable-uuidd",
+      "--disable-fuse2fs",
+      "--disable-e2initrd-helper",
+      "--disable-imager",
+      "--disable-defrag",
+      "--without-libarchive",
+      "--disable-elf-shlibs",
+      "--disable-bsd-shlibs",
+      "--disable-debugfs",
+      "--disable-tls",
+      "--disable-rpath",
+      "--without-pthread"
+    ],
+    [
+      "make",
+      "-j4",
+      "libs"
+    ],
+    [
+      "make",
+      "-j4",
+      "-C",
+      "misc",
+      "mke2fs"
+    ],
+    [
+      "make",
+      "-j4",
+      "-C",
+      "e2fsck",
+      "e2fsck",
+      "RDYNAMIC="
+    ]
+  ],
+  "status": "built-not-executed",
+  "executed": false,
+  "files": {
+    "stage/bin/e2fsck": "ea3cdd12a7150723e42a9857c8be636a0f58223c81ba2ffdf9647cc46a7b9347",
+    "stage/bin/mke2fs": "a36674406bb061d55acbe04dada595e5aa1b9eb7871aecaf16c24f1573a60aae",
+    "stage/share/licenses/e2fsprogs/NOTICE": "5da5ef153e559c1d990d4c3eedbedd4442db892d37eae1f35fff069de8ec9020"
+  },
+  "elf": {
+    "e2fsck": {
+      "class": 64,
+      "byte_order": "little",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    },
+    "mke2fs": {
+      "class": 64,
+      "byte_order": "little",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    }
+  },
+  "programs": [
+    "e2fsck",
+    "mke2fs"
+  ]
+}

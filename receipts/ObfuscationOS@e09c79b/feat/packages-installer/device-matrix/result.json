@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "repository": "ObfuscationOS",
+  "commit": "e09c79b08d0d90b8b3ac0629b347a9a8e54d1ea1",
+  "branch": "feat/packages-installer",
+  "campaign": "device-matrix",
+  "date": "2026-12-16",
+  "scope": "WT3.4 round 2 at e09c79b against the debug Kernel SDK of kernel main 92d4885 (module ABI 88): scripts/test_packages.py (6 boots; greet also runs by its bare name through oksh's /usr/pkg/bin lookup) and scripts/test_installer.py --format-size 32 (3 boots: the recovery image formats a zeroed disk with the guest mke2fs/e2fsck port through /disk/vda and halts with the raw disk flushed; the recovery image mounts the new volume at /target, bootstraps base and installs greet and halts with /target sealed; the ordinary kernel boots the installed root and halts sealed). QEMU 10.2 TCG, debug, one vCPU.",
+  "claims": [
+    "aarch64-installer: pass (3 boots)",
+    "aarch64-packages: pass (6 boots)",
+    "arm32-installer: pass (3 boots)",
+    "arm32-packages: pass (6 boots)",
+    "i386-installer: pass (3 boots)",
+    "i386-packages: pass (6 boots)",
+    "loongarch64-installer: pass (3 boots)",
+    "loongarch64-packages: pass (6 boots)",
+    "mips-installer: pass (3 boots)",
+    "mips-packages: pass (6 boots)",
+    "mips64-installer: pass (3 boots)",
+    "mips64-packages: pass (6 boots)",
+    "ppc-installer: pass (3 boots)",
+    "ppc-packages: pass (6 boots)",
+    "rv32-installer: pass (3 boots)",
+    "rv32-packages: pass (6 boots)",
+    "rv64-installer: pass (3 boots)",
+    "rv64-packages: pass (6 boots)",
+    "x86_64-installer: pass (3 boots)",
+    "x86_64-packages: pass (6 boots)"
+  ],
+  "not_failed_claims_missing": [],
+  "not_claimed": [
+    "physical hardware",
+    "SMP guests",
+    "release mode",
+    "guest mke2fs (the blank volume is made on the host)",
+    "service-ctl halt on the recovery image",
+    "network repositories, dependencies, key rotation"
+  ],
+  "host_faults": [
+    "matrix-f1: the ppc image build lost python3 processes to SIGSEGV (a known host fault) twice; rebuilt and passed in matrix-f2",
+    "matrix-f1: the loongarch64 recovery boot ended when qemu-system-loongarch64 died with SIGSEGV (dmesg); rerun passed in matrix-f2",
+    "matrix-m1 (earlier, pre-recovery code): x86_64 and mips builds lost python3 to SIGSEGV and were rerun"
+  ],
+  "kernel": {
+    "repository": "ObfuscationKernel",
+    "commit": "92d4885",
+    "module_abi": 88,
+    "sdk": "debug, exported from the detached worktree wt/kernel-main-sdk-pkg"
+  },
+  "notes": [
+    "matrix-h1 (OS 7da73cc) is kept as history: ppc and loongarch64 installer format boots had halt refused (EOPNOTSUPP) after mke2fs generated time-based UUIDs through libuuid's UDP MAC lookup; e09c79b gives mke2fs getrandom UUIDs and matrix-j1 passes 20/20",
+    "the guest e2fsprogs builds (ports.py build --name e2fsprogs, manifests under manifests/) used the cached musl 1.2.5 sysroots, the pinned clang 18 frontend on ppc and the GCC 14.3.0 binary128 supplement on mips64"
+  ],
+  "results": {
+    "aarch64-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "aarch64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "arm32-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "arm32-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "i386-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "i386-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "loongarch64-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "loongarch64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "mips-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "mips-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "mips64-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "mips64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "ppc-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "ppc-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "rv32-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "rv32-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "rv64-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "rv64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    },
+    "x86_64-installer": {
+      "result": "pass",
+      "boots": 3,
+      "run": "j1"
+    },
+    "x86_64-packages": {
+      "result": "pass",
+      "boots": 6,
+      "run": "j1"
+    }
+  }
+}

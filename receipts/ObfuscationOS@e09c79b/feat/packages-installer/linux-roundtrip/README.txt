@@ -1,0 +1,1 @@
+Kernel main 92d4885 scripts/test_ext4_linux_roundtrip.py (detached worktree, unchanged), x86_64 QEMU 10.2: rc=0, 29 PASS lines (round trips on every profile, dirty-journal replays, e2fsck -fn clean). Run to show the Linux round trip stays clean with this branch's kernel SDK; the kernel was not modified.

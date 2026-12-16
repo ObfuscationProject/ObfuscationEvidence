@@ -1,0 +1,274 @@
+{
+  "arch": "ppc",
+  "scope": "hardware",
+  "platform": "qemu",
+  "boots": [
+    {
+      "name": "1-install",
+      "replayed": 0,
+      "seconds": 6.0,
+      "transcript": [
+        {
+          "command": "pkg list",
+          "output": []
+        },
+        {
+          "command": "pkg -r /srv/badsig install greet",
+          "output": [
+            "pkg: error: index signature does not verify"
+          ]
+        },
+        {
+          "command": "pkg -r /srv/badhash install greet=2.0",
+          "output": [
+            "pkg: error: greet-2.0.okpkg differs from the signed index (size or SHA-256)"
+          ]
+        },
+        {
+          "command": "pkg -r /srv/repo1 install greet",
+          "output": [
+            "OK_PKG op=install name=greet version=1.0 from=- serial=1"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=1.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "greet",
+          "output": [
+            "GREET_OK version=1.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "pkg verify",
+          "output": [
+            "OK_PKG_VERIFY name=greet version=1.0 checked=6 result=ok"
+          ]
+        },
+        {
+          "command": "sync",
+          "output": []
+        }
+      ],
+      "links": {
+        "cur": "1.0",
+        "prev": null
+      }
+    },
+    {
+      "name": "2-reboot-update",
+      "replayed": 0,
+      "seconds": 5.7,
+      "transcript": [
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=1.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "pkg list",
+          "output": [
+            "OK_PKG_LIST name=greet version=1.0 previous=- layout=store"
+          ]
+        },
+        {
+          "command": "pkg -r /srv/repo2 upgrade",
+          "output": [
+            "OK_PKG op=upgrade name=greet version=2.0 from=1.0 serial=2"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=2.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet-extra",
+          "output": [
+            "GREET_OK version=2.0 command=greet-extra args=0"
+          ]
+        },
+        {
+          "command": "pkg -r /srv/repo1 upgrade",
+          "output": [
+            "pkg: error: index serial 1 is older than the accepted serial 2 (replayed index)"
+          ]
+        },
+        {
+          "command": "pkg verify",
+          "output": [
+            "OK_PKG_VERIFY name=greet version=2.0 checked=8 result=ok"
+          ]
+        },
+        {
+          "command": "sync",
+          "output": []
+        }
+      ],
+      "links": {
+        "cur": "2.0",
+        "prev": "1.0"
+      }
+    },
+    {
+      "name": "3-rollback",
+      "replayed": 0,
+      "seconds": 5.1,
+      "transcript": [
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=2.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "pkg rollback greet",
+          "output": [
+            "OK_PKG op=rollback name=greet version=1.0 from=2.0"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=1.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet-extra",
+          "output": []
+        },
+        {
+          "command": "pkg list",
+          "output": [
+            "OK_PKG_LIST name=greet version=1.0 previous=2.0 layout=store"
+          ]
+        },
+        {
+          "command": "sync",
+          "output": []
+        }
+      ],
+      "links": {
+        "cur": "1.0",
+        "prev": "2.0"
+      }
+    },
+    {
+      "name": "4-interrupt-before-commit",
+      "replayed": 0,
+      "seconds": 4.9,
+      "transcript": [
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=1.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "pkg --fault prev rollback greet",
+          "output": [
+            "OK_PKG_FAULT step=prev"
+          ]
+        },
+        {
+          "command": "sync",
+          "output": []
+        }
+      ],
+      "links": {
+        "cur": "1.0",
+        "prev": "1.0"
+      }
+    },
+    {
+      "name": "5-recover-back",
+      "replayed": 0,
+      "seconds": 5.1,
+      "transcript": [
+        {
+          "command": "pkg recover",
+          "output": [
+            "OK_PKG op=recover action=back txn=switch name=greet version=1.0"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=1.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "pkg list",
+          "output": [
+            "OK_PKG_LIST name=greet version=1.0 previous=2.0 layout=store"
+          ]
+        },
+        {
+          "command": "pkg --fault flip rollback greet",
+          "output": [
+            "OK_PKG_FAULT step=flip"
+          ]
+        },
+        {
+          "command": "sync",
+          "output": []
+        }
+      ],
+      "links": {
+        "cur": "2.0",
+        "prev": "1.0"
+      }
+    },
+    {
+      "name": "6-recover-forward",
+      "replayed": 0,
+      "seconds": 5.1,
+      "transcript": [
+        {
+          "command": "pkg recover",
+          "output": [
+            "OK_PKG op=recover action=forward txn=switch name=greet version=2.0"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=2.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet-extra",
+          "output": [
+            "GREET_OK version=2.0 command=greet-extra args=0"
+          ]
+        },
+        {
+          "command": "pkg list",
+          "output": [
+            "OK_PKG_LIST name=greet version=2.0 previous=1.0 layout=store"
+          ]
+        },
+        {
+          "command": "pkg verify",
+          "output": [
+            "OK_PKG_VERIFY name=greet version=2.0 checked=8 result=ok"
+          ]
+        },
+        {
+          "command": "sync",
+          "output": []
+        }
+      ],
+      "links": {
+        "cur": "2.0",
+        "prev": "1.0"
+      }
+    }
+  ],
+  "result": "pass"
+}

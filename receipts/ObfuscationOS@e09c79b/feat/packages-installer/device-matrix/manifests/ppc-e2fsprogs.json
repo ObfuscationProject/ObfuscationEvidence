@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "name": "e2fsprogs",
+  "version": "1.47.2",
+  "license": "GPL-2.0-only",
+  "archive_sha256": "08242e64ca0e8194d9c1caad49762b19209a06318199b63ce74ae4ef2d74e63c",
+  "descriptor_sha256": "3da8e7a432cefffa87eadd380231d056ca7aa8ffa7072a5b648bb84c853cd763",
+  "architecture": "ppc",
+  "mode": "debug",
+  "toolchain": {
+    "family": "elf-fallback",
+    "triple": "powerpc-eabi",
+    "linux_target": "powerpc-linux-musl",
+    "bindir": "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/powerpc-eabi/bin",
+    "compiler": "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/powerpc-eabi/bin/powerpc-eabi-gcc",
+    "tool_sha256": {
+      "gcc": "929a9973de522d26c748b5f114a0322718d91ea57aca3c14b512ab0f41906880",
+      "ar": "20b3ce052a17718f850a052e6d34cf8ba663b86f300afd11cf59f44307871b4b",
+      "ranlib": "014150ea7fc225cd82007ecc44458fe87bf2f8fd1a04eb647668ad13df29323d",
+      "strip": "d6067e1a9e4d8f2f66ac00b001fb252f2e3bc2d120e69e8ff4cf86942988365f",
+      "nm": "c302909ecede144c22c2bad8d61ec31a9f9ec4b4384006e4a72d782e3fcdf160",
+      "objcopy": "418fad945d96d4b52b4a157a85e6771c6d4f7bdc2222fa90f2f417a6270e683c",
+      "objdump": "f8fe6a8d3e3023564fc56cdae2dba6206acf9de60a9ab816e0093f8981b50318",
+      "readelf": "71b27972ea871ff6dc6e4d2b99416143a325bb860afd0fda738801858970c813",
+      "as": "91a561ae3858886bc04cbbd80e991739b8c2fa1f3743d56e2f7d556120bbfb3e",
+      "ld": "26a3dab11af155a9b0107c4a6b9fdc1b61d39af6d8f86c2737c7a54195682582"
+    },
+    "version": "14.2.0"
+  },
+  "frontend": {
+    "path": "/usr/lib/llvm-18/bin/clang",
+    "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+    "version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "target": "powerpc-unknown-linux-musl",
+    "flags": [
+      "--target=powerpc-linux-musl",
+      "-mcpu=8548",
+      "-msoft-float",
+      "-mlong-double-64",
+      "-ftls-model=local-exec"
+    ],
+    "abi_macros": {
+      "__SIZEOF_POINTER__": "4",
+      "__SIZEOF_LONG_DOUBLE__": "8",
+      "__BYTE_ORDER__": "__ORDER_BIG_ENDIAN__",
+      "__powerpc__": "1",
+      "__linux__": "1",
+      "__clang_major__": "18"
+    },
+    "scope": "ordinary C application frontend; native SDK and musl libc compiler unchanged"
+  },
+  "musl_manifest_sha256": "60a4a1cd48c093b2a2bfe4e7009c1c742c07be83dacbb5a267c5718f2c2a0280",
+  "musl_build": "/home/tab/.cache/net-services/musl-ppc-debug",
+  "compiler_runtime_supplement": null,
+  "configure": [
+    "--disable-nls",
+    "--disable-fsck",
+    "--disable-uuidd",
+    "--disable-fuse2fs",
+    "--disable-e2initrd-helper",
+    "--disable-imager",
+    "--disable-defrag",
+    "--without-libarchive",
+    "--disable-elf-shlibs",
+    "--disable-bsd-shlibs",
+    "--disable-debugfs",
+    "--disable-tls",
+    "--disable-rpath",
+    "--without-pthread"
+  ],
+  "cppflags": [
+    "-D_LARGEFILE64_SOURCE"
+  ],
+  "configure_cache": {
+    "ac_cv_func_lseek64": "yes"
+  },
+  "shims": {
+    "e2fsprogs/include/linux/unistd.h": "b9360523d4823035be5ac26a2514682b7e9952806d2f75958b3d280bae7e3d45"
+  },
+  "patches": {
+    "e2fsprogs/patches/0001-unix_io-retry-partial-transfers.patch": "9a7f3eecaf92c840d26efc8651e83ea6bb3ae3801499b18dc827dc4057bcdb77"
+  },
+  "linker_script_sha256": "e9a73f781a3ae72e96396e49d4c608ba196995a08e6d1a59b96e2a057804f4bc",
+  "driver_sha256": "57411ee6c7c09b9d2ada1a74e6d78a2f8f0ad28b96b3f2e9487663bd30b326fc",
+  "host_compiler": {
+    "path": "/usr/bin/gcc",
+    "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+  },
+  "personality": {
+    "elf_osabi": 3,
+    "name": "linux"
+  },
+  "qualification": "cross-build-only",
+  "commands": [
+    [
+      "patch",
+      "-p1",
+      "--forward",
+      "--batch",
+      "--no-backup-if-mismatch",
+      "-d",
+      "/media/data1/tab-work/packages-installer/.e2fsprogs-stage-ylqlce0g/source/e2fsprogs-1.47.2",
+      "-i",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/ports/e2fsprogs/patches/0001-unix_io-retry-partial-transfers.patch"
+    ],
+    [
+      "env",
+      "CC=/media/data1/tab-work/packages-installer/.e2fsprogs-stage-ylqlce0g/driver/cc",
+      "BUILD_CC=/usr/bin/gcc",
+      "AR=/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/powerpc-eabi/bin/powerpc-eabi-ar",
+      "RANLIB=/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/powerpc-eabi/bin/powerpc-eabi-ranlib",
+      "STRIP=/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/powerpc-eabi/bin/powerpc-eabi-strip",
+      "CFLAGS=-g -O2",
+      "CPPFLAGS=-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/ports/e2fsprogs/include -D_LARGEFILE64_SOURCE",
+      "ac_cv_func_lseek64=yes",
+      "/media/data1/tab-work/packages-installer/.e2fsprogs-stage-ylqlce0g/source/e2fsprogs-1.47.2/configure",
+      "--host=powerpc-linux-musl",
+      "--build=x86_64-pc-linux-gnu",
+      "--prefix=/usr",
+      "--disable-nls",
+      "--disable-fsck",
+      "--disable-uuidd",
+      "--disable-fuse2fs",
+      "--disable-e2initrd-helper",
+      "--disable-imager",
+      "--disable-defrag",
+      "--without-libarchive",
+      "--disable-elf-shlibs",
+      "--disable-bsd-shlibs",
+      "--disable-debugfs",
+      "--disable-tls",
+      "--disable-rpath",
+      "--without-pthread"
+    ],
+    [
+      "make",
+      "-j4",
+      "libs"
+    ],
+    [
+      "make",
+      "-j4",
+      "-C",
+      "misc",
+      "mke2fs"
+    ],
+    [
+      "make",
+      "-j4",
+      "-C",
+      "e2fsck",
+      "e2fsck",
+      "RDYNAMIC="
+    ]
+  ],
+  "status": "built-not-executed",
+  "executed": false,
+  "files": {
+    "stage/bin/e2fsck": "75b144ebc6c50d152f8858ba42c4964eacf246c0c451b7bf91f909b64492bc77",
+    "stage/bin/mke2fs": "f29b663b4e1a1b374f931270ff46c49fdd5afe85075f0e3c75fe190848ca6af3",
+    "stage/share/licenses/e2fsprogs/NOTICE": "5da5ef153e559c1d990d4c3eedbedd4442db892d37eae1f35fff069de8ec9020"
+  },
+  "elf": {
+    "e2fsck": {
+      "class": 32,
+      "byte_order": "big",
+      "machine": 20,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    },
+    "mke2fs": {
+      "class": 32,
+      "byte_order": "big",
+      "machine": 20,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    }
+  },
+  "programs": [
+    "e2fsck",
+    "mke2fs"
+  ]
+}

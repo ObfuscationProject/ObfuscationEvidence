@@ -1,0 +1,66 @@
+## matrix-h1
+start 2026-12-16T08:39:01 os=7da73cc dirty=False arches=['x86_64', 'arm32', 'ppc', 'aarch64', 'rv64', 'i386', 'rv32', 'loongarch64', 'mips', 'mips64'] lanes=['installer', 'packages']
+x86_64 build rc=0 packages=g manifest=e4517b234535ec5f
+x86_64 installer rc=0 seconds=32 [installer] x86_64: pass (3 boots)
+x86_64 packages rc=0 seconds=58 [packages] x86_64: pass (6 boots)
+arm32 build rc=0 packages=g manifest=32f99046cf2a8104
+arm32 installer rc=0 seconds=28 [installer] arm32: pass (3 boots)
+arm32 packages rc=0 seconds=49 [packages] arm32: pass (6 boots)
+ppc build rc=0 packages=g manifest=a8fff84c15fe32ea
+ppc packages rc=0 seconds=44 [packages] ppc: pass (6 boots)
+ppc installer rc=1 seconds=309 [installer] ppc: fail (1 boots): guest timed out
+aarch64 build rc=0 packages=g manifest=b23539bda639a227
+aarch64 installer rc=0 seconds=25 [installer] aarch64: pass (3 boots)
+aarch64 packages rc=0 seconds=38 [packages] aarch64: pass (6 boots)
+rv64 build rc=0 packages=g manifest=5c052b82e0ddb76e
+rv64 installer rc=0 seconds=27 [installer] rv64: pass (3 boots)
+rv64 packages rc=0 seconds=43 [packages] rv64: pass (6 boots)
+i386 build rc=0 packages=g manifest=97db6fb57f82de07
+i386 installer rc=0 seconds=39 [installer] i386: pass (3 boots)
+i386 packages rc=0 seconds=67 [packages] i386: pass (6 boots)
+rv32 build rc=0 packages=g manifest=e215a27db74aa89d
+rv32 installer rc=0 seconds=24 [installer] rv32: pass (3 boots)
+rv32 packages rc=0 seconds=41 [packages] rv32: pass (6 boots)
+loongarch64 build rc=0 packages=g manifest=4331c9eca5620c7d
+loongarch64 packages rc=0 seconds=35 [packages] loongarch64: pass (6 boots)
+mips build rc=0 packages=g manifest=87212e28d68e181f
+loongarch64 installer rc=1 seconds=306 [installer] loongarch64: fail (1 boots): guest timed out
+mips packages rc=0 seconds=47 [packages] mips: pass (6 boots)
+mips installer rc=0 seconds=27 [installer] mips: pass (3 boots)
+mips64 build rc=0 packages=g manifest=19a9031f5ace01a3
+mips64 installer rc=0 seconds=29 [installer] mips64: pass (3 boots)
+mips64 packages rc=0 seconds=50 [packages] mips64: pass (6 boots)
+done 2026-12-16T09:25:03 failed=2 of 20
+## matrix-j1
+start 2026-12-16T09:39:26 os=e09c79b dirty=False arches=['x86_64', 'arm32', 'ppc', 'aarch64', 'rv64', 'i386', 'rv32', 'loongarch64', 'mips', 'mips64'] lanes=['installer', 'packages']
+x86_64 build rc=0 packages=h manifest=3bafd596a4278dd1
+x86_64 installer rc=0 seconds=31 [installer] x86_64: pass (3 boots)
+x86_64 packages rc=0 seconds=55 [packages] x86_64: pass (6 boots)
+arm32 build rc=0 packages=h manifest=ed800da9de7f965f
+arm32 installer rc=0 seconds=28 [installer] arm32: pass (3 boots)
+arm32 packages rc=0 seconds=48 [packages] arm32: pass (6 boots)
+ppc build rc=0 packages=h manifest=b3df98c76dc86d6b
+ppc installer rc=0 seconds=24 [installer] ppc: pass (3 boots)
+ppc packages rc=0 seconds=32 [packages] ppc: pass (6 boots)
+aarch64 build rc=0 packages=h manifest=46bbb0759f3abdc6
+aarch64 installer rc=0 seconds=25 [installer] aarch64: pass (3 boots)
+aarch64 packages rc=0 seconds=39 [packages] aarch64: pass (6 boots)
+rv64 build rc=0 packages=h manifest=b174d0fa8138abf0
+rv64 installer rc=0 seconds=28 [installer] rv64: pass (3 boots)
+rv64 packages rc=0 seconds=45 [packages] rv64: pass (6 boots)
+i386 build rc=0 packages=h manifest=ca3445265221658a
+i386 installer rc=0 seconds=38 [installer] i386: pass (3 boots)
+i386 packages rc=0 seconds=69 [packages] i386: pass (6 boots)
+rv32 build rc=0 packages=h manifest=b4c4b7504cde0c2d
+rv32 installer rc=0 seconds=24 [installer] rv32: pass (3 boots)
+rv32 packages rc=0 seconds=42 [packages] rv32: pass (6 boots)
+loongarch64 build rc=0 packages=h manifest=d8fa3ac048e4dd94
+loongarch64 installer rc=0 seconds=18 [installer] loongarch64: pass (3 boots)
+loongarch64 packages rc=0 seconds=30 [packages] loongarch64: pass (6 boots)
+mips build rc=0 packages=h manifest=cfcf063617080d72
+mips installer rc=0 seconds=25 [installer] mips: pass (3 boots)
+mips packages rc=0 seconds=46 [packages] mips: pass (6 boots)
+mips64 build rc=0 packages=h manifest=142b6463cec50b49
+mips64 installer rc=0 seconds=26 [installer] mips64: pass (3 boots)
+mips64 packages rc=0 seconds=46 [packages] mips64: pass (6 boots)
+done 2026-12-16T10:04:38 failed=0 of 20

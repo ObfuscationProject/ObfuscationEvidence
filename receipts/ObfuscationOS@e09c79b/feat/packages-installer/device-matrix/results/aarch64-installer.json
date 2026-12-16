@@ -1,0 +1,119 @@
+{
+  "arch": "aarch64",
+  "scope": "hardware",
+  "platform": "qemu",
+  "boots": [
+    {
+      "name": "0-recovery-format",
+      "seconds": 7.6,
+      "transcript": [
+        {
+          "command": "pkg format /disk/vda",
+          "output": [
+            "OK_PKG op=format device=/disk/vda fsck=clean clock=realtime"
+          ]
+        }
+      ],
+      "sealed": true
+    },
+    {
+      "name": "1-recovery-install",
+      "seconds": 9.8,
+      "transcript": [
+        {
+          "command": "pkg -R /target list",
+          "output": []
+        },
+        {
+          "command": "pkg -R /target -r /srv/recovery bootstrap",
+          "output": [
+            "OK_PKG op=bootstrap name=base version=0.1.0 entries=64"
+          ]
+        },
+        {
+          "command": "pkg -R /target -r /srv/recovery install greet",
+          "output": [
+            "OK_PKG op=install name=greet version=2.0 from=- serial=1"
+          ]
+        },
+        {
+          "command": "/target/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=2.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "pkg -R /target verify",
+          "output": [
+            "OK_PKG_VERIFY name=greet version=2.0 checked=8 result=ok"
+          ]
+        },
+        {
+          "command": "pkg -R /target -r /srv/recovery bootstrap",
+          "output": [
+            "pkg: error: /target/var/pkg exists: bootstrap needs a fresh root"
+          ]
+        }
+      ],
+      "sealed": true
+    },
+    {
+      "name": "2-installed-boot",
+      "seconds": 6.6,
+      "transcript": [
+        {
+          "command": "pkg list",
+          "output": [
+            "OK_PKG_LIST name=base version=0.1.0 previous=- layout=system",
+            "OK_PKG_LIST name=greet version=2.0 previous=- layout=store"
+          ]
+        },
+        {
+          "command": "/usr/pkg/bin/greet",
+          "output": [
+            "GREET_OK version=2.0 command=greet args=0"
+          ]
+        },
+        {
+          "command": "greet-extra",
+          "output": [
+            "GREET_OK version=2.0 command=greet-extra args=0"
+          ]
+        },
+        {
+          "command": "pkg verify",
+          "output": [
+            "OK_PKG_VERIFY name=greet version=2.0 checked=8 result=ok"
+          ]
+        },
+        {
+          "command": "cat /etc/os-release",
+          "output": []
+        }
+      ],
+      "sealed": true
+    }
+  ],
+  "result": "pass",
+  "disk": "zeroed-32MiB",
+  "formatted": {
+    "features": [
+      "dir_index",
+      "extent",
+      "filetype",
+      "has_journal",
+      "large_file",
+      "metadata_csum",
+      "sparse_super"
+    ],
+    "Block size": "4096",
+    "Inode size": "256",
+    "Filesystem volume name": "ObfuscationOS"
+  },
+  "installed_modes": {
+    "/tmp": "01777",
+    "/root": "0700",
+    "/etc/accounts.db": "0600",
+    "/bin/pkg": "0755"
+  }
+}

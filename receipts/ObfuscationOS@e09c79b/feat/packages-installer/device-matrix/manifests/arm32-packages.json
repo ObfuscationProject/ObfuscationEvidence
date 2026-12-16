@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "name": "packages",
+  "architecture": "arm32",
+  "mode": "debug",
+  "programs": [
+    "pkg"
+  ],
+  "musl_manifest_sha256": "f173ed58de9c04328c6f58b00277d1d13c59bef578b967c844667ba7f8be72e8",
+  "musl_build": "/home/tab/.cache/net-services/musl-arm32-debug",
+  "toolchain": {
+    "family": "elf-fallback",
+    "triple": "arm-none-eabi",
+    "linux_target": "arm-linux-musleabi",
+    "bindir": "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/arm-none-eabi/bin",
+    "compiler": "/media/data1/Project/System/ObfuscationProject/ObfuscationKernel/toolchains/arm-none-eabi/bin/arm-none-eabi-gcc",
+    "tool_sha256": {
+      "gcc": "d96f4429abcc848d0de0897f3fd86c9805d5d7a02bd7709b96263a981e620572",
+      "ar": "6e3f5a11dc712ce0ba31f7d7ad652cfb5ece9545ac5e5c0111bc4447643b2f37",
+      "ranlib": "028174b24a4183f43d9ddf1bf1d383075c759d9b0e8ef09365d00859005c1f6f",
+      "strip": "6dcc7be80bcd405ecb84691c7a16d1818b85c1d020b6280e08c9c9c3d06b3a1c",
+      "nm": "6f5374bdc4fca831bf65233f68cbce36919438d9c85df60c3bd22ad88d73376d",
+      "objcopy": "de101515bd183611d529a120fa6c632dc90236e3da23ef2bb5af9669e41f1fc2",
+      "objdump": "515ae3220895c939a999b016074c20d2cfd913d70f49f78c057c70aecdde0063",
+      "readelf": "06682e891096a9c74e66975a37f127490c3fb27d897a5cbd068adf36a97fd327",
+      "as": "d115368c5792cb5f27722d24e4616fc19e5209afd0dff2d8099de2cb978f571e",
+      "ld": "331fe73231d23507faab233217a807f626b26b985be7a4bc1a626d57f14cb200"
+    },
+    "version": "14.2.0"
+  },
+  "frontend": null,
+  "compiler_runtime_supplement": null,
+  "cflags": [
+    "-std=c11",
+    "-D_GNU_SOURCE",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-stack-protector",
+    "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+    "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+    "-g"
+  ],
+  "sources": {
+    "lib/okpkg/src/crypto.c": "3cb1e3e148be8bf7412b13ffd4d02e079b85d82413d6189d8e804cca0fdf5c44",
+    "lib/okpkg/src/format.c": "6593927553432685c9f36aa0f308dba11ed7f24b1f027ff17b710a34a8ed1340",
+    "lib/okpkg/src/text.c": "c4fb63a5bbfc207f2585fda92179fc97e6c13f66150ae3142d3d465e86e06f4b",
+    "lib/netproto/src/sha256.c": "27d60a586e8cbba4091ce8d5f38acb7f1af97a719eedf9144e60cb1c167c6306",
+    "lib/okpkg/include/okpkg/okpkg.h": "e1ece166506ddb9ad89adaf5b42b6fa6573f6f3b3d8ec954913252872638f01c",
+    "lib/netproto/include/netproto/netproto.h": "7503a6df2b71298756095ec43c5462e0e37e1e716673ed97847a4045fcd9109e",
+    "apps/pkg/pkg.c": "45493770be27310d3e941778a4f3d9657dbc6602d5719e67af38182f2bbff7eb",
+    "apps/pkg/greet.c": "ad6bfb89f69780e190535cce041c7c260aedfcc975e4399e43798c6fc399fa28"
+  },
+  "driver_sha256": "57411ee6c7c09b9d2ada1a74e6d78a2f8f0ad28b96b3f2e9487663bd30b326fc",
+  "linker_script_sha256": "e9a73f781a3ae72e96396e49d4c608ba196995a08e6d1a59b96e2a057804f4bc",
+  "okpkg_sha256": "ef1fc9eced7333d7787ce04c8bab10d8eb8831c961b2aed30a9e3c1f801a73ff",
+  "personality": {
+    "elf_osabi": 3,
+    "name": "linux"
+  },
+  "qualification": "cross-build-only",
+  "key": {
+    "id": "db8a1e749fd2a17a",
+    "public": "64fa267b8c31c17e0448e2cda2d03b7d1a00509f980c24fa25b0d0b8e01f24e6",
+    "source": "generated"
+  },
+  "repositories": [
+    "repo1",
+    "repo2",
+    "badhash",
+    "badsig"
+  ],
+  "packages": {
+    "greet-1.0": {
+      "sha256": "b2f468936da7ba67668d2c9f74dec5ab8b831d1b7c1bcd42f5f9f8daa6a0625e",
+      "exports": [
+        "bin/greet"
+      ]
+    },
+    "greet-2.0": {
+      "sha256": "499e756f59c0ecc7c8e9aca3cdbcfdb6f104564bf8a5bd069e481c41255fc644",
+      "exports": [
+        "bin/greet",
+        "bin/greet-extra"
+      ]
+    }
+  },
+  "commands": [
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/src/crypto.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/lib_okpkg_src_crypto.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/src/format.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/lib_okpkg_src_format.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/src/text.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/lib_okpkg_src_text.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/src/sha256.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/lib_netproto_src_sha256.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-DOKPKG_ARCH=\"arm32\"",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/apps/pkg/pkg.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/apps_pkg_pkg.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/lib_okpkg_src_crypto.o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/lib_okpkg_src_format.o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/lib_okpkg_src_text.o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/lib_netproto_src_sha256.o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/apps_pkg_pkg.o",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/stage/bin/pkg"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-DGREET_VERSION=\"1.0\"",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/apps/pkg/greet.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/greet-1.0.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/greet-1.0.o",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/programs/greet-1.0"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/okpkg/include",
+      "-I/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/lib/netproto/include",
+      "-g",
+      "-DGREET_VERSION=\"2.0\"",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/apps/pkg/greet.c",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/greet-2.0.o"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-packages-installer/tools/musl_cc.py",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/driver.json",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/objects/greet-2.0.o",
+      "-o",
+      "/media/data1/tab-work/packages-installer/pk-arm32-h/programs/greet-2.0"
+    ]
+  ],
+  "status": "built-not-executed",
+  "executed": false,
+  "files": {
+    "stage/bin/pkg": "f2e86ccf89c206fcba24654d925479bbcbba647a912983902b973d83b531860e",
+    "stage/etc/pkg/keys/db8a1e749fd2a17a.pub": "338fb9d03f214564ea0117af9ad34d125c0db0d39639ebe059ae7905b17d47b9",
+    "stage/srv/badhash/INDEX": "cf97bddec3b89a9c9146218f273d2a538df8f4a3a9bafda36322426d1b0df8db",
+    "stage/srv/badhash/INDEX.sig": "dc235d2c8f43ee10aad8c1037ffb37f31c05603d2cd93302f8d0c606d5d6b736",
+    "stage/srv/badhash/greet-1.0.okpkg": "b2f468936da7ba67668d2c9f74dec5ab8b831d1b7c1bcd42f5f9f8daa6a0625e",
+    "stage/srv/badhash/greet-2.0.okpkg": "9c5f5585a09cb5d92d854b3ed7b287ed906aca230a0f4e6e587e223d36b38935",
+    "stage/srv/badsig/INDEX": "b1ac71c4bd7ad6590be9bbdd265bdb1bbff0314fab27ac562a7bffa016705eac",
+    "stage/srv/badsig/INDEX.sig": "dc235d2c8f43ee10aad8c1037ffb37f31c05603d2cd93302f8d0c606d5d6b736",
+    "stage/srv/badsig/greet-1.0.okpkg": "b2f468936da7ba67668d2c9f74dec5ab8b831d1b7c1bcd42f5f9f8daa6a0625e",
+    "stage/srv/badsig/greet-2.0.okpkg": "499e756f59c0ecc7c8e9aca3cdbcfdb6f104564bf8a5bd069e481c41255fc644",
+    "stage/srv/repo1/INDEX": "e4d29f7a790d0f8236a38ce69d0c07880d6dc9d413bef1f27c0e56ffb8cacaf8",
+    "stage/srv/repo1/INDEX.sig": "e089139844644fed40260e14cda370a51924d483b3d7d180e82635dc2ab20190",
+    "stage/srv/repo1/greet-1.0.okpkg": "b2f468936da7ba67668d2c9f74dec5ab8b831d1b7c1bcd42f5f9f8daa6a0625e",
+    "stage/srv/repo2/INDEX": "cf97bddec3b89a9c9146218f273d2a538df8f4a3a9bafda36322426d1b0df8db",
+    "stage/srv/repo2/INDEX.sig": "dc235d2c8f43ee10aad8c1037ffb37f31c05603d2cd93302f8d0c606d5d6b736",
+    "stage/srv/repo2/greet-1.0.okpkg": "b2f468936da7ba67668d2c9f74dec5ab8b831d1b7c1bcd42f5f9f8daa6a0625e",
+    "stage/srv/repo2/greet-2.0.okpkg": "499e756f59c0ecc7c8e9aca3cdbcfdb6f104564bf8a5bd069e481c41255fc644"
+  },
+  "elf": {
+    "pkg": {
+      "class": 32,
+      "byte_order": "little",
+      "machine": 40,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    },
+    "greet-1.0": {
+      "class": 32,
+      "byte_order": "little",
+      "machine": 40,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    },
+    "greet-2.0": {
+      "class": 32,
+      "byte_order": "little",
+      "machine": 40,
+      "type": "ET_EXEC",
+      "interpreter": null,
+      "executed": false
+    }
+  }
+}

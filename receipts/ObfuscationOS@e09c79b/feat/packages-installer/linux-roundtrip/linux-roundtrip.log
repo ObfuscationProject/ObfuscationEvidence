@@ -1,0 +1,29 @@
+PASS durable write: 2877 transactions, 49378 device writes, 8635 flushes [csum-htree/4096]
+PASS linux round trip csum-htree/4096: durable->Linux 1292 nodes, Linux->durable 1026 nodes, e2fsck -fn clean at every step
+PASS linux dirty journal csum-htree/4096 #0: killed 0.33s after 40 synced creates, 50 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS linux dirty journal csum-htree/4096 #1: killed 0.33s after 60 synced creates, 70 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS durable write: 1031 transactions, 65638 device writes, 3097 flushes [csum-htree/1024]
+PASS linux round trip csum-htree/1024: durable->Linux 3434 nodes, Linux->durable 3168 nodes, e2fsck -fn clean at every step
+PASS linux dirty journal csum-htree/1024 #0: killed 1.30s after 80 synced creates, 80 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS linux dirty journal csum-htree/1024 #1: killed 1.29s after 100 synced creates, 110 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS durable write: 2877 transactions, 49378 device writes, 8635 flushes [plain-journal/4096]
+PASS linux round trip plain-journal/4096: durable->Linux 1292 nodes, Linux->durable 1026 nodes, e2fsck -fn clean at every step
+PASS linux dirty journal plain-journal/4096 #0: killed 0.21s after 40 synced creates, 50 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS linux dirty journal plain-journal/4096 #1: killed 0.64s after 80 synced creates, 80 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS durable write: 1031 transactions, 65526 device writes, 3097 flushes [wide/1024/300M]
+PASS linux round trip wide/1024/300M: durable->Linux 3434 nodes, Linux->durable 3168 nodes, e2fsck -fn clean at every step
+PASS linux dirty journal wide/1024/300M #0: killed 0.63s after 50 synced creates, 50 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS linux dirty journal wide/1024/300M #1: killed 0.51s after 60 synced creates, 60 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS durable write: 2877 transactions, 49380 device writes, 8635 flushes [uninit/4096]
+PASS linux round trip uninit/4096: durable->Linux 1292 nodes, Linux->durable 1026 nodes, e2fsck -fn clean at every step
+PASS linux dirty journal uninit/4096 #0: killed 0.12s after 30 synced creates, 40 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS linux dirty journal uninit/4096 #1: killed 0.83s after 70 synced creates, 70 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS durable write: 2877 transactions, 49374 device writes, 8635 flushes [modern/4096]
+PASS linux round trip modern/4096: durable->Linux 1293 nodes, Linux->durable 1028 nodes, e2fsck -fn clean at every step
+PASS linux dirty journal modern/4096 #0: killed 0.63s after 60 synced creates, 60 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS linux dirty journal modern/4096 #1: killed 1.47s after 110 synced creates, 110 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS durable write: 2877 transactions, 49388 device writes, 8635 flushes [inline/4096]
+PASS linux round trip inline/4096: durable->Linux 1293 nodes, Linux->durable 1028 nodes, e2fsck -fn clean at every step
+PASS linux dirty journal inline/4096 #0: killed 0.29s after 50 synced creates, 50 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS linux dirty journal inline/4096 #1: killed 1.45s after 70 synced creates, 70 files after durable replay, equal to e2fsck replay, Linux re-read, e2fsck -fn clean
+PASS Linux ext4 round trip and dirty-journal replay (Debian 6.1.0-50-amd64 in QEMU, durable writer hosted)

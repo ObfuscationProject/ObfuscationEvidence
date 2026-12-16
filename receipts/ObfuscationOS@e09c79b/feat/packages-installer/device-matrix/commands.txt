@@ -1,0 +1,11 @@
+# guest e2fsprogs per profile: python3 -B tools/ports.py build --name e2fsprogs --arch A --mode debug --archive e2fsprogs-1.47.2.tar.xz --toolchain <ktc>/T --musl-build <musl-A-debug> [--ppc-clang /usr/bin/clang-18] [--softfp-build <softfp> --softfp-manifest-sha256 HEX] --out <e2fs-A>
+# configure additionally: --guest_e2fsprogs_build=<e2fs-A> --guest_e2fsprogs_manifest_sha256=<sha256>; the installer runs with --format-size 32 instead of --blank (no rootfs-blank)
+# per profile A (triple T), debug, in the OS worktree at e09c79b; kernel SDKs exported from a detached
+# worktree of kernel main ddd5c61 (xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T && xmake -b kernel-sdk)
+python3 -B tools/build_packages.py --arch A --mode debug --musl-build <musl-A-debug> --toolchain <ktc>/T [--ppc-clang /usr/bin/clang-18] --out <pk-A>
+xmake f -c -y -a A -m debug --systoolchain_dir=<tc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --e2fsprogs_build=<e2fsprogs-1.47.2> --e2fsprogs_manifest_sha256=9d4d3eac... --packages_build=<pk-A> --packages_manifest_sha256=<sha256 of <pk-A>/manifest.json>
+xmake -y -b kernel-sdk-check && xmake -y -b distro_image && xmake -y -b rootfs-ext4 && xmake -y -b recovery_image && xmake -y -b rootfs-blank
+python3 -B scripts/test_packages.py --arch A --qemu <tc>/T/bin/qemu-system-* --kernel distro/kernel.bin --rootfs rootfs.ext4.img --out <out> --timeout 300
+python3 -B scripts/test_installer.py --arch A --qemu <tc>/T/bin/qemu-system-* --recovery-kernel recovery/kernel.bin --kernel distro/kernel.bin --blank rootfs.blank.img --out <out> --timeout 300
+# hosted (scope=model)
+python3 -B -m unittest tests.tools.test_packages
