@@ -1,0 +1,5 @@
+2026-12-16T08:58:22+00:00 mips r2 rerun: shared-musl-test
+2026-12-16T10:07:33+00:00 mips64 r3 rerun: xmake -y -b rootfs-ext4
+2026-12-16T10:43:08+00:00 mips64 r4 rerun: shared-musl-test
+2026-12-16T10:58:10+00:00 aarch64 r4 rerun: xmake -y -b distro_image
+2026-12-16T11:00:52+00:00 aarch64 r4 rerun: xmake qemu-distro --fs=ext4 --require-native --timeout=300

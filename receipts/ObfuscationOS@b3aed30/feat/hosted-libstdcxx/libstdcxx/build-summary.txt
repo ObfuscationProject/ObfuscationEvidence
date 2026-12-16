@@ -1,0 +1,11 @@
+mips ok try=1
+mips64 ok try=1
+x86_64 ok try=1
+rv32 ok try=1
+aarch64 ok try=1
+loongarch64 ok try=1
+arm32 ok try=1
+rv64 ok try=1
+ppc ok try=1
+i386 FAIL try=1 libstdc++ error: build failed with exit 2
+i386 FAIL try=2 libstdc++ error: build failed with exit 2

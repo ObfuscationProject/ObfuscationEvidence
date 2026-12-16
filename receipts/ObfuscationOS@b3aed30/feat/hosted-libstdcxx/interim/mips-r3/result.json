@@ -1,0 +1,53 @@
+{
+  "scope": "qemu-guest-execution",
+  "architecture": "mips",
+  "status": "fail",
+  "loader": "/lib/ld-musl-mips.so.1",
+  "checks": {
+    "dynamic": "pass",
+    "dlopen": "pass",
+    "pthread": "pass",
+    "cxx": "pass",
+    "missing_interpreter": "pass",
+    "native_after": "FAIL",
+    "dynamic_again": "FAIL"
+  },
+  "inputs": {
+    "kernel": "841a16ad27fa28fc83258379061a5c7efe9a149679bf6f5abc4479ce86aa75a2",
+    "rootfs": "bb733b2a69613a2dd1fcb10e0d1ed90439d12c9a7a90c7f262a19dbb8059c638",
+    "qemu": "dcb47565cda9d322fb8c67166d14f3d56221e7c2b7629156c0dad2ac6463c7cd",
+    "shared_musl_manifest": "a8af58f2cff9c33b95b54ac8f57acdfd5ac0bdc0f9357df45e3bc88dc5e537aa",
+    "runner": "c42a766ea720bb393efc4d3cfb87204618d2cfb7b7fb103ef847d4bda8a4d628"
+  },
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/mips-elf/bin/qemu-system-mips",
+    "-M",
+    "malta",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/tab-work/shared-musl-loader/runs/mips-r3/kernel-input.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/media/data1/tab-work/shared-musl-loader/runs/mips-r3/rootfs.ext4.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0"
+  ],
+  "root_timestamps": "maintained",
+  "failures": {
+    "dynamic_again": ":0 page_pool=605098:0 frame=1265702:0\r\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=1 steals=0 deadline_late_max_us=10944106 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\r\nOK_SMP_MM scope=hardware mm_acquired=1111 mm_contended=0 quiesce_rounds=0 kernel_windows=9 cow_copied=193 cow_reused=205 retiring_rejects=0 protect_pages=465 uaccess_retries=3 uaccess_held=29\r\nOK_SMP_AUDIT scope=hardware passes=17 repairs=0 poll_ready=0\r\nOK_NATIVE_CHILD_WAIT pid=218 tid=218 request=15 wait=15 selector=237 output=2146429064 format=status outcome=complete result=237 live=0\r\noksh> "
+  },
+  "passed": 5,
+  "failure": "checks failed: dynamic_again, native_after",
+  "serial_sha256": "9dd0413159d419e6ac3b0fd396723dea448e012b0263f37625f91b04ecdb43a9"
+}

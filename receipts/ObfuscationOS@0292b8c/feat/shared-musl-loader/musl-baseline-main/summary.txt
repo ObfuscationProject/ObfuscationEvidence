@@ -1,0 +1,4 @@
+start 2026-12-16T13:01:29+00:00 os=08d39dd arch=x86_64 timeout=300
+musl-x86_64 ok=0 [musl-shell] x86_64: fail (/media/data1/tab-work/shared-musl-loader/os3/build/x86_64/debug/musl-shell)
+start 2026-12-16T14:04:19+00:00 os=08d39dd arch=arm32 timeout=1500
+musl-arm32 ok=0 [musl-shell] arm32: fail (/media/data1/tab-work/shared-musl-loader/os3/build/arm32/debug/musl-shell)

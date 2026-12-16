@@ -1,0 +1,12 @@
+start 2026-12-16T07:45:02+00:00 kernel=1423d77 dirty=0
+x86_64 ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 5.278s | OK_NATIVE_TEST_PASS scope=hardware architecture=x86_64
+arm32 ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 7.216s | ARM32_NATIVE_PASS scope=hardware
+ppc ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 2.571s | OK_NATIVE_TEST_PASS scope=hardware architecture=ppc
+i386 ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 5.937s | OK_NATIVE_TEST_PASS scope=hardware architecture=i386
+aarch64 ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 2.867s | OK_NATIVE_TEST_PASS scope=hardware architecture=aarch64
+rv64 ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 3.212s | RV64_NATIVE_PASS scope=hardware
+rv32 ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 3.373s | RV32_NATIVE_PASS scope=hardware
+loongarch64 ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 2.606s | LOONG_NATIVE_PASS scope=hardware
+mips ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 3.365s | MIPS_NATIVE_PASS scope=hardware
+mips64 ok abi="abi_version": 89 100% tests passed, 0 test(s) failed out of 2, spent 3.247s | ### xmake native-probe --output=build/native-probe
+done 2026-12-16T08:27:27+00:00

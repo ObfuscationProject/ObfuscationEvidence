@@ -1,0 +1,53 @@
+{
+  "scope": "qemu-guest-execution",
+  "architecture": "x86_64",
+  "status": "pass",
+  "loader": "/lib/ld-musl-x86_64.so.1",
+  "checks": {
+    "dynamic": "pass",
+    "dlopen": "pass",
+    "pthread": "pass",
+    "cxx": "pass",
+    "missing_interpreter": "pass",
+    "native_after": "pass",
+    "dynamic_again": "pass"
+  },
+  "inputs": {
+    "kernel": "c7241283258b5b36c86bfd9f71946b52e12e5134390ad285eca19885e6862711",
+    "rootfs": "b1cacc2d69eca5431c6633da2c91309881a1cba5a4ad3951d45ab04c30a9f415",
+    "qemu": "b9f7e439b72163515d87d998337771e39e291f1467d5feeebd4dadf5d554d916",
+    "shared_musl_manifest": "567d494e3250ae48714f35a641945f28f74bf1b81595003616ce502f9bc7e4df",
+    "runner": "c42a766ea720bb393efc4d3cfb87204618d2cfb7b7fb103ef847d4bda8a4d628"
+  },
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf/bin/qemu-system-x86_64",
+    "-m",
+    "512M",
+    "-drive",
+    "file=/media/data1/tab-work/shared-musl-loader/runs/x86_64-r4/kernel-input.bin,format=raw,if=ide",
+    "-boot",
+    "c",
+    "-vga",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb",
+    "-drive",
+    "file=/media/data1/tab-work/shared-musl-loader/runs/x86_64-r4/rootfs.ext4.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0"
+  ],
+  "root_timestamps": "maintained",
+  "passed": 7,
+  "serial_sha256": "558c59e85fd77d30984f45ab4b5095f0ae6f80965b232ba716d8d1d0d7155006"
+}

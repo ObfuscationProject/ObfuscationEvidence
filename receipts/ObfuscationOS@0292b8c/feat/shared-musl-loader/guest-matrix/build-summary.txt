@@ -1,0 +1,12 @@
+start 2026-12-16T07:45:14+00:00 os=0292b8c dirty=0
+i386 ok try=1
+x86_64 ok try=1
+aarch64 ok try=1
+arm32 ok try=1
+rv64 ok try=1
+rv32 ok try=1
+loongarch64 ok try=1
+mips ok try=1
+mips64 ok try=1
+ppc ok try=1
+done 2026-12-16T08:10:05+00:00

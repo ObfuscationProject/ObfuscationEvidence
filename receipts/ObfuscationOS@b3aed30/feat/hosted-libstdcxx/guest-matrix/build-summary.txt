@@ -1,0 +1,10 @@
+mips ok cxx=4
+mips64 ok cxx=4
+x86_64 ok cxx=4
+aarch64 ok cxx=4
+arm32 ok cxx=4
+rv64 ok cxx=4
+rv32 ok cxx=4
+loongarch64 ok cxx=4
+ppc ok cxx=4
+i386 ok cxx=0

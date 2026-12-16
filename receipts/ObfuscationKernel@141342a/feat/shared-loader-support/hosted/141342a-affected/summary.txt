@@ -1,0 +1,6 @@
+kernel 141342a; hosted_suite.py --only ppc32_elf_linkage linux_dynamic_exec native_vm native_metadata ext4_durable --jobs 2 --timeout 7200
+pass ppc32_elf_linkage: PASS model PPC ELF linkage roles checks=21
+pass linux_dynamic_exec: PASS model dynamic ELF admission on ten profiles
+pass native_vm: PASS ppc hosted native VM transactions
+pass native_metadata: PASS native metadata dispatch hosted; guest=0
+stopped ext4_durable after 37 PASS lines and no failure (stopped by hand at about 70 min; no storage or fs code changed on the branch)

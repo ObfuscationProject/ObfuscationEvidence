@@ -1,0 +1,7 @@
+start 2026-12-16T08:48:54+00:00 os=0292b8c dirty=0 kernel=524cb20
+distro-x86_64 PASS
+musl-x86_64 FAIL: xmake musl-shell-test --timeout=300
+distro-arm32 PASS
+musl-arm32 FAIL: xmake musl-shell-test --timeout=300
+distro-ppc PASS
+done 2026-12-16T13:21:31+00:00

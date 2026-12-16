@@ -1,0 +1,59 @@
+{
+  "scope": "qemu-guest-execution",
+  "architecture": "ppc",
+  "status": "fail",
+  "loader": "/lib/ld-musl-powerpc-sf.so.1",
+  "checks": {
+    "dynamic": "pass",
+    "dlopen": "pass",
+    "pthread": "pass",
+    "cxx": "FAIL",
+    "missing_interpreter": "pass",
+    "native_after": "pass",
+    "dynamic_again": "pass"
+  },
+  "inputs": {
+    "kernel": "e557e798a170792aad65b9e5ac0558fe9efcc36382a3375191c41441600fada0",
+    "rootfs": "653b5afd9728ca72ddbd30744bc37487b7470d337fca5504a1833105a97303d9",
+    "qemu": "7ca5a721a97f34c34af5c5994af41d78c18c850b3d8c5e181bb5fe7180047f62",
+    "shared_musl_manifest": "48575a9fd1e9fcf78d0b1b333a5af1697d85720d8f8d0e76473bf18c37b8a665",
+    "runner": "c42a766ea720bb393efc4d3cfb87204618d2cfb7b7fb103ef847d4bda8a4d628"
+  },
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/qemu-system-ppc",
+    "-M",
+    "ppce500",
+    "-cpu",
+    "e500v2_v22",
+    "-smp",
+    "1",
+    "-accel",
+    "tcg,thread=single",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/tab-work/shared-musl-loader/runs/ppc-r3/kernel-input.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/media/data1/tab-work/shared-musl-loader/runs/ppc-r3/rootfs.ext4.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0"
+  ],
+  "root_timestamps": "maintained",
+  "failures": {
+    "cxx": "gy=29:0 page_pool=427032:0 frame=893801:0\r\nOK_SMP_WAKE scope=hardware remote=0 ipis=0 probes=1 steals=0 deadline_late_max_us=5865784 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0\r\nOK_SMP_MM scope=hardware mm_acquired=984 mm_contended=0 quiesce_rounds=0 kernel_windows=4 cow_copied=185 cow_reused=195 retiring_rejects=0 protect_pages=455 uaccess_retries=3 uaccess_held=29\r\nOK_SMP_AUDIT scope=hardware passes=15 repairs=0 poll_ready=0\r\nOK_NATIVE_CHILD_WAIT pid=218 tid=218 request=8 wait=8 selector=227 output=2146429016 format=status outcome=complete result=227 live=0\r\noksh> "
+  },
+  "passed": 6,
+  "failure": "checks failed: cxx",
+  "serial_sha256": "cc675e1d6840637b9c2a2e640b93a4d363c708686ddec4a5313d4e1b3fde5acd"
+}
