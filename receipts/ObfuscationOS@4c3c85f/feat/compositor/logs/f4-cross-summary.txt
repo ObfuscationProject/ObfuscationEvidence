@@ -1,0 +1,30 @@
+start 2026-12-16T14:08:07+00:00 os=4c3c85f dirty=0
+x86_64 rc=0 tries=1 [compositor] x86_64/debug: built compositor, wlprobe, wlgrow; manifest fcf9d8a69fdcb88feab84edcafb28f460918e4276f426f6523ee6213743c36f4
+done 2026-12-16T14:09:03+00:00
+start 2026-12-16T14:14:20+00:00 os=4c3c85f dirty=0
+i386 rc=0 tries=1 [compositor] i386/debug: built compositor, wlprobe, wlgrow; manifest 787aad9b683391806fd9408e761aa928e16208ce18f982b0cdc2a7735fc94278
+done 2026-12-16T14:15:06+00:00
+start 2026-12-16T14:20:03+00:00 os=4c3c85f dirty=0
+aarch64 rc=0 tries=1 [compositor] aarch64/debug: built compositor, wlprobe, wlgrow; manifest 15b73c0e5a5429d99b3d238d9e3bff1d860432ce34a0fd02b39f4aad1d18a3d0
+done 2026-12-16T14:20:51+00:00
+start 2026-12-16T14:25:26+00:00 os=4c3c85f dirty=0
+arm32 rc=0 tries=1 [compositor] arm32/debug: built compositor, wlprobe, wlgrow; manifest 2823a4740254c477bc619f00b2723a7fa971c9fc5fde4b4d446acf608f5b041e
+done 2026-12-16T14:26:08+00:00
+start 2026-12-16T14:30:20+00:00 os=4c3c85f dirty=0
+rv64 rc=0 tries=1 [compositor] rv64/debug: built compositor, wlprobe, wlgrow; manifest 07f9fa818192dbfd4329603e6eca67934ae91eb0207aa7908ad8352e1e48f699
+done 2026-12-16T14:31:11+00:00
+start 2026-12-16T14:35:43+00:00 os=4c3c85f dirty=0
+rv32 rc=0 tries=1 [compositor] rv32/debug: built compositor, wlprobe, wlgrow; manifest f27239553b48c90222e1764cd972b97edf669b91cf9aeaa1182f6f561b99a988
+done 2026-12-16T14:36:31+00:00
+start 2026-12-16T14:40:26+00:00 os=4c3c85f dirty=0
+loongarch64 rc=0 tries=1 [compositor] loongarch64/debug: built compositor, wlprobe, wlgrow; manifest 39123d7232662e8f42ff6820ce91da85766851e549462051bfa9772738d92215
+done 2026-12-16T14:41:19+00:00
+start 2026-12-16T14:46:35+00:00 os=4c3c85f dirty=0
+mips rc=0 tries=1 [compositor] mips/debug: built compositor, wlprobe, wlgrow; manifest 5a85ed01912de86a0f9764d73ed2a76287ce6658e2fdfab0bb81ab0e11282308
+done 2026-12-16T14:47:24+00:00
+start 2026-12-16T14:50:24+00:00 os=4c3c85f dirty=0
+mips64 rc=0 tries=1 [compositor] mips64/debug: built compositor, wlprobe, wlgrow; manifest 0d2d21cb8d93520353bb2c6a9bedf3b7ac5f18183aba622859a69c4a0a4b55a6
+done 2026-12-16T14:50:58+00:00
+start 2026-12-16T14:53:54+00:00 os=4c3c85f dirty=0
+ppc rc=0 tries=1 [compositor] ppc/debug: built compositor, wlprobe, wlgrow; manifest 562d290301d9e52dbd8a9bd26c2bcf71e7c85459dc2586ce0d32f2369f1af97f
+done 2026-12-16T14:54:11+00:00

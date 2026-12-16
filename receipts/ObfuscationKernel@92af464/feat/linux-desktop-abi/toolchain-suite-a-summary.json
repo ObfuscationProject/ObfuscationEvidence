@@ -1,0 +1,37 @@
+{
+  "shard": "1/1",
+  "toolchain_root": "/home/tab/.cache/systoolchain-0.1.0/tc",
+  "results": {
+    "linux_bootstrap": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 27
+    },
+    "mount_info_uapi_cross": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 67
+    },
+    "native_signal_frame_aarch64": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 15
+    },
+    "persistent_sync_cross": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 368
+    },
+    "power_uapi_cross": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 72
+    },
+    "shutdown_cross": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 262
+    }
+  },
+  "not_run": {}
+}

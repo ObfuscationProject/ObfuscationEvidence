@@ -1,0 +1,21 @@
+# ObfuscationOS feat/compositor at 4c3c85f (WT3.2 second increment), on main 08d39dd (merge df33249), against kernel
+# feat/linux-desktop-abi 92af464 SDKs (build/sdk/<arch>/debug of that worktree, named explicitly). Outputs and TMPDIR
+# under /media/data1/tab-work/compositor; nothing ran under nohup; at most two QEMU instances of this work at once.
+#
+# builds/ -- per profile: xmake compositor-build --arch=A --mode=debug --musl-build=<musl A> --toolchain=<tc A>
+#   --kernel-sdk=<kernel SDK A> [--ppc-clang=...] [--softfp-build=... --softfp-manifest-sha256=...] --scanner=<scanner>
+#   --archives=<archives> --out=f4/A; then xmake f ... --kernel_sdk=<SDK> --compositor_build=f4/A
+#   --compositor_manifest_sha256=<sha>; xmake -y -b compositor-fixture-image; xmake -y -b rootfs-simplefs.
+# guest/<arch>-g4-1/ -- python3 scripts/test_compositor.py --arch A --qemu <stc qemu> --kernel
+#   build/A/debug/fixtures/compositor/distro/kernel.bin --rootfs build/A/debug/rootfs.simplefs.img --out ...
+#   [--native-profile on ppc]: 10/10 first try (summary-g4.txt). <arch>-g3-1/: the same gate at kernel b947654, 10/10.
+# host/host-r4 -- python3 tests/compositor/run_host_tests.py --archives <archives> --output host-r4 --musl-x86_64 f4/x86_64
+#   (session, grow, revocation, musl, musl-grow); host/host-r2-asan -- the same with --sanitize, no musl (the
+#   4c3c85f code, run before its commit).
+# osci-d2/ -- CI's distro lane (os_ci2.sh: kernel-sdk-check, uapi-test, libc-test, compat-test (x86_64), distro_image,
+#   linux-driver-compat, rootfs-simplefs, rootfs-ext4, qemu-distro --fs=simplefs --require-native, tty-sessions-test,
+#   persistent ext4 (x86_64)) on x86_64, arm32, ppc: 32/32 first try.
+# osci-d1/<arch>-artifact-discovery.log -- CI's artifact-test step run directly (python3 -B -m unittest discover -s
+#   tests/tools -p 'test_*.py' with OK_TEST_KERNEL_SDK/ARCH/MODE of the profile) for x86_64, arm32, ppc.
+#   osci-d1/x86_64-artifact-test.log: the xmake artifact-test try at kernel b947654 that failed rc=255 without output.
+# tests/tools/test_compositor_tools.py + test_ports.py: python3 -B -m unittest (37 tests).

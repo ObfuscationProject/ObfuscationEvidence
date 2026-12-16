@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "fixture": "compositor",
+  "architecture": "mips",
+  "mode": "debug",
+  "compositor_manifest_sha256": "5a85ed01912de86a0f9764d73ed2a76287ce6658e2fdfab0bb81ab0e11282308",
+  "admitted_files": {
+    "stage/bin/compositor": "45a59d1bbcf9d4ac9baa0177688ab2ae8c9d2279ac58e092aa48461ab7b6b16b",
+    "stage/bin/wlprobe": "47560e8c8bb3d1f745aa2e1f10f7953d598f10fa773a3ec73661b99e5a4ee29c",
+    "stage/bin/wlgrow": "3c7954bb20c5375dd0be3c75146afecaaf1b0cc265513d191ed1a8566b0e3f44"
+  },
+  "ports": {
+    "wayland": {
+      "version": "1.26.0",
+      "archive": "wayland-1.26.0.tar.xz",
+      "sha256": "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz",
+      "patches": [
+        {
+          "patch": "ports/wayland/patches/0001-connection-invoke-without-libffi.patch",
+          "sha256": "7a08f3a1dc807e0fb3cbde72e5ad63a0599783ee2a2615bf9f1dddebbcd011ce"
+        }
+      ]
+    },
+    "wayland-protocols": {
+      "version": "1.50",
+      "archive": "wayland-protocols-1.50.tar.xz",
+      "sha256": "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.50/downloads/wayland-protocols-1.50.tar.xz",
+      "patches": []
+    },
+    "pixman": {
+      "version": "0.46.4",
+      "archive": "pixman-0.46.4.tar.gz",
+      "sha256": "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c",
+      "url": "https://cairographics.org/releases/pixman-0.46.4.tar.gz",
+      "patches": []
+    }
+  },
+  "staged": {
+    "/bin/compositor": "1e416bdf7c4d6c102b5fd435c8ba98b27077e7c5405276aae0c6f4ea3f275994",
+    "/bin/wlprobe": "0cb77a8758b4696470a6b24b3b2592750221f70c15e29fec6d5679c384ac7bd2",
+    "/bin/wlgrow": "da6eda7ab2013251d458a1ac1361b8a3de0dae544c56d7522e6660f926814c94"
+  },
+  "objcopy_sha256": "80902fe85d500dc61828aab9f36b0f21fad46ad5895b39858f57dc9b4b3b8b61",
+  "archive_sha256": "a4551edb071f783ad8d7c10e4663063f92cbd90634c45cf5736f8a0505f95c93"
+}

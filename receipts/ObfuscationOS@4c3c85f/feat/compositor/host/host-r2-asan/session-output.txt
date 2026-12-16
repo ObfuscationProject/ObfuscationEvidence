@@ -1,0 +1,40 @@
+OK_COMPOSITOR seat lease=pass generation=1 display=fake-display0 node=/fake/display0 mode=640x480 pitch=2560 refresh_mhz=60000 inputs=1
+OK_COMPOSITOR input index=0 device=fake-input0 node=fifo capabilities=0x00000007
+OK_COMPOSITOR ready socket=/media/data1/tab-work/compositor/host-r2-asan/session/xdg/wayland-0 output=fake-display0 mode=640x480 devices=1
+OK_COMPOSITOR client=spawned pid=618632
+OK_COMPOSITOR client=connected pid=618632
+OK_COMPOSITOR frame=1 sequence=1 rect=0,0,0x0 rect_digest=0x00000000 frame_digest=0x6a9a9dc5
+OK_WL_CLIENT connected compositor=4 shm=1 xdg_wm_base=1 seat=5
+OK_WL_CLIENT configured serial=1
+OK_COMPOSITOR toplevel=mapped surface=1 title=wlprobe app_id=org.obfuscationos.wlprobe x=160 y=120 width=320 height=240
+OK_COMPOSITOR focus=keyboard surface=1
+OK_COMPOSITOR focus=pointer surface=1 x=160 y=120
+OK_COMPOSITOR frame=2 sequence=2 rect=160,120,320x240 rect_digest=0x141c2fa5 frame_digest=0xf44a9fa5
+OK_WL_CLIENT keymap format=0 size=0
+OK_WL_CLIENT keyboard=enter
+OK_WL_CLIENT pointer=enter x=160 y=120
+OK_WL_CLIENT frame=1 pattern=A size=320x240 digest=0x141c2fa5
+OK_COMPOSITOR input=key code=30 state=1 focus=1
+OK_COMPOSITOR input=key code=30 state=0 focus=1
+OK_WL_CLIENT key=30 state=1
+OK_WL_CLIENT key=30 state=0
+OK_COMPOSITOR frame=3 sequence=3 rect=160,120,320x240 rect_digest=0x444cfbe5 frame_digest=0xcb810be5
+OK_WL_CLIENT frame=2 pattern=B size=320x240 digest=0x444cfbe5
+OK_WL_CLIENT pointer=motion x=166 y=124
+OK_COMPOSITOR input=button code=272 state=1 focus=1 x=326 y=244
+OK_COMPOSITOR input=button code=272 state=0 focus=1 x=326 y=244
+OK_WL_CLIENT button=272 state=1 x=166 y=124
+OK_WL_CLIENT button=272 state=0 x=166 y=124
+OK_COMPOSITOR frame=4 sequence=4 rect=160,120,320x240 rect_digest=0x736e4bc5 frame_digest=0xcd14cbc5
+OK_WL_CLIENT frame=3 pattern=C size=320x240 digest=0x736e4bc5
+OK_WL_CLIENT axis=0 value=-10
+OK_COMPOSITOR input=key code=1 state=1 focus=1
+OK_COMPOSITOR input=key code=1 state=0 focus=1
+OK_WL_CLIENT key=1 state=1
+OK_WL_CLIENT key=1 state=0
+OK_COMPOSITOR toplevel=unmapped surface=1
+OK_WL_CLIENT exit=0
+OK_COMPOSITOR client=disconnected pid=618632
+OK_COMPOSITOR frame=5 sequence=5 rect=0,0,0x0 rect_digest=0x00000000 frame_digest=0x6a9a9dc5
+OK_COMPOSITOR release=pass presents=5
+OK_COMPOSITOR exit=0 client_exit=0 frames=5

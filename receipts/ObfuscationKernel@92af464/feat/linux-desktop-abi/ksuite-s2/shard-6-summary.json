@@ -1,0 +1,143 @@
+{
+  "shard": "6/8",
+  "toolchain_root": null,
+  "results": {
+    "checked_ownership": {
+      "kind": "fixture",
+      "status": "pass",
+      "seconds": 390
+    },
+    "child_autoreap_scheduler": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 154
+    },
+    "console_input": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 81
+    },
+    "ext4_mounted": {
+      "kind": "fixture",
+      "status": "pass",
+      "seconds": 235
+    },
+    "fd_readiness": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 188
+    },
+    "linux_exec": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 5
+    },
+    "linux_poll": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 112
+    },
+    "linux_timers": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 76
+    },
+    "native_child_exit_runtime": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 79
+    },
+    "native_child_siginfo": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 15
+    },
+    "native_group_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 84
+    },
+    "native_pipe_vector_origin": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 607
+    },
+    "native_signal_delivery_x86_64": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 16
+    },
+    "native_signal_mips64_n64": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 58
+    },
+    "native_signal_runtime": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 599
+    },
+    "native_syscall_restart": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 18
+    },
+    "native_terminal_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 76
+    },
+    "native_tty": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 73
+    },
+    "object_pool": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 15
+    },
+    "posix_ext4_truncate": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 40
+    },
+    "shared_backend_capture": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 59
+    },
+    "terminal_control": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 68
+    },
+    "tsc_sync": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "uaccess": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "wait_registration": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 9
+    }
+  },
+  "not_run": {
+    "ext4_journalled_mode": "quarantine",
+    "ext4_namespace_transaction": "inputs",
+    "ext4_next_data": "inputs",
+    "linux_chmod_targets": "inputs",
+    "native_i386": "toolchain",
+    "native_pipe_vector_publication": "inputs",
+    "native_process_memory_failure": "inputs",
+    "native_signal_ppc32": "inputs",
+    "native_x86_64": "toolchain",
+    "service_stack": "toolchain"
+  }
+}

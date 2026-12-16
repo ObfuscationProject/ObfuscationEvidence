@@ -1,0 +1,10 @@
+start 2026-12-16T11:58:52+00:00 kernel=92af464 dirty=0
+shard 5 rc=0 hosted suite shard 5/8: 24 passed, 0 failed, 12 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/ksuite-s2/shard-5
+shard 6 rc=0 hosted suite shard 6/8: 25 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/ksuite-s2/shard-6
+shard 7 rc=0 hosted suite shard 7/8: 23 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/ksuite-s2/shard-7
+shard 8 rc=0 hosted suite shard 8/8: 19 passed, 0 failed, 9 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/ksuite-s2/shard-8
+done 2026-12-16T13:03:47+00:00
+rerun start 2026-12-16T13:03:47+00:00 kernel=92af464 dirty=0
+rerun test_linux_fds rc=0
+rerun test_native_console_control rc=0
+rerun test_ext4_durable rc=0 (timeout 7200; the suite's limit is 3600)

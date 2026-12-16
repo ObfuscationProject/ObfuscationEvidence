@@ -1,0 +1,10 @@
+x86_64 try=1 seconds=15 PASS scope=hardware arch=x86_64 display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=5+5
+i386 try=1 seconds=16 PASS scope=hardware arch=i386 display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=5+5
+aarch64 try=1 seconds=10 PASS scope=hardware arch=aarch64 display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=5+4
+arm32 try=1 seconds=13 PASS scope=hardware arch=arm32 display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=4+5
+rv64 try=1 seconds=10 PASS scope=hardware arch=rv64 display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=5+4
+rv32 try=1 seconds=10 PASS scope=hardware arch=rv32 display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=4+5
+loongarch64 try=1 seconds=9 PASS scope=hardware arch=loongarch64 display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=5+5
+mips try=1 seconds=11 PASS scope=hardware arch=mips display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=4+4
+mips64 try=1 seconds=12 PASS scope=hardware arch=mips64 display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=5+5
+ppc try=1 seconds=8 PASS scope=hardware arch=ppc display=virtio-gpu0 mode=640x480 frames=A,B,C,D,E,F keyboard=pass pointer=pass pool_sizes=307200,614400,922600 presents=5+5

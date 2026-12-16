@@ -1,0 +1,29 @@
+# ObfuscationKernel feat/linux-desktop-abi at 92af464 (the kernel side of OS WT3.2's second increment), branched
+# from main 92d4885 (display-input, module ABI 88). Commits: 31a055a (AF_UNIX pathnames, sendto/recvfrom), 683f937
+# (resizable unsealed memfds), b947654 (epoll, eventfd, flock, mremap, seat0 ioctls; docs), 92af464 (PollRequest
+# field order for positional initializers in hosted tests; linux_fds test follows the unsealed memfd admission).
+# Validated at module ABI 88; takes 90 at merge (89 is feat/shared-loader-support); UAPI stays 0.17.0 (no UAPI
+# header changes). <stc> = SysToolchain 0.1.0 (QEMU 10.2.0). Outputs and TMPDIR under /media/data1/tab-work/compositor;
+# nothing ran under nohup; at most two QEMU instances of this work at once.
+#
+# kbuild-b2/ (92af464; kbuild-b1/ is the same lane at b947654, also 80/80) -- kernel CI's build job per profile A
+#   (triple T), sequential: xmake f -c -y -m debug -a A --systoolchain_dir=<stc>/T; xmake -y -b okernel; xmake test;
+#   xmake native-probe --output=build/native-probe (scripts/test_native_A.py); xmake -y -b kernel-sdk;
+#   xmake f ... --native_cow_fork=n && xmake -y -b okernel_image. 80/80 steps pass on the first try; xmake test PASS on
+#   ten profiles; native probes pass on nine (mips64 has none).
+# Hosted suite: scripts/hosted_suite.py --shard I/8 --jobs J --ext4-fixture (self and fixture runners):
+#   ksuite-s3/ shards 1-4 at 92af464 (rerun/: test_native_syscall_origin after a gcc ICE, passes; ext4_durable timed out
+#   again, see below); ksuite-s2/ shards 5-8 at 92af464 plus rerun/ of the three runners that failed
+#   in ksuite-s1/ (shards 1-4 at b947654): test_linux_fds and test_native_console_control (fixed by 92af464) and
+#   test_ext4_durable (timed out at 3600 s under host load; passes with 7200 s).
+# Toolchain runners (need --toolchain-root <stc>): toolchain-suite-a (linux_bootstrap, mount_info_uapi_cross,
+#   persistent_sync_cross, power_uapi_cross, shutdown_cross, native_signal_frame_aarch64; --jobs 3, compile only) and
+#   toolchain-suite-b (module_loader, service_stack; --jobs 1, QEMU); the nine test_native_<arch> runners are the
+#   build lane's native probes.
+# sdk-contracts-c2/ (92af464 with OS 4c3c85f; c1 at b947654 with OS a322af6) -- tests/host/*_sdk_contract_tests.py,
+#   sdk_boot_archive_receipt_tests.py and test_native_signal_export.py on clean git archives of both heads.
+# New model tests: scripts/test_linux_desktop.py (k-linux-desktop-asan.log: --sanitize; also in the hosted suite) and
+#   scripts/test_native_vm.py (ten profiles, in the hosted suite). fix-*.log: the targeted reruns after 92af464.
+# k-source-*.log -- scripts/check_runtime_split.py (runtime.cpp 671 lines, limit 671) and check_ext4_layout.py.
+# Generated ABI data: scripts/generate_linux_desktop.py --check and generate_linux_memfd.py --check against
+#   musl-1.2.5.tar.gz a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4.

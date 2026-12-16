@@ -1,0 +1,14 @@
+kernel=92af464 os=4c3c85f
+archive_directory_sdk_contract_tests rc=0 Ran 6 tests in 10.774s  OK 
+console_input_sdk_contract_tests rc=0 Ran 1 test in 3.930s  OK 
+directory_create_sdk_contract_tests rc=0 Ran 7 tests in 7.038s  OK 
+futex_requeue_sdk_contract_tests rc=0 Ran 9 tests in 35.434s  OK 
+futex_wake_operation_sdk_contract_tests rc=0 Ran 6 tests in 18.604s  OK 
+mount_info_sdk_contract_tests rc=0 Ran 1 test in 1.958s  OK 
+native_pty_sdk_contract_tests rc=0 Ran 11 tests in 25.298s  OK 
+native_tty_sdk_contract_tests rc=0 Ran 8 tests in 71.438s  OK 
+persistent_sync_sdk_contract_tests rc=0 Ran 1 test in 1.372s  OK 
+shared_file_sdk_contract_tests rc=0 Ran 6 tests in 7.062s  OK 
+unix_pathname_sdk_contract_tests rc=0 Ran 6 tests in 5.958s  OK 
+receipt rc=0  OK SDK_BOOT_ARCHIVE_RECEIPT_MODEL_PASS tests=18 actual_ar=0 actual_compile=0 
+signal_export rc=0  OK [kernel-sdk] exported rv64/release: /media/data1/tab-work/compositor/tmp/tmpv304u9ld/sdk 

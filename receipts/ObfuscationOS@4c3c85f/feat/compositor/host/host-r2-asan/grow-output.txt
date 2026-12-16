@@ -1,0 +1,34 @@
+OK_COMPOSITOR seat lease=pass generation=1 display=fake-display0 node=/fake/display0 mode=640x480 pitch=2560 refresh_mhz=60000 inputs=1
+OK_COMPOSITOR input index=0 device=fake-input0 node=fifo capabilities=0x00000007
+OK_COMPOSITOR ready socket=/media/data1/tab-work/compositor/host-r2-asan/grow/xdg/wayland-0 output=fake-display0 mode=640x480 devices=1
+OK_COMPOSITOR client=spawned pid=618644
+OK_COMPOSITOR client=connected pid=618644
+OK_COMPOSITOR frame=1 sequence=1 rect=0,0,0x0 rect_digest=0x00000000 frame_digest=0x6a9a9dc5
+OK_WL_GROW connected
+OK_WL_GROW pool=created size=307200 sealed=no
+OK_COMPOSITOR toplevel=mapped surface=1 title=wlgrow app_id=org.obfuscationos.wlgrow x=160 y=120 width=320 height=240
+OK_COMPOSITOR focus=keyboard surface=1
+OK_COMPOSITOR focus=pointer surface=1 x=160 y=120
+OK_COMPOSITOR frame=2 sequence=2 rect=160,120,320x240 rect_digest=0xc77130a5 frame_digest=0x91a1a0a5
+OK_WL_GROW frame=1 pattern=D size=320x240 offset=0 digest=0xc77130a5
+OK_COMPOSITOR input=key code=57 state=1 focus=1
+OK_COMPOSITOR input=key code=57 state=0 focus=1
+OK_WL_GROW key=57
+OK_WL_GROW pool=grown size=614400
+OK_COMPOSITOR frame=3 sequence=3 rect=160,120,320x240 rect_digest=0x429f40c5 frame_digest=0x1d91c0c5
+OK_WL_GROW frame=2 pattern=E size=320x240 offset=307200 digest=0x429f40c5
+OK_COMPOSITOR input=key code=57 state=1 focus=1
+OK_COMPOSITOR input=key code=57 state=0 focus=1
+OK_WL_GROW key=57
+OK_WL_GROW pool=grown size=922600
+OK_COMPOSITOR frame=4 sequence=4 rect=160,120,320x240 rect_digest=0x32818bc5 frame_digest=0xc4180bc5
+OK_WL_GROW frame=3 pattern=F size=320x240 offset=614400 digest=0x32818bc5
+OK_COMPOSITOR input=key code=1 state=1 focus=1
+OK_COMPOSITOR input=key code=1 state=0 focus=1
+OK_WL_GROW key=1
+OK_COMPOSITOR toplevel=unmapped surface=1
+OK_COMPOSITOR frame=5 sequence=5 rect=0,0,0x0 rect_digest=0x00000000 frame_digest=0x6a9a9dc5
+OK_COMPOSITOR client=disconnected pid=618644
+OK_WL_GROW exit=0
+OK_COMPOSITOR release=pass presents=5
+OK_COMPOSITOR exit=0 client_exit=0 frames=5

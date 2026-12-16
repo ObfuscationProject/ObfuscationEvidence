@@ -1,0 +1,6 @@
+PASS hosted Linux epoll: create flags, ctl errors, level reports, layout, capacity, oneshot, park and resume, close purge
+PASS hosted Linux eventfd: flags, counter sum, overflow, semaphore, epoll readiness, park and wake, close
+PASS hosted Linux flock: shared, exclusive, conversion, EWOULDBLOCK, park, release on close
+PASS hosted Linux AF_UNIX: flagged and plain send/recv, peer address, EISCONN, unterminated pathnames
+PASS hosted Linux memfd: unsealable without MFD_ALLOW_SEALING, byte sizes, repeated ftruncate, seals bind
+PASS hosted Linux desktop ABI teardown: no epoll, eventfd or lock outlives its process

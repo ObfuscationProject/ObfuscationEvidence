@@ -1,0 +1,4 @@
+$ /usr/bin/python3 -B /media/data1/Project/System/ObfuscationProject/wt/os-compositor/tools/build_compositor.py scanner --archives /media/data1/tab-work/compositor/archives --cc cc --out /media/data1/tab-work/compositor/host-r2-asan/scanner
+[compositor] host wayland-scanner wayland-scanner 1.26.0 in /media/data1/tab-work/compositor/host-r2-asan/scanner/bin
+$ /usr/bin/python3 -B /media/data1/Project/System/ObfuscationProject/wt/os-compositor/tools/build_compositor.py host --scanner /media/data1/tab-work/compositor/host-r2-asan/scanner --archives /media/data1/tab-work/compositor/archives --cc cc --out /media/data1/tab-work/compositor/host-r2-asan/build --sanitize
+[compositor] host build in /media/data1/tab-work/compositor/host-r2-asan/build/stage/bin
