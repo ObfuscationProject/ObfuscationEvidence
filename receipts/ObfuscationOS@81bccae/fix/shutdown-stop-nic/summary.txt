@@ -1,0 +1,45 @@
+fix/shutdown-stop-nic, 2026-12-16. ObfuscationOS branch fix/shutdown-stop-nic from main 08d39dd (module ABI 88):
+7d3f224 (stop a started link at shutdown) and 81bccae (admit a stalled transmit after 5 s). Lanes below ran at
+81bccae. Kernel SDKs: fix = ObfuscationKernel fix/halt-after-udp db41ec5 export (wt/kernel-halt-after-udp/build/sdk);
+main = kernel main 92d4885 export (wt/kernel-main-sdk-pkg/build/sdk, read only). Manifest hashes in sdk-*.sha256.
+
+Change: SystemGuiRuntime::shutdown_preflight no longer refuses a started link (network_started_). The published
+driver answers through EthernetDriver::shutdown_preflight (os.driver.ethernet.v2; policy drivers/virtio/net_shutdown.hpp):
+unused link, or started + active + not quarantined + DRIVER_OK without NEEDS_RESET -> admitted; failed/quarantined ->
+EOPNOTSUPP; transmit descriptors the device still owns -> EBUSY until the device completed no transmit for 5 s
+(stalled backend: admitted, the reset drops the frames). shutdown_stop_producers stops a started link once through
+the published driver's stop() (device reset, DMA quiescence) before the storage seal. Driver-module interface name
+bumped v1 -> v2 (vtable changed); no Kernel SDK or kernel module ABI change.
+
+Lanes (SysToolchain 0.1.0 QEMU 10.2.0, debug, one vCPU; oslane2.sh, at most two QEMU):
+A. fix SDK, OS CI distro lane per profile (lane-fix/summary-a.txt: ppc loongarch64 x86_64 i386 aarch64 arm32;
+   summary-b.txt in a second detached worktree at the same commit: mips64 mips rv32 rv64):
+   configure 10/10, kernel-sdk-check 10/10, uapi-test 10/10, libc-test 10/10, compat-test 1/1 (x86_64),
+   distro_image 10/10, linux-driver-compat 10/10, rootfs-simplefs 10/10, rootfs-ext4 10/10,
+   qemu-distro --fs=simplefs --require-native 10/10, tty-sessions-test 10/10;
+   artifact-test (CI profiles): x86_64 pass, ppc pass, arm32: xmake artifact-test rc=255 twice in the lane (output
+   truncated by xmake), then a direct `python3 -m unittest discover -s tests/tools` against the arm32 SDK: 1451 tests
+   OK (35 skipped), and a third `xmake -y -b -v artifact-test` for arm32 (fresh configure, same commit and SDK, in
+   the second worktree): rc=0, 1451 tests OK (35 skipped). The failing test of the two lane runs is not known (xmake
+   cut the output); both ran while two OS builds shared the host (load ~25). arm32-*.log.xz in lane-fix/.
+   Guest (scripts/test_halt_after_udp.py, journalled durable ext4 root, then `service-ctl halt`), 40/40 as expected:
+     default NIC + `udp-probe open-close`: clean on 8; loongarch64, ppc (NIC binds, no backend): EBUSY, then clean
+       after the 5 s stall interval;
+     virtio-net on a drained socket netdev + `udp-probe send-close`: clean 10/10;
+     stalled virtio-net (hub without a peer) + send-close: EBUSY then clean 10/10;
+     virtio-net, no socket: clean 10/10.
+   Every clean run: OK_STORAGE_SHUTDOWN clean_sealed writer=durable, OK_SHUTDOWN clean=1 action=halt, no
+   needs_recovery, e2fsck -fn clean; lock_violations=0 everywhere.
+B. main SDK (OS change alone, lane-main/summary.txt): configure, kernel-sdk-check, distro_image, rootfs-simplefs,
+   rootfs-ext4, qemu-distro --require-native: 10/10 each; guest 30/30 as expected: open-close with a link
+   (virtio 10/10; default NIC on loongarch64 and ppc) refused EOPNOTSUPP by the kernel's own preflight, nothing
+   sealed; default NIC elsewhere (no link) and virtio without a socket clean.
+C. Host model (tests/tools/test_net_shutdown.py, in artifact-test): admission policy model (exhaustive over the
+   six state bits) and the production driver's inactive test, repaired (it no longer linked: it now stubs the kernel
+   platform interrupt service and requires it untouched).
+GitHub Actions obfuscationos: 7d3f224 success; 81bccae (run 49828243378): success after rerunning the x86_64 jobs,
+which twice failed at apt (packages.microsoft.com 403, infrastructure).
+Observed, pre-existing, not changed: with a started link every profile counts one bkl_assert at bind_platform_irq
+(the virtio-net driver binds its interrupt from the socket call that starts the link, without the kernel lock).
+Earlier attempts (earlier-attempts/): 54446bb (in-flight check found the peerless hub holds frames), 7d3f224 (default
+NIC without a backend made loongarch64/ppc halts EBUSY forever, which led to the stall rule).

@@ -1,0 +1,10 @@
+PASS i386 OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS x86_64 OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS aarch64 OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS arm32 OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS rv64 OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS rv32 OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS loongarch64 OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS mips OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS mips64 OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0
+PASS ppc OK_RESOURCES_OWNER scope=model checks=183 own_slot_lookups=150 own_asserts=0 scan_asserts=1 guest=0 hardware_smp=0

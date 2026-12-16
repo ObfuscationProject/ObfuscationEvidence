@@ -1,0 +1,58 @@
+start 2026-12-16T15:38:59+00:00 tree=/media/data1/tab-work/halt-after-udp/os-main os=81bccae dirty=0 sdk=/media/data1/Project/System/ObfuscationProject/wt/kernel-halt-after-udp/build/sdk mode=fix
+mips64 configure rc=0
+mips64 kernel-sdk-check rc=0
+mips64 uapi-test rc=0
+mips64 libc-test rc=0
+mips64 distro_image rc=0
+mips64 linux-driver-compat rc=0
+mips64 rootfs-simplefs rc=0
+mips64 rootfs-ext4 rc=0
+mips64 qemu-distro rc=0
+mips64 tty-sessions-test rc=0
+mips64 halt nic=default workload=open-close expect=clean rc=0 [halt-after-udp] mips64 nic=default workload=open-close socket=-2 sent=None settle=0: clean-halt sealed=True expect=clean pass
+mips64 halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] mips64 nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+mips64 halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] mips64 nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+mips64 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] mips64 nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+mips configure rc=0
+mips kernel-sdk-check rc=0
+mips uapi-test rc=0
+mips libc-test rc=0
+mips distro_image rc=0
+mips linux-driver-compat rc=0
+mips rootfs-simplefs rc=0
+mips rootfs-ext4 rc=0
+mips qemu-distro rc=0
+mips tty-sessions-test rc=0
+mips halt nic=default workload=open-close expect=clean rc=0 [halt-after-udp] mips nic=default workload=open-close socket=-2 sent=None settle=0: clean-halt sealed=True expect=clean pass
+mips halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] mips nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+mips halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] mips nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+mips halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] mips nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+rv32 configure rc=0
+rv32 kernel-sdk-check rc=0
+rv32 uapi-test rc=0
+rv32 libc-test rc=0
+rv32 distro_image rc=0
+rv32 linux-driver-compat rc=0
+rv32 rootfs-simplefs rc=0
+rv32 rootfs-ext4 rc=0 retried
+rv32 qemu-distro rc=0
+rv32 tty-sessions-test rc=0
+rv32 halt nic=default workload=open-close expect=clean rc=0 [halt-after-udp] rv32 nic=default workload=open-close socket=-2 sent=None settle=0: clean-halt sealed=True expect=clean pass
+rv32 halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] rv32 nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+rv32 halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] rv32 nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+rv32 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] rv32 nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+rv64 configure rc=0
+rv64 kernel-sdk-check rc=0
+rv64 uapi-test rc=0
+rv64 libc-test rc=0
+rv64 distro_image rc=0
+rv64 linux-driver-compat rc=0
+rv64 rootfs-simplefs rc=0
+rv64 rootfs-ext4 rc=0
+rv64 qemu-distro rc=0
+rv64 tty-sessions-test rc=0
+rv64 halt nic=default workload=open-close expect=clean rc=0 [halt-after-udp] rv64 nic=default workload=open-close socket=-2 sent=None settle=0: clean-halt sealed=True expect=clean pass
+rv64 halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] rv64 nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+rv64 halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] rv64 nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+rv64 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] rv64 nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+done 2026-12-16T16:14:04+00:00

@@ -1,0 +1,99 @@
+start 2026-12-16T15:07:15+00:00 tree=/media/data1/Project/System/ObfuscationProject/wt/os-shutdown-stop-nic os=81bccae dirty=0 sdk=/media/data1/Project/System/ObfuscationProject/wt/kernel-halt-after-udp/build/sdk mode=fix
+ppc configure rc=0
+ppc artifact-test rc=0
+ppc kernel-sdk-check rc=0
+ppc uapi-test rc=0
+ppc libc-test rc=0
+ppc distro_image rc=0
+ppc linux-driver-compat rc=0
+ppc rootfs-simplefs rc=0
+ppc rootfs-ext4 rc=0
+ppc qemu-distro rc=0
+ppc tty-sessions-test rc=0
+ppc halt nic=default workload=open-close expect=busy-then-clean rc=0 [halt-after-udp] ppc nic=default workload=open-close socket=pass sent=0 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+ppc halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] ppc nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+ppc halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] ppc nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+ppc halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] ppc nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+loongarch64 configure rc=0
+loongarch64 kernel-sdk-check rc=0
+loongarch64 uapi-test rc=0
+loongarch64 libc-test rc=0
+loongarch64 distro_image rc=0
+loongarch64 linux-driver-compat rc=0
+loongarch64 rootfs-simplefs rc=0
+loongarch64 rootfs-ext4 rc=0
+loongarch64 qemu-distro rc=0
+loongarch64 tty-sessions-test rc=0
+loongarch64 halt nic=default workload=open-close expect=busy-then-clean rc=0 [halt-after-udp] loongarch64 nic=default workload=open-close socket=pass sent=0 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+loongarch64 halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] loongarch64 nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+loongarch64 halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] loongarch64 nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+loongarch64 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] loongarch64 nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+x86_64 configure rc=0
+x86_64 artifact-test rc=0
+x86_64 kernel-sdk-check rc=0
+x86_64 uapi-test rc=0
+x86_64 libc-test rc=0
+x86_64 compat-test rc=0
+x86_64 distro_image rc=0
+x86_64 linux-driver-compat rc=0
+x86_64 rootfs-simplefs rc=0
+x86_64 rootfs-ext4 rc=0
+x86_64 qemu-distro rc=0
+x86_64 tty-sessions-test rc=0
+x86_64 halt nic=default workload=open-close expect=clean rc=0 [halt-after-udp] x86_64 nic=default workload=open-close socket=-2 sent=None settle=0: clean-halt sealed=True expect=clean pass
+x86_64 halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] x86_64 nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+x86_64 halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] x86_64 nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+x86_64 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] x86_64 nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+i386 configure rc=0
+i386 kernel-sdk-check rc=0
+i386 uapi-test rc=0
+i386 libc-test rc=0
+i386 distro_image rc=0
+i386 linux-driver-compat rc=0
+i386 rootfs-simplefs rc=0
+i386 rootfs-ext4 rc=0
+i386 qemu-distro rc=0
+i386 tty-sessions-test rc=0
+i386 halt nic=default workload=open-close expect=clean rc=0 [halt-after-udp] i386 nic=default workload=open-close socket=-2 sent=None settle=0: clean-halt sealed=True expect=clean pass
+i386 halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] i386 nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+i386 halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] i386 nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+i386 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] i386 nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+aarch64 configure rc=0
+aarch64 kernel-sdk-check rc=0
+aarch64 uapi-test rc=0
+aarch64 libc-test rc=0
+aarch64 distro_image rc=0
+aarch64 linux-driver-compat rc=0
+aarch64 rootfs-simplefs rc=0
+aarch64 rootfs-ext4 rc=0
+aarch64 qemu-distro rc=0
+aarch64 tty-sessions-test rc=0
+aarch64 halt nic=default workload=open-close expect=clean rc=0 [halt-after-udp] aarch64 nic=default workload=open-close socket=-2 sent=None settle=0: clean-halt sealed=True expect=clean pass
+aarch64 halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] aarch64 nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+aarch64 halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] aarch64 nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+aarch64 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] aarch64 nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+arm32 configure rc=0
+arm32 artifact-test rc=255 retried
+arm32 kernel-sdk-check rc=0
+arm32 uapi-test rc=0
+arm32 libc-test rc=0
+arm32 distro_image rc=0
+arm32 linux-driver-compat rc=0
+arm32 rootfs-simplefs rc=0
+arm32 rootfs-ext4 rc=0
+arm32 qemu-distro rc=0 retried
+arm32 tty-sessions-test rc=0
+arm32 halt nic=default workload=open-close expect=clean rc=0 [halt-after-udp] arm32 nic=default workload=open-close socket=-2 sent=None settle=0: clean-halt sealed=True expect=clean pass
+arm32 halt nic=virtio workload=send-close expect=clean rc=0 [halt-after-udp] arm32 nic=virtio workload=send-close socket=pass sent=4 settle=0: clean-halt sealed=True expect=clean pass
+arm32 halt nic=stalled workload=send-close expect=busy-then-clean rc=0 [halt-after-udp] arm32 nic=stalled workload=send-close socket=pass sent=4 settle=0: refused-busy then clean-halt sealed=True expect=busy-then-clean pass
+arm32 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] arm32 nic=virtio workload=none socket=None sent=None settle=0: clean-halt sealed=True expect=clean pass
+rv64 configure rc=0
+rv64 kernel-sdk-check rc=0
+rv64 uapi-test rc=0
+rv64 libc-test rc=0
+rv64 distro_image rc=0
+rv64 linux-driver-compat rc=0
+rv64 rootfs-simplefs rc=0
+rv64 rootfs-ext4 rc=0
+rv64 qemu-distro rc=0
+stopped 2026-12-16T16:41:22+00:00 after arm32 (rv64-mips64 ran in fix-b)

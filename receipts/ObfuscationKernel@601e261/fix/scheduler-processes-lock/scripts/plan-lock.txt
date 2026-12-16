@@ -1,0 +1,4 @@
+lock-fix mips64 none mke2fs
+lock-fix ppc none mke2fs
+lock-main mips64 none mke2fs
+lock-main ppc none mke2fs

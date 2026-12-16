@@ -1,0 +1,11 @@
+# OS worktree: git -C ObfuscationOS worktree add ../wt/os-shutdown-stop-nic -b fix/shutdown-stop-nic origin/main (08d39dd)
+# second detached worktree at the same commit: /media/data1/tab-work/halt-after-udp/os-main
+scripts/oslane2.sh <tree> <sdk-root> fix fix   ppc loongarch64 x86_64 i386 aarch64 arm32   # OS tree
+scripts/oslane2.sh os-main <sdk-root> fix-b fix mips64 mips rv32 rv64                     # second tree
+scripts/oslane2.sh os-main <main sdk-root> main main <ten profiles>
+#   per profile: xmake f -c -y -m debug -a A --systoolchain_dir=<tc>/T --kernel_sdk=<sdk>/A/debug; then the CI distro
+#   lane steps; then python3 -B scripts/test_halt_after_udp.py --arch A --qemu <tc qemu> --kernel build/A/debug/distro/kernel.bin
+#   --rootfs build/A/debug/rootfs.ext4.img --nic {default,virtio,stalled} --workload {open-close,send-close,none} --expect ...
+# arm32 artifact-test checks: OK_TEST_KERNEL_SDK=<sdk>/arm32/debug OK_TEST_KERNEL_ARCH=arm32 OK_TEST_KERNEL_MODE=debug
+#   python3 -B -m unittest discover -s tests/tools -p 'test_*.py'; and xmake f -c ... -a arm32 && xmake -y -b -v artifact-test
+OK_TEST_KERNEL_SDK=<sdk>/x86_64/debug python3 -B -m unittest tests.tools.test_net_shutdown tests.tools.test_halt_after_udp_script

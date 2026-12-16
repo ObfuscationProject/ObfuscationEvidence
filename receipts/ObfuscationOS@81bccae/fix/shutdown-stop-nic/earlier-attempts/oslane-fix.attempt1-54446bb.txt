@@ -1,0 +1,19 @@
+start 2026-12-16T13:49:16+00:00 tree=/media/data1/Project/System/ObfuscationProject/wt/os-shutdown-stop-nic os=54446bb dirty=0 sdk=/media/data1/Project/System/ObfuscationProject/wt/kernel-halt-after-udp/build/sdk mode=fix
+x86_64 configure rc=0
+x86_64 artifact-test rc=0
+x86_64 kernel-sdk-check rc=0
+x86_64 uapi-test rc=0
+x86_64 libc-test rc=0
+x86_64 compat-test rc=0
+x86_64 distro_image rc=0
+x86_64 linux-driver-compat rc=0
+x86_64 rootfs-simplefs rc=0
+x86_64 rootfs-ext4 rc=0
+x86_64 qemu-distro rc=0
+x86_64 tty-sessions-test rc=0
+x86_64 halt nic=default workload=send-close expect=clean rc=0 [halt-after-udp] x86_64 nic=default workload=send-close socket=-2 sent=None: clean-halt sealed=True expect=clean pass
+x86_64 halt nic=virtio workload=send-close expect=clean rc=1 [halt-after-udp] x86_64 nic=virtio workload=send-close socket=pass sent=4: refused-busy sealed=False expect=clean fail: halt was refused-busy sealed=False
+x86_64 halt nic=virtio workload=none expect=clean rc=0 [halt-after-udp] x86_64 nic=virtio workload=none socket=None sent=None: clean-halt sealed=True expect=clean pass
+done 2026-12-16T14:10:57+00:00
+start 2026-12-16T14:11:05+00:00 tree=/media/data1/Project/System/ObfuscationProject/wt/os-shutdown-stop-nic os=54446bb dirty=0 sdk=/media/data1/Project/System/ObfuscationProject/wt/kernel-halt-after-udp/build/sdk mode=fix
+ppc configure rc=0

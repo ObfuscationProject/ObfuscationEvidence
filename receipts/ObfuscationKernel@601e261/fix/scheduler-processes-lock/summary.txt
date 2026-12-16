@@ -1,0 +1,36 @@
+fix/scheduler-processes-lock, 2026-12-16. ObfuscationKernel branch fix/scheduler-processes-lock from main 92d4885:
+ba582d0 (fix + model test) and 601e261 (docs only). Module ABI 88 and UAPI 0.17.0 unchanged (no exported header
+changed; the helper is src/user/resources_owner.hpp). runtime.cpp 671 lines (ratchet 671, untouched).
+
+Assertion: OK_SMP_KERNEL_ASSERT scope=hardware cpu=0 site=SchedulerState::processes on ppc and mips64, about 150
+bkl_asserts per guest mke2fs run, also at 92d4885.
+Root cause: replace_native_pages (src/user/runtime/vm.cpp:799 at 92d4885; calls at :822, :833, :875, :885) holds only the process's mm; a free
+mmap/munmap/mprotect/brk runs it without the kernel lock. Under OK_PRIVATE_PPC32_SIGNAL it calls
+private_ppc_space_update (src/user/runtime/signals.cpp:353-358, scan at :358) and under OK_PRIVATE_MIPS64_N64_SIGNAL
+private_n64_space_update (signals.cpp:169-173, scan at :173), which found the process with
+runtime_kernel->scheduler().processes(); SchedulerState::processes() (include/ok/sched/scheduler.hpp:1400-1403)
+calls check_lookup, which needs the task table or the BKL (scheduler.hpp:1426-1429). Only ppc (Linux processes) and
+mips64 (every process) carry per-space private signal state, hence the two profiles.
+Fix: user::resources_owner answers the caller's own process from this CPU's slot (spec 3.2 (b)), keeping the
+checked scan for any other process (as SyscallOriginTable::commit_space already assumes for free calls).
+
+Lanes (host QEMU = SysToolchain 0.1.0 QEMU 10.2.0, debug, one vCPU):
+- build-and-test lane, ten profiles, one at a time (lane2.sh -> kbuild.sh): xmake test 10/10 OK_TEST_PASS;
+  native-probe 9/9 pass (mips64 has no probe); kernel-sdk 10/10; eager fork image 10/10. kernel-lane/.
+- model: scripts/test_resources_owner.py --sanitize, ten profile selections: 10/10 (150 own-slot lookups count 0
+  bkl_asserts; one scan without the kernel lock counts 1 at SchedulerState::processes; admitted under it). model/.
+- hosted suite shard 3/8 (holds test_resources_owner.py): 19 passed, 0 failed. hosted-suite/.
+- GitHub Actions okernel on ba582d0 and 601e261: completed success (all jobs: source checks, hosted models, eight
+  hosted-suite shards, ten build-and-test profiles).
+- guest (scope=hardware): OS feat/packages-installer c750c4c recovery image (detached worktree, not pushed; packages
+  and guest e2fsprogs builds copied from the round 2 matrix, manifest hashes in guest/), zeroed 32 MiB disk, -nic none,
+  `/bin/mke2fs -F -q /disk/vda` then `service-ctl halt` (repro_halt_udp.py via guests.py):
+    SDK                         ppc                                         mips64
+    92d4885 (main)              146 bkl_asserts, ASSERT site=processes      150 bkl_asserts, ASSERT site=processes
+    ba582d0 (this branch)       every OK_SMP_KERNEL_CHECKS counter 0        every counter 0
+  lock_violations=0 in all four; all four halts clean. guest/.
+Separate pre-existing finding (not fixed here): with a started network link every profile counts one bkl_assert at
+bind_platform_irq (kernel src/interrupt/platform_irq.cpp:457 require_bkl): the OS virtio-net driver binds its
+interrupt from attach_interrupt (drivers/virtio/net.cpp) when a socket call starts the link, a free call without the
+kernel lock.
+Host instability and reruns: host-crashes.txt (shared with the OS round 2 receipt).

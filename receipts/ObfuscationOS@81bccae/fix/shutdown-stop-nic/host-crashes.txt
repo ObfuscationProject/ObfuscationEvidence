@@ -1,0 +1,5 @@
+2026-12-16T14:25:43+00:00 note: an orphaned 'xmake -y -b artifact-test' of the stopped first OS fix-lane attempt (54446bb, ppc) held the OS tree's xmake lock and stalled the second attempt's x86_64 configure for 13 min; killed (own process), no result affected
+2026-12-16T15:07:15+00:00 note: OS lanes restarted at 81bccae (stall rule); attempt 1 (54446bb) and attempt 2 (7d3f224) summaries kept as oslane-*-attempt*
+2026-12-16T15:59:09+00:00 OS fix-b lane rv32 rootfs-ext4: tools/kernel_sdk.py validate exited -1 ('failed(-1), unknown reason', host python3 crash signature) -> step rerun passed
+2026-12-16T16:20:08+00:00 OS CI run 49828243378 (81bccae): x86_64 jobs failed twice at apt 'Install host dependencies' (packages.microsoft.com 403 Forbidden, infrastructure); failed jobs rerun
+2026-12-16T16:37:25+00:00 OS fix lane arm32 qemu-distro try 1: xmake could not execv its own tools (kernel_sdk.py validate, xmake f: 'failed(-1)', host process-start failure) -> rerun passed

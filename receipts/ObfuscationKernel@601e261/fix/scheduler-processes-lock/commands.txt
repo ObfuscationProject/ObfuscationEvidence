@@ -1,0 +1,8 @@
+# Kernel worktree: git -C ObfuscationKernel worktree add ../wt/kernel-scheduler-processes-lock -b fix/scheduler-processes-lock origin/main (92d4885)
+python3 scripts/check_runtime_split.py                       # 671/671
+python3 -B scripts/test_resources_owner.py --sanitize --output <dir>   # ten profile selections
+python3 -B scripts/hosted_suite.py --output <dir> --shard 3/8 --jobs 4 --ext4-fixture
+ARCHES="ppc mips64 i386 x86_64 aarch64 arm32 rv64 rv32 loongarch64 mips" scripts/lane2.sh
+scripts/run-lock.sh     # recovery images (OS feat/packages-installer c750c4c, detached) against this branch's and main's SDK, ppc + mips64
+OK_CRASH_LOG=crashes-r2.txt OK_GUEST_WORKERS=1 OK_GUEST_TREE=os-pkg python3 -B scripts/guests.py scripts/plan-lock.txt
+#   = repro_halt_udp.py --arch A --nic none --workload mke2fs per plan line; counters read from guest/*/serial.log
