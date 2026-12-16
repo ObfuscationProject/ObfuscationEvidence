@@ -1,0 +1,22 @@
+start 2026-12-16T10:44:03+00:00 kernel=db41ec5
+boot_memory rc=0 OK_HOST boot_memory efi=pass malta=pass kernel_plan=pass kernel_map=pass
+e820_memory rc=0 PASS hosted E820: exact 64-bit ranges, reservations, disabled/unknown records, capacity, truncation and unchanged failure output
+fdt_memory rc=0 PASS bounded FDT memory parser (hosted parsing; no firmware handoff)
+physical_map rc=0 OK_HOST physical_map model=pass
+frame_allocator rc=0 PASS: runtime-sized physical frame bookkeeping, concurrent model (hosted model)
+slab rc=0 OK_HOST slab classes=pass release=pass reclaim=pass limits=pass reserve=pass large=pass policy=pass
+page_cache rc=0 OK_HOST page_cache index=pass dirty=pass pins=pass evict=pass truncate=pass clear=pass limits=pass
+native_page_pool rc=0 PASS native page provider: user/object ownership, copy-on-write references, opaque lease generations, exact backing, reserve quota, accounting and ret
+native_mapping_pages rc=0 PASS native mapping metadata: contiguous growth, publication pin, retirement bytes, fallible clone, in-place replacement, unique relocation and retain
+mapping_view rc=0 PASS mapping view: contiguous records, ascending order, page lookup, absent and over-window rejection; hosted=1 guest=0
+process_resources rc=0 PASS ppc: process resource model
+irq_wait_time rc=0 OK_HOST irq_wait_time model=pass
+run_queues rc=0 PASS ppc OK_RUN_QUEUES scope=model checks=71715 model_cpus=4 host_threads=4 guest=0 hardware_smp=0
+cpu_topology rc=0 OK_CPU_TOPOLOGY scope=model fdt_cases=42 acpi_cases=55 fdt_prefixes=1167 corpus=20000 qemu_dtbs=0 qemu_skipped=4
+smp_locks rc=0 OK_SMP_GATES scope=model mode=debug checks=30051
+native_vm-i386,x86_64 rc=0 PASS x86_64 hosted native VM transactions
+native_vm-aarch64,arm32 rc=0 PASS arm32 hosted native VM transactions
+native_vm-rv64,rv32 rc=0 PASS rv32 hosted native VM transactions
+native_vm-loongarch64,mips rc=0 PASS mips hosted native VM transactions
+native_vm-mips64,ppc rc=0 PASS ppc hosted native VM transactions
+done 2026-12-16T10:57:38+00:00

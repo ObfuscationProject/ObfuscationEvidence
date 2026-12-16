@@ -1,0 +1,30 @@
+start 2026-12-16T10:48:58+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+i386 rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T10:54:36+00:00
+start 2026-12-16T10:54:36+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+x86_64 rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T10:59:02+00:00
+start 2026-12-16T10:59:02+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+aarch64 rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:02:58+00:00
+start 2026-12-16T11:02:59+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+arm32 rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:06:58+00:00
+start 2026-12-16T11:06:58+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+rv64 rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:11:03+00:00
+start 2026-12-16T11:11:03+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+rv32 rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:14:32+00:00
+start 2026-12-16T11:14:32+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+loongarch64 rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:19:20+00:00
+start 2026-12-16T11:19:20+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+mips rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:22:57+00:00
+start 2026-12-16T11:22:57+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+mips64 rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:26:37+00:00
+start 2026-12-16T11:26:37+00:00 tree=/media/data1/tab-work/halt-after-udp/os-proto os=c750c4c dirty=1 sdk=/media/data1/tab-work/halt-after-udp/sdk-base lanes=recovery
+ppc rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:29:35+00:00

@@ -1,0 +1,19 @@
+pass         3s test_irq_wait_time.py
+pass         4s test_cpu_topology.py
+pass         2s test_n_tty_model.py
+pass        30s test_ext4_replay_view.py
+pass        86s test_linux_clone_preparation.py
+pass        94s test_access_semantics.py
+pass        89s test_native_credentials.py
+pass        10s test_native_signal_mask.py
+pass        82s test_native_futex_signal.py
+pass         1s test_physical_map.py
+pass        12s test_network_wire.py
+pass         1s test_qualified_memory.py
+pass         3s test_realtime_clock.py
+pass         1s test_space_table.py
+pass        82s test_native_poll_signal.py
+pass        90s test_native_stat.py
+pass       144s test_process_sessions.py
+pass       146s test_thread_lifecycle.py
+hosted suite shard 3/8: 18 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/halt-after-udp/suite/shard-3

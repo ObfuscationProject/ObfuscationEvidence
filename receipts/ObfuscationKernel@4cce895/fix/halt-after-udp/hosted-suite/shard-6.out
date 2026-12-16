@@ -1,0 +1,27 @@
+/media/data1/tab-work/halt-after-udp/suite/shard-6/fixtures/clean.img e5f884caf82fa9f003bcd0b36fb8dd8e144a7fa775a18af3555b6769f7501cee
+pass        70s test_console_input.py
+pass       153s test_child_autoreap_scheduler.py
+pass         5s test_linux_exec.py
+pass       160s test_fd_readiness.py
+pass       278s test_ext4_mounted.py
+pass       136s test_linux_poll.py
+pass        11s test_native_child_siginfo.py
+pass        95s test_native_child_exit_runtime.py
+pass       145s test_linux_timers.py
+pass        78s test_native_group_signal.py
+pass        14s test_native_signal_delivery_x86_64.py
+pass       390s test_checked_ownership.py
+pass        23s test_native_syscall_restart.py
+pass        56s test_native_signal_mips64_n64.py
+pass       100s test_native_terminal_signal.py
+pass        17s test_object_pool.py
+pass        99s test_native_tty.py
+pass        40s test_posix_ext4_truncate.py
+pass        87s test_shared_backend_capture.py
+pass         1s test_tsc_sync.py
+pass         1s test_uaccess.py
+pass        11s test_wait_registration.py
+pass        87s test_terminal_control.py
+pass       761s test_native_pipe_vector_origin.py
+pass       774s test_native_signal_runtime.py
+hosted suite shard 6/8: 25 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/halt-after-udp/suite/shard-6

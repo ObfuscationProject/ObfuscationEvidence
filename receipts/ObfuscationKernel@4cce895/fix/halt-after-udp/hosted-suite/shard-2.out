@@ -1,0 +1,23 @@
+pass         0s test_display_input_uapi.py
+pass         1s test_firmware_handoff.py
+pass         3s test_block_cache.py
+pass        27s test_ext4_attributes.py
+pass        31s test_ext4_recovery.py
+pass       106s test_linux_fds.py
+pass       113s test_linux_mkdir.py
+pass        95s test_linux_paths.py
+pass         0s test_module_exports.py
+pass       108s test_linux_openat.py
+pass        77s test_native_console_control.py
+pass       115s test_linux_positional.py
+pass        84s test_native_pipe_write_signal.py
+pass       123s test_native_mount_info.py
+pass       276s test_linux_stat.py
+pass        73s test_native_signal_target.py
+pass         3s test_page_cache.py
+pass         3s test_translation_windows.py
+pass       172s test_native_pty.py
+fail(1)    362s test_native_futex_bucket.py
+pass       127s test_native_vm.py
+hosted suite shard 2/8: 20 passed, 1 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/halt-after-udp/suite/shard-2
+FAILED test_native_futex_bucket.py: /media/data1/tab-work/halt-after-udp/suite/shard-2/native_futex_bucket.log

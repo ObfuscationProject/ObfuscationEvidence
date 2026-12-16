@@ -1,0 +1,44 @@
+fix/halt-after-udp, 2026-12-16. ObfuscationKernel branch fix/halt-after-udp: db41ec5 (fix + tests) and 4cce895 (docs
+only; src/include/tests identical to db41ec5). All runs below used db41ec5 sources; module ABI 88, UAPI 0.17.0
+unchanged (no exported header changed). Base: kernel main 92d4885.
+
+Root cause: src/core/kernel.cpp:2124-2127 at 92d4885, Kernel::shutdown_preflight_producers refused PREPARE as
+unsupported ("active network producers are not shutdown-qualified") when native_udp_.configured(),
+native_udp_executor_.activated() or native_tcp_clock_generation_ held; none returns to zero after the first UDP
+socket() configured the link, so a closed socket refused every later halt (power syscall: unsupported -> -95).
+Hosted probe at 92d4885 (power-model/baseline-probe.txt): producers code=7 (unsupported), message as above,
+power_prepare=-95.
+
+Profile specificity (guest/qemu-default-nic.txt, QEMU 10.2 `info network` with the installer gate's machine args):
+default NIC virtio-net-pci on loongarch64 virt and ppce500 (bound by the OS virtio-net PCI transport); e1000 on
+i386/x86_64 pc; pcnet on malta (mips, mips64); virtio-net-pci on Arm virt, but the OS uses virtio-mmio there; none on
+RISC-V virt. Without a bound NIC socket() fails, no link is configured and the halt is clean. Same kernel path on
+every profile: with a modern virtio-net added all ten refused.
+
+Lanes (scripts/, host QEMU from SysToolchain 0.1.0 = QEMU 10.2.0, debug, one vCPU, at most two QEMU at a time):
+- CI build-and-test lane, ten profiles (lane.sh -> kbuild.sh): xmake test 10/10 OK_TEST_PASS; xmake native-probe
+  9/9 *_NATIVE_PASS / OK_NATIVE_TEST_PASS (mips64 has no probe); kernel-sdk export 10/10; eager fork fallback image
+  (--native_cow_fork=n) 10/10. kernel-lane/.
+- Hosted models (models.sh, --sanitize): 20/20 (15 suites + native_vm x 5 profile pairs). hosted-models/.
+- Hosted suite (suite.sh: hosted_suite.py --shard I/8 --jobs 4 --ext4-fixture), all eight shards: see
+  hosted-suite/summary.txt and shard-*.out. Includes test_native_power_dispatch.py (15 modes, new runner) in shard 4
+  and test_net_runtime.py in shard 1.
+- Power dispatch model (scripts/test_native_shutdown_runtime.py --power): 15/15 modes; the five new modes
+  (udp-closed, udp-open, udp-inflight, tcp-owner, link-retired) fail at 92d4885 except link-retired (kept refusal).
+- Guest reproduction (scope=hardware; repro_halt_udp.py via guests.py): OS feat/packages-installer c750c4c recovery
+  image (detached worktrees os/ and os-proto/, not pushed), zeroed 32 MiB disk published as /disk/vda;
+  `/bin/mke2fs -F -q /disk/vda` (libuuid UDP MAC lookup; each run shows net=1 in the kernel's per-exit family counters)
+  then `service-ctl halt`. os-proto.diff is an OS prototype that admits a started link and resets the NIC in
+  shutdown_stop_producers, so the kernel is the only difference between the first two rows:
+    kernel SDK   OS            default NIC                        virtio-net          virtio-net, no socket
+    92d4885      prototype     refused loongarch64, ppc; 8 clean  10 refused          10 clean
+    db41ec5      prototype     10 clean                           10 clean            10 clean
+    db41ec5      c750c4c       refused loongarch64, ppc; 8 clean  10 refused          not run
+  refused = OK_INIT_CONTROL 1 ERROR code=unsupported (EOPNOTSUPP); clean = OK_RECOVERY_SHUTDOWN target=raw
+  state=flushed + OK_SHUTDOWN clean=1 action=halt (56/56 clean runs). The third row is the OS's own refusal
+  (SystemGuiRuntime::shutdown_preflight: network_started_), which remains until the OS stops its NIC at shutdown.
+- OS gates on the db41ec5 SDK (gates.py; OS c750c4c as is): installer (3 boots, guest format) 10/10, packages
+  (6 boots) 10/10. os-gates/.
+Host instability and reruns: host-crashes.txt.
+GitHub Actions okernel run 49793223622 on 4cce895 (push of fix/halt-after-udp): completed success (source-checks,
+20 hosted-models jobs, 8 hosted-suite shards, 10 build-and-test profiles).

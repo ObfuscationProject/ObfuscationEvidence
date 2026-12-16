@@ -1,0 +1,21 @@
+/media/data1/tab-work/halt-after-udp/suite/shard-8/fixtures/clean.img b00f74f68bf51b935bd82df592a6d69e15e093c008235e623a940d5ed7317813
+pass         0s test_deadlines.py
+pass         3s test_boot_memory.py
+pass        18s test_display_seat.py
+pass        64s test_ext4_initial_attributes.py
+pass        63s test_ext4_owned_edges.py
+pass       106s test_ext4_mounted_create.py
+pass         1s test_linux_user_abi.py
+pass       158s test_descriptor_races.py
+pass        66s test_native_child_exit_exec_audit.py
+pass       104s test_linux_seek.py
+pass       127s test_linux_pipes.py
+pass        14s test_native_signal_action.py
+pass        10s test_native_signal_frame_x86_64.py
+pass        63s test_native_pipe_blocking_write.py
+pass        11s test_robust_futex.py
+pass         9s test_smp_locks.py
+pass        61s test_native_signal_wait.py
+pass       162s test_path_reference.py
+pass       571s test_native_sleep_interruption.py
+hosted suite shard 8/8: 19 passed, 0 failed, 9 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/halt-after-udp/suite/shard-8

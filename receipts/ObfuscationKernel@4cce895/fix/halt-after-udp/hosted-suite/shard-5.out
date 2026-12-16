@@ -1,0 +1,25 @@
+pass         3s test_block_sessions.py
+pass         4s test_archive.py
+pass       115s test_kernel_services.py
+pass       122s test_linux_directory.py
+pass       131s test_linux_rename.py
+pass        31s test_linux_stat_blocks_oracle.py
+pass       132s test_linux_sleep.py
+pass       383s test_native_job_control.py
+pass        69s test_native_pipe_sigpipe.py
+pass       770s test_ext4_maintained_times.py
+pass        72s test_native_sessions.py
+pass        16s test_native_signal_mips_o32.py
+pass        14s test_native_signal_wait_codec.py
+pass       786s test_native_exec_arguments.py
+pass        20s test_net_core.py
+pass         2s test_net_service_gate.py
+pass        16s test_pending_signals.py
+pass         1s test_realtime.py
+pass         2s test_runtime_frame_bridge.py
+pass       102s test_native_wait_ownership.py
+pass         4s test_vfs_namespace.py
+pass        36s test_vfs_mount_preflight.py
+pass       606s test_native_pipe_vector_continuation.py
+pass      1487s test_native_futex_operations.py
+hosted suite shard 5/8: 24 passed, 0 failed, 12 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/halt-after-udp/suite/shard-5

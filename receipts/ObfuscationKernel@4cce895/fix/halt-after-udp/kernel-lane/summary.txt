@@ -1,0 +1,12 @@
+start 2026-12-16T10:35:33+00:00 kernel=db41ec5
+i386 test rc=0 OK_TEST_PASS arch=i386 | probe rc=0  | sdk rc=0 | eager rc=0
+x86_64 test rc=0 OK_TEST_PASS arch=x86_64 | probe rc=0 scope=hardware boot_wait=pass pit_gsi=pass ua | sdk rc=0 | eager rc=0
+aarch64 test rc=0 OK_TEST_PASS arch=aarch64 | probe rc=0  | sdk rc=0 | eager rc=0
+arm32 test rc=0 OK_TEST_PASS arch=arm32 | probe rc=0  | sdk rc=0 | eager rc=0
+rv32 test rc=0 OK_TEST_PASS arch=rv32 | probe rc=0  | sdk rc=0 | eager rc=0
+rv64 test rc=0 OK_TEST_PASS arch=rv64 | probe rc=0  | sdk rc=0 | eager rc=0
+mips test rc=0 OK_TEST_PASS arch=mips | probe rc=0  | sdk rc=0 | eager rc=0
+loongarch64 test rc=0 OK_TEST_PASS arch=loongarch64 | probe rc=0  | sdk rc=0 | eager rc=0
+ppc test rc=0 OK_TEST_PASS arch=ppc | probe rc=0  | sdk rc=0 | eager rc=0
+mips64 test rc=0 OK_TEST_PASS arch=mips64 | probe rc=0 no QEMU execution probe | sdk rc=0 | eager rc=0
+done 2026-12-16T10:58:51+00:00

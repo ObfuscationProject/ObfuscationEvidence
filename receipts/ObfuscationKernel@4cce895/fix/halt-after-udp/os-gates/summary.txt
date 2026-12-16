@@ -1,0 +1,23 @@
+start 2026-12-16T11:58:59 os=c750c4c
+i386 installer rc=0 attempts=1 [installer] i386: pass (3 boots)
+x86_64 installer rc=0 attempts=1 [installer] x86_64: pass (3 boots)
+i386 packages rc=0 attempts=1 [packages] i386: pass (6 boots)
+aarch64 installer rc=0 attempts=1 [installer] aarch64: pass (3 boots)
+x86_64 packages rc=0 attempts=1 [packages] x86_64: pass (6 boots)
+arm32 installer rc=1 attempts=1 [installer] arm32: fail (2 boots): 'pkg -R /target -r /srv/recovery bootstrap': expected 'OK_PKG op=bootstrap name=base version=0.1.0' in:
+aarch64 packages rc=0 attempts=1 [packages] aarch64: pass (6 boots)
+rv64 installer rc=0 attempts=1 [installer] rv64: pass (3 boots)
+arm32 packages rc=0 attempts=1 [packages] arm32: pass (6 boots)
+rv64 packages rc=0 attempts=1 [packages] rv64: pass (6 boots)
+rv32 installer rc=0 attempts=1 [installer] rv32: pass (3 boots)
+loongarch64 installer rc=0 attempts=1 [installer] loongarch64: pass (3 boots)
+rv32 packages rc=0 attempts=1 [packages] rv32: pass (6 boots)
+loongarch64 packages rc=0 attempts=1 [packages] loongarch64: pass (6 boots)
+mips installer rc=0 attempts=1 [installer] mips: pass (3 boots)
+mips packages rc=0 attempts=1 [packages] mips: pass (6 boots)
+mips64 installer rc=0 attempts=1 [installer] mips64: pass (3 boots)
+ppc installer rc=0 attempts=1 [installer] ppc: pass (3 boots)
+mips64 packages rc=0 attempts=1 [packages] mips64: pass (6 boots)
+ppc packages rc=0 attempts=1 [packages] ppc: pass (6 boots)
+done 2026-12-16T12:07:10
+arm32 installer rc=0 attempts=2 (manual rerun after the EIO above) [installer] arm32: pass (3 boots)

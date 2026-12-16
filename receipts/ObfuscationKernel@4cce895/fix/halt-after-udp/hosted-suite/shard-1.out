@@ -1,0 +1,22 @@
+pass         9s test_futex_word.py
+pass       104s test_ext4_gate_concurrency.py
+pass       133s test_checked_vfs.py
+pass        36s test_job_control_model.py
+pass       206s test_group_transition.py
+pass       129s test_initial_child.py
+pass        80s test_linux_file_io_equivalence.py
+pass       196s test_native_child_exit_lifecycle.py
+pass       187s test_native_entry_stacks.py
+pass        17s test_native_signal_altstack_delivery.py
+pass        62s test_native_process_signal.py
+pass         2s test_owed_wakes.py
+pass       136s test_scheduler_waits.py
+pass         3s test_slab.py
+pass        17s test_tty_open.py
+pass        28s test_vfs_mount_snapshot.py
+pass       149s test_wait_hash.py
+pass       374s test_net_runtime.py
+pass       668s test_native_futex.py
+timeout   3601s test_ext4_durable.py
+hosted suite shard 1/8: 19 passed, 1 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/halt-after-udp/suite/shard-1
+FAILED test_ext4_durable.py: /media/data1/tab-work/halt-after-udp/suite/shard-1/ext4_durable.log

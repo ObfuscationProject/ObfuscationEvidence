@@ -1,0 +1,12 @@
+start 2026-12-16T11:10:29+00:00 tree=/media/data1/tab-work/halt-after-udp/os os=c750c4c dirty=0 sdk=/media/data1/tab-work/halt-after-udp/sdk-fix lanes=gate
+i386 rc=0 abi="abi_version": 88 retries=0
+x86_64 rc=0 abi="abi_version": 88 retries=0
+aarch64 rc=0 abi="abi_version": 88 retries=0
+arm32 rc=0 abi="abi_version": 88 retries=0
+rv64 rc=0 abi="abi_version": 88 retries=0
+rv32 rc=0 abi="abi_version": 88 retries=0
+loongarch64 rc=0 abi="abi_version": 88 retries=0
+mips rc=0 abi="abi_version": 88 retries=0
+mips64 rc=0 abi="abi_version": 88 retries=0
+ppc rc=0 abi="abi_version": 88 retries=0
+done 2026-12-16T11:51:46+00:00

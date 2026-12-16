@@ -1,0 +1,4 @@
+start 2026-12-16T11:03:01 30 runs
+base-proto i386 nic=virtio workload=mke2fs result=refused-unsupported mke2fs=None attempts=1 out=OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=3 wait=3 selector=60 output=2146428948 format=status outcome=arm result=-11 live=1 | OK_INIT_CONTROL 1 ERROR code=uns
+base-proto i386 nic=default workload=mke2fs result=clean-halt mke2fs=None attempts=1 out=OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=3 wait=3 selector=60 output=2146428948 format=status outcome=arm result=-11 live=1 | NATIVE_PID1 scope=hardware profi
+base-proto i386 nic=virtio workload=none result=clean-halt mke2fs=None attempts=1 out=OK_NATIVE scope=hardware interrupt=preempted | OK_NATIVE_CHILD_WAIT pid=58 tid=58 request=3 wait=3 selector=59 output=2146428948 format=status outcome=arm resul

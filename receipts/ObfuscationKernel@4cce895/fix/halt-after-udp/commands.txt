@@ -1,0 +1,16 @@
+# Kernel worktree: git -C ObfuscationKernel worktree add ../wt/kernel-halt-after-udp -b fix/halt-after-udp origin/main (92d4885)
+# W=wt/kernel-halt-after-udp, scratch S=/media/data1/tab-work/halt-after-udp, SysToolchain 0.1.0 at ~/.cache/systoolchain-0.1.0/tc
+python3 scripts/check_runtime_split.py                                    # runtime.cpp 671 (limit 671), includes 1
+python3 -B scripts/test_native_shutdown_runtime.py --power --output $S/power-baseline   # the 10 existing modes with the kernel.cpp change, before the new modes: 10/10
+python3 -B scripts/test_native_shutdown_runtime.py --power --output $S/power-fixed-1    # 15/15 (new modes) at db41ec5
+#   the same binary built from 92d4885's src/core/kernel.cpp: udp-closed, udp-open, udp-inflight, tcp-owner fail; probe -> power-model/baseline-probe.txt
+scripts/lane.sh      # per profile: kbuild.sh A 1 test; xmake native-probe; kbuild.sh A 1 sdk; eager fork image
+scripts/models.sh    # CI hosted-models matrix with --sanitize
+scripts/suite.sh 4 1 2 3 5 6 7 8   # then relaunched as suite.sh 2 3 5 / suite.sh 6 7 8 in parallel (see hosted-suite/summary.txt)
+# OS (detached worktrees of origin/feat/packages-installer c750c4c; os-proto has os-proto.diff applied; nothing pushed)
+#   inputs: copies of the round 2 matrix's packages builds pk-<A>-h and guest e2fsprogs builds e2fs-<A>-c (manifest hashes in os-builds/)
+#   SDKs: sdk-base = copy of the kernel main 92d4885 debug export (wt/kernel-main-sdk-pkg); sdk-fix = this branch's export (db41ec5)
+scripts/run-base-proto.sh   # osbuild.sh os-proto sdk-base base-proto recovery A
+scripts/run-fix.sh          # osbuild.sh os sdk-fix fix-asis gate A...; osbuild.sh os-proto sdk-fix fix-proto recovery A...
+scripts/chain.sh            # guests.py plan-base-proto/fix-proto/fix-asis (repro_halt_udp.py), then gates.py (test_installer --format-size 32, test_packages)
+# QEMU default NIC per board: printf 'info network\nquit\n' | qemu-system-X <gate machine args> -S -display none -serial none -monitor stdio

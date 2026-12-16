@@ -1,0 +1,25 @@
+pass         0s test_e820_memory.py
+pass         1s test_clock_counter.py
+pass         3s test_fdt_memory.py
+pass         3s test_kernel_work.py
+pass        32s test_devfs_terminals.py
+pass        53s test_ext4_fs.py
+pass       108s test_linux_clock_set.py
+pass       109s test_linux_credentials.py
+pass        83s test_linux_process.py
+pass         1s test_native_mapping_pages.py
+pass         5s test_metadata_buffers.py
+pass        11s test_native_metadata.py
+pass        17s test_native_page_pool.py
+pass        82s test_linux_udp_connected.py
+pass        82s test_native_pipe_signal.py
+pass        85s test_native_poll_temporary_mask.py
+pass        85s test_native_power_dispatch.py
+pass       175s test_run_queues.py
+pass        17s test_shutdown_coordinator.py
+pass        15s test_sysfs_cpu.py
+pass         1s test_tlb_tags.py
+pass       726s test_native_exec_eviction.py
+pass       708s test_native_syscall_origin.py
+pass       717s test_native_robust.py
+hosted suite shard 4/8: 24 passed, 0 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/halt-after-udp/suite/shard-4
