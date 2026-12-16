@@ -1,0 +1,244 @@
+{
+  "architecture": "aarch64",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "passed",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/aarch64-elf/bin/qemu-system-aarch64",
+    "-device",
+    "virtio-gpu-device,id=gpu0",
+    "-device",
+    "virtio-keyboard-device,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-mouse-device,id=seatmouse,display=gpu0",
+    "-M",
+    "virt",
+    "-cpu",
+    "cortex-a57",
+    "-m",
+    "512M",
+    "-kernel",
+    "/media/data1/Project/System/ObfuscationProject/wt/os-compositor/build/aarch64/debug/fixtures/compositor/distro/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb,id=ramfb0",
+    "-device",
+    "virtio-keyboard-device",
+    "-device",
+    "virtio-mouse-device",
+    "-drive",
+    "file=/media/data1/tab-work/compositor/tmp/ok-comp-7y8_4z19/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-device,drive=fsdisk",
+    "-global",
+    "virtio-mmio.force-legacy=false",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-device,rng=entropy0",
+    "-qmp",
+    "unix:/media/data1/tab-work/compositor/tmp/ok-comp-7y8_4z19/qmp.sock,server=on,wait=off"
+  ],
+  "lease": {
+    "display": "virtio-gpu0",
+    "node": "/dev/display0",
+    "mode": [
+      640,
+      480
+    ],
+    "generation": 1
+  },
+  "inputs": [
+    {
+      "device": "virtio-input0",
+      "node": "/dev/input/event0"
+    },
+    {
+      "device": "virtio-input1",
+      "node": "/dev/input/event1"
+    }
+  ],
+  "window": {
+    "x": 160,
+    "y": 120,
+    "width": 320,
+    "height": 240
+  },
+  "client_globals": [
+    "4",
+    "1",
+    "1",
+    "5"
+  ],
+  "frames": {
+    "A": {
+      "pattern": "A",
+      "expected_digest": "0x141c2fa5",
+      "client_digest": "0x141c2fa5",
+      "compositor_frame": 2,
+      "vblank_sequence": 27,
+      "rect_digest": "0x141c2fa5",
+      "readback_rect_digest": "0x141c2fa5",
+      "frame_digest": "0xf44a9fa5",
+      "readback_frame_digest": "0xf44a9fa5"
+    },
+    "B": {
+      "pattern": "B",
+      "expected_digest": "0x444cfbe5",
+      "client_digest": "0x444cfbe5",
+      "compositor_frame": 3,
+      "vblank_sequence": 50,
+      "rect_digest": "0x444cfbe5",
+      "readback_rect_digest": "0x444cfbe5",
+      "frame_digest": "0xcb810be5",
+      "readback_frame_digest": "0xcb810be5"
+    },
+    "C": {
+      "pattern": "C",
+      "expected_digest": "0x736e4bc5",
+      "client_digest": "0x736e4bc5",
+      "compositor_frame": 4,
+      "vblank_sequence": 73,
+      "rect_digest": "0x736e4bc5",
+      "readback_rect_digest": "0x736e4bc5",
+      "frame_digest": "0xcd14cbc5",
+      "readback_frame_digest": "0xcd14cbc5"
+    }
+  },
+  "screendumps": {
+    "A": {
+      "size": [
+        640,
+        480
+      ],
+      "quadrants": {
+        "top_left": [
+          255,
+          0,
+          0
+        ],
+        "top_right": [
+          0,
+          255,
+          0
+        ],
+        "bottom_left": [
+          0,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          255,
+          0
+        ]
+      },
+      "border": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        32,
+        48,
+        64
+      ]
+    },
+    "B": {
+      "size": [
+        640,
+        480
+      ],
+      "quadrants": {
+        "top_left": [
+          0,
+          255,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          128,
+          128,
+          128
+        ],
+        "bottom_right": [
+          255,
+          128,
+          0
+        ]
+      },
+      "border": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        32,
+        48,
+        64
+      ]
+    },
+    "C": {
+      "size": [
+        640,
+        480
+      ],
+      "quadrants": {
+        "top_left": [
+          128,
+          0,
+          0
+        ],
+        "top_right": [
+          0,
+          128,
+          0
+        ],
+        "bottom_left": [
+          0,
+          0,
+          128
+        ],
+        "bottom_right": [
+          128,
+          128,
+          0
+        ]
+      },
+      "border": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        32,
+        48,
+        64
+      ]
+    }
+  },
+  "keyboard": {
+    "device": "virtio-input1",
+    "code": 30
+  },
+  "pointer": {
+    "device": "virtio-input0",
+    "button": 272,
+    "motion": [
+      166,
+      124
+    ]
+  },
+  "release": {
+    "presents": 5
+  }
+}

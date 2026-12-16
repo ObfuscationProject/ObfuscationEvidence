@@ -1,0 +1,10 @@
+x86_64 try=1 seconds=11 PASS scope=hardware arch=x86_64 display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input0 pointer=virtio-input1 presents=5
+i386 try=1 seconds=15 PASS scope=hardware arch=i386 display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input0 pointer=virtio-input1 presents=5
+aarch64 try=1 seconds=9 PASS scope=hardware arch=aarch64 display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input1 pointer=virtio-input0 presents=5
+arm32 try=1 seconds=10 PASS scope=hardware arch=arm32 display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input1 pointer=virtio-input0 presents=5
+rv64 try=1 seconds=10 PASS scope=hardware arch=rv64 display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input1 pointer=virtio-input0 presents=5
+rv32 try=1 seconds=9 PASS scope=hardware arch=rv32 display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input1 pointer=virtio-input0 presents=5
+loongarch64 try=1 seconds=7 PASS scope=hardware arch=loongarch64 display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input0 pointer=virtio-input1 presents=5
+mips try=1 seconds=9 PASS scope=hardware arch=mips display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input0 pointer=virtio-input1 presents=5
+mips64 try=1 seconds=10 PASS scope=hardware arch=mips64 display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input0 pointer=virtio-input1 presents=5
+ppc try=1 seconds=7 PASS scope=hardware arch=ppc display=virtio-gpu0 mode=640x480 frames=A,B,C keyboard=virtio-input0 pointer=virtio-input1 presents=5

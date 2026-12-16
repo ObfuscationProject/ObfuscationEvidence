@@ -1,0 +1,25 @@
+OK_SEAT_BRIDGE lease=pass generation=1 display=fake-display0 node=/fake/display0 mode=640x480 pitch=2560 refresh_mhz=60000 inputs=1
+OK_SEAT_BRIDGE input index=0 device=fake-input0 node=fifo capabilities=0x00000007
+OK_COMPOSITOR ready socket=/media/data1/tab-work/compositor/host-final/revocation/xdg/wayland-0 output=fake-display0 mode=640x480 devices=1 shim=epoll,eventfd,flock
+OK_COMPOSITOR client=spawned pid=3115206
+OK_COMPOSITOR client=connected pid=3115206
+OK_WL_CLIENT connected compositor=4 shm=1 xdg_wm_base=1 seat=5
+OK_WL_CLIENT configured serial=1
+OK_COMPOSITOR toplevel=mapped surface=1 title=wlprobe app_id=org.obfuscationos.wlprobe x=160 y=120 width=320 height=240
+OK_COMPOSITOR focus=keyboard surface=1
+OK_COMPOSITOR focus=pointer surface=1 x=160 y=120
+OK_WL_CLIENT keymap format=0 size=0
+OK_WL_CLIENT keyboard=enter
+OK_WL_CLIENT pointer=enter x=160 y=120
+OK_SEAT_BRIDGE present serial=1 sequence=1 rect=0,0,0x0 rect_digest=0x00000000 frame_digest=0x6a9a9dc5
+OK_COMPOSITOR frame=1 sequence=1 rect=0,0,0x0 rect_digest=0x00000000 frame_digest=0x6a9a9dc5 readback_rect=0x00000000 readback_frame=0x6a9a9dc5 match=pass
+OK_SEAT_BRIDGE present serial=2 sequence=2 rect=160,120,320x240 rect_digest=0x141c2fa5 frame_digest=0xf44a9fa5
+OK_COMPOSITOR frame=2 sequence=2 rect=160,120,320x240 rect_digest=0x141c2fa5 frame_digest=0xf44a9fa5 readback_rect=0x141c2fa5 readback_frame=0xf44a9fa5 match=pass
+OK_WL_CLIENT frame=1 pattern=A size=320x240 digest=0x141c2fa5
+OK_SEAT_BRIDGE revoked=pass
+OK_COMPOSITOR revoked=pass
+OK_COMPOSITOR client=disconnected pid=3115206
+OK_COMPOSITOR toplevel=unmapped surface=1
+OK_WL_CLIENT fail=dispatch errno=32
+OK_COMPOSITOR exit=3 client_exit=1 frames=2
+OK_SEAT_BRIDGE release=revoked presents=2 child_exit=3

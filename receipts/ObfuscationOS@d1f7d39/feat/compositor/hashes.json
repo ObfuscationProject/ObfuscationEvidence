@@ -1,0 +1,144 @@
+{
+  "os_matrix_head": "d1f7d39",
+  "os_branch_head_at_collection": "20f439f",
+  "os_dirty_at_collection": false,
+  "kernel": "92d4885965bf8e3d3b929e1de989c2b3f637752c",
+  "archives": {
+    "gcc-14.3.0.tar.xz": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+    "pixman-0.46.4.tar.gz": "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c",
+    "wayland-1.26.0.tar.xz": "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3",
+    "wayland-protocols-1.50.tar.xz": "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5"
+  },
+  "sdk_manifests": {
+    "i386": "2d916e25b9abf6b9dad9f7d7af80bc9d62c9c626f19fd2ab3b62fec6e2604323",
+    "x86_64": "73b652b8cbe79caa02b7c826e2f64798f4a11a4fc94149891ee8d393e066bf25",
+    "aarch64": "6ee764255eb0f8dc093d4a1ac915586c25dacc2e89cd04007f4723312a965442",
+    "arm32": "c2404abfd0e3c29db7b4f54caca0a86524abcb4675d54e9729d08baf01111fb5",
+    "rv64": "f3737b30fcd139402c7db46c720ed99d3e5844406726cb37865b7f6a2a6f0436",
+    "rv32": "422d899fdf1132d48c320fddff59a06c913d1a146622e3fde9db0ecd13cfe67c",
+    "loongarch64": "f37b3280a211c32562219af94a81563a7bf5bffbc63b79cd33179a47d83c2468",
+    "mips": "5d8f95d5d7bd5028330a2bf789e012fa04d5db8f93706bf69dc62e847e1a9b30",
+    "mips64": "e1718e77703b07041473be18ce8e60c230e8fc1193df94070d36be1db0f734de",
+    "ppc": "bf4ddb6f0fd49ece753c035dc30a013de9feb2f32a47991f98b1d788132c64fe"
+  },
+  "musl_manifests": {
+    "i386": "6c9e5232add3d868d7d4f48d5039fe40c33fae2be8ccfc38b203c64f083f21a5",
+    "x86_64": "4bdfcd6fc33116e6219359467d6e55436141fbf1973643d9f0e7f1488e293f06",
+    "aarch64": "28fc83301b5cfbde32af40cd11f74599aecf55c90ada42e510086550327f03aa",
+    "arm32": "1024e56812591d123b482660574dc81d24109089ef8a21a9c99b730152e710ed",
+    "rv64": "8b5136fc8483711dc53cb4731af6497f49d952713eb97e4b4c68f3a4f968bf49",
+    "rv32": "2f5358e40a8168916a6dae962a6d1a9802ed7976c81789c55dedd10ab7622619",
+    "loongarch64": "96d6e34bdef4f4765f0c53c0e141ab753cddc10cd5df16a831a9686e0e88f0bd",
+    "mips": "9cf7ddd2d38df9f637982d3b021d2381a5150458b95454e1fe09cab379d0f403",
+    "mips64": "76c7cc67640eee8774755da933e20ffcee642e5a05bdfd926a1dbff49da6c002",
+    "ppc": "8ee7ed11cf3651d265f1a843b4bc3c93317b800b96f7cb675fd219814360bddf"
+  },
+  "compositor_builds": {
+    "i386": {
+      "manifest": "5d09cef54b389d37f27ce37caee095c035774e6c52792d03879cbefdf9bca486",
+      "stage/bin/compositor": "139d361ab20ba86ceb24d5be260fbe5d94ff9549b3191cf96260d6abaab067ff",
+      "stage/bin/wlprobe": "f349229625b124f1f3be039b347d3885550dfd4c34084ea9cb40e381f563f1a4"
+    },
+    "x86_64": {
+      "manifest": "a59a761e98195d0dad8be28e37d8e11018724787cea2eb0bb9bff3042dbffcdd",
+      "stage/bin/compositor": "6c9b64238020fee3309b9722190a73076d49df0e511c236473cc11c517553b87",
+      "stage/bin/wlprobe": "7b5e0517ea8894e44c5f6bf2cbb21b3d5ace7d5c65fe3aea70843846be620ad8"
+    },
+    "aarch64": {
+      "manifest": "539ed0bbc728d839267a9885dcfe388996abea4f7757e25235595b206260d9f8",
+      "stage/bin/compositor": "af029030f64eb597ad2b1d5c196ed90a1577cebeed13fb92925305b772ff002a",
+      "stage/bin/wlprobe": "8a354946923d0e97828f7eec49fb04c20a8b52569f64c2f01863285a1153ed75"
+    },
+    "arm32": {
+      "manifest": "24b486efcd940038f46d31c040c85d14982b85eea7f2efcb91e8f9efc669afad",
+      "stage/bin/compositor": "a6c4af7264a3ee5c62fa5bcca536d7d5541687b934df2e7d60c1ee7e5dcb6c41",
+      "stage/bin/wlprobe": "d8b41113bcdfa0298f8d2e3c936df3bb6fffc6717caabd00987cde40ea50a9fd"
+    },
+    "rv64": {
+      "manifest": "7ae6acc8055cb3e38393aa2aa466cce3dff42063255889b078460537cf3d155e",
+      "stage/bin/compositor": "a999e099940317edae442dfd6d0c52a63032aac1c7d20229300ae885aef8a2b9",
+      "stage/bin/wlprobe": "437f5971c5b1f1ab9cb6552417f62744d0991ac99f4869d83a2f60faac5e362e"
+    },
+    "rv32": {
+      "manifest": "6b6127668f08bdb78b8f9b47560360d871214aa769da1c2fb9fa957ac29bb678",
+      "stage/bin/compositor": "8120eefe3b45b8eb05b626bfa272f26b97b3875f036f2e6308f03c0bb811d7f7",
+      "stage/bin/wlprobe": "b2277fbce3ad9934613f660fa67231b22d070092f0b1ed66f94c2f15b28eb896"
+    },
+    "loongarch64": {
+      "manifest": "9455fe34eaf30908cc101c908d63e903a2b5be3dc65cf20ffed72308c3dea0ae",
+      "stage/bin/compositor": "eb8b687bdaeef4b21a8e49088da4f8b70cfecc485d2d7369b3435e492091f302",
+      "stage/bin/wlprobe": "f1557c7759667e41d77f32a733ae51714f50765d3b52e354dfc70ea879dde413"
+    },
+    "mips": {
+      "manifest": "8d449269797462d18463b30801c00d62dd05708ee724f4515b422db297205b63",
+      "stage/bin/compositor": "b129443bcd239d72517d7e285b4addbaee7b668f41a26a48a24c1175f7b1af96",
+      "stage/bin/wlprobe": "91cf678329e1644b4f6a0bc0c6ab798b9063b1b2019983520e13ebfb4d068752"
+    },
+    "mips64": {
+      "manifest": "745d696ef9ea26c956ed56b4e27b525783b94039fa7fe794a7b59f56b9319da6",
+      "stage/bin/compositor": "c40b1591b9b0daa8e79d24413a1cb10dd0785b512a8447bd4081b561fced26a3",
+      "stage/bin/wlprobe": "0152602763de546e6c96c436578b668a7129b2ca8e72907e3ebf397a34653d87"
+    },
+    "ppc": {
+      "manifest": "33a15ddeb9c9899208e6db7fb1f1f8c8f579773ce29278526c97748f27ad5afa",
+      "stage/bin/compositor": "f5b142da54fcd57a9b942f02ba0adcd2aec1b6b2f285660f7db4a525b7860cd3",
+      "stage/bin/wlprobe": "d53a8b458bad3d0f164e140244c9ab9ec4433975f2cbdce717beb953c05da496"
+    }
+  },
+  "fixtures": {
+    "i386": {
+      "kernel.bin": "210b4c2361a614e5579c09b6b3d5a59dbba60387d494f17fb60973ada595f77e",
+      "package_manifest": "41aedce697a7f8570e9ec711564f734c44006a15e3fb6affbcab3346f4495c8b"
+    },
+    "x86_64": {
+      "kernel.bin": "3a8ec50ae840ec90d4347f739a6e5bc897dc0567531217fd01b83649ceafa87a",
+      "package_manifest": "632cf832ff196094c489eade9ba6103fe4c8f0dba57907d13eff80bfa1756193"
+    },
+    "aarch64": {
+      "kernel.bin": "2e4e267624aaa9bd46f50e244051c8e8032e96af917b27db3b20a5b90e03f955",
+      "package_manifest": "8d97c8d0d797620b400e0391b63ea3b237da323a6abe132251c79cb1dff21438"
+    },
+    "arm32": {
+      "kernel.bin": "3e88cfd8990b77b0a650ee7cd76a705aa58da8f286991eca9701de75c15965fd",
+      "package_manifest": "4ed0be37ca7ab4b17d1a40be9ffd76ea5c2a42c8d65ef9131f223f7ad9c83374"
+    },
+    "rv64": {
+      "kernel.bin": "3f317d890331093ae2da1fd46cd457f750e42a05832a8c692174e6b3c1cf8d1f",
+      "package_manifest": "193664568108f0a58e4d75ece053804c1f73a374f0b9e428771964a1e1cc5ef9"
+    },
+    "rv32": {
+      "kernel.bin": "a6e3d8615564065db9d909398ca5773716f9d876d8bd9c511a23911742598f2d",
+      "package_manifest": "fde095112b91d48297aa009acc74a088d331d43e577f55b4a954afce2cc55f14"
+    },
+    "loongarch64": {
+      "kernel.bin": "cf2eb2de0de40a3b05b592f3841f2fc9272753b83c7b74055b4dbb2a5ae1a032",
+      "package_manifest": "7b4dff7129e7e143c852709bb10d8248d060cbc43f192ba4acf8e70562b7e360"
+    },
+    "mips": {
+      "kernel.bin": "33b3c1d8a132fa82293950e5f8e7dd75948e2ae7a4d7a3815a425f0c26fbbc4a",
+      "package_manifest": "441becdbf2b0beb5a33bfbb13709b0ab7b5a71593de722c2cac6c005a9951b2c"
+    },
+    "mips64": {
+      "kernel.bin": "fd5555ecb67afeff897688b2025c4f6215c1ee1fc93cb17ad6bed1f9dc8d84ee",
+      "package_manifest": "1cd7c95162f0d2758f57a661d851425cc9ed60fcbc4a3965c10b8bca81b1a1f9"
+    },
+    "ppc": {
+      "kernel.bin": "8093a74ef9d4e48d44443914b9d3a38e7ef516e78ca1b85caf4a5d8d2b144980",
+      "package_manifest": "326ddfa2a5dd79e843978c9c8a60d00ced8317c9c042205d7ee347aae8105dfe"
+    }
+  },
+  "rootfs": {
+    "i386": "450e0739c3d7c04fcf4728ca00036ee06d3dee372fee0b2ec2c0a7643983a1d3",
+    "x86_64": "3b391398e5c241257a274110c325d5426c729ce6d4af345479e2be48483850ae",
+    "aarch64": "a98e6de047dc7f5a2fcf4c81bdab19d6c6211a54b5231fcf2f929e059fbd7b57",
+    "arm32": "55dfb84f701b4994673bc2f100b065168e33ec6eb64f9141ed7ebdb05e7bc15d",
+    "rv64": "a9cb2bdbd5706204c34b567c98cac61a3575771f19b78b5f95e89c88dab31550",
+    "rv32": "30b5719eec992b0aba97a4f9a8cb8022a4c5af596ea5796857b0708f40c0bc28",
+    "loongarch64": "a1b029724df7e2f0b2e17d0263b3dfedd7b0c982e467ecae1745cb2eb1d5c5f8",
+    "mips": "81d21422054dcd92cd47f59fa5d59e7a7cc3aef8d1675330080bc8f3e99aaa12",
+    "mips64": "6c48df81b413684ca38e7a8917b5a19d2f92fb8745db43dd5dd6490942fe0213",
+    "ppc": "d02af45e25c21af01ca0b0cd18bd5f1384cb7888b91eec3529748f6e53dbcad4"
+  },
+  "scanner_manifest": "67347b94933c31de7f991d2a0cdd1e978ee1ee300a761dd5e733cf509f3b7dca",
+  "softfp_mips64_manifest": "17081b6d58b5ac3e396ea4b3c870a46d2f5a43a5d93ceaf7de6efd66a43b3a29"
+}

@@ -1,0 +1,56 @@
+# ObfuscationOS feat/compositor (WT3.2, first increment) at the head named in this directory, branched from OS main
+# c1ae377 with origin/feat/display-input-drivers 3a12ed6 merged (4692064). Kernel SDKs exported from kernel main 92d4885
+# (module ABI 88, UAPI 0.17.0) in a detached worktree wt/kernel-main-sdk-compositor, debug, per profile:
+#   xmake f -c -y -m debug -a A --systoolchain_dir=<stc>/T && xmake -y -b kernel-sdk
+# <stc> = SysToolchain 0.1.0 archives (QEMU 10.2.0); <ktc> = ObfuscationKernel/toolchains (powerpc-eabi with the nof
+# multilib). Outputs and TMPDIR under /media/data1/tab-work/compositor; nothing ran under nohup; at most two QEMU
+# instances at once (two gate runners, one QEMU each).
+#
+# Sources (ports/*/port.json pins; SHA-512 cross-checked: wayland and wayland-protocols against Alpine aports main/,
+# pixman against upstream pixman-0.46.4.tar.gz.sha512):
+#   wayland-1.26.0.tar.xz            64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3
+#   wayland-protocols-1.50.tar.xz    4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5
+#   pixman-0.46.4.tar.gz             d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c
+#   musl-1.2.5.tar.gz                a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4
+#   gcc-14.3.0.tar.xz (mips64 soft-fp) e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a
+#
+# Per profile A (triple T), debug:
+python3 -B tools/ports.py build --name musl --arch A --mode debug --archive musl-1.2.5.tar.gz --toolchain <ktc>/T [--ppc-clang /usr/lib/llvm-18/bin/clang] --out <musl-A>
+python3 -B tools/mips64_softfp.py --archive gcc-14.3.0.tar.xz --toolchain <ktc>/mips64-elf --mode debug --out <softfp>   # mips64 only
+python3 -B tools/build_compositor.py scanner --archives <archives> --out <scanner>                                       # once, host cc + expat
+python3 -B tools/build_compositor.py build --arch A --mode debug --musl-build <musl-A> --toolchain <ktc>/T [--ppc-clang /usr/lib/llvm-18/bin/clang] [--softfp-build <softfp> --softfp-manifest-sha256 <sha>] --scanner <scanner> --archives <archives> --out <build-A>
+xmake f -c -y -m debug -a A --systoolchain_dir=<stc>/T --kernel_sdk=<kernel>/build/sdk/A/debug --compositor_build=<build-A> --compositor_manifest_sha256=<sha256 of build-A/manifest.json>
+xmake -y -b kernel-sdk-check && xmake -y -b compositor-fixture-image && xmake -y -b rootfs-simplefs
+python3 -B scripts/test_compositor.py --arch A --qemu <stc>/T/bin/<qemu> --kernel build/A/debug/fixtures/compositor/distro/kernel.bin --rootfs build/A/debug/rootfs.simplefs.img --out guest/A-f1-<try> [--native-profile on ppc]
+#   A failed gate run would be kept and rerun once (guest/summary.txt lists every try).
+# Hosted (scope=model):
+python3 -B tests/compositor/run_host_tests.py --archives <archives> --output host/<plain> --musl-x86_64 <build-x86_64>
+python3 -B tests/compositor/run_host_tests.py --archives <archives> --output host/<asan> --sanitize
+OK_TEST_KERNEL_SDK=<kernel>/build/sdk/x86_64/debug OK_TEST_KERNEL_ARCH=x86_64 OK_TEST_KERNEL_MODE=debug python3 -B -m unittest discover -s tests/tools -p 'test_*.py'
+#
+# Results (scope=hardware means QEMU emulated devices; nothing ran on a physical machine):
+#  guest/summary.txt -- scripts/test_compositor.py, ten of ten PASS on the first try at d1f7d39 (i386, x86_64, aarch64,
+#    arm32, rv64, rv32, loongarch64, mips, mips64, ppc --native-profile): virtio-gpu0 640x480; seat keyboard and mouse
+#    are virtio-input0/1; for patterns A, B and C wlprobe's digest == the pattern's (0x141c2fa5, 0x444cfbe5, 0x736e4bc5)
+#    == the compositor's composed rectangle == seatbridge's read-back after the present; QMP screendumps (guest/*/
+#    virtio-gpu0-{A,B,C}.ppm.xz) show the pattern in the 320x240 window at (160,120) and the background outside;
+#    KEY_A, a relative motion, BTN_LEFT and KEY_ESC reached wlprobe; wlprobe, compositor and seatbridge exited 0 and
+#    the lease was released (5 presents each).
+#  host/host-final -- tests/compositor/run_host_tests.py PASS: epoll shim unit test (45 checks), session with the
+#    in-memory seat, revocation, and the cross-built static musl x86_64 compositor and wlprobe on the host kernel.
+#  host/host-final-asan -- the same with ASan and UBSan (no musl scenario): PASS, no sanitizer report.
+#  logs/artifact-test-1.log.xz -- the whole tests/tools discovery (1462 tests, 35 skipped, 1 failure) ran on the
+#    development tree before d1f7d39 (content equal to d1f7d39 except scripts/test_compositor.py's whole-line waits and
+#    wlprobe's cleanup, neither under tests/tools); its one failure, test_ports' fixed port list, is fixed in bbe5568;
+#    logs/targeted-tests.log.xz is the compositor, ports, musl_cc, stage_rootfs and rootfs-profile suites at bbe5568
+#    (55 tests OK). Commits after d1f7d39 (bbe5568, 20f439f) touch only tests/tools and docs.
+#  logs/final-*-image.log.xz: every image step passed first try (reruns=0). During development python3 crashed twice
+#    with SIGSEGV (WSL CaptureCrash for /usr/bin/python3.12) inside xmake's kernel_sdk.py calls; that step was rerun.
+#
+# Kernel gaps found (not worked around in the kernel; docs/COMPOSITOR.md):
+#  - the seat0 UAPI (OK_SEAT/DISPLAY/INPUT ioctls, display mmap and read, input read) is not routed for the Linux
+#    personality (linux_bootstrap ioctl: interface and terminal requests only) -> seatbridge, a native lease holder;
+#  - Linux personality: no epoll_*, eventfd2, flock, mremap; AF_UNIX bind/connect require the NUL inside addrlen;
+#    send/sendto route only for IP sockets -> lib/epoll-shim, libwayland patches 0002/0003, write();
+#  - memfd (both personalities): MFD_ALLOW_SEALING required, sized once in whole pages, mmap only after
+#    F_SEAL_SHRINK|F_SEAL_GROW -> ordinary unsealed or growing wl_shm pools cannot work.

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "fixture": "compositor",
+  "architecture": "rv64",
+  "mode": "debug",
+  "compositor_manifest_sha256": "7ae6acc8055cb3e38393aa2aa466cce3dff42063255889b078460537cf3d155e",
+  "admitted_files": {
+    "stage/bin/compositor": "a999e099940317edae442dfd6d0c52a63032aac1c7d20229300ae885aef8a2b9",
+    "stage/bin/wlprobe": "437f5971c5b1f1ab9cb6552417f62744d0991ac99f4869d83a2f60faac5e362e"
+  },
+  "ports": {
+    "wayland": {
+      "version": "1.26.0",
+      "archive": "wayland-1.26.0.tar.xz",
+      "sha256": "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz",
+      "patches": [
+        {
+          "patch": "ports/wayland/patches/0001-connection-invoke-without-libffi.patch",
+          "sha256": "7a08f3a1dc807e0fb3cbde72e5ad63a0599783ee2a2615bf9f1dddebbcd011ce"
+        },
+        {
+          "patch": "ports/wayland/patches/0002-shm-mremap-only-when-configured.patch",
+          "sha256": "6a58e963e2863ea78b197811567ef4a7b655af4d6671c164eccb293967430e15"
+        },
+        {
+          "patch": "ports/wayland/patches/0003-server-bind-with-terminator.patch",
+          "sha256": "87e95fee537725115db283ba105c982fa1a389aa9bf3a4027d6dd49d4eae404d"
+        }
+      ]
+    },
+    "wayland-protocols": {
+      "version": "1.50",
+      "archive": "wayland-protocols-1.50.tar.xz",
+      "sha256": "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.50/downloads/wayland-protocols-1.50.tar.xz",
+      "patches": []
+    },
+    "pixman": {
+      "version": "0.46.4",
+      "archive": "pixman-0.46.4.tar.gz",
+      "sha256": "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c",
+      "url": "https://cairographics.org/releases/pixman-0.46.4.tar.gz",
+      "patches": []
+    }
+  },
+  "staged": {
+    "/bin/compositor": "33c8ae63bcb55e8636c1735eb99c7130a585cc71f6b4c570e0d4b15d75cb99f5",
+    "/bin/wlprobe": "39e51658495c352feddf7549f011b16edb4976307288bdc15df336b71411e567"
+  },
+  "seatbridge_sha256": "fd04b0e269c97078b9cf9d353f3b31f77cb9bf60bbaf65c30ac9c076d3348a2b",
+  "objcopy_sha256": "d99433b4fdf945e570f89b1dd07c0e354a314d54d06d8bc5845577dc04ed4671",
+  "archive_sha256": "0daee16a8e088c1dfbea4d08a543e73f10898afeaec69e2cde023e52cdc717c8"
+}

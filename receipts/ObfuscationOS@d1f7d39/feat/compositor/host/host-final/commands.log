@@ -1,0 +1,5 @@
+$ /usr/bin/python3 -B /media/data1/Project/System/ObfuscationProject/wt/os-compositor/tools/build_compositor.py scanner --archives /media/data1/tab-work/compositor/archives --cc cc --out /media/data1/tab-work/compositor/host-final/scanner
+[compositor] host wayland-scanner wayland-scanner 1.26.0 in /media/data1/tab-work/compositor/host-final/scanner/bin
+$ /usr/bin/python3 -B /media/data1/Project/System/ObfuscationProject/wt/os-compositor/tools/build_compositor.py host --scanner /media/data1/tab-work/compositor/host-final/scanner --archives /media/data1/tab-work/compositor/archives --cc cc --out /media/data1/tab-work/compositor/host-final/build
+[compositor] host build in /media/data1/tab-work/compositor/host-final/build/stage/bin
+$ cc -std=c11 -Wall -Wextra -Werror /media/data1/Project/System/ObfuscationProject/wt/os-compositor/tests/compositor/epoll_shim_test.c /media/data1/Project/System/ObfuscationProject/wt/os-compositor/lib/epoll-shim/epoll_shim.c -o /media/data1/tab-work/compositor/host-final/epoll_shim_test
