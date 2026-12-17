@@ -1,0 +1,6 @@
+{
+  "arch": "x86_64",
+  "journal_root": "durable",
+  "verdict": "BLOCKED",
+  "blocked": "kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP"
+}

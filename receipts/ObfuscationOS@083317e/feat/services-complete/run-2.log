@@ -1,0 +1,30 @@
+head 083317e6298f3d2ce6909afd758df22dd9ce64a8 02:45:05
+== logrot-durable 02:45:05
+x86_64 try=1 rc=2 BLOCKED scope=hardware arch=x86_64 root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+i386 try=1 rc=2 BLOCKED scope=hardware arch=i386 root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+aarch64 try=1 rc=2 BLOCKED scope=hardware arch=aarch64 root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+arm32 try=1 rc=2 BLOCKED scope=hardware arch=arm32 root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+rv64 try=1 rc=2 BLOCKED scope=hardware arch=rv64 root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+loongarch64 try=1 rc=2 BLOCKED scope=hardware arch=loongarch64 root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+rv32 try=1 rc=2 BLOCKED scope=hardware arch=rv32 root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+mips try=1 rc=2 BLOCKED scope=hardware arch=mips root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+mips64 try=1 rc=2 BLOCKED scope=hardware arch=mips64 root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+ppc try=1 rc=2 BLOCKED scope=hardware arch=ppc root=durable logd=refused-errno95 blocked=kernel:durable-writer-OK_SYS_SYNC_PERSISTENT-EOPNOTSUPP
+OK x86_64
+== logrot-mm 02:47:19
+x86_64 try=1 rc=1 FAIL boot1.log: timed out waiting for the shell prompt
+arm32 try=1 rc=0 PASS scope=hardware arch=arm32 root=mounted-metadata logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=sync-retire-replay fsck=clean
+x86_64 try=2 rc=0 PASS scope=hardware arch=x86_64 root=mounted-metadata logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=sync-retire-replay fsck=clean
+ppc try=1 rc=0 PASS scope=hardware arch=ppc root=mounted-metadata logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=sync-retire-replay fsck=clean
+== net 02:55:24
+x86_64 try=1 rc=0 [net-services] arch=x86_64 verdict=pass steps=11/11 loss=0 reorder=0
+i386 try=1 rc=0 [net-services] arch=i386 verdict=pass steps=11/11 loss=0 reorder=0
+aarch64 try=1 rc=0 [net-services] arch=aarch64 verdict=pass steps=11/11 loss=0 reorder=0
+arm32 try=1 rc=0 [net-services] arch=arm32 verdict=pass steps=11/11 loss=0 reorder=0
+rv64 try=1 rc=0 [net-services] arch=rv64 verdict=pass steps=11/11 loss=0 reorder=0
+rv32 try=1 rc=0 [net-services] arch=rv32 verdict=pass steps=11/11 loss=0 reorder=0
+loongarch64 try=1 rc=0 [net-services] arch=loongarch64 verdict=pass steps=11/11 loss=0 reorder=0
+mips try=1 rc=0 [net-services] arch=mips verdict=pass steps=11/11 loss=0 reorder=0
+mips64 try=1 rc=0 [net-services] arch=mips64 verdict=pass steps=11/11 loss=0 reorder=0
+ppc try=1 rc=0 [net-services] arch=ppc verdict=pass steps=11/11 loss=0 reorder=0
+done 02:57:03

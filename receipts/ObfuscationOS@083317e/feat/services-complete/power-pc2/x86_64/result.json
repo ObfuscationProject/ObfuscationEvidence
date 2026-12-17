@@ -1,0 +1,12 @@
+{
+  "arch": "x86_64",
+  "poweroff_backend": "x86_64-qemu-piix4-pm-v1",
+  "reboot_backend": "x86_64-pc-8042-v1",
+  "poweroff": "qemu-exit-0",
+  "poweroff_exit_s": 0.0,
+  "reboot": "reset-second-boot",
+  "final_exit_s": 0.0,
+  "final": "poweroff",
+  "fsck": "clean",
+  "verdict": "PASS"
+}

@@ -1,0 +1,9 @@
+Scratch: /media/data1/tab-work/services-complete (scripts copied here).
+SDK export:   export_sdks.sh (xmake f -m debug -a A --systoolchain_dir=... ; xmake -b kernel-sdk), K=pcpower EXTRA="--native_pc8042_reboot=y --native_qemu_piix4_poweroff=y" ARCHES=x86_64
+Images:       build_images.sh (xmake f -c ... --kernel_sdk=<sdk>/A/debug; xmake -b distro_image rootfs-ext4)
+              build_mm.sh / build_mm2.sh (--journal_root=mounted-metadata --linux_journal_image=linux-6.13.4 bzImage --native_console_login=n; rootfs-ext4-journalled)
+              build_netfixture.sh (tools/build_net_services.py; --net_services_supervised=y; net-services-dhcp-fixture-image rootfs-simplefs)
+Gates:        run_gate.sh GATE=<script> (python3 -B scripts/<gate> --arch A --qemu <tc>/bin/qemu-system-* --kernel kernel.bin --rootfs rootfs.ext4.img [--sdk SDK] --out DIR)
+              run_net.sh (scripts/test_net_services.py --require-dhcp --supervised)
+Orchestration: final.sh, final2.sh; collect.sh copied this receipt.
+Hosted:       OK_TEST_KERNEL_SDK=<sdk>/x86_64/debug python3 -B -m unittest discover -s tests/tools -p 'test_*.py'

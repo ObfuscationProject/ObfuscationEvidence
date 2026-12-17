@@ -1,0 +1,83 @@
+{
+  "arch": "mips",
+  "scope": "hardware (QEMU emulated devices)",
+  "cpus": 1,
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/mips-elf/bin/qemu-system-mips",
+    "-M",
+    "malta",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/tab-work/services-complete/images/mips/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/tmp/ok-sessdev-mqtfneo5/disk.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-device",
+    "virtio-gpu-pci,id=gpu0",
+    "-device",
+    "virtio-keyboard-pci,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-gpu-pci,id=gpu1",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd,bus=xhci.0,id=usbkbd,display=gpu1",
+    "-device",
+    "usb-mouse,bus=xhci.0,id=usbmouse",
+    "-qmp",
+    "unix:/tmp/ok-sessdev-mqtfneo5/qmp.sock,server=on,wait=off"
+  ],
+  "devd_ready": {
+    "nodes": 15,
+    "cpus": 1,
+    "modules": 0
+  },
+  "seat0_policy": {
+    "have": "0666",
+    "result": "refused",
+    "errno": 95
+  },
+  "hot_pty": {
+    "node": "/dev/pts/0",
+    "added": 2,
+    "removed": 3
+  },
+  "screens": {
+    "session1-alpha": [
+      255,
+      0,
+      0
+    ],
+    "session2-beta": [
+      0,
+      255,
+      0
+    ],
+    "session1-again": [
+      255,
+      0,
+      0
+    ]
+  },
+  "sessions": [
+    "OKSESS1 LIST sessions=2 active=2",
+    "SESSION id=1 uid=0 leader=65 sid=65 tty=s1 seat=0",
+    "SESSION id=2 uid=0 leader=67 sid=67 tty=s2 seat=1",
+    "END"
+  ],
+  "seat_handback": "holder-killed",
+  "fsck": "clean"
+}

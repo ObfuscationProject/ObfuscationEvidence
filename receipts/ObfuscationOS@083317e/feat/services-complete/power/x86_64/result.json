@@ -1,0 +1,10 @@
+{
+  "arch": "x86_64",
+  "poweroff_backend": "unsupported",
+  "reboot_backend": "unsupported",
+  "poweroff": "refused-EOPNOTSUPP",
+  "reboot": "refused-EOPNOTSUPP",
+  "fsck": "clean",
+  "blocked": "poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported",
+  "verdict": "BLOCKED"
+}

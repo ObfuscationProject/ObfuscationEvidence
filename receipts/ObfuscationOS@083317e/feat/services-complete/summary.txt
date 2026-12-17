@@ -1,0 +1,26 @@
+WT3.5 feat/services-complete (ObfuscationOS), kernel main 92d4885 (module ABI 88, UAPI 0.17.0),
+debug SDKs exported from detached kernel worktrees wt/kernel-main-sdk-services (default) and
+wt/kernel-main-sdk-services-pcpower (x86_64 with native_pc8042_reboot and native_qemu_piix4_poweroff).
+QEMU 10.2.0 from SysToolchain 0.1.0, single CPU unless noted, debug, scope=hardware (emulated devices).
+
+OS code: images (default, pcpower, arm32/ppc mounted-metadata) built at fb110d4; the x86_64
+mounted-metadata image and the log-rotation and net runs at 083317e. fb110d4..083317e changes
+only scripts/test_log_rotation.py (its console no longer depends on logd); product code is
+identical. Docs follow in 11642d1. Net fixtures: the musl net programs built from the shared
+musl caches (~/.cache/net-services/musl-<arch>-debug) with tools/build_net_services.py.
+
+power (test_power_actions.py, default SDKs)     10/10 BLOCKED: no terminal backend in the SDK;
+                                                poweroff/reboot refused (EOPNOTSUPP), halt sealed, fsck clean
+power-pc1..3 (x86_64 opt-in PC/8042 + PIIX4)    3/3 PASS: poweroff QEMU exit 0, reboot second boot, fsck clean
+seat (test_seat_broker.py)                      10/10 PASS
+session (test_session_devices.py)               10/10 PASS
+session-smp2 (--smp 2)                          3/3 PASS (x86_64, aarch64, rv64), CPU 1 offline/online seen
+logrot-durable (test_log_rotation.py)           10/10 BLOCKED: logd errno 95, durable writer lacks OK_SYS_SYNC_PERSISTENT
+logrot-mm (--journal-root mounted-metadata)     3/3 PASS (x86_64 on retry 2; try 1 timed out waiting for the prompt, log not kept)
+net (test_net_services.py --require-dhcp --supervised)  10/10 PASS 11/11 steps, two DHCP exchanges each
+
+Hosted: tests/tools discovery 1450 tests, 35 skipped, 1 failure (test_fat_media_runner synthetic
+exit, fake QEMU killed -9 under host load) which passes alone (hosted/fat-media-rerun.log).
+
+Host instability during the work: python3 crashed inside xmake's kernel_sdk.py validate several
+times (execv failed(-1)); image builds were retried (up to 4 attempts). No QEMU SIGSEGV was seen.

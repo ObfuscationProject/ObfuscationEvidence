@@ -1,0 +1,17 @@
+OK_DEVD_SNAPSHOT 1 generation=1 count=15
+node path=/dev/console type=char inode=1281 dev=unreported mode=0600 uid=0 gid=0
+node path=/dev/display0 type=char inode=57856 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/display1 type=char inode=57857 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/full type=char inode=7 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/input type=dir inode=3 mode=0755 uid=0 gid=0
+node path=/dev/input/event0 type=char inode=3392 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/input/event1 type=char inode=3393 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/input/event2 type=char inode=3394 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/null type=char inode=3 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/ptmx type=char inode=1282 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/pts type=dir inode=2 mode=0755 uid=0 gid=0
+node path=/dev/seat0 type=char inode=2802 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/tty type=char inode=1280 dev=unreported mode=0666 uid=0 gid=0
+node path=/dev/zero type=char inode=5 dev=unreported mode=0666 uid=0 gid=0
+cpu id=0 online=1
+END

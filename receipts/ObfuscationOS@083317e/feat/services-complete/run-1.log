@@ -1,0 +1,61 @@
+head fb110d48b9ec14e908f3f00d89c94490f802dcd3 02:15:06
+OK x86_64 kernel.bin
+OK i386 kernel.bin
+OK aarch64 kernel.bin
+OK arm32 kernel.bin
+OK rv64 kernel.bin
+OK rv32 kernel.bin
+OK loongarch64 kernel.bin
+OK mips kernel.bin
+OK mips64 kernel.bin
+OK ppc kernel.bin
+OK x86_64 kernel.bin
+FAIL x86_64
+OK arm32
+OK ppc
+== power 02:34:23
+x86_64 try=1 rc=2 BLOCKED scope=hardware arch=x86_64 poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+i386 try=1 rc=2 BLOCKED scope=hardware arch=i386 poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+aarch64 try=1 rc=2 BLOCKED scope=hardware arch=aarch64 poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+arm32 try=1 rc=2 BLOCKED scope=hardware arch=arm32 poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+rv64 try=1 rc=2 BLOCKED scope=hardware arch=rv64 poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+rv32 try=1 rc=2 BLOCKED scope=hardware arch=rv32 poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+loongarch64 try=1 rc=2 BLOCKED scope=hardware arch=loongarch64 poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+mips try=1 rc=2 BLOCKED scope=hardware arch=mips poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+mips64 try=1 rc=2 BLOCKED scope=hardware arch=mips64 poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+ppc try=1 rc=2 BLOCKED scope=hardware arch=ppc poweroff_backend=unsupported reboot_backend=unsupported poweroff=refused-EOPNOTSUPP reboot=refused-EOPNOTSUPP fsck=clean blocked=poweroff:kernel-sdk-terminal-backend-unsupported,reboot:kernel-sdk-terminal-backend-unsupported
+== power-pc 1 02:35:51
+x86_64 try=1 rc=0 PASS scope=hardware arch=x86_64 poweroff_backend=x86_64-qemu-piix4-pm-v1 reboot_backend=x86_64-pc-8042-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.01 final=poweroff fsck=clean
+== power-pc 2 02:36:17
+x86_64 try=1 rc=0 PASS scope=hardware arch=x86_64 poweroff_backend=x86_64-qemu-piix4-pm-v1 reboot_backend=x86_64-pc-8042-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.0 final=poweroff fsck=clean
+== power-pc 3 02:36:43
+x86_64 try=1 rc=0 PASS scope=hardware arch=x86_64 poweroff_backend=x86_64-qemu-piix4-pm-v1 reboot_backend=x86_64-pc-8042-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.0 final=poweroff fsck=clean
+== seat 02:37:08
+x86_64 try=1 rc=0 PASS scope=hardware arch=x86_64 broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+i386 try=1 rc=0 PASS scope=hardware arch=i386 broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+aarch64 try=1 rc=0 PASS scope=hardware arch=aarch64 broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+arm32 try=1 rc=0 PASS scope=hardware arch=arm32 broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+rv64 try=1 rc=0 PASS scope=hardware arch=rv64 broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+rv32 try=1 rc=0 PASS scope=hardware arch=rv32 broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+loongarch64 try=1 rc=0 PASS scope=hardware arch=loongarch64 broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+mips try=1 rc=0 PASS scope=hardware arch=mips broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+mips64 try=1 rc=0 PASS scope=hardware arch=mips64 broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+ppc try=1 rc=0 PASS scope=hardware arch=ppc broker=seatd supervised=pid1 switches=3 forced=1 end=exit-unconfirmed generations=1,2,3,4 revoke=pass restart=pass halt=clean-sealed fsck=clean
+== session 02:38:17
+x86_64 try=1 rc=0 PASS scope=hardware arch=x86_64 cpus=1 supervised=devd,seatd,sessiond inventory=nodes:16,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+i386 try=1 rc=0 PASS scope=hardware arch=i386 cpus=1 supervised=devd,seatd,sessiond inventory=nodes:16,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+aarch64 try=1 rc=0 PASS scope=hardware arch=aarch64 cpus=1 supervised=devd,seatd,sessiond inventory=nodes:12,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+arm32 try=1 rc=0 PASS scope=hardware arch=arm32 cpus=1 supervised=devd,seatd,sessiond inventory=nodes:12,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+rv64 try=1 rc=0 PASS scope=hardware arch=rv64 cpus=1 supervised=devd,seatd,sessiond inventory=nodes:12,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+rv32 try=1 rc=0 PASS scope=hardware arch=rv32 cpus=1 supervised=devd,seatd,sessiond inventory=nodes:12,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+loongarch64 try=1 rc=0 PASS scope=hardware arch=loongarch64 cpus=1 supervised=devd,seatd,sessiond inventory=nodes:14,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+mips try=1 rc=0 PASS scope=hardware arch=mips cpus=1 supervised=devd,seatd,sessiond inventory=nodes:15,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+mips64 try=1 rc=0 PASS scope=hardware arch=mips64 cpus=1 supervised=devd,seatd,sessiond inventory=nodes:15,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+ppc try=1 rc=0 PASS scope=hardware arch=ppc cpus=1 supervised=devd,seatd,sessiond inventory=nodes:13,cpus:1,modules:0 hot=pty=/dev/pts/0 seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-exited halt=clean-sealed fsck=clean
+== session-smp2 02:39:18
+aarch64 try=1 rc=0 PASS scope=hardware arch=aarch64 cpus=2 supervised=devd,seatd,sessiond inventory=nodes:12,cpus:2,modules:0 hot=pty=/dev/pts/0 cpu=1-offline-online seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+x86_64 try=1 rc=0 PASS scope=hardware arch=x86_64 cpus=2 supervised=devd,seatd,sessiond inventory=nodes:16,cpus:2,modules:0 hot=pty=/dev/pts/0 cpu=1-offline-online seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+rv64 try=1 rc=0 PASS scope=hardware arch=rv64 cpus=2 supervised=devd,seatd,sessiond inventory=nodes:12,cpus:2,modules:0 hot=pty=/dev/pts/0 cpu=1-offline-online seat0_policy=refused:errno95 sessions=2 activate=pass terminate=pass handback=holder-killed halt=clean-sealed fsck=clean
+== logrot-durable 02:39:37
+x86_64 try=1 rc=1 FAIL boot1.log: timed out waiting for the shell prompt
+i386 try=1 rc=1 FAIL boot1.log: timed out waiting for the shell prompt

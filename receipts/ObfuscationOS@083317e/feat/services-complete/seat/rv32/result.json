@@ -1,0 +1,88 @@
+{
+  "arch": "rv32",
+  "scope": "hardware (QEMU emulated devices)",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/riscv32-elf/bin/qemu-system-riscv32",
+    "-device",
+    "virtio-gpu-device,id=gpu0",
+    "-device",
+    "virtio-keyboard-device,id=seatkbd,display=gpu0",
+    "-M",
+    "virt",
+    "-m",
+    "512M",
+    "-bios",
+    "none",
+    "-kernel",
+    "/media/data1/tab-work/services-complete/images/rv32/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb,id=ramfb0",
+    "-device",
+    "virtio-keyboard-device",
+    "-device",
+    "virtio-mouse-device",
+    "-drive",
+    "file=/tmp/ok-seatd-l6vmisew/disk.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-device,drive=fsdisk",
+    "-global",
+    "virtio-mmio.force-legacy=false",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-device,rng=entropy0",
+    "-qmp",
+    "unix:/tmp/ok-seatd-l6vmisew/qmp.sock,server=on,wait=off"
+  ],
+  "screens": {
+    "1-alpha": [
+      255,
+      0,
+      0
+    ],
+    "2-beta": [
+      0,
+      255,
+      0
+    ],
+    "3-gamma": [
+      0,
+      0,
+      255
+    ],
+    "4-alpha-again": [
+      255,
+      0,
+      0
+    ]
+  },
+  "forced": {
+    "pid": 63,
+    "end": "exit-unconfirmed"
+  },
+  "generations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "status": [
+    "OKSEAT1 STATUS active=1 enables=4 switches=3 revocations=0 forced=1",
+    "CLIENT id=1 pid=60 uid=0 state=active grant=4 generation=4 error=0",
+    "CLIENT id=2 pid=61 uid=0 state=idle grant=2 generation=0 error=0",
+    "END"
+  ],
+  "seatd_pids": [
+    58,
+    70
+  ],
+  "halt": "clean-sealed",
+  "fsck": "clean"
+}
