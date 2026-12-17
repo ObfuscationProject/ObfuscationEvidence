@@ -1,0 +1,25 @@
+...............[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+..[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+.[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+[ports] demo-1.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 2/3)
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+[ports] other.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 2/3)
+[ports] other.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 3/3)
+[ports] fetching third.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+....................................................................
+----------------------------------------------------------------------
+Ran 86 tests in 34.456s
+
+OK
+[rootfs] staged full profile with musl userland: /media/data1/tab-work/desktop-apps/tmp/tmp76peqbj4/full-userland
+[rootfs] staged full profile with musl userland and network programs: /media/data1/tab-work/desktop-apps/tmp/tmpxrs2ly7g/net-full
+[rootfs] staged release profile with musl userland and network programs: /media/data1/tab-work/desktop-apps/tmp/tmpxrs2ly7g/net-release
+[rootfs] staged release profile: /media/data1/tab-work/desktop-apps/tmp/tmpewxtrkve/release
+[rootfs] staged release profile with musl userland: /media/data1/tab-work/desktop-apps/tmp/tmpms9jef1y/release-userland
+[rootfs] staged rescue profile: /media/data1/tab-work/desktop-apps/tmp/tmpiepa_pnr/rescue
+[rootfs] staged full profile: /media/data1/tab-work/desktop-apps/tmp/tmpiepa_pnr/full
+[rootfs] staged full profile: /media/data1/tab-work/desktop-apps/tmp/tmpj1r6h_55/sgid-parent/root-0o77
+[rootfs] staged full profile: /media/data1/tab-work/desktop-apps/tmp/tmpj1r6h_55/sgid-parent/root-0o2

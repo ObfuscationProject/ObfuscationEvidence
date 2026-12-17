@@ -1,0 +1,51 @@
+frame 1 reference=0x550b19f8 guest=0x550b19f8 match
+frame 2 reference=0x8fa8f62d guest=0x8fa8f62d match
+frame 3 reference=0x382a691b guest=0x382a691b match
+frame 4 reference=0xef1c4c95 guest=0xef1c4c95 match
+frame 5 reference=0x04c0bd12 guest=0x04c0bd12 match
+frame 6 reference=0xa01e1960 guest=0xa01e1960 match
+frame 7 reference=0x25174992 guest=0x25174992 match
+frame 8 reference=0x96633383 guest=0x96633383 match
+frame 9 reference=0x45974ba9 guest=0x45974ba9 match
+frame 10 reference=0x55d3c6ee guest=0x55d3c6ee match
+frame 11 reference=0x99c83548 guest=0x99c83548 match
+frame 12 reference=0xe46418d5 guest=0xe46418d5 match
+frame 13 reference=0x2f4e1e4f guest=0x2f4e1e4f match
+frame 14 reference=0x9a792c8c guest=0x9a792c8c match
+frame 15 reference=0x99c6d0d3 guest=0x99c6d0d3 match
+frame 16 reference=0x48d1c4bc guest=0x48d1c4bc match
+frame 17 reference=0xe2be989f guest=0xe2be989f match
+frame 18 reference=0x7542a9cb guest=0x7542a9cb match
+frame 19 reference=0xf6dba88a guest=0xf6dba88a match
+frame 20 reference=0xb8727414 guest=0xb8727414 match
+frame 21 reference=0xa9b2205f guest=0xa9b2205f match
+frame 22 reference=0x7569c46e guest=0x7569c46e match
+frame 23 reference=0xdbf82a64 guest=0xdbf82a64 match
+frame 24 reference=0x1faf1836 guest=0x1faf1836 match
+frame 25 reference=0xefe97484 guest=0xefe97484 match
+frame 26 reference=0x48edba1c guest=0x48edba1c match
+frame 27 reference=0xe212805a guest=0xe212805a match
+frame 28 reference=0x1c4fc294 guest=0x1c4fc294 match
+frame 29 reference=0x43b8a6d9 guest=0x43b8a6d9 match
+frame 30 reference=0xc9748df5 guest=0xc9748df5 match
+frame 31 reference=0xe08b9605 guest=0xe08b9605 match
+frame 32 reference=0x1521e94a guest=0x1521e94a match
+row 0 23206563686f206465736b242828362a372929 wide=-
+row 1 6465736b3432 wide=-
+row 2 2320636174202f7573722f73686172652f6465736b746f702d617070732f636a6b2d73616d706c652e747874 wide=-
+row 3 e4b8ade69687e698bee7a4bae6b58be8af9520414243 wide=0,2,4,6,8,10
+row 4 e4bda0e5a5bdefbc8ce4b896e7958ce38082e38193e38293e381abe381a1e381afe38081e382abe382bfe382abe3838ae38082 wide=0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32
+row 5 e585a8e8a792efbc9aefbca1efbca2efbca3efbc91efbc92efbc9320e58d8ae8a7923a20616263313233 wide=0,2,4,6,8,10,12,14,16,19,21
+row 6 23 wide=-
+row 7  wide=-
+row 8  wide=-
+row 9  wide=-
+row 10  wide=-
+row 11  wide=-
+row 12  wide=-
+row 13  wide=-
+row 14  wide=-
+row 15  wide=-
+row 16  wide=-
+row 17  wide=-
+terminal frames=32 failures=0 cell=7x22 window=572x437

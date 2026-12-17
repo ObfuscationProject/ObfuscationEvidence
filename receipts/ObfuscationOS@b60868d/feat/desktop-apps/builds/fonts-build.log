@@ -1,0 +1,5 @@
+c++ -std=c++11 -O2 -fno-exceptions -fno-rtti -DHB_NO_MT -I/media/data1/tab-work/desktop-apps/fonts/work/harfbuzz-15.1.0/src -c /media/data1/tab-work/desktop-apps/fonts/work/harfbuzz-15.1.0/src/harfbuzz-subset.cc -o /media/data1/tab-work/desktop-apps/fonts/objects/harfbuzz/harfbuzz-subset.o
+cc -std=c11 -O2 -I/media/data1/tab-work/desktop-apps/fonts/work/harfbuzz-15.1.0/src -c /media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/tools/desktop/fontsubset.c -o /media/data1/tab-work/desktop-apps/fonts/objects/fontsubset/fontsubset.o
+c++ /media/data1/tab-work/desktop-apps/fonts/objects/harfbuzz/harfbuzz-subset.o /media/data1/tab-work/desktop-apps/fonts/objects/fontsubset/fontsubset.o -lm -o /media/data1/tab-work/desktop-apps/fonts/bin/fontsubset
+fontsubset input_glyphs=3884 output_glyphs=417 requested=361 kept=357 missing=4 bytes=47788
+fontsubset input_glyphs=65535 output_glyphs=4703 requested=4868 kept=4685 missing=183 bytes=1028124

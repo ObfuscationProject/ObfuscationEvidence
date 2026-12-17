@@ -1,0 +1,30 @@
+terminal 80 18 14
+pty 2320
+frame 1 0 0 550b19f8
+frame 2 2 0 8fa8f62d
+pty 65
+pty 63
+frame 3 3 0 382a691b
+pty 68
+pty 6f
+pty 20
+frame 4 4 0 ef1c4c95
+pty 6465
+pty 73
+frame 5 7 0 b0d22f8a
+pty 6b
+pty 24
+pty 28
+frame 6 10 0 25174992
+pty 28
+frame 7 13 0 f7fc5f7e
+pty 36
+pty 2a
+pty 37
+frame 8 14 0 942de40f
+pty 29
+pty 29
+frame 9 17 0 55d3c6ee
+pty 0d0a6465736b34320d0a2320
+frame 10 19 0 aea507d2
+frame 11 31 0 e46418d5

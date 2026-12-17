@@ -1,0 +1,127 @@
+{
+  "architecture": "aarch64",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "failed",
+  "rootfs_sha256": "d55cd3626a74f1d22d774883e144c26a17ad8a87ace18bc6b856830330001448",
+  "kernel_sha256": "3fa90bc9634db8a55956d17de29b319e7bdc5d79fc3a97c430dca974f482917b",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/aarch64-elf/bin/qemu-system-aarch64",
+    "-device",
+    "virtio-gpu-device,id=gpu0",
+    "-device",
+    "virtio-keyboard-device,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-mouse-device,id=seatmouse,display=gpu0",
+    "-M",
+    "virt",
+    "-cpu",
+    "cortex-a57",
+    "-m",
+    "512M",
+    "-kernel",
+    "/media/data1/tab-work/desktop-apps/i-d4s/aarch64/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb,id=ramfb0",
+    "-device",
+    "virtio-keyboard-device",
+    "-device",
+    "virtio-mouse-device",
+    "-drive",
+    "file=/media/data1/tab-work/desktop-apps/tmp/ok-desk-5lh4czxc/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-device,drive=fsdisk",
+    "-global",
+    "virtio-mmio.force-legacy=false",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-device,rng=entropy0",
+    "-qmp",
+    "unix:/media/data1/tab-work/desktop-apps/tmp/ok-desk-5lh4czxc/qmp1.sock,server=on,wait=off"
+  ],
+  "boot1": {
+    "storage": {
+      "replayed": 0,
+      "orphans": 0
+    },
+    "terminal": {
+      "checkpoints": {
+        "desk42": {
+          "frames": 12,
+          "window": {
+            "x": 34,
+            "y": 21,
+            "width": 572,
+            "height": 437
+          },
+          "screendump": "terminal-desk42.ppm",
+          "compositor": {
+            "logged": 12,
+            "matched": 12,
+            "unmatched": []
+          }
+        },
+        "cjk": {
+          "frames": 36,
+          "window": {
+            "x": 34,
+            "y": 21,
+            "width": 572,
+            "height": 437
+          },
+          "screendump": "terminal-cjk.ppm",
+          "compositor": {
+            "logged": 36,
+            "matched": 36,
+            "unmatched": []
+          }
+        }
+      },
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "fullwidth_row": {
+        "text": "\u5168\u89d2\uff1a\uff21\uff22\uff23\uff11\uff12\uff13 \u534a\u89d2: abc123",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          19,
+          21
+        ]
+      },
+      "ink_widths": [
+        12,
+        14,
+        14,
+        14,
+        13,
+        14
+      ],
+      "pty_bytes": 198,
+      "presents": 40
+    }
+  },
+  "error": "RuntimeError('guest failure marker: OK_COMPOSITOR fail=client-exec errno=5')"
+}

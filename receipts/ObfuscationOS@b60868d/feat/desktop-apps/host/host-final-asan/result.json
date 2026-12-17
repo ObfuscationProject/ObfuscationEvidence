@@ -1,0 +1,82 @@
+{
+  "scope": "model (hosted; no guest)",
+  "sanitize": true,
+  "results": {
+    "unit": {
+      "checks": 122,
+      "failures": 0
+    },
+    "terminal": {
+      "frames": 123,
+      "pty_bytes": 256,
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "compositor": {
+        "logged": 63,
+        "matched": 63,
+        "unmatched": []
+      }
+    },
+    "editor": {
+      "write": {
+        "frames": 34,
+        "io": [
+          {
+            "op": "load",
+            "result": 2,
+            "bytes": 0
+          },
+          {
+            "op": "save",
+            "result": 0,
+            "bytes": 32
+          }
+        ],
+        "events": 78,
+        "checkpoints": [
+          {
+            "frames": 34,
+            "events": 74
+          }
+        ]
+      },
+      "reopen": {
+        "frames": 149,
+        "io": [
+          {
+            "op": "load",
+            "result": 0,
+            "bytes": 32
+          },
+          {
+            "op": "load",
+            "result": 0,
+            "bytes": 118
+          }
+        ],
+        "events": 356,
+        "checkpoints": [
+          {
+            "frames": 1,
+            "events": 0
+          },
+          {
+            "frames": 149,
+            "events": 352
+          }
+        ]
+      },
+      "fnv": "0xca181c16"
+    }
+  },
+  "status": "passed"
+}

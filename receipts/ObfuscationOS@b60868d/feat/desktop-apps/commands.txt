@@ -1,0 +1,42 @@
+# ObfuscationOS feat/desktop-apps (WT3.3, first increment), qualified at b60868d (desktop builds from 7b8dd8d;
+# b60868d only switches tools/stage_rootfs.py to objcopy --strip-all), stacked on feat/compositor c89bc37.
+# Kernel SDKs: kernel feat/linux-desktop-abi 92af464 (module ABI 88 at validation, 90 at merge; UAPI 0.17.0),
+# exported per profile in debug mode from the detached worktree wt/kernel-desktop-apps-sdk and named explicitly
+# (bin/kernel_sdk.sh). No kernel source is compiled by the OS build. Scratch and TMPDIR under
+# /media/data1/tab-work/desktop-apps; nothing ran under nohup; at most two QEMU instances of this work at once.
+#
+# Sources (ports/*/port.json pins; independent checks in docs/qualification/DESKTOP_APPS.md):
+#   freetype-2.14.3.tar.xz            36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f
+#   harfbuzz-15.1.0.tar.xz            0fc7c565443a5f4be7da65ac5ee5bd737d9b158dc908708b7689a0a5796b0c8d
+#   NotoSans-Regular.ttf              478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823
+#   NotoSansMonoCJKsc-Regular.otf     ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7
+#   busybox-1.37.0.tar.bz2            3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4
+#   wayland-1.26.0, wayland-protocols-1.50, pixman-0.46.4, musl-1.2.5, gcc-14.3.0 (mips64 soft-fp): the compositor's pins
+#
+python3 -B tools/build_compositor.py scanner --archives ARCHIVES --out scanner
+python3 -B tools/build_desktop.py fonts --archives ARCHIVES --out fonts                      # xmake desktop-fonts
+# per profile A (bin/cross.sh, bin/busybox.sh, bin/compositor.sh):
+python3 -B tools/build_desktop.py build --arch A --mode debug --musl-build musl-A --toolchain KTC/T [--ppc-clang /usr/lib/llvm-18/bin/clang] \
+    [--softfp-build softfp --softfp-manifest-sha256 HEX] --scanner scanner --archives ARCHIVES --fonts fonts \
+    --fonts-manifest-sha256 HEX --out d4/A
+python3 -B tools/ports.py build --name busybox --arch A --mode debug --archive busybox-1.37.0.tar.bz2 --toolchain KTC/T --musl-build musl-A --out busybox-A
+python3 -B tools/build_compositor.py build --arch A --mode debug ... --kernel-sdk SDK-A --out c1/A
+# images (bin/image.sh, i-d4s):
+xmake f -c -y -m debug -a A --systoolchain_dir=STC/T --kernel_sdk=SDK-A --userland_build=busybox-A --userland_manifest_sha256=HEX \
+    --compositor_build=c1/A --compositor_manifest_sha256=HEX --desktop_build=d4/A --desktop_manifest_sha256=HEX
+xmake -y -b distro_image && xmake -y -b rootfs-ext4
+# reference renderer (model scope, used by the guest gate):
+python3 -B tools/build_desktop.py host --scanner scanner --archives ARCHIVES --fonts fonts --out ref3
+# guest gate (bin/gates.sh; two runners, one QEMU each; a failed try is kept and rerun once; ppc try 3 ran alone):
+python3 -B scripts/test_desktop_apps.py --arch A --qemu STC/T/bin/qemu-system-Q --kernel i-d4s/A/kernel.bin \
+    --rootfs i-d4s/A/rootfs.ext4.img --reference ref3 --out g3/A-TRY --timeout 2400 [--native-profile on ppc]
+# guest/ -- g3: the qualified round (table-g3.md); g2: the same gate on images staged with --strip-debug at 7b8dd8d
+#   (9/10, mips64's root did not fit; summary-g2.txt). Each guest/<A>-<try>/ holds result.json, serial logs,
+#   the reference scripts and replays, e2fsck/debugfs output, PNGs of four screendumps and every PPM's SHA-256.
+# hosted (scope=model):
+python3 -B tests/desktop/run_host_tests.py --archives ARCHIVES --fonts fonts --scanner scanner --output host-final [--sanitize]
+OK_TEST_KERNEL_SDK=SDK-x86_64 OK_TEST_KERNEL_ARCH=x86_64 OK_TEST_KERNEL_MODE=debug python3 -B -m unittest discover -s tests/tools -p 'test_*.py'
+#   1477 tests, 35 skipped, 1 error (test_native_pty_wrappers xmake build timeout under load; rerun alone: OK)
+python3 -B -m unittest tests.tools.test_desktop_tools tests.tools.test_ports tests.tools.test_compositor_tools \
+    tests.tools.test_journalled_rootfs_policy tests.tools.test_rootfs_policy tests.tools.test_rootfs_profiles tests.tools.test_stage_rootfs
+#   at b60868d: 86 tests OK

@@ -1,0 +1,20 @@
+x86_64 try=1 rc=0 seconds=102
+done 2026-12-17T02:01:55+00:00
+arm32 try=1 rc=0 seconds=85
+done 2026-12-17T02:04:29+00:00
+ppc try=1 rc=0 seconds=48
+done 2026-12-17T02:07:32+00:00
+i386 try=1 rc=0 seconds=63
+done 2026-12-17T02:10:15+00:00
+aarch64 try=1 rc=0 seconds=77
+done 2026-12-17T02:13:24+00:00
+rv64 try=1 rc=0 seconds=105
+done 2026-12-17T02:17:45+00:00
+rv32 try=1 rc=0 seconds=106
+done 2026-12-17T02:21:43+00:00
+loongarch64 try=1 rc=0 seconds=161
+done 2026-12-17T02:26:22+00:00
+mips try=1 rc=0 seconds=89
+done 2026-12-17T02:35:02+00:00
+mips64 try=1 rc=0 seconds=81
+done 2026-12-17T02:38:24+00:00

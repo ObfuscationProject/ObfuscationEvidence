@@ -1,0 +1,10 @@
+arm32 try=1 seconds=95 PASS scope=hardware arch=arm32 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=33+15+24+1 screendumps=6
+ppc try=1 seconds=148 PASS scope=hardware arch=ppc terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=43+18+27+1 screendumps=6
+i386 try=1 seconds=104 PASS scope=hardware arch=i386 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=32+15+29+1 screendumps=6
+x86_64 try=1 seconds=95 PASS scope=hardware arch=x86_64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=32+11+26+1 screendumps=6
+aarch64 try=1 seconds=82 PASS scope=hardware arch=aarch64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=34+14+33+1 screendumps=6
+rv64 try=1 seconds=82 PASS scope=hardware arch=rv64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=38+11+31+1 screendumps=6
+rv32 try=1 seconds=71 PASS scope=hardware arch=rv32 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=41+15+35+1 screendumps=6
+loongarch64 try=1 seconds=86 PASS scope=hardware arch=loongarch64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=31+11+23+1 screendumps=6
+mips try=1 seconds=109 PASS scope=hardware arch=mips terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=36+19+28+1 screendumps=6
+mips64 gate=skipped image-failed

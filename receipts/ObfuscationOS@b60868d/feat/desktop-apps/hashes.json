@@ -1,0 +1,148 @@
+{
+  "os": {
+    "qualified_head": "b60868d",
+    "desktop_builds_at": "7b8dd8d",
+    "branch_base": "c89bc37 (feat/compositor)"
+  },
+  "kernel": "92af4643291fad9023c9a4315f78679c1f73f61a (feat/linux-desktop-abi, detached worktree wt/kernel-desktop-apps-sdk)",
+  "archives": {
+    "NotoSans-Regular.ttf": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823",
+    "NotoSansMonoCJKsc-Regular.otf": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+    "busybox-1.37.0.tar.bz2": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+    "freetype-2.14.3.tar.xz": "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f",
+    "harfbuzz-15.1.0.tar.xz": "0fc7c565443a5f4be7da65ac5ee5bd737d9b158dc908708b7689a0a5796b0c8d",
+    "pixman-0.46.4.tar.gz": "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c",
+    "wayland-1.26.0.tar.xz": "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3",
+    "wayland-protocols-1.50.tar.xz": "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5"
+  },
+  "fonts_manifest": "b0e0674c7e1b6c66157a562909382f6504585b829fef6d166804217f70c54086",
+  "fonts": {
+    "NotoSans-Regular-subset.ttf": "5b40fdee2a28d2dcc352ff20a6edea16d2bae6c8bcd4cda79fede496d2025694",
+    "NotoSansMonoCJKsc-subset.otf": "8fd79b29c1efa2650f0d9c0e2ec40d58b6c91a89796c0bf6a7f11b6f07026c00"
+  },
+  "reference_build_manifest": "50dbc7f1ff536ec4f4c4ca25e73b7bd4da9b3f78e613f8ff48a5debdc1153de5",
+  "profiles": {
+    "i386": {
+      "kernel_sdk_manifest": "543c90877f2144202c1411231f0769df04b4226dca8a16022deba2b148b86295",
+      "musl_manifest": "6c9e5232add3d868d7d4f48d5039fe40c33fae2be8ccfc38b203c64f083f21a5",
+      "busybox_manifest": "497ae29d0ef37f5192f2a57060cb13e391f6c08272609fef933a259030191b0d",
+      "compositor_manifest": "a8b99734f39eea6177745d60992564d02807e453c958d1efed294bbc9ac84d0d",
+      "desktop_manifest": "ced7194e3f95a0e596c86d9963b1a9979999b645310532f48f6c3132f2f43942",
+      "stage/bin/wlterm": "598edd558153941afffd56db09ead856d5947e0886360f4c888dcaf8f2685a4d",
+      "stage/bin/wledit": "643dcf744f4967aa62c223d7f7666caccd8b8262aa1b6c09600e173e7259a290",
+      "image_kernel.bin": "b9d9c57e2d7d42d1d39ed2b3c443388dc78c508a3995ddae520e71eb4145ec4b",
+      "image_rootfs.ext4.img": "abaa8b701215ffac35cb105bdf5748e15e3933ff5566a7ae0ef2c6540fd5930f",
+      "rootfs_tree_bytes": 8458083
+    },
+    "x86_64": {
+      "kernel_sdk_manifest": "ea9c0f643faadc9441b7409a005a0190883931f4be1c339a2e7ab29c4f2934ef",
+      "musl_manifest": "4bdfcd6fc33116e6219359467d6e55436141fbf1973643d9f0e7f1488e293f06",
+      "busybox_manifest": "be46642e0b4d4c6a1aa9f5ba46d7f91c1ea37e15001413af8637ec785c8bd70c",
+      "compositor_manifest": "bdc4217cea8c112c4c3b60b28eb2b178d42342950c6364c71d81e01f5f788f4c",
+      "desktop_manifest": "327ce957eae51b1f031d7a7aa1af66f738b903625ef78e20735124d792290ea2",
+      "stage/bin/wlterm": "4056613836f74f35aa8d84701303829a071b94b7cfcc4c79322d68d26b3a800d",
+      "stage/bin/wledit": "eb2126cc0c7abcd454bce74b0419c062dcc575f837eab54bc4e9b5a187beee2b",
+      "image_kernel.bin": "e36416d0c9d2d6b79021f11490a44f027900c44e08fd634dafb66f0034f87500",
+      "image_rootfs.ext4.img": "4b5950fc4a5b5e77b848764aef240b283c0cae5665c57052bc72b1242dd68903",
+      "rootfs_tree_bytes": 8609099
+    },
+    "aarch64": {
+      "kernel_sdk_manifest": "6e42a549cac72be35b6a0190833124baa7d9a013e52a7ed36df76116613f2083",
+      "musl_manifest": "28fc83301b5cfbde32af40cd11f74599aecf55c90ada42e510086550327f03aa",
+      "busybox_manifest": "48a02be01d8e0adc24c66f8c792573e385edd5fab0258525afa79f8fd3d3cdc0",
+      "compositor_manifest": "f967cb7ade970cc09799857414ad956e6c27d10d1afbcf8f38b8a882f7995207",
+      "desktop_manifest": "77d1ce864b12f793fb9f16b0a254502a4e494f5c8dbfe1af28d6894c5777ab83",
+      "stage/bin/wlterm": "b47b63af503f5bf89dc0c8d143ff26555548579837beaa1c72a054cbc31c847b",
+      "stage/bin/wledit": "f9baeb611c65b77652f7fe387a90f7a54423828ecd9c21096eea82983e79e392",
+      "image_kernel.bin": "3fa90bc9634db8a55956d17de29b319e7bdc5d79fc3a97c430dca974f482917b",
+      "image_rootfs.ext4.img": "d55cd3626a74f1d22d774883e144c26a17ad8a87ace18bc6b856830330001448",
+      "rootfs_tree_bytes": 8197155
+    },
+    "arm32": {
+      "kernel_sdk_manifest": "4585e9f2a1827c7829118d84a240acdde8ad088945a99adb2a9c57dd1327881d",
+      "musl_manifest": "1024e56812591d123b482660574dc81d24109089ef8a21a9c99b730152e710ed",
+      "busybox_manifest": "6162fcf8ea6022db871e250734d895889e767ddd3badf33ec1b4f9f8081d3bb4",
+      "compositor_manifest": "04380ae1d0ecb651fba0c6848bb728b789381a8b5ab91161dbd42b1a2d02caee",
+      "desktop_manifest": "be854ec24f77ab8a5840fef3bad4c719218c2db194d8a0fa475333473115c1c2",
+      "stage/bin/wlterm": "df2ad920e40a9592d763f2e4307d7d1e2f30988107d407a14551459a321943dc",
+      "stage/bin/wledit": "5f8b15f2fc4ff5b60f2d5bc9a29fb1eaf34b94d52b0349b629d5e0a73d8325e4",
+      "image_kernel.bin": "099d33af1388680577e3d646d109519fd434b69a729af94a724e6fa849a328b4",
+      "image_rootfs.ext4.img": "dcacd3b7522e77d057824e32ec59532a6acb4510e11c3da19039ca6bf6660d29",
+      "rootfs_tree_bytes": 8377555
+    },
+    "rv64": {
+      "kernel_sdk_manifest": "c5efd161d04c35237f4d84ab7f5bb83e8d9c61ab7bebf46b4b74adfaaf7edafa",
+      "musl_manifest": "8b5136fc8483711dc53cb4731af6497f49d952713eb97e4b4c68f3a4f968bf49",
+      "busybox_manifest": "0df3cff77f47a146727eb7612f69fa62153f10bf4db9c18a158b5cbbc2576d02",
+      "compositor_manifest": "7c74d13805503de23a75262aa898d8beeeb8b219f26624a8453d3d5776045e82",
+      "desktop_manifest": "72129d8d3204ecf41d4f5eaddc49fb0adf970e9d1e8ecfd0bcd00d92ed07111e",
+      "stage/bin/wlterm": "df15b056cd661cf304a5e3fc80892911dc437c41d47068a88f8c65e356b23ac2",
+      "stage/bin/wledit": "e1165c40e641b1c870c427414cb16467f886d4e1710584b112f11e03f2074c80",
+      "image_kernel.bin": "c0db90e5b83de543d392556f9ccc2520d595722e58eabfd5371b3f14d613a0f8",
+      "image_rootfs.ext4.img": "1448010eb579f0578fabf82aa4fce7d888800c1ec0bc61ae20d98a14991b32f4",
+      "rootfs_tree_bytes": 8098083
+    },
+    "rv32": {
+      "kernel_sdk_manifest": "964bde64847b27d04ceb8293cab278cfcd0a50fa7b177c19c1f9a09f121dd545",
+      "musl_manifest": "2f5358e40a8168916a6dae962a6d1a9802ed7976c81789c55dedd10ab7622619",
+      "busybox_manifest": "39296d5b77c085d2f6b85274089123f89ce2195470255395f8a0b4510c99bf03",
+      "compositor_manifest": "01301b4ee167c9e75b500a4b2690e4e6b411030587e3c9dfce56d958a8e3c799",
+      "desktop_manifest": "8ea14788560b5cad13f3d35cf044d7ef8a59d352140c1eb805abf616d25dffea",
+      "stage/bin/wlterm": "d9ffb6c0941e73351e8cc654777aab8cfeba59b604b6626156e319c8d1c6cdc1",
+      "stage/bin/wledit": "ef56f8edbef1c0575a0463e4da0f3c23bd1d3c8b594a03a60503b94a47dc55b7",
+      "image_kernel.bin": "4676df8b59094680b0492525afa531b0a0c2730f491dc2f84512c94bd7881180",
+      "image_rootfs.ext4.img": "81763af04d81ac027fca50e631f768742c1b927bf486f3e7ba30095cecdbe035",
+      "rootfs_tree_bytes": 7995263
+    },
+    "loongarch64": {
+      "kernel_sdk_manifest": "191e2b291b614bf248246fcee341cdc47fb85d140acc74e9e9ef0d067865bcfa",
+      "musl_manifest": "96d6e34bdef4f4765f0c53c0e141ab753cddc10cd5df16a831a9686e0e88f0bd",
+      "busybox_manifest": "7f0e375b5e416914ce00615a7e639226352c2b98e45311d8d8ed2e538113c993",
+      "compositor_manifest": "640062210e73f15332922a9dccd4af2e3babdd91c1ec79f3a3de523173a9d2c9",
+      "desktop_manifest": "c60d3f32316207b4eac535c02a09d40c122318eb360df9d4ee4f4c22695294bd",
+      "stage/bin/wlterm": "9d288cc8a822a2199d754d74d2fea26cf8452324798e7031d7de9a7e4c34fdf7",
+      "stage/bin/wledit": "511099b9ba53f2b52813d3d637b58e902b72f9532ae644b3cc45fc6c88d721d1",
+      "image_kernel.bin": "8f0ffb90dac066621101616e17023c8ffb60cb9c045d20bb124e2115ef74c65a",
+      "image_rootfs.ext4.img": "6091a6923a40b298ca71f825bf55c31bbc39450e422442f2381f91d6ecb4a9c7",
+      "rootfs_tree_bytes": 9446363
+    },
+    "mips": {
+      "kernel_sdk_manifest": "65dc8bbca33577b2a632e9c9ede909fa7b71d6a95f21590ae4d992b8374680ba",
+      "musl_manifest": "9cf7ddd2d38df9f637982d3b021d2381a5150458b95454e1fe09cab379d0f403",
+      "busybox_manifest": "aeccbcf7ce5406c8a1dd7965ddc543c105f91a970c7b71ec9eac3c054dd2e818",
+      "compositor_manifest": "cad84352a884c2d924062b3a8c3af640cd36564bf134b108ffdc74db872d598c",
+      "desktop_manifest": "cfbd9b4a8a29558905927cfbeae948b3387bcac2cbd1d157ddb301162f432331",
+      "stage/bin/wlterm": "5768b40be6b0c66b173e0ebdb7acc9b8a9293151025d8b10893ff75ed6c6fcbf",
+      "stage/bin/wledit": "a1c5a19d69157998724d2c7b48218bb91a3bc51ff90349620f19fe5b501a34cf",
+      "image_kernel.bin": "39e0086403ca27b11c3f738eca9822cab1562b4a35e3b51f21f9a4e86a5dc423",
+      "image_rootfs.ext4.img": "e95b5e5e0234626ee0616413b4b44e3c27a09b49a46fd7cf8bb744ed80bbd807",
+      "rootfs_tree_bytes": 9670435
+    },
+    "mips64": {
+      "kernel_sdk_manifest": "37ef743d7efb3030b3366b799ee24762100ca678d92fdcb20a8455579fe30fbe",
+      "musl_manifest": "76c7cc67640eee8774755da933e20ffcee642e5a05bdfd926a1dbff49da6c002",
+      "busybox_manifest": "b787213fa9005c5766317917f35613b12247d60645c9fa24df1a9d78c6365886",
+      "compositor_manifest": "40f6959fc1f47961117c3a540ac9ef8bf325e787676e7ccd3aa24780679e9489",
+      "desktop_manifest": "5bc3e2d4fed6bf233f9091379800032da9ca5d3e133ba551b37c8506580c4b67",
+      "stage/bin/wlterm": "2b84a0471d8b2187132956c60408309a096400f7bb4b3f0ffe916a14d5407dc6",
+      "stage/bin/wledit": "89ab41092ac6bbfa73f851b120ee2942031ae04669ecc4d111e9e68d6646be79",
+      "image_kernel.bin": "c54e99e7665603afcce2f3617b1859080b19a397c0fe7ba7e6f5477216f1a087",
+      "image_rootfs.ext4.img": "3f468bb7937a24a9b593a2fb5ab6b964f7a48d7ce4bd066137cf934badce90d1",
+      "rootfs_tree_bytes": 10863651
+    },
+    "ppc": {
+      "kernel_sdk_manifest": "f1453cdc4a4e5188782b5f128dc0892b751797876543f2bb7d02d661256aea75",
+      "musl_manifest": "8ee7ed11cf3651d265f1a843b4bc3c93317b800b96f7cb675fd219814360bddf",
+      "busybox_manifest": "a5131df1ac1e2cd96de681d7f343d5d7de4413ce53f14d284c853a4bb5adb9cf",
+      "compositor_manifest": "9d3ffd322cf00d2b035751fd5ca68f7c775bae08d3f36927fd9c374e6218be1f",
+      "desktop_manifest": "fdaa62c60697b5624e92ffe93ff12496b4d5deb790522d52b28d5d2ac037ffeb",
+      "stage/bin/wlterm": "a8ee0047aaa05466e7aca3b9c86231f434738f07662167a6c92313275c47ec7b",
+      "stage/bin/wledit": "8b4603d5f2f7b08c03c1ac9d2b3f0b811330c83ac6737b8728ab21294382d841",
+      "image_kernel.bin": "f090412b9ec5e74b3f934d3a16dda2da9452917bd3999f547d2dbccba6a200f9",
+      "image_rootfs.ext4.img": "836a1dc9f5342b561bf9e5ac2a2fd6e7779b60c3f6890fbb1f94c08e72b882ed",
+      "rootfs_tree_bytes": 9411297
+    }
+  },
+  "softfp_mips64_manifest": "17081b6d58b5ac3e396ea4b3c870a46d2f5a43a5d93ceaf7de6efd66a43b3a29",
+  "scanner_manifest": "5c2e491e2b65a5a7656856832f8fb8e9f45637c43d70acd5a103f629785d936a"
+}

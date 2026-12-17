@@ -1,0 +1,244 @@
+{
+  "architecture": "rv32",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "passed",
+  "rootfs_sha256": "81763af04d81ac027fca50e631f768742c1b927bf486f3e7ba30095cecdbe035",
+  "kernel_sha256": "4676df8b59094680b0492525afa531b0a0c2730f491dc2f84512c94bd7881180",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/riscv32-elf/bin/qemu-system-riscv32",
+    "-device",
+    "virtio-gpu-device,id=gpu0",
+    "-device",
+    "virtio-keyboard-device,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-mouse-device,id=seatmouse,display=gpu0",
+    "-M",
+    "virt",
+    "-m",
+    "512M",
+    "-bios",
+    "none",
+    "-kernel",
+    "/media/data1/tab-work/desktop-apps/i-d4s/rv32/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb,id=ramfb0",
+    "-device",
+    "virtio-keyboard-device",
+    "-device",
+    "virtio-mouse-device",
+    "-drive",
+    "file=/media/data1/tab-work/desktop-apps/tmp/ok-desk-yyx1oe7z/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-device,drive=fsdisk",
+    "-global",
+    "virtio-mmio.force-legacy=false",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-device,rng=entropy0",
+    "-qmp",
+    "unix:/media/data1/tab-work/desktop-apps/tmp/ok-desk-yyx1oe7z/qmp1.sock,server=on,wait=off"
+  ],
+  "boot1": {
+    "storage": {
+      "replayed": 0,
+      "orphans": 0
+    },
+    "terminal": {
+      "checkpoints": {
+        "desk42": {
+          "frames": 10,
+          "window": {
+            "x": 34,
+            "y": 21,
+            "width": 572,
+            "height": 437
+          },
+          "screendump": "terminal-desk42.ppm",
+          "compositor": {
+            "logged": 10,
+            "matched": 10,
+            "unmatched": []
+          }
+        },
+        "cjk": {
+          "frames": 41,
+          "window": {
+            "x": 34,
+            "y": 21,
+            "width": 572,
+            "height": 437
+          },
+          "screendump": "terminal-cjk.ppm",
+          "compositor": {
+            "logged": 41,
+            "matched": 41,
+            "unmatched": []
+          }
+        }
+      },
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "fullwidth_row": {
+        "text": "\u5168\u89d2\uff1a\uff21\uff22\uff23\uff11\uff12\uff13 \u534a\u89d2: abc123",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          19,
+          21
+        ]
+      },
+      "ink_widths": [
+        12,
+        14,
+        14,
+        14,
+        13,
+        14
+      ],
+      "pty_bytes": 198,
+      "presents": 48
+    },
+    "write": {
+      "io": [
+        {
+          "op": "load",
+          "result": 2,
+          "bytes": 0
+        },
+        {
+          "op": "save",
+          "result": 0,
+          "bytes": 32
+        }
+      ],
+      "events": 78,
+      "frames": 16,
+      "saved": {
+        "frames": 16,
+        "window": {
+          "x": 40,
+          "y": 40,
+          "width": 560,
+          "height": 400
+        },
+        "screendump": "editor-saved.ppm",
+        "compositor": {
+          "logged": 16,
+          "matched": 16,
+          "unmatched": []
+        }
+      },
+      "presents": 18
+    },
+    "reopen": {
+      "io": [
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 32
+        },
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 118
+        }
+      ],
+      "events": 116,
+      "frames": 30,
+      "reopened": {
+        "frames": 1,
+        "window": {
+          "x": 40,
+          "y": 40,
+          "width": 560,
+          "height": 400
+        },
+        "screendump": "boot1-editor-reopened.ppm",
+        "compositor": {
+          "logged": 1,
+          "matched": 1,
+          "unmatched": []
+        }
+      },
+      "cjk": {
+        "frames": 30,
+        "window": {
+          "x": 40,
+          "y": 40,
+          "width": 560,
+          "height": 400
+        },
+        "screendump": "boot1-editor-cjk.ppm",
+        "compositor": {
+          "logged": 30,
+          "matched": 30,
+          "unmatched": []
+        }
+      },
+      "presents": 31
+    }
+  },
+  "host": {
+    "e2fsck_exit": 0,
+    "document_on_disk": true,
+    "document_bytes": 32,
+    "e2fsck_final_exit": 0
+  },
+  "boot2": {
+    "storage": {
+      "replayed": 1,
+      "orphans": 0
+    },
+    "reopen": {
+      "io": [
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 32
+        }
+      ],
+      "events": 4,
+      "frames": 1,
+      "reopened": {
+        "frames": 1,
+        "window": {
+          "x": 40,
+          "y": 40,
+          "width": 560,
+          "height": 400
+        },
+        "screendump": "boot2-editor-reopened.ppm",
+        "compositor": {
+          "logged": 1,
+          "matched": 1,
+          "unmatched": []
+        }
+      },
+      "presents": 2
+    }
+  }
+}

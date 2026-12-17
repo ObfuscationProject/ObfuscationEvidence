@@ -1,0 +1,14 @@
+mips64 try=1 seconds=69 PASS scope=hardware arch=mips64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=36+20+33+1 screendumps=6
+x86_64 try=1 seconds=115 PASS scope=hardware arch=x86_64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=30+12+21+1 screendumps=6
+arm32 try=1 seconds=121 PASS scope=hardware arch=arm32 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=35+17+23+1 screendumps=6
+i386 try=1 seconds=69 FAIL arch=i386: guest failure marker: OK_COMPOSITOR fail=client-exec errno=5
+ppc try=1 seconds=131 FAIL arch=ppc: save result: [{'op': 'save', 'result': 5, 'bytes': 32}]
+ppc try=2 seconds=26 FAIL arch=ppc: guest failure marker: OK_COMPOSITOR fail=runtime-dir errno
+aarch64 try=1 seconds=45 FAIL arch=aarch64: guest failure marker: OK_COMPOSITOR fail=client-exec errno=5
+i386 try=2 seconds=134 PASS scope=hardware arch=i386 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=32+15+28+1 screendumps=6
+aarch64 try=2 seconds=105 PASS scope=hardware arch=aarch64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=35+17+34+1 screendumps=6
+rv64 try=1 seconds=91 PASS scope=hardware arch=rv64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=40+10+32+1 screendumps=6
+rv32 try=1 seconds=101 PASS scope=hardware arch=rv32 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=41+16+30+1 screendumps=6
+loongarch64 try=1 seconds=116 PASS scope=hardware arch=loongarch64 terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=30+10+35+1 screendumps=6
+mips try=1 seconds=110 PASS scope=hardware arch=mips terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=37+19+29+1 screendumps=6
+ppc try=3 seconds=161 PASS scope=hardware arch=ppc terminal=desk42,cjk wide=[0, 2, 4, 6, 8, 10] ink=12,14,14,14,13,14 editor=save,reopen,cjk durable=pass replayed=1 frames=37+16+26+1 screendumps=6

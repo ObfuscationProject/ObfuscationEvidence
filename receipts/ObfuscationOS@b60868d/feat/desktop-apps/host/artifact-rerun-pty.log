@@ -1,0 +1,12 @@
+test_pair_arguments_reserved_words_and_errno (tests.tools.test_native_pty_wrappers.NativePtyWrapperTests.test_pair_arguments_reserved_words_and_errno) ... [0mchecking for platform ... [38;5;2;1mlinux (x86_64)[0m
+[0m[38;5;2;1m[ 19%]:[0m [38;5;5;1m<wrapper>[0m compiling.release ../../../../Project/System/ObfuscationProject/wt/os-desktop-apps/lib/okcrt/src/pty.c[0m
+[0m[38;5;2;1m[ 38%]:[0m [38;5;5;1m<wrapper>[0m compiling.release ../../../../Project/System/ObfuscationProject/wt/os-desktop-apps/tests/native_pty_wrapper_tests.c[0m
+[0m[38;5;2;1m[ 56%]:[0m [38;5;5;1m<wrapper>[0m [38;5;5;1mlinking.release wrapper[0m
+[0m[38;5;2;1m[100%]:[0m [38;5;2;1mbuild ok, spent 4.489s[0m
+NATIVE_PTY_WRAPPER_PASS cases=11 host_mock_only=1
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.275s
+
+OK
