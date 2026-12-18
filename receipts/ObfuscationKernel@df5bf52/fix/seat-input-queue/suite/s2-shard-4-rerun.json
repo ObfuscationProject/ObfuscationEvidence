@@ -1,0 +1,12 @@
+{
+  "shard": "4/8",
+  "toolchain_root": null,
+  "results": {
+    "native_poll_temporary_mask": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 35
+    }
+  },
+  "not_run": {}
+}

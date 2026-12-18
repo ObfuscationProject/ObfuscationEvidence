@@ -1,0 +1,8 @@
+# display_read frame (-fstack-usage, the okernel compile command of src/user/runtime/display.cpp plus -fstack-usage)
+# base = 92d4885 (queue 64, 64-record stack array); raise = 92d4885's display.cpp with df5bf52's seat.hpp (queue 512, 512-record stack array); new = df5bf52 (queue 512, 64-record chunk)
+mips64 base 1296 static
+mips64 raise 8464 static
+mips64 new 1344 static
+rv32 base 1248 static
+rv32 raise 8416 static
+rv32 new 1248 static

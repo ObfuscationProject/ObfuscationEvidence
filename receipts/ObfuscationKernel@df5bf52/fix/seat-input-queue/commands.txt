@@ -1,0 +1,32 @@
+# ObfuscationKernel fix/seat-input-queue, qualified at df5bf52 (one commit on origin/main 92d4885), worktree
+# wt/kernel-seat-input-queue. Validated at module ABI 88; it changes an exported header (ok/display/seat.hpp), so it
+# takes module ABI 93 at merge (89-92 are claimed by open branches; docs/modules/modules.md). UAPI stays 0.17.0: no
+# UAPI header changes (ok_input_device_info.queue_capacity reports 512 through the existing field).
+# Scratch under /media/data1/tab-work/seat-input-queue; no nohup; at most two QEMU at once (this lane one, the OS
+# lane one). <tc> = SysToolchain 0.1.0 archives (QEMU 10.2.0) under ~/.cache/systoolchain-0.1.0/tc.
+#
+# Change: seat0 input queue 64 -> 512 records (static_assert: power of two, >= two full service passes of 16x16
+# records); the runtime's input read copies through a 64-record stack chunk instead of a queue-deep stack array.
+# Memory: 8 KiB of queue per input slot, 64 KiB for seat0's eight slots (was 1 KiB / 8 KiB), in the constinit Seat.
+# Stack: stack/display_read_frames.txt. Raising only the constant would make display_read's frame 8464 B (mips64) /
+#   8416 B (rv32); with the chunk it is 1344 / 1248 B (base 1296 / 1248). Syscalls run on the 1 MiB boot service
+#   stack (CPU 0) or a 256 KiB secondary-CPU stack (src/smp/bringup.cpp, 64 pages), the same on all ten profiles.
+# driver::input_queue_capacity (128, include/ok/driver/driver.hpp) is unchanged: it bounds only the kernel's native
+#   PS/2 and USB HID rescue-console drivers, not the virtio-input module path into seat0.
+#
+# build/   bin/k_build.sh b1, ten profiles, one at a time: configure, okernel, xmake test, native-probe, kernel-sdk,
+#          eager-copy (native_cow_fork=n) okernel_image, reconfigure -> 80/80 steps, all first try, no reruns.
+#          Its exported debug SDKs (build/sdk/<arch>/debug, abi_version 88) fed the OS round-2 lane.
+# models/  bin/k_models.sh m1 (detached worktree at df5bf52): scripts/test_display_seat.py --sanitize (extended:
+#          100-key and 200-key bursts kept whole and in order across service passes; overflow drops oldest first and
+#          counts; one pass bounded at 256 records), the kernel CI hosted-models matrix (15 suites) and
+#          test_native_vm.py --sanitize for all ten profiles (five pairs) -> 21/21 first try;
+#          check_runtime_split (runtime.cpp 671 lines, limit 671) and check_ext4_layout ok.
+# suite/   scripts/hosted_suite.py --shard I/8 --jobs 6 --ext4-fixture for the shards holding the display, seat and
+#          input runners (display_seat 8, display_input_uapi 2, native_vm 2, native_console_control 2,
+#          devfs_terminals 4, console_input 6) plus 5 and 7: m1 shards 5/6/7 72 passed 0 failed; s2 shards 8/2/4
+#          62 passed 1 failed: native_poll_temporary_mask hit a host g++ internal compiler error (segfault at
+#          src/user/runtime/jobctl.cpp:650, s2-shard-4-native_poll_temporary_mask-ice.log.xz) and passed on rerun
+#          (s2-shard-4-rerun.json). Final: 135 passed, 0 failed, 1 retry after a host crash.
+# sdk-contracts/ bin/sdk_contracts.sh c1 on clean git archives (kernel df5bf52, OS 8419b61): 16/16.
+# The OS side (100-key guest burst on ten profiles): receipts/ObfuscationOS@9362208/fix/virtio-input-queue/round2/.

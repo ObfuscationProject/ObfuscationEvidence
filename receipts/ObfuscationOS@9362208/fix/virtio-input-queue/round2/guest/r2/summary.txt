@@ -1,0 +1,68 @@
+start 2026-12-18T06:30:56+00:00 os=9362208 dirty=0 kernel=df5bf52 kdirty=0
+x86_64 sdk manifest: {'arch': 'x86_64', 'mode': 'debug', 'abi_version': 88, 'triple': 'x86_64-elf'} input_queue_capacity = 512
+x86_64 build=0 tries_logged=5 2026-12-18T06:31:53+00:00
+x86_64-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:32:45+00:00
+x86_64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=x86_64 displays=['ramfb0', 'virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=True 2026-12-18T06:33:04+00:00
+x86_64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.04 2026-12-18T06:33:17+00:00
+x86_64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.086 2026-12-18T06:33:31+00:00
+x86_64-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=192 send_s=0.071 2026-12-18T06:33:44+00:00
+arm32 sdk manifest: {'arch': 'arm32', 'mode': 'debug', 'abi_version': 88, 'triple': 'arm-none-eabi'} input_queue_capacity = 512
+arm32 build=0 tries_logged=5 2026-12-18T06:34:51+00:00
+arm32-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:35:41+00:00
+arm32-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=arm32 displays=['ramfb0', 'virtio-gpu0'] inputs=['virtio-input0'] rescue_reclaim=True 2026-12-18T06:35:59+00:00
+arm32-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=arm32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.047 2026-12-18T06:36:13+00:00
+arm32-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=arm32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.06 2026-12-18T06:36:27+00:00
+arm32-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=arm32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=166 send_s=0.119 2026-12-18T06:36:43+00:00
+ppc sdk manifest: {'arch': 'ppc', 'mode': 'debug', 'abi_version': 88, 'triple': 'powerpc-eabi'} input_queue_capacity = 512
+ppc build=0 tries_logged=5 2026-12-18T06:38:05+00:00
+ppc-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:39:03+00:00
+ppc-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=ppc displays=['virtio-gpu0'] inputs=['usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=n/a 2026-12-18T06:39:17+00:00
+ppc-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=ppc burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.047 2026-12-18T06:39:29+00:00
+ppc-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=ppc burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.122 2026-12-18T06:39:43+00:00
+ppc-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=ppc burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=116 send_s=0.044 2026-12-18T06:39:57+00:00
+i386 sdk manifest: {'arch': 'i386', 'mode': 'debug', 'abi_version': 88, 'triple': 'i386-elf'} input_queue_capacity = 512
+i386 build=0 tries_logged=5 2026-12-18T06:41:01+00:00
+i386-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:41:56+00:00
+i386-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=i386 displays=['ramfb0', 'virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=True 2026-12-18T06:42:18+00:00
+i386-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=i386 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.047 2026-12-18T06:42:37+00:00
+i386-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=i386 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.046 2026-12-18T06:42:56+00:00
+i386-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=i386 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=110 send_s=0.046 2026-12-18T06:43:15+00:00
+aarch64 sdk manifest: {'arch': 'aarch64', 'mode': 'debug', 'abi_version': 88, 'triple': 'aarch64-elf'} input_queue_capacity = 512
+aarch64 build=0 tries_logged=5 2026-12-18T06:44:11+00:00
+aarch64-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:45:05+00:00
+aarch64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=aarch64 displays=['ramfb0', 'virtio-gpu0'] inputs=['virtio-input0'] rescue_reclaim=True 2026-12-18T06:45:17+00:00
+aarch64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=aarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.032 2026-12-18T06:45:28+00:00
+aarch64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=aarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.031 2026-12-18T06:45:37+00:00
+aarch64-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=aarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=154 send_s=0.029 2026-12-18T06:45:46+00:00
+rv64 sdk manifest: {'arch': 'rv64', 'mode': 'debug', 'abi_version': 88, 'triple': 'riscv64-elf'} input_queue_capacity = 512
+rv64 build=0 tries_logged=5 2026-12-18T06:46:53+00:00
+rv64-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:47:49+00:00
+rv64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv64 displays=['ramfb0', 'virtio-gpu0'] inputs=['virtio-input0'] rescue_reclaim=True 2026-12-18T06:48:02+00:00
+rv64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.03 2026-12-18T06:48:12+00:00
+rv64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.032 2026-12-18T06:48:22+00:00
+rv64-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=200 send_s=0.033 2026-12-18T06:48:31+00:00
+rv32 sdk manifest: {'arch': 'rv32', 'mode': 'debug', 'abi_version': 88, 'triple': 'riscv32-elf'} input_queue_capacity = 512
+rv32 build=0 tries_logged=9 2026-12-18T06:49:58+00:00
+rv32-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:51:05+00:00
+rv32-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv32 displays=['ramfb0', 'virtio-gpu0'] inputs=['virtio-input0'] rescue_reclaim=True 2026-12-18T06:51:19+00:00
+rv32-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.07 2026-12-18T06:51:33+00:00
+rv32-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.109 2026-12-18T06:51:47+00:00
+rv32-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=140 send_s=0.066 2026-12-18T06:52:00+00:00
+loongarch64 sdk manifest: {'arch': 'loongarch64', 'mode': 'debug', 'abi_version': 88, 'triple': 'loongarch64-elf'} input_queue_capacity = 512
+loongarch64 build=0 tries_logged=7 2026-12-18T06:54:25+00:00
+loongarch64-qemu-distro try=1 rc=255 acceptance_pass=0 2026-12-18T06:55:16+00:00
+loongarch64-qemu-distro try=2 rc=0 acceptance_pass=1 2026-12-18T06:56:30+00:00
+loongarch64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=loongarch64 displays=['ramfb0', 'virtio-gpu0'] inputs=['usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=True 2026-12-18T06:56:39+00:00
+loongarch64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=loongarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.046 2026-12-18T06:56:47+00:00
+loongarch64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=loongarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.046 2026-12-18T06:56:55+00:00
+loongarch64-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=loongarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=168 send_s=0.042 2026-12-18T06:57:03+00:00
+mips sdk manifest: {'arch': 'mips', 'mode': 'debug', 'abi_version': 88, 'triple': 'mips-elf'} input_queue_capacity = 512
+mips build=0 tries_logged=5 2026-12-18T06:57:56+00:00
+mips-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:58:38+00:00
+mips-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips displays=['virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=n/a 2026-12-18T06:58:50+00:00
+mips-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.031 2026-12-18T06:59:00+00:00
+mips-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.038 2026-12-18T06:59:11+00:00
+mips-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=114 send_s=0.036 2026-12-18T06:59:20+00:00
+mips64 sdk manifest: {'arch': 'mips64', 'mode': 'debug', 'abi_version': 88, 'triple': 'mips64-elf'} input_queue_capacity = 512
+mips64 build=255 tries_logged=8 2026-12-18T07:00:10+00:00
+done 2026-12-18T07:00:10+00:00

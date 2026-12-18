@@ -1,0 +1,67 @@
+start 2026-12-18T05:38:31+00:00 os=8419b61 dirty=0 kernel=df5bf52 kdirty=0
+x86_64 sdk manifest: {'arch': 'x86_64', 'mode': 'debug', 'abi_version': 88, 'triple': 'x86_64-elf'} input_queue_capacity = 512
+x86_64 build=0 tries_logged=5 2026-12-18T05:40:21+00:00
+x86_64-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T05:41:23+00:00
+x86_64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=x86_64 displays=['ramfb0', 'virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=True 2026-12-18T05:41:36+00:00
+x86_64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.031 2026-12-18T05:41:47+00:00
+x86_64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.031 2026-12-18T05:41:57+00:00
+arm32 sdk manifest: {'arch': 'arm32', 'mode': 'debug', 'abi_version': 88, 'triple': 'arm-none-eabi'} input_queue_capacity = 512
+arm32 build=0 tries_logged=5 2026-12-18T05:44:05+00:00
+arm32-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T05:44:48+00:00
+arm32-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=arm32 displays=['ramfb0', 'virtio-gpu0'] inputs=['virtio-input0'] rescue_reclaim=True 2026-12-18T05:44:59+00:00
+arm32-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=arm32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.028 2026-12-18T05:45:10+00:00
+arm32-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=arm32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.028 2026-12-18T05:45:20+00:00
+ppc sdk manifest: {'arch': 'ppc', 'mode': 'debug', 'abi_version': 88, 'triple': 'powerpc-eabi'} input_queue_capacity = 512
+ppc build=0 tries_logged=5 2026-12-18T05:46:57+00:00
+ppc-qemu-distro try=1 rc=255 acceptance_pass=0 2026-12-18T05:47:36+00:00
+ppc-qemu-distro try=2 rc=0 acceptance_pass=1 2026-12-18T05:48:18+00:00
+ppc-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=ppc displays=['virtio-gpu0'] inputs=['usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=n/a 2026-12-18T05:48:27+00:00
+ppc-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=ppc burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.028 2026-12-18T05:48:35+00:00
+ppc-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=ppc burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.029 2026-12-18T05:48:43+00:00
+i386 sdk manifest: {'arch': 'i386', 'mode': 'debug', 'abi_version': 88, 'triple': 'i386-elf'} input_queue_capacity = 512
+i386 build=0 tries_logged=9 2026-12-18T05:51:04+00:00
+i386-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T05:52:04+00:00
+i386-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=i386 displays=['ramfb0', 'virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=True 2026-12-18T05:52:20+00:00
+i386-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=i386 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.029 2026-12-18T05:52:35+00:00
+i386-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=i386 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.03 2026-12-18T05:52:49+00:00
+aarch64 sdk manifest: {'arch': 'aarch64', 'mode': 'debug', 'abi_version': 88, 'triple': 'aarch64-elf'} input_queue_capacity = 512
+aarch64 build=0 tries_logged=5 2026-12-18T05:55:28+00:00
+aarch64-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T05:56:46+00:00
+aarch64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=aarch64 displays=['ramfb0', 'virtio-gpu0'] inputs=['virtio-input0'] rescue_reclaim=True 2026-12-18T05:56:56+00:00
+aarch64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=aarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.082 2026-12-18T05:57:07+00:00
+aarch64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=aarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.034 2026-12-18T05:57:18+00:00
+rv64 sdk manifest: {'arch': 'rv64', 'mode': 'debug', 'abi_version': 88, 'triple': 'riscv64-elf'} input_queue_capacity = 512
+rv64 build=0 tries_logged=5 2026-12-18T06:01:11+00:00
+rv64-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:02:49+00:00
+rv64-seat try=1 rc=1 qemu_crash=no FAIL arch=rv64: QEMU exited while waiting for the shell 2026-12-18T06:03:00+00:00
+rv64-seat try=2 rc=0 qemu_crash=no PASS scope=hardware arch=rv64 displays=['ramfb0', 'virtio-gpu0'] inputs=['virtio-input0'] rescue_reclaim=True 2026-12-18T06:03:13+00:00
+rv64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.035 2026-12-18T06:03:25+00:00
+rv64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.036 2026-12-18T06:03:35+00:00
+rv32 sdk manifest: {'arch': 'rv32', 'mode': 'debug', 'abi_version': 88, 'triple': 'riscv32-elf'} input_queue_capacity = 512
+rv32 build=0 tries_logged=5 2026-12-18T06:08:56+00:00
+rv32-qemu-distro try=1 rc=255 acceptance_pass=0 2026-12-18T06:09:45+00:00
+rv32-qemu-distro try=2 rc=0 acceptance_pass=1 2026-12-18T06:11:08+00:00
+rv32-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv32 displays=['ramfb0', 'virtio-gpu0'] inputs=['virtio-input0'] rescue_reclaim=True 2026-12-18T06:11:20+00:00
+rv32-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.047 2026-12-18T06:11:30+00:00
+rv32-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=rv32 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.035 2026-12-18T06:11:39+00:00
+loongarch64 sdk manifest: {'arch': 'loongarch64', 'mode': 'debug', 'abi_version': 88, 'triple': 'loongarch64-elf'} input_queue_capacity = 512
+loongarch64 build=0 tries_logged=9 2026-12-18T06:17:02+00:00
+loongarch64-qemu-distro try=1 rc=255 acceptance_pass=0 2026-12-18T06:17:39+00:00
+loongarch64-qemu-distro try=2 rc=0 acceptance_pass=1 2026-12-18T06:19:04+00:00
+loongarch64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=loongarch64 displays=['ramfb0', 'virtio-gpu0'] inputs=['usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=True 2026-12-18T06:19:16+00:00
+loongarch64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=loongarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.049 2026-12-18T06:19:26+00:00
+loongarch64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=loongarch64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.041 2026-12-18T06:19:35+00:00
+mips sdk manifest: {'arch': 'mips', 'mode': 'debug', 'abi_version': 88, 'triple': 'mips-elf'} input_queue_capacity = 512
+mips build=0 tries_logged=9 2026-12-18T06:21:20+00:00
+mips-qemu-distro try=1 rc=255 acceptance_pass=0 2026-12-18T06:21:34+00:00
+mips-qemu-distro try=2 rc=0 acceptance_pass=1 2026-12-18T06:22:11+00:00
+mips-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips displays=['virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=n/a 2026-12-18T06:22:21+00:00
+mips-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.033 2026-12-18T06:22:31+00:00
+mips-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.029 2026-12-18T06:22:40+00:00
+mips64 sdk manifest: {'arch': 'mips64', 'mode': 'debug', 'abi_version': 88, 'triple': 'mips64-elf'} input_queue_capacity = 512
+mips64 build=0 tries_logged=5 2026-12-18T06:24:59+00:00
+mips64-qemu-distro try=1 rc=0 acceptance_pass=1 2026-12-18T06:26:10+00:00
+mips64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips64 displays=['virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=n/a 2026-12-18T06:26:21+00:00
+mips64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.031 2026-12-18T06:26:31+00:00
+mips64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.072 2026-12-18T06:26:41+00:00
+done 2026-12-18T06:26:41+00:00

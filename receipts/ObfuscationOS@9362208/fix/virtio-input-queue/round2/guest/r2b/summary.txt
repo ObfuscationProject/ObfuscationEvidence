@@ -1,0 +1,10 @@
+start 2026-12-18T07:05:11+00:00 os=9362208 dirty=0 kernel=df5bf52 kdirty=0
+mips64 sdk manifest: {'arch': 'mips64', 'mode': 'debug', 'abi_version': 88, 'triple': 'mips64-elf'} input_queue_capacity = 512
+mips64 build=0 tries_logged=7 2026-12-18T07:06:36+00:00
+mips64-qemu-distro try=1 rc=255 acceptance_pass=0 2026-12-18T07:07:13+00:00
+mips64-qemu-distro try=2 rc=0 acceptance_pass=1 2026-12-18T07:08:11+00:00
+mips64-seat try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips64 displays=['virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=n/a 2026-12-18T07:08:22+00:00
+mips64-burst20 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 read_events=16 max_read=16 send_s=0.03 2026-12-18T07:08:32+00:00
+mips64-burst0 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 read_events=16 max_read=16 send_s=0.033 2026-12-18T07:08:42+00:00
+mips64-burst512 try=1 rc=0 qemu_crash=no PASS scope=hardware arch=mips64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=100000 read_events=512 max_read=168 send_s=0.03 2026-12-18T07:08:52+00:00
+done 2026-12-18T07:08:52+00:00

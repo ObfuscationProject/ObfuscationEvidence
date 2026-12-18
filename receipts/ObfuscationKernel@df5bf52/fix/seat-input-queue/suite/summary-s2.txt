@@ -1,0 +1,6 @@
+start 2026-12-18T06:44:02+00:00 kernel=df5bf52 dirty=0
+shard 8 rc=0 hosted suite shard 8/8: 19 passed, 0 failed, 9 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/seat-input-queue/kshards-s2/shard-8 2026-12-18T06:51:20+00:00
+shard 2 rc=0 hosted suite shard 2/8: 21 passed, 0 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/seat-input-queue/kshards-s2/shard-2 2026-12-18T07:01:19+00:00
+shard 4 rc=1 hosted suite shard 4/8: 22 passed, 1 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/seat-input-queue/kshards-s2/shard-4 2026-12-18T07:09:00+00:00
+done 2026-12-18T07:09:00+00:00
+shard 4 rerun of native_poll_temporary_mask after host g++ ICE (jobctl.cpp:650 segfault): rc=0 hosted suite shard 4/8: 1 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/seat-input-queue/kshards-s2/shard-4-rerun 2026-12-18T07:10:55+00:00

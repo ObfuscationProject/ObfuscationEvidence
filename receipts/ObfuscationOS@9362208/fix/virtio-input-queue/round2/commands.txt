@@ -1,0 +1,25 @@
+# ObfuscationOS fix/virtio-input-queue round 2, against ObfuscationKernel fix/seat-input-queue df5bf52 (seat0 input
+# queue 512 records; module ABI 88 in every marker, 93 at merge; UAPI 0.17.0). Debug SDKs exported by the kernel
+# receipt's build lane (wt/kernel-seat-input-queue/build/sdk/<arch>/debug, abi_version 88, named explicitly with
+# --kernel_sdk). OS worktree wt/os-virtio-input-queue-r2 (detached; pushed as fix/virtio-input-queue).
+# Qualified at 9362208 (seatprobe --input-read-events, max_read in the burst report); 402671d adds the round-2 doc.
+# Scratch under /media/data1/tab-work/seat-input-queue; no nohup; at most two QEMU at once. <tc> = SysToolchain 0.1.0.
+#
+# bin/os_lane.sh RUN arch..., per profile: configure, kernel-sdk-check, driver-modules, distro_image, rootfs-simplefs;
+#   xmake qemu-distro --fs=simplefs --require-native --timeout=240; scripts/test_display_input.py (seat0 display and
+#   input gate); scripts/test_input_burst.py (100 QMP key events to seatprobe --input-burst=100) with spin 20 ms
+#   (default) and 0, and with BIG=1 --busy-us 100000 --read-events 512. ppc: --native-profile, burst --timeout 600.
+#
+# guest/r1  at 8419b61 (16-record client only), ten profiles: burst 20 ms and 0: 20/20 PASS first try, 100/100 in
+#           order, dropped=0; display-input 10/10 (rv64 on try 2 after a host QEMU SIGSEGV, qemu_exit -11 in
+#           guest/r1/rv64-seat-1/result.json); qemu-distro 10/10 (ppc, rv32, loongarch64, mips on try 2 after host
+#           python3 segfaults, failed(-1)); build reruns after python3 segfaults: i386 2, loongarch64 2, mips 2.
+# guest/r2  at 9362208, nine profiles (mips64 build stopped after three host crashes: two python3 segfaults, then a
+#           compile with the module flags missing, from the crashed configuration) and guest/r2b mips64 rerun:
+#           burst 20 ms, 0 and 100 ms/512-record: 30/30 PASS first try, 100/100 in order, dropped=0, max_read 16 for
+#           16-record reads and 110-200 for 512-record reads (more than the kernel's 64-record copy chunk);
+#           display-input 10/10 first try; qemu-distro 10/10 (loongarch64 and mips64 on try 2 after python3
+#           segfaults); build reruns after python3 segfaults: rv32 2, loongarch64 1, mips64 1 (r2b).
+# guest/trial  x86_64 at the uncommitted 9362208 change: 512-record burst PASS, max_read 134.
+# Every main-kernel run in round 1 failed the burst gate by design; with this kernel every profile passes.
+# QEMU is emulated hardware; nothing here ran on a physical machine.

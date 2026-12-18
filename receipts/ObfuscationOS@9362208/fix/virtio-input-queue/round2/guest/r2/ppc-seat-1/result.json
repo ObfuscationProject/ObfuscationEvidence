@@ -1,0 +1,109 @@
+{
+  "architecture": "ppc",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "passed",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/qemu-system-ppc",
+    "-M",
+    "ppce500",
+    "-cpu",
+    "e500v2_v22",
+    "-smp",
+    "1",
+    "-accel",
+    "tcg,thread=single",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/Project/System/ObfuscationProject/wt/os-virtio-input-queue-r2/build/ppc/debug/distro/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/media/data1/tab-work/seat-input-queue/tmp/ok-seat-sgabat2i/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-device",
+    "virtio-gpu-pci,id=gpu0",
+    "-device",
+    "virtio-keyboard-pci,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-gpu-pci,id=gpu1",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd,bus=xhci.0,id=usbkbd,display=gpu1",
+    "-device",
+    "usb-mouse,bus=xhci.0,id=usbmouse",
+    "-qmp",
+    "unix:/media/data1/tab-work/seat-input-queue/tmp/ok-seat-sgabat2i/qmp.sock,server=on,wait=off"
+  ],
+  "displays": [
+    {
+      "node": "/dev/display0",
+      "device": "virtio-gpu0",
+      "mode": "640x480",
+      "sequence": 199
+    }
+  ],
+  "mode_set": {
+    "modes": 3,
+    "mode": "800x600"
+  },
+  "screendumps": {
+    "virtio-gpu0": {
+      "colours": {
+        "top_left": [
+          255,
+          0,
+          0
+        ],
+        "top_right": [
+          0,
+          255,
+          0
+        ],
+        "bottom_left": [
+          0,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          255,
+          0
+        ]
+      },
+      "pattern": true,
+      "size": [
+        800,
+        600
+      ]
+    }
+  },
+  "input": {
+    "virtio-input0": {
+      "type": 1,
+      "code": 30
+    },
+    "usb-keyboard0": {
+      "type": 1,
+      "code": 46
+    },
+    "usb-mouse0": {
+      "type": 2,
+      "code": 0
+    }
+  },
+  "revocation": {
+    "rescue_input": "returned"
+  }
+}
