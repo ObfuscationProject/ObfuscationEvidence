@@ -1,0 +1,12 @@
+{
+  "arch": "x86_64",
+  "poweroff_backend": "x86-acpi-pm1-s5-v1",
+  "reboot_backend": "x86-acpi-reset-8042-v1",
+  "poweroff": "qemu-exit-0",
+  "poweroff_exit_s": 0.0,
+  "reboot": "reset-second-boot",
+  "final_exit_s": 0.01,
+  "final": "poweroff",
+  "fsck": "clean",
+  "verdict": "PASS"
+}

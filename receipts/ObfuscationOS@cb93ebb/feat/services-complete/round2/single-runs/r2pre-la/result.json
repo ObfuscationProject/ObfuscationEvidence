@@ -1,0 +1,12 @@
+{
+  "arch": "loongarch64",
+  "poweroff_backend": "fdt-syscon-poweroff-v1",
+  "reboot_backend": "fdt-syscon-reboot-v1",
+  "poweroff": "qemu-exit-0",
+  "poweroff_exit_s": 0.01,
+  "reboot": "reset-second-boot",
+  "final_exit_s": 0.01,
+  "final": "poweroff",
+  "fsck": "clean",
+  "verdict": "PASS"
+}

@@ -1,0 +1,5 @@
+      2 OK_POWER_PLATFORM poweroff=acpi-pm1-s5 reboot=8042
+      1 OK_POWER_PLATFORM poweroff=e500-gpio-poweroff reboot=e500-guts-rstcr
+      2 OK_POWER_PLATFORM poweroff=malta-piix4-pm-s5 reboot=malta-fpga-softres
+      2 OK_POWER_PLATFORM poweroff=psci-hvc-system-off reboot=psci-hvc-system-reset
+      4 OK_POWER_PLATFORM poweroff=syscon-poweroff reboot=syscon-reboot

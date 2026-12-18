@@ -1,0 +1,19 @@
+boot_memory pass
+e820_memory pass
+fdt_memory pass
+physical_map pass
+frame_allocator pass
+slab pass
+page_cache pass
+native_page_pool pass
+native_mapping_pages pass
+mapping_view pass
+process_resources pass
+irq_wait_time pass
+run_queues pass
+cpu_topology pass
+smp_locks pass
+module_control pass PASS module control credential model: effective root or kernel only; no module executes
+module_loader pass module loader model: pass (0 failures)
+module_exports pass OK
+static_dispatch pass PASS ppc: static architecture dispatch, two scheduler policies, the dispatch lock tables and fine-lock selection (concurrent=False)

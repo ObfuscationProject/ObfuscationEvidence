@@ -1,0 +1,12 @@
+{
+  "arch": "ppc",
+  "poweroff_backend": "e500-gpio-poweroff-v1",
+  "reboot_backend": "e500-guts-rstcr-v1",
+  "poweroff": "qemu-exit-0",
+  "poweroff_exit_s": 0.0,
+  "reboot": "reset-second-boot",
+  "final_exit_s": 0.0,
+  "final": "poweroff",
+  "fsck": "clean",
+  "verdict": "PASS"
+}

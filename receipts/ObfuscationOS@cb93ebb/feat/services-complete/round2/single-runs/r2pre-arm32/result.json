@@ -1,0 +1,12 @@
+{
+  "arch": "arm32",
+  "poweroff_backend": "arm-psci-system-off-v1",
+  "reboot_backend": "arm-psci-system-reset-v1",
+  "poweroff": "qemu-exit-0",
+  "poweroff_exit_s": 0.01,
+  "reboot": "reset-second-boot",
+  "final_exit_s": 0.0,
+  "final": "poweroff",
+  "fsck": "clean",
+  "verdict": "PASS"
+}

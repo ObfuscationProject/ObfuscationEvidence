@@ -1,0 +1,12 @@
+{
+  "arch": "mips64",
+  "poweroff_backend": "malta-piix4-pm-s5-v1",
+  "reboot_backend": "malta-fpga-softres-v1",
+  "poweroff": "qemu-exit-0",
+  "poweroff_exit_s": 0.0,
+  "reboot": "reset-second-boot",
+  "final_exit_s": 0.0,
+  "final": "poweroff",
+  "fsck": "clean",
+  "verdict": "PASS"
+}

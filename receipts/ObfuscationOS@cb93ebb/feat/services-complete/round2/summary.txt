@@ -1,0 +1,28 @@
+WT3.5 round 2: three kernel branches from main 92d4885 (module ABI 88; validated at 88), each with the
+kernel build-and-test lane on ten profiles (configure, okernel, xmake test, native-probe, kernel-sdk,
+eager-fork build), debug, SysToolchain 0.1.0 QEMU 10.2.
+
+fix/module-load-credentials d837a59   build-and-test 60/60; hosted models 15/15 + module_control,
+  module_loader (toolchain), module_exports, static_dispatch pass; OS drivers-as-modules boot path
+  (kernel-sdk-check, distro_image, rootfs-ext4, qemu-distro --fs=ext4 --require-native) 10/10
+  (rv32 needed a second run of the script: python3 crashed in kernel_sdk.py validate three times).
+  No ABI change (src/core/module_control.hpp is not exported).
+fix/durable-persistent-sync d0612a0   build-and-test 60/60; test_ext4_durable.py --sanitize full PASS
+  (lane 6: persistent sync, 1 KiB and 4 KiB, three policies); Linux ext4 round trip PASS (29 PASS
+  lines, rc=0); hosted models 15/15; hosted-suite ext4/VFS subset 39 passed 0 failed.
+  OS logd rotation gate on the default durable root 10/10 PASS (round 1: 10/10 BLOCKED, errno 95).
+  Exported include/ok/fs/ext4/layout.hpp gains an override in an existing vtable slot; wire contract
+  and persistent-sync profile string unchanged.
+feat/platform-power dedb265          build-and-test 60/60 with OK_POWER_PLATFORM on every profile
+  (pc: acpi-pm1-s5/8042; virt Arm: psci-hvc; virt RISC-V and LoongArch: syscon; Malta: piix4-pm-s5/
+  fpga-softres; ppce500: e500-gpio/guts-rstcr); hosted suite 172 passed (113 + 59 remainder after the
+  first run hit its overall timeout), test_ext4_maintained_times failed once with -11 and passed alone,
+  test_ext4_durable hit the suite's 3600 s per-runner cap under host load (it compiles none of the
+  changed files); scripts/test_platform_power.py with the QEMU board trees PASS.
+  Exported headers change (terminal_power.hpp, acpi.hpp, fdt.hpp) and the manifest backend names:
+  intended module ABI 91 at merge (89 and 90 claimed by open PRs #31 and #32).
+  OS power gate (test_power_actions.py) 10/10 PASS: QEMU exit 0 by itself after power-off, reboot boots
+  the same disk in the same QEMU process, e2fsck -fn clean; loongarch64 passed on the runner's second
+  attempt (the first QEMU exited before the shell prompt). single-runs/ holds earlier passing runs.
+OS feat/services-complete: 0533e44 admits the backend names; cb93ebb records the results.
+Host: load average around 50; python3 crashed in xmake's SDK validation several times (retried).

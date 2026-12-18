@@ -1,0 +1,46 @@
+{
+  "arch": "loongarch64",
+  "journal_root": "durable",
+  "boot1_end": "halt-clean-sealed",
+  "boot1": {
+    "sizes": {
+      "system.prev.3": 933,
+      "system.prev.2": 933,
+      "system.prev": 933,
+      "system.log": 933
+    },
+    "first": 11,
+    "last": 30,
+    "per_file": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "acknowledged": [
+      1,
+      30
+    ]
+  },
+  "boot2_end": "halt-clean-sealed",
+  "boot2": {
+    "sizes": {
+      "system.prev.3": 933,
+      "system.prev.2": 933,
+      "system.prev": 933,
+      "system.log": 573
+    },
+    "first": 16,
+    "last": 33,
+    "per_file": [
+      5,
+      5,
+      5,
+      3
+    ],
+    "acknowledged": [
+      31,
+      33
+    ]
+  }
+}

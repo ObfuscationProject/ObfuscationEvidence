@@ -1,0 +1,17 @@
+x86_64 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 6
+i386 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 6
+aarch64 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 5
+arm32 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 5
+rv64 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 5
+rv32 FAIL
+[kernel-sdk] rv32/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-module-load-credentials/build/sdk/rv32/debug
+[kernel-sdk] rv32/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-module-load-credentials/build/sdk/rv32/debug
+[kernel-sdk] rv32/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-module-load-credentials/build/sdk/rv32/debug
+[kernel-sdk] rv32/debug version=0.1.0 verified: /media/data1/Project/System/ObfuscationProject/wt/kernel-module-load-credentials/build/sdk/rv32/debug
+[0m[1;38;5;1;1merror: [0mexecv(python3 /media/data1/Project/System/ObfuscationProject/wt/os-services-complete/tools/kernel_sdk.py validate --sdk /media/data1/Project/System/ObfuscationProject/wt/kernel-module-load-credentials/build/sdk/rv32/debug --arch rv32 --mode debug) failed(-1), unknown reason[0m
+loongarch64 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 5
+mips pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 5
+mips64 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 5
+ppc pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 4
+== A rv32 retry 01:34:04
+rv32 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 5

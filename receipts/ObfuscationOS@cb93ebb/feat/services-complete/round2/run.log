@@ -1,0 +1,52 @@
+== A rv32 retry 01:34:04
+rv32 pass try=1 OK_DRIVER_MODULE name=virtio-blk state=loaded 5
+== C images 01:39:05
+OK x86_64 kernel.bin
+OK i386 kernel.bin
+OK aarch64 kernel.bin
+OK arm32 kernel.bin
+OK rv64 kernel.bin
+OK rv32 kernel.bin
+OK loongarch64 kernel.bin
+FAIL mips try 1
+OK mips kernel.bin
+OK mips64 kernel.bin
+OK ppc kernel.bin
+== C power gate 02:40:56
+x86_64 try=1 rc=0 PASS scope=hardware arch=x86_64 poweroff_backend=x86-acpi-pm1-s5-v1 reboot_backend=x86-acpi-reset-8042-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.01 final=poweroff fsck=clean
+i386 try=1 rc=0 PASS scope=hardware arch=i386 poweroff_backend=x86-acpi-pm1-s5-v1 reboot_backend=x86-acpi-reset-8042-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.01 reboot=reset-second-boot final_exit_s=0.0 final=poweroff fsck=clean
+aarch64 try=1 rc=0 PASS scope=hardware arch=aarch64 poweroff_backend=arm-psci-system-off-v1 reboot_backend=arm-psci-system-reset-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.01 final=poweroff fsck=clean
+arm32 try=1 rc=0 PASS scope=hardware arch=arm32 poweroff_backend=arm-psci-system-off-v1 reboot_backend=arm-psci-system-reset-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.01 final=poweroff fsck=clean
+rv64 try=1 rc=0 PASS scope=hardware arch=rv64 poweroff_backend=fdt-syscon-poweroff-v1 reboot_backend=fdt-syscon-reboot-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.0 final=poweroff fsck=clean
+loongarch64 try=1 rc=1 FAIL poweroff.log: QEMU exited while waiting for the shell prompt
+rv32 try=1 rc=0 PASS scope=hardware arch=rv32 poweroff_backend=fdt-syscon-poweroff-v1 reboot_backend=fdt-syscon-reboot-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.0 final=poweroff fsck=clean
+loongarch64 try=2 rc=0 PASS scope=hardware arch=loongarch64 poweroff_backend=fdt-syscon-poweroff-v1 reboot_backend=fdt-syscon-reboot-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.01 reboot=reset-second-boot final_exit_s=0.0 final=poweroff fsck=clean
+mips try=1 rc=0 PASS scope=hardware arch=mips poweroff_backend=malta-piix4-pm-s5-v1 reboot_backend=malta-fpga-softres-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.01 final=poweroff fsck=clean
+mips64 try=1 rc=0 PASS scope=hardware arch=mips64 poweroff_backend=malta-piix4-pm-s5-v1 reboot_backend=malta-fpga-softres-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.0 final=poweroff fsck=clean
+ppc try=1 rc=0 PASS scope=hardware arch=ppc poweroff_backend=e500-gpio-poweroff-v1 reboot_backend=e500-guts-rstcr-v1 poweroff=qemu-exit-0 poweroff_exit_s=0.0 reboot=reset-second-boot final_exit_s=0.0 final=poweroff fsck=clean
+== B images 02:43:17
+FAIL x86_64 try 1
+OK x86_64 kernel.bin
+FAIL i386 try 1
+OK i386 kernel.bin
+OK aarch64 kernel.bin
+OK arm32 kernel.bin
+OK rv64 kernel.bin
+OK rv32 kernel.bin
+OK loongarch64 kernel.bin
+OK mips kernel.bin
+FAIL mips64 try 1
+OK mips64 kernel.bin
+OK ppc kernel.bin
+== B logd gate 03:23:56
+x86_64 try=1 rc=0 PASS scope=hardware arch=x86_64 root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+i386 try=1 rc=0 PASS scope=hardware arch=i386 root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+aarch64 try=1 rc=0 PASS scope=hardware arch=aarch64 root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+arm32 try=1 rc=0 PASS scope=hardware arch=arm32 root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+rv64 try=1 rc=0 PASS scope=hardware arch=rv64 root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+rv32 try=1 rc=0 PASS scope=hardware arch=rv32 root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+loongarch64 try=1 rc=0 PASS scope=hardware arch=loongarch64 root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+mips64 try=1 rc=0 PASS scope=hardware arch=mips64 root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+mips try=1 rc=0 PASS scope=hardware arch=mips root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+ppc try=1 rc=0 PASS scope=hardware arch=ppc root=durable logd=pid1-notify limit=1024 keep=3 boot1=seq1-30 boot2=seq31-33 retained=16-33 generations=4 end=halt-clean-sealed fsck=clean
+done 03:26:32
