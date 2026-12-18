@@ -1,0 +1,210 @@
+{
+  "architecture": "ppc",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "failed",
+  "rootfs_sha256": "e2297a4cba2c13a564cb612b810a27e38c2ab061a63188bed2c3a232023ea972",
+  "kernel_sha256": "5182418662f8806bb6e10daf314055d9b2f7139c1393ddcbf5b56d2ad5198cf4",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/qemu-system-ppc",
+    "-M",
+    "ppce500",
+    "-cpu",
+    "e500v2_v22",
+    "-smp",
+    "1",
+    "-accel",
+    "tcg,thread=single",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/tab-work/desktop-apps/i-d6/ppc/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/media/data1/tab-work/desktop-apps/tmp/ok-desk-yj91n4wm/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-device",
+    "virtio-gpu-pci,id=gpu0",
+    "-device",
+    "virtio-keyboard-pci,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-gpu-pci,id=gpu1",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd,bus=xhci.0,id=usbkbd,display=gpu1",
+    "-device",
+    "usb-mouse,bus=xhci.0,id=usbmouse",
+    "-device",
+    "virtio-mouse-pci,id=seatmouse,display=gpu0",
+    "-qmp",
+    "unix:/media/data1/tab-work/desktop-apps/tmp/ok-desk-yj91n4wm/qmp1.sock,server=on,wait=off"
+  ],
+  "boot1": {
+    "storage": {
+      "replayed": 0,
+      "orphans": 0
+    },
+    "terminal": {
+      "checkpoints": {
+        "desk42": {
+          "frames": 13,
+          "window": {
+            "x": 34,
+            "y": 21,
+            "width": 572,
+            "height": 437
+          },
+          "screendump": "terminal-desk42.ppm",
+          "compositor": {
+            "logged": 13,
+            "matched": 13,
+            "unmatched": []
+          }
+        },
+        "cjk": {
+          "frames": 41,
+          "window": {
+            "x": 34,
+            "y": 21,
+            "width": 572,
+            "height": 437
+          },
+          "screendump": "terminal-cjk.ppm",
+          "compositor": {
+            "logged": 41,
+            "matched": 41,
+            "unmatched": []
+          }
+        }
+      },
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "fullwidth_row": {
+        "text": "\u5168\u89d2\uff1a\uff21\uff22\uff23\uff11\uff12\uff13 \u534a\u89d2: abc123",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          19,
+          21
+        ]
+      },
+      "ink_widths": [
+        12,
+        14,
+        14,
+        14,
+        13,
+        14
+      ],
+      "pty_bytes": 198,
+      "presents": 46
+    },
+    "write": {
+      "io": [
+        {
+          "op": "load",
+          "result": 2,
+          "bytes": 0
+        },
+        {
+          "op": "save",
+          "result": 0,
+          "bytes": 32
+        }
+      ],
+      "events": 78,
+      "frames": 18,
+      "saved": {
+        "frames": 18,
+        "window": {
+          "x": 40,
+          "y": 40,
+          "width": 560,
+          "height": 400
+        },
+        "screendump": "editor-saved.ppm",
+        "compositor": {
+          "logged": 18,
+          "matched": 18,
+          "unmatched": []
+        }
+      },
+      "presents": 20
+    },
+    "reopen": {
+      "io": [
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 32
+        },
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 118
+        }
+      ],
+      "events": 116,
+      "frames": 31,
+      "reopened": {
+        "frames": 1,
+        "window": {
+          "x": 40,
+          "y": 40,
+          "width": 560,
+          "height": 400
+        },
+        "screendump": "boot1-editor-reopened.ppm",
+        "compositor": {
+          "logged": 1,
+          "matched": 1,
+          "unmatched": []
+        }
+      },
+      "cjk": {
+        "frames": 31,
+        "window": {
+          "x": 40,
+          "y": 40,
+          "width": 560,
+          "height": 400
+        },
+        "screendump": "boot1-editor-cjk.ppm",
+        "compositor": {
+          "logged": 31,
+          "matched": 31,
+          "unmatched": []
+        }
+      },
+      "presents": 32
+    }
+  },
+  "error": "AttributeError(\"'NoneType' object has no attribute 'group'\")"
+}

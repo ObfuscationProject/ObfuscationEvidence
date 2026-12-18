@@ -1,0 +1,155 @@
+{
+  "scope": "model (hosted; no guest)",
+  "sanitize": false,
+  "results": {
+    "unit": {
+      "checks": 185,
+      "failures": 0
+    },
+    "terminal": {
+      "frames": 112,
+      "pty_bytes": 247,
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "compositor": {
+        "logged": 63,
+        "matched": 63,
+        "unmatched": []
+      }
+    },
+    "editor": {
+      "write": {
+        "frames": 34,
+        "io": [
+          {
+            "op": "load",
+            "result": 2,
+            "bytes": 0
+          },
+          {
+            "op": "save",
+            "result": 0,
+            "bytes": 32
+          }
+        ],
+        "events": 78,
+        "checkpoints": [
+          {
+            "frames": 34,
+            "events": 74
+          }
+        ]
+      },
+      "reopen": {
+        "frames": 145,
+        "io": [
+          {
+            "op": "load",
+            "result": 0,
+            "bytes": 32
+          },
+          {
+            "op": "load",
+            "result": 0,
+            "bytes": 118
+          }
+        ],
+        "events": 320,
+        "checkpoints": [
+          {
+            "frames": 1,
+            "events": 0
+          },
+          {
+            "frames": 145,
+            "events": 316
+          }
+        ]
+      },
+      "fnv": "0xca181c16"
+    },
+    "files": {
+      "checkpoint": {
+        "frames": 97,
+        "events": 194,
+        "io": [
+          {
+            "op": "list",
+            "result": 0,
+            "count": 2
+          },
+          {
+            "op": "copy",
+            "path": "/media/data1/tab-work/desktop-apps/hostt5/files/tree/notes.txt",
+            "to": "/media/data1/tab-work/desktop-apps/hostt5/files/tree/scratch.txt",
+            "result": 0
+          },
+          {
+            "op": "list",
+            "result": 0,
+            "count": 3
+          },
+          {
+            "op": "rename",
+            "path": "/media/data1/tab-work/desktop-apps/hostt5/files/tree/scratch.txt",
+            "to": "/media/data1/tab-work/desktop-apps/hostt5/files/tree/renamed-with-a-name-longer-than-the-old-31-byte-limit.txt",
+            "result": 0
+          },
+          {
+            "op": "list",
+            "result": 0,
+            "count": 3
+          }
+        ]
+      },
+      "title": "Fibs"
+    },
+    "logs": {
+      "checkpoint": {
+        "frames": 4,
+        "events": 8,
+        "io": [
+          {
+            "op": "read",
+            "path": "/media/data1/tab-work/desktop-apps/hostt5/logs/follow.log",
+            "result": 0,
+            "bytes": 11
+          },
+          {
+            "op": "read",
+            "path": "/media/data1/tab-work/desktop-apps/hostt5/logs/follow.log",
+            "result": 0,
+            "bytes": 27
+          },
+          {
+            "op": "read",
+            "path": "/media/data1/tab-work/desktop-apps/hostt5/logs/follow.log",
+            "result": 0,
+            "bytes": 43
+          },
+          {
+            "op": "read",
+            "path": "/media/data1/tab-work/desktop-apps/hostt5/logs/follow.log",
+            "result": 0,
+            "bytes": 59
+          }
+        ]
+      },
+      "title": "Sleeptalk"
+    },
+    "names": {
+      "plain": "Logs",
+      "fun": "Sleeptalk"
+    }
+  },
+  "status": "passed"
+}

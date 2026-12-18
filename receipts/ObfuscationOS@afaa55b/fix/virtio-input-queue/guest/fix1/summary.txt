@@ -1,0 +1,7 @@
+x86_64 build=0 2026-12-18T00:34:07+00:00
+x86_64 try=1 FAIL arch=x86_64: 40 of 100 key events in order up to 0, kernel dropped 120
+x86_64 build=0 tries=1 2026-12-18T00:35:29+00:00
+x86_64 try=1 FileExistsError: [Errno 17] File exists: '/media/data1/tab-work/desktop-apps/vi/fix1/x86_64-1'
+x86_64 try=2 FileExistsError: [Errno 17] File exists: '/media/data1/tab-work/desktop-apps/vi/fix1/x86_64-2'
+done 2026-12-18T00:35:30+00:00
+x86_64 try=2 FAIL arch=x86_64: 55 of 100 key events in order up to 0, kernel dropped 90

@@ -1,0 +1,2 @@
+ppc busy_us=0 FAIL arch=ppc: 32 of 100 key events in order up to 0, kernel dropped 136
+ppc busy_us=20000 FAIL arch=ppc: 32 of 100 key events in order up to 0, kernel dropped 136

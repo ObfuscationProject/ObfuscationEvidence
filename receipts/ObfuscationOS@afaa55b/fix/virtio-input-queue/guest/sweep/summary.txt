@@ -1,0 +1,6 @@
+base busy_us=0 FAIL arch=x86_64: 49 of 100 key events in order up to 0, kernel dropped 102
+fix busy_us=0 FAIL arch=x86_64: 69 of 100 key events in order up to 0, kernel dropped 62
+base busy_us=2000 FAIL arch=x86_64: 45 of 100 key events in order up to 0, kernel dropped 110
+fix busy_us=2000 FAIL arch=x86_64: 40 of 100 key events in order up to 0, kernel dropped 120
+base busy_us=5000 FAIL arch=x86_64: 32 of 100 key events in order up to 0, kernel dropped 136
+fix busy_us=5000 FAIL arch=x86_64: 40 of 100 key events in order up to 0, kernel dropped 120

@@ -1,0 +1,18 @@
+# ObfuscationOS fix/virtio-input-queue (WT3.3 round 2), qualified at afaa55b (8419b61 adds the qualification doc).
+# Base: OS origin/main 08d39dd. Kernel SDKs: kernel main 92d4885 (module ABI 88), exported per profile in debug mode
+# from the detached worktree wt/kernel-desktop-apps-main (bin/kernel_sdk_main.sh) and named explicitly.
+# Scratch under /media/data1/tab-work/desktop-apps; no nohup; at most two QEMU of this work at once.
+#
+# Host (scope=model): host/host-test.log  tests/tools/test_virtio_input_queue.py (ASan+UBSan), OK
+#                     host/host-sanitizers.log  the same model under ASan/UBSan and TSan (setarch -R): 10 checks each
+# Guest (scope=hardware, QEMU 10.2.0): scripts/test_input_burst.py, 100 key events to seatprobe --input-burst=100
+#   guest/base1      old driver (drivers/input/virtio_input.cpp from 08d39dd in a throwaway worktree), x86_64
+#   guest/fix1       new driver, x86_64
+#   guest/sweep      both drivers, client spin 0/2/5 ms, x86_64
+#   guest/fix-lane   new driver, arm32 ppc x86_64 (ppc timed out at 300 s: rerun in guest/ppc2 with --timeout 600)
+#   guest/ppc2       new driver, ppc, spin 0 and 20 ms
+#   guest/seat512    THROWAWAY kernel with seat0 input_queue_capacity 512 (diff included), old and new drivers: all pass
+#   Every main-kernel run fails the gate by design: received + kernel-dropped records account for all 100 events;
+#   the loss is the kernel's 64-record seat0 queue (docs/qualification/VIRTIO_INPUT_QUEUE.md).
+# Distro lane (distro/): bin/os_ci.sh vi1 distro x86_64 arm32 ppc  -> 32/32 steps passed
+#   (ppc qemu-distro passed on try 3, tty-sessions on try 2; host load ~35).

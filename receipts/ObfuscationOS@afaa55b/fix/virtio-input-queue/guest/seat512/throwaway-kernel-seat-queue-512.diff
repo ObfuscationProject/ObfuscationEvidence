@@ -1,0 +1,13 @@
+diff --git a/include/ok/display/seat.hpp b/include/ok/display/seat.hpp
+index cbf3970..c8aa353 100644
+--- a/include/ok/display/seat.hpp
++++ b/include/ok/display/seat.hpp
+@@ -26,7 +26,7 @@ namespace ok::display
+ inline constexpr usize max_scanouts = OK_DISPLAY_MAX_DEVICES;
+ inline constexpr usize max_inputs = OK_INPUT_MAX_DEVICES;
+ inline constexpr usize max_buffers = OK_DISPLAY_MAX_BUFFERS;
+-inline constexpr usize input_queue_capacity = 64;
++inline constexpr usize input_queue_capacity = 512; // throwaway test (WT3.3 round 2)
+ inline constexpr usize display_event_capacity = 16;
+ inline constexpr usize buffer_page_size = 4096;
+ // A dumb buffer covers at most 1920x1080 XRGB8888 (2025 pages).

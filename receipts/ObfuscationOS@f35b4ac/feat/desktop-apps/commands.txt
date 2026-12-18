@@ -1,0 +1,18 @@
+# ObfuscationOS feat/desktop-apps (WT3.3 round 2: Files, Logs, display names), qualified at f35b4ac
+# (desktop builds and images from f56614a; 0d15b6b and f35b4ac change only host-side reference and gate code;
+# 86d6f5e adds the qualification text). Stacked on feat/compositor; okgui keeps its US layout.
+# Gate tree: a throwaway merge of f35b4ac with OS origin/fix/smp-stress-eio (the 120 s Virtio block deadline),
+# never merged into feat/desktop-apps.
+# Kernel SDKs: a throwaway merge (cc19d8e) of kernel feat/linux-desktop-abi 92af464 and fix/ext4-names-and-sockets
+# b0838de, exported per profile in debug mode (bin/kernel_sdk_combo.sh) and named explicitly. No kernel source is
+# compiled by the OS build. Scratch under /media/data1/tab-work/desktop-apps; no nohup; at most two QEMU at once.
+#
+# Fonts: tools/build_desktop.py fonts (manifest 1a2e32a4..., every registry character covered)
+# Per profile: bin/cross.sh (TAG d6), bin/image.sh via bin/images_after_cross.sh, bin/gates.sh (RUN g5; reruns g5b)
+#   guest/<arch>-<try>/  result.json, serial logs (xz), reference scripts and replays; table-g5.md
+#   10/10 pass: arm32 and ppc on try 3, loongarch64 on try 2 (try 1 QEMU SIGSEGV, host);
+#   arm32 try 1: console shell restarted by PID1 before the first command; arm32 try 2, ppc tries 1-2: a gate
+#   parser bug (partial serial line) fixed in f35b4ac.
+# Host (scope=model): tests/desktop/run_host_tests.py (host/host-tests.log, 185 unit checks, sessions incl. Files,
+#   Logs, title flip); --sanitize (host/host-tests-asan.log; host-tests-asan-first-leak.log is the run that found the
+#   reference renderer's leak fixed in 0d15b6b); tests/tools suites (host/tools-tests.log, 88 tests OK).

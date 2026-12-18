@@ -1,0 +1,3 @@
+x86_64 build=0 tries=2 2026-12-18T00:32:27+00:00
+x86_64 try=1 FAIL arch=x86_64: 64 of 100 key events in order up to 8, kernel dropped 72
+done 2026-12-18T00:33:41+00:00

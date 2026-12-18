@@ -1,0 +1,8 @@
+base build failed
+fix build failed
+done
+base busy_us=0 PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.029
+base busy_us=20000 PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.029
+fix busy_us=0 PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=0 send_s=0.028
+fix busy_us=20000 PASS scope=hardware arch=x86_64 burst=100 received=100 in_order=yes device=virtio-input0 dropped=0 busy_us=20000 send_s=0.027
+done

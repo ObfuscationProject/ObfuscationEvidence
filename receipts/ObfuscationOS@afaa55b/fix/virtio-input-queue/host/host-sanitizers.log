@@ -1,0 +1,4 @@
+virtio input queue: 10 checks passed
+asan rc=0
+virtio input queue: 10 checks passed
+tsan rc=0
