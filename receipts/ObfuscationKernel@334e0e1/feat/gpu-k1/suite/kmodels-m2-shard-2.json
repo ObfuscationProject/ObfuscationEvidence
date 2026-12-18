@@ -1,0 +1,118 @@
+{
+  "shard": "2/8",
+  "toolchain_root": null,
+  "results": {
+    "block_cache": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 7
+    },
+    "display_input_uapi": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 0
+    },
+    "ext4_attributes": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 31
+    },
+    "ext4_recovery": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 28
+    },
+    "firmware_handoff": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "linux_fds": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 136
+    },
+    "linux_mkdir": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 149
+    },
+    "linux_openat": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 141
+    },
+    "linux_paths": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 126
+    },
+    "linux_positional": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 142
+    },
+    "linux_stat": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 102
+    },
+    "module_exports": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 0
+    },
+    "native_console_control": {
+      "kind": "self",
+      "status": "fail(1)",
+      "seconds": 39
+    },
+    "native_futex_bucket": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 634
+    },
+    "native_mount_info": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 61
+    },
+    "native_pipe_write_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 63
+    },
+    "native_pty": {
+      "kind": "self",
+      "status": "fail(1)",
+      "seconds": 52
+    },
+    "native_signal_target": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 67
+    },
+    "native_vm": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 127
+    },
+    "page_cache": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "translation_windows": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    }
+  },
+  "not_run": {
+    "module_loader": "toolchain",
+    "native_aarch64": "toolchain",
+    "native_firmware_handoff": "inputs",
+    "native_futex_origin": "inputs",
+    "native_shutdown_runtime": "quarantine"
+  }
+}

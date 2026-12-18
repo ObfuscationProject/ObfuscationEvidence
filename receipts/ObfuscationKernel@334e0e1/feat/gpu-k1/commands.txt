@@ -1,0 +1,68 @@
+# ObfuscationKernel feat/gpu-k1, head 334e0e1 (three commits on origin/main 92d4885), worktree wt/kernel-gpu-k1.
+#   f9d32f7 feat(modules): kernel memory services and module-to-module imports (GPU K1 rows 1, 2, 6)
+#   97d772c fix(modules): page-run references under a module_pages lock, not compare-exchange
+#   334e0e1 tests: native_pty runtime harness links module_memory.cpp for the module loader
+# Kernel sources are identical at 97d772c and 334e0e1 (334e0e1 changes only tests/host/native_pty/xmake.lua), so the
+# build, guest and OS lanes at 97d772c hold for the head. 2026-12-18, SysToolchain 0.1.0 (QEMU 10.2.0), debug.
+# Scratch /media/data1/tab-work/gpu-k1; no nohup; at most two QEMU from these lanes (build lane one, OS guest one).
+#
+# Scope. GPU plan (docs/graphics-plan, docs/plans/GPU.md) stage K1, a subset:
+#   row 1 heap:   native_module_allocate, native_module_free
+#   row 2 pages:  native_module_allocate_pages, _get_pages, _put_pages, _page_references, _page_of, _page_head,
+#                 _physical_address
+#   row 6 DMA (identity domain): native_module_dma_map, _dma_unmap, _dma_sync_for_device, _dma_sync_for_cpu,
+#                 _dma_allocate_coherent, _dma_free_coherent, _dma_coherent
+#   module-to-module imports: OK_MODULE_REQUIRES (.ok_module_requires), loader enforcement, SDK manifest
+#                 module_import_profile okmod-requires-v1, tools/export_sdk.py readers + check_module_imports
+#   Not done: row 3 (vmap/ioremap/WC: no kernel mapping layer), rows 8-11 (no blocking kernel contexts), row 13
+#   (needs a calling process; K2). docs/modules/module-services.md.
+# ABI: exported headers change (new ok/core/module_services.hpp, ok/memory/module_memory.hpp, ok/arch/dma.hpp;
+#   NativeModuleLoader layout, NativeModuleInfo, PageKind::module_page, LockRank::module_pages 71, 16 new exports).
+#   Validated at module ABI 88; takes ABI 94 at merge (89-93 claimed; docs/modules/modules.md). UAPI stays 0.17.0.
+#
+# build/  bin/k_build.sh, one profile at a time: configure, okernel, xmake test (QEMU debug kernel, requires
+#         OK_MODULE_LOADER incl. requires_refusal/undeclared_refusal and OK_MODULE_SERVICES), native-probe, kernel-sdk,
+#         eager-copy (native_cow_fork=n) okernel_image, reconfigure.
+#   b1 (f9d32f7): STOPPED. i386 xmake test/kernel-sdk/cow-image failed to link: __atomic_compare_exchange_4 (i386 has
+#      no CMPXCHG, no libatomic) from the page-run reference CAS. Fixed in 97d772c (module_pages lock).
+#   b2 (97d772c): 79 of 80 steps pass first try; nine profiles 8/8. aarch64-test failed "module services are not
+#      bound": b1 had been compiling aarch64 in this tree while the 97d772c fix was being edited, leaving objects
+#      newer than their headers with the old ModuleMemory layout. A clean scratch worktree at 97d772c passed aarch64
+#      xmake test (dbg.log, with a temporary bind trace). aarch64 objects deleted.
+#   b3 (97d772c): aarch64 8/8 first try.
+#   Final: 80/80 (b2 nine profiles + b3 aarch64), no host-crash reruns in the build lane.
+#   OK_MODULE_SERVICES on all ten: heap_objects=9 page_runs=4 dma_maps=3 refusals=26 frames=balanced;
+#   coherent=yes cache_lines=0 on eight profiles, coherent=no cache_lines=864 on mips and mips64 (b2/b3 markers).
+# models/ bin/k_models.sh m2 (detached worktree at 97d772c): check_runtime_split (runtime.cpp 671, limit 671),
+#         check_ext4_layout; test_module_memory.py --sanitize (new: model + OK_HOSTED_LOCK_MODEL race build); the CI
+#         hosted-models matrix (15 suites); test_native_vm.py --sanitize, ten profiles in five pairs;
+#         test_module_loader.py --sanitize --toolchain-root (ten profiles, four fixtures incl. memory and undeclared,
+#         byte-identical vs GNU ld, import contract per profile: module_loader-result.json); test_module_exports.py
+#         (import-contract model); tests/qemu/test_qemu_runner.py (45 tests). 26/26 pass (24 runners, 2 source checks); native_vm i386,x86_64 took
+#         two tries (host g++ ICE, native_vm_tests.cpp:920). m1 (f9d32f7) was stopped and superseded.
+# suite/  scripts/hosted_suite.py --shard I/8 --jobs 4 --ext4-fixture (no toolchain root, as CI), the shards holding
+#         the module and memory runners: 1 (slab), 2 (module_exports, page_cache, native_vm), 3 (module_memory,
+#         physical_map), 4 (native_page_pool, native_mapping_pages, kernel_work), 5 (kernel_services), 7
+#         (frame_allocator, mapping_view, process_resources). Shards 1-2 from k_models m2, 3 from k_shards s2,
+#         4/5/7 from k_shards s1, all at 97d772c.
+#   First runs: 123 passed, 7 failed. Six were host crashes, each rerun alone and passing:
+#     native_pipe_read_continuation (g++ ICE), native_exec_arguments (g++ ICE twice, third try passed),
+#     metadata_buffers (python3 SIGSEGV, -11), native_stat (g++ ICE), thread_lifecycle (g++ ICE),
+#     native_console_control (g++ ICE).
+#   One was real: native_pty's runtime harness (tests/host/native_pty/xmake.lua) lists kernel sources explicitly
+#     and lacked src/memory/module_memory.cpp, which module_loader.cpp now needs (undefined ModuleMemory::bind/clean).
+#     Fixed in 334e0e1; native_pty and native_console_control rerun at 334e0e1: 2/2 (kshards-s3-rerun-2-1.json).
+#   Final: 130 passed, 0 failed across the six shards; failure-logs.tar.xz keeps each failed first attempt.
+# sdk-contracts/ bin/sdk_contracts.sh on clean git archives (kernel, OS 08d39dd): tests/host/*_sdk_contract_tests.py,
+#         module_exports_tests.py (incl. import contract), boot-archive receipt, native-signal and terminal export
+#         tests: 16/16. c1 (f9d32f7, no retry logic) lost two to python3 segfaults; c2 (f9d32f7) 16/16 with 5 crash
+#         reruns; c3 (97d772c) 16/16 with 3 crash reruns.
+# os-consumer/ bin/os_lane.sh: ObfuscationOS main 08d39dd (detached throwaway checkout, unchanged) on this branch's
+#         SDKs (abi_version 88, module_import_profile okmod-requires-v1, 55 exports incl. 16 module services):
+#         configure --kernel_sdk, kernel-sdk-check, driver-modules, distro_image.
+#   o3 x86_64: build pass; qemu-distro --fs=simplefs --require-native: try 1 lost to a python3 crash inside the image
+#      build (kernel_sdk.py validate failed(-1)), try 2 acceptance=pass, 6 driver modules loaded, code_sync=pass.
+#   o4 arm32: build pass. o4 ppc: three python3 crashes in distro_image (failed(-1)); o5 ppc: build pass.
+#   o1/o2 ran on the f9d32f7 SDKs and are superseded.
+#   The OS still refuses every module-to-module import (its packager checks exports.txt only); adopting
+#   check_module_imports is the paired OS change, not made here.

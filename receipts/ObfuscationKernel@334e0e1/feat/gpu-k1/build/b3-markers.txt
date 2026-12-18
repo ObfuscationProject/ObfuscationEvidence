@@ -1,0 +1,2 @@
+aarch64 OK_MODULE_LOADER scope=hardware arch=aarch64 modules=2 relocations=91 stubs=0 imports=14 base=0x4485f000 shared_state=pass code_sync=pass online_cpus=1 execute=pass dependency_refusal=pass live_refusal=pass unresolved_refusal=pass abi_refusal=pass requires_refusal=pass undeclared_refusal=pass unload=pass reload=pass file=pass frames=balanced
+aarch64 OK_MODULE_SERVICES scope=hardware arch=aarch64 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced

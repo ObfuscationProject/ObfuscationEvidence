@@ -1,0 +1,12 @@
+{
+  "shard": "5/8",
+  "toolchain_root": null,
+  "results": {
+    "native_exec_arguments": {
+      "kind": "self",
+      "status": "fail(1)",
+      "seconds": 187
+    }
+  },
+  "not_run": {}
+}

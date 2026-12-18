@@ -1,0 +1,10 @@
+start 2026-12-18T20:13:43+00:00 kernel=97d772c dirty=0
+aarch64-configure rc=0 tries=1 2026-12-18T20:13:51+00:00
+aarch64-okernel rc=0 tries=1 2026-12-18T20:16:07+00:00
+aarch64-test rc=0 tries=1 2026-12-18T20:16:19+00:00
+aarch64-native-probe rc=0 tries=1 2026-12-18T20:16:28+00:00
+aarch64-kernel-sdk rc=0 tries=1 2026-12-18T20:16:47+00:00
+aarch64-cow-configure rc=0 tries=1 2026-12-18T20:16:52+00:00
+aarch64-cow-image rc=0 tries=1 2026-12-18T20:18:51+00:00
+aarch64-reconfigure rc=0 tries=1 2026-12-18T20:18:56+00:00
+done 2026-12-18T20:18:56+00:00

@@ -1,0 +1,128 @@
+{
+  "shard": "4/8",
+  "toolchain_root": null,
+  "results": {
+    "clock_counter": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "devfs_terminals": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 49
+    },
+    "e820_memory": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "ext4_fs": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 90
+    },
+    "fdt_memory": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "kernel_work": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 4
+    },
+    "linux_clock_set": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 197
+    },
+    "linux_credentials": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 105
+    },
+    "linux_process": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 162
+    },
+    "linux_udp_connected": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 123
+    },
+    "metadata_buffers": {
+      "kind": "self",
+      "status": "fail(-11)",
+      "seconds": 0
+    },
+    "native_exec_eviction": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 838
+    },
+    "native_mapping_pages": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "native_metadata": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 13
+    },
+    "native_page_pool": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 13
+    },
+    "native_pipe_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 87
+    },
+    "native_poll_temporary_mask": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 96
+    },
+    "native_robust": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 854
+    },
+    "native_syscall_origin": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 874
+    },
+    "run_queues": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 170
+    },
+    "shutdown_coordinator": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 11
+    },
+    "sysfs_cpu": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 30
+    },
+    "tlb_tags": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    }
+  },
+  "not_run": {
+    "ext4_linux_roundtrip": "inputs",
+    "ext4_namespace_replay": "inputs",
+    "ext4_orphan_ownership": "inputs",
+    "native_signal_frame_aarch64": "toolchain",
+    "tty_sdk_contract": "inputs"
+  }
+}

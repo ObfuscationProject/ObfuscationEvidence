@@ -1,0 +1,133 @@
+{
+  "shard": "7/8",
+  "toolchain_root": null,
+  "results": {
+    "cpu_hotplug_service": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 10
+    },
+    "deadline_heap": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 223
+    },
+    "ext4_bounds": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 45
+    },
+    "ext4_owned": {
+      "kind": "fixture",
+      "status": "pass",
+      "seconds": 95
+    },
+    "ext4_replay_shape": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "file_attributes": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 306
+    },
+    "frame_allocator": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 6
+    },
+    "kernel_entry_stack_pool": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 10
+    },
+    "linux_chmod": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 159
+    },
+    "linux_native_bridge": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "linux_umask": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 201
+    },
+    "mapping_view": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "native_pipe_read_continuation": {
+      "kind": "self",
+      "status": "fail(1)",
+      "seconds": 801
+    },
+    "native_pipe_vector_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 96
+    },
+    "native_poll": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 160
+    },
+    "native_thread_io": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 222
+    },
+    "native_threads": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 826
+    },
+    "process_resources": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 323
+    },
+    "static_dispatch": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 217
+    },
+    "task_table": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 15
+    },
+    "terminal_codec": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 4
+    },
+    "transmit_backlog": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "wait_park_race": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 246
+    }
+  },
+  "not_run": {
+    "ext4_first_data": "inputs",
+    "ext4_namespace_owner_regressions": "inputs",
+    "jbd2": "inputs",
+    "linux_bootstrap": "toolchain",
+    "linux_dynamic_exec_x86_64": "inputs",
+    "linux_runtime": "inputs",
+    "native_child_wait_signal": "quarantine",
+    "native_mips": "toolchain",
+    "native_object_isolation": "inputs",
+    "ppc_tlb": "inputs"
+  }
+}

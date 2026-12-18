@@ -1,0 +1,30 @@
+start 2026-12-18T19:30:52+00:00 kernel=97d772c dirty=0
+check_runtime_split rc=0 tries=1 src/user/runtime/display.cpp: 466 lines 2026-12-18T19:30:52+00:00
+check_ext4_layout rc=0 tries=1 ext4 layout: 8 modules, 20 partials, ok 2026-12-18T19:31:05+00:00
+model-module_memory rc=0 tries=1 module memory model: pass 2026-12-18T19:31:27+00:00
+model-boot_memory rc=0 tries=1 OK_HOST boot_memory efi=pass malta=pass kernel_plan=pass kernel_map=pass 2026-12-18T19:31:45+00:00
+model-e820_memory rc=0 tries=1 PASS hosted E820: exact 64-bit ranges, reservations, disabled/unknown records, capacity, truncation and unchanged failure output 2026-12-18T19:31:45+00:00
+model-fdt_memory rc=0 tries=1 PASS bounded FDT memory parser (hosted parsing; no firmware handoff) 2026-12-18T19:31:57+00:00
+model-physical_map rc=0 tries=1 OK_HOST physical_map model=pass 2026-12-18T19:32:00+00:00
+model-frame_allocator rc=0 tries=1 PASS: runtime-sized physical frame bookkeeping, concurrent model (hosted model) 2026-12-18T19:32:06+00:00
+model-slab rc=0 tries=1 OK_HOST slab classes=pass release=pass reclaim=pass limits=pass reserve=pass large=pass policy=pass 2026-12-18T19:32:14+00:00
+model-page_cache rc=0 tries=1 OK_HOST page_cache index=pass dirty=pass pins=pass evict=pass truncate=pass clear=pass limits=pass 2026-12-18T19:32:18+00:00
+model-native_page_pool rc=0 tries=1 PASS native page provider: user/object ownership, copy-on-write references, opaque lease generations, exact backing, reserve quota, accounting and retained quar 2026-12-18T19:32:30+00:00
+model-native_mapping_pages rc=0 tries=1 PASS native mapping metadata: contiguous growth, publication pin, retirement bytes, fallible clone, in-place replacement, unique relocation and retained failed- 2026-12-18T19:32:32+00:00
+model-mapping_view rc=0 tries=1 PASS mapping view: contiguous records, ascending order, page lookup, absent and over-window rejection; hosted=1 guest=0 2026-12-18T19:32:32+00:00
+model-process_resources rc=0 tries=1 PASS ppc: process resource model 2026-12-18T19:41:06+00:00
+model-irq_wait_time rc=0 tries=1 OK_HOST irq_wait_time model=pass 2026-12-18T19:41:19+00:00
+model-run_queues rc=0 tries=1 PASS ppc OK_RUN_QUEUES scope=model checks=71715 model_cpus=4 host_threads=4 guest=0 hardware_smp=0 2026-12-18T19:45:26+00:00
+model-cpu_topology rc=0 tries=1 OK_CPU_TOPOLOGY scope=model fdt_cases=42 acpi_cases=55 fdt_prefixes=1167 corpus=20000 qemu_dtbs=0 qemu_skipped=4 2026-12-18T19:45:40+00:00
+model-smp_locks rc=0 tries=1 OK_SMP_GATES scope=model mode=debug checks=30051 2026-12-18T19:46:01+00:00
+model-native_vm-i386,x86_64 rc=0 tries=2 PASS x86_64 hosted native VM transactions 2026-12-18T19:50:12+00:00
+model-native_vm-aarch64,arm32 rc=0 tries=1 PASS arm32 hosted native VM transactions 2026-12-18T19:51:57+00:00
+model-native_vm-rv64,rv32 rc=0 tries=1 PASS rv32 hosted native VM transactions 2026-12-18T19:53:39+00:00
+model-native_vm-loongarch64,mips rc=0 tries=1 PASS mips hosted native VM transactions 2026-12-18T19:55:22+00:00
+model-native_vm-mips64,ppc rc=0 tries=1 PASS ppc hosted native VM transactions 2026-12-18T19:57:53+00:00
+model-module_loader rc=0 tries=1 module loader model: pass (0 failures) 2026-12-18T19:59:04+00:00
+model-module_exports rc=0 tries=1 OK 2026-12-18T19:59:04+00:00
+qemu-runner-units rc=0 tries=1 OK 2026-12-18T19:59:05+00:00
+shard 1 rc=0 hosted suite shard 1/8: 20 passed, 0 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kmodels-m2/shard-1 2026-12-18T22:00:56+00:00
+shard 2 rc=1 hosted suite shard 2/8: 19 passed, 2 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kmodels-m2/shard-2 2026-12-18T22:14:20+00:00
+STOPPED 2026-12-18T22:16:01+00:00 after shard 2: shard 3 ran in kshards-s2, shards 4, 5, 7 in kshards-s1

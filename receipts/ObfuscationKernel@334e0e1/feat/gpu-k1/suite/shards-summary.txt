@@ -1,0 +1,17 @@
+start 2026-12-18T20:23:20+00:00 kernel=97d772c dirty=0
+shard 7 rc=1 hosted suite shard 7/8: 22 passed, 1 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s1/shard-7 2026-12-18T20:44:20+00:00
+shard 5 rc=1 hosted suite shard 5/8: 23 passed, 1 failed, 12 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s1/shard-5 2026-12-18T21:22:33+00:00
+shard 4 rc=1 hosted suite shard 4/8: 22 passed, 1 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s1/shard-4 2026-12-18T21:42:26+00:00
+done 2026-12-18T21:42:26+00:00
+rerun shard 7 native_pipe_read_continuation (host g++ ICE in try 1) rc=0 hosted suite shard 7/8: 1 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s1/rerun-7 2026-12-18T21:54:41+00:00
+rerun shard 5 native_exec_arguments (host g++ ICE in try 1) rc=1 hosted suite shard 5/8: 0 passed, 1 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s1/rerun-5 2026-12-18T21:58:15+00:00
+rerun shard 4 metadata_buffers (python3 segfault, -11, in try 1) rc=0 hosted suite shard 4/8: 1 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s1/rerun-4 2026-12-18T21:58:29+00:00
+rerun shard 5 native_exec_arguments try 3 (try 2 also hit a host g++ ICE, task_manager.cpp:847) rc=0 hosted suite shard 5/8: 1 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s1/rerun-5b 2026-12-18T22:14:25+00:00
+start 2026-12-18T22:02:46+00:00 kernel=97d772c dirty=0
+shard 3 rc=1 hosted suite shard 3/8: 17 passed, 2 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s2/shard-3 2026-12-18T22:06:23+00:00
+done 2026-12-18T22:06:23+00:00
+rerun shard 3 native_stat, thread_lifecycle (host g++ ICEs in try 1) rc=0 hosted suite shard 3/8: 2 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s2/rerun-3 2026-12-18T22:16:46+00:00
+start 2026-12-18T22:17:32+00:00 kernel=334e0e1
+rerun shard 2 native_pty (link closure fixed in 334e0e1), native_console_control (host g++ ICE) try 1 rc=0 hosted suite shard 2/8: 2 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kshards-s3/rerun-2-1
+shard 1 rc=0 hosted suite shard 1/8: 20 passed, 0 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kmodels-m2/shard-1 2026-12-18T22:00:56+00:00
+shard 2 rc=1 hosted suite shard 2/8: 19 passed, 2 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k1/kmodels-m2/shard-2 2026-12-18T22:14:20+00:00

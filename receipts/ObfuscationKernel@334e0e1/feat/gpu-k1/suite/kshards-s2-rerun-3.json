@@ -1,0 +1,17 @@
+{
+  "shard": "3/8",
+  "toolchain_root": null,
+  "results": {
+    "native_stat": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 89
+    },
+    "thread_lifecycle": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 52
+    }
+  },
+  "not_run": {}
+}
