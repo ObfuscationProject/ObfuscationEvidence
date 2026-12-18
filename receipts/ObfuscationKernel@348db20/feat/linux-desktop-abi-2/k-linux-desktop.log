@@ -1,0 +1,11 @@
+PASS hosted Linux epoll: create flags, ctl errors, level reports, layout, capacity, oneshot, park and resume, close purge
+PASS hosted Linux eventfd: flags, counter sum, overflow, semaphore, epoll readiness, park and wake, close
+PASS hosted Linux flock: shared, exclusive, conversion, EWOULDBLOCK, park, release on close
+PASS hosted Linux AF_UNIX: flagged and plain send/recv, peer address, EISCONN, unterminated pathnames
+PASS hosted Linux memfd: unsealable without MFD_ALLOW_SEALING, byte sizes, repeated ftruncate, seals bind
+PASS hosted Linux epoll: EPOLLET edges, park on an edge, ONESHOT with ET, EXCLUSIVE, nesting, poll of an epoll fd, ELOOP
+PASS hosted Linux eventfd vectors: readv and writev gather and scatter one counter
+PASS hosted Linux timerfd: clocks, flags, relative and absolute settings, intervals, gettime, epoll edges, park and wake
+PASS hosted Linux signalfd: mask size, flags, mask replacement without SIGKILL, read contract, epoll registration
+PASS hosted Linux AF_UNIX blocking: flagged recvfrom parks on the stream, wakes on a write, DONTWAIT does not
+PASS hosted Linux desktop ABI teardown: no epoll, eventfd, timerfd, signalfd or lock outlives its process

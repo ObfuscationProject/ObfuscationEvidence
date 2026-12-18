@@ -1,0 +1,107 @@
+{
+  "architecture": "ppc",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "failed",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/powerpc-eabi/bin/qemu-system-ppc",
+    "-M",
+    "ppce500",
+    "-cpu",
+    "e500v2_v22",
+    "-smp",
+    "1",
+    "-accel",
+    "tcg,thread=single",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/Project/System/ObfuscationProject/wt/os-compositor-2/build/ppc/debug/fixtures/compositor/distro/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/media/data1/tab-work/compositor/tmp/ok-comp-akqz3y_f/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-device",
+    "virtio-gpu-pci,id=gpu0",
+    "-device",
+    "virtio-keyboard-pci,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-gpu-pci,id=gpu1",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd,bus=xhci.0,id=usbkbd,display=gpu1",
+    "-device",
+    "usb-mouse,bus=xhci.0,id=usbmouse",
+    "-device",
+    "virtio-mouse-pci,id=seatmouse,display=gpu0",
+    "-qmp",
+    "unix:/media/data1/tab-work/compositor/tmp/ok-comp-akqz3y_f/qmp.sock,server=on,wait=off"
+  ],
+  "sessions": [
+    {
+      "command": "/bin/compositor --exit-with-client -- /bin/wlprobe",
+      "frames": {
+        "A": {
+          "surface": 1,
+          "digest": "0x141c2fa5",
+          "compositor_frame": 2,
+          "vblank_sequence": 118,
+          "pointer": [
+            320,
+            240
+          ],
+          "pattern": "A",
+          "expected_digest": "0x141c2fa5",
+          "client_digest": "0x141c2fa5"
+        }
+      },
+      "screendumps": {},
+      "lease": {
+        "display": "virtio-gpu0",
+        "node": "/dev/display0",
+        "mode": [
+          640,
+          480
+        ],
+        "generation": 1
+      },
+      "inputs": [
+        {
+          "device": "virtio-input0",
+          "node": "/dev/input/event0"
+        },
+        {
+          "device": "virtio-input1",
+          "node": "/dev/input/event1"
+        },
+        {
+          "device": "usb-keyboard0",
+          "node": "/dev/input/event2"
+        },
+        {
+          "device": "usb-mouse0",
+          "node": "/dev/input/event3"
+        }
+      ],
+      "window": {
+        "surface": 1,
+        "x": 160,
+        "y": 120,
+        "width": 320,
+        "height": 240
+      }
+    }
+  ],
+  "error": "RuntimeError(\"window image: {'top_left': ((0, 0, 0), (255, 0, 0)), 'top_right': ((0, 0, 0), (0, 255, 0)), 'bottom_left': ((0, 0, 0), (0, 0, 255)), 'bottom_right': ((0, 0, 0), (255, 255, 0)), 'border': ((0, 0, 0), (255, 255, 255)), 'title': ((0, 0, 0), (58, 110, 165)), 'background': ((0, 0, 0), (32, 48, 64))} (found, expected) for pattern A at {'surface': 1, 'x': 160, 'y': 120, 'width': 320, 'height': 240}\")"
+}

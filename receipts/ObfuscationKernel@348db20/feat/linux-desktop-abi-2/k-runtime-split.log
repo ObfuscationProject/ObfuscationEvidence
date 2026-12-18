@@ -1,0 +1,20 @@
+runtime.cpp lines: 671 (limit 671) ok
+runtime.cpp includes: 1 (limit 1) ok
+src/user/runtime/loader.cpp: 1366 lines
+src/user/runtime/vm.cpp: 1563 lines
+src/user/runtime/wait.cpp: 1235 lines
+src/user/runtime/futex.cpp: 879 lines
+src/user/runtime/pipe.cpp: 567 lines
+src/user/runtime/pty.cpp: 414 lines
+src/user/runtime/tty.cpp: 474 lines
+src/user/runtime/net.cpp: 1211 lines
+src/user/runtime/signals.cpp: 2891 lines
+src/user/runtime/jobctl.cpp: 989 lines
+src/user/runtime/timers.cpp: 641 lines
+src/user/runtime/interrupts.cpp: 444 lines
+src/user/runtime/entry.cpp: 2509 lines
+src/user/runtime/smp.cpp: 350 lines
+src/user/runtime/hotplug.cpp: 261 lines
+src/user/runtime/diagnostics.cpp: 92 lines
+src/user/runtime/display.cpp: 466 lines
+src/user/runtime/desktop.cpp: 427 lines

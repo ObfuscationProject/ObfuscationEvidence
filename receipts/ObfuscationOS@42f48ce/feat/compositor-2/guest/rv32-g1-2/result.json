@@ -1,0 +1,95 @@
+{
+  "architecture": "rv32",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "failed",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/riscv32-elf/bin/qemu-system-riscv32",
+    "-device",
+    "virtio-gpu-device,id=gpu0",
+    "-device",
+    "virtio-keyboard-device,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-mouse-device,id=seatmouse,display=gpu0",
+    "-M",
+    "virt",
+    "-m",
+    "512M",
+    "-bios",
+    "none",
+    "-kernel",
+    "/media/data1/Project/System/ObfuscationProject/wt/os-compositor-2/build/rv32/debug/fixtures/compositor/distro/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb,id=ramfb0",
+    "-device",
+    "virtio-keyboard-device",
+    "-device",
+    "virtio-mouse-device",
+    "-drive",
+    "file=/media/data1/tab-work/compositor/tmp/ok-comp-gtvwouv5/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-device,drive=fsdisk",
+    "-global",
+    "virtio-mmio.force-legacy=false",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-device,rng=entropy0",
+    "-qmp",
+    "unix:/media/data1/tab-work/compositor/tmp/ok-comp-gtvwouv5/qmp.sock,server=on,wait=off"
+  ],
+  "sessions": [
+    {
+      "command": "/bin/compositor --exit-with-client -- /bin/wlprobe",
+      "frames": {
+        "A": {
+          "surface": 1,
+          "digest": "0x141c2fa5",
+          "compositor_frame": 2,
+          "vblank_sequence": 54,
+          "pointer": [
+            320,
+            240
+          ],
+          "pattern": "A",
+          "expected_digest": "0x141c2fa5",
+          "client_digest": "0x141c2fa5"
+        }
+      },
+      "screendumps": {},
+      "lease": {
+        "display": "virtio-gpu0",
+        "node": "/dev/display0",
+        "mode": [
+          640,
+          480
+        ],
+        "generation": 1
+      },
+      "inputs": [
+        {
+          "device": "virtio-input0",
+          "node": "/dev/input/event0"
+        },
+        {
+          "device": "virtio-input1",
+          "node": "/dev/input/event1"
+        }
+      ],
+      "window": {
+        "surface": 1,
+        "x": 160,
+        "y": 120,
+        "width": 320,
+        "height": 240
+      }
+    }
+  ],
+  "error": "RuntimeError(\"window image: {'top_left': ((0, 0, 0), (255, 0, 0)), 'top_right': ((0, 0, 0), (0, 255, 0)), 'bottom_left': ((0, 0, 0), (0, 0, 255)), 'bottom_right': ((0, 0, 0), (255, 255, 0)), 'border': ((0, 0, 0), (255, 255, 255)), 'title': ((0, 0, 0), (58, 110, 165)), 'background': ((0, 0, 0), (32, 48, 64))} (found, expected) for pattern A at {'surface': 1, 'x': 160, 'y': 120, 'width': 320, 'height': 240}\")"
+}

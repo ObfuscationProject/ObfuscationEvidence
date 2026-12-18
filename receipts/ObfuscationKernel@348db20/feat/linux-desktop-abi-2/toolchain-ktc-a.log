@@ -1,0 +1,7 @@
+pass        21s test_native_signal_frame_aarch64.py
+pass        35s test_linux_bootstrap.py
+pass        54s test_mount_info_uapi_cross.py
+pass        55s test_power_uapi_cross.py
+pass       438s test_shutdown_cross.py
+pass       605s test_persistent_sync_cross.py
+hosted suite shard 1/1: 6 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ktc-a

@@ -1,0 +1,10 @@
+start 2026-12-17T02:43:27+00:00 kernel=348db20 dirty=0
+shard 1 rc=0 hosted suite shard 1/8: 20 passed, 0 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ksuite-s2/shard-1
+shard 2 rc=0 hosted suite shard 2/8: 22 passed, 0 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ksuite-s2/shard-2
+shard 3 rc=0 hosted suite shard 3/8: 18 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ksuite-s2/shard-3
+shard 4 rc=0 hosted suite shard 4/8: 23 passed, 0 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ksuite-s2/shard-4
+shard 5 rc=0 hosted suite shard 5/8: 24 passed, 0 failed, 12 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ksuite-s2/shard-5
+shard 6 rc=0 hosted suite shard 6/8: 25 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ksuite-s2/shard-6
+shard 7 rc=0 hosted suite shard 7/8: 23 passed, 0 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ksuite-s2/shard-7
+shard 8 rc=0 hosted suite shard 8/8: 19 passed, 0 failed, 9 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ksuite-s2/shard-8
+done 2026-12-17T05:41:15+00:00

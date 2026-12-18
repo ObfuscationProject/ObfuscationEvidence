@@ -1,0 +1,21 @@
+# ObfuscationKernel feat/linux-desktop-abi-2 at 348db20, stacked on feat/linux-desktop-abi 92af464 (PR #32, not pushed
+# to). Commits: 08529b6 (timerfd, signalfd, EPOLLET/ONESHOT/EXCLUSIVE, nested and pollable epoll, eventfd readv/writev,
+# blocking flagged AF_UNIX sendto/recvfrom), 2c9a145 (MAP_PRIVATE of a shared file is a snapshot), 348db20 (128 VM areas
+# per process). Shares #32's future module ABI 90 (exported headers change within that unmerged generation; no new
+# bump); UAPI stays 0.17.0. <stc> = SysToolchain 0.1.0 (QEMU 10.2.0). Outputs and TMPDIR under
+# /media/data1/tab-work/compositor/r3; nothing ran under nohup; at most two QEMU instances of this work at once.
+#
+# kbuild-b3/ -- kernel CI's build job per profile A (triple T), sequential: xmake f -c -y -m debug -a A
+#   --systoolchain_dir=<stc>/T; xmake -y -b okernel; xmake test; xmake native-probe (scripts/test_native_A.py);
+#   xmake -y -b kernel-sdk; xmake f ... --native_cow_fork=n && xmake -y -b okernel_image. (kbuild-b1/ is the same lane
+#   at 08529b6, kbuild-b2/ at 2c9a145.)
+# ksuite-s2/ -- scripts/hosted_suite.py --shard I/8 --jobs 3 --ext4-fixture --timeout 7200 for I in 1..8 (self and
+#   fixture runners; the per-runner timeout is raised from 3600 s because test_ext4_durable exceeds it under host load).
+# toolchain-*: hosted_suite.py --toolchain-root <stc> --only linux_bootstrap mount_info_uapi_cross persistent_sync_cross
+#   power_uapi_cross shutdown_cross native_signal_frame_aarch64 (--jobs 3, compile only) and --only module_loader
+#   service_stack (--jobs 1, QEMU); the nine test_native_<arch> runners are the build lane's native probes.
+# sdk-contracts/ -- tests/host/*_sdk_contract_tests.py, sdk_boot_archive_receipt_tests.py, test_native_signal_export.py
+#   on clean git archives of both heads.
+# k-linux-desktop*.log -- scripts/test_linux_desktop.py (and --sanitize); k-vm-all.log -- scripts/test_native_vm.py
+#   --arch all; k-runtime-split.log -- scripts/check_runtime_split.py (runtime.cpp 671, limit 671); k-gen-desktop.log --
+#   generate_linux_desktop.py --check and generate_linux_memfd.py --check against musl-1.2.5.tar.gz (a9a118bb...).

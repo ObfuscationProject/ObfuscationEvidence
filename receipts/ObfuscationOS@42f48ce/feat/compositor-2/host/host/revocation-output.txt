@@ -1,0 +1,31 @@
+OK_COMPOSITOR keymap=xkb_v1 size=65132 digest=0xbdc3bae2 keys=700 root=/media/data1/tab-work/compositor/r3/host/build/stage/share/X11/xkb layout=English (US)
+OK_COMPOSITOR seat lease=pass generation=1 display=fake-display0 node=/fake/display0 mode=640x480 pitch=2560 refresh_mhz=60000 inputs=1
+OK_COMPOSITOR input index=0 device=fake-input0 node=fifo capabilities=0x00000007
+OK_COMPOSITOR ready socket=/media/data1/tab-work/compositor/r3/host/revocation/xdg/wayland-0 output=fake-display0 mode=640x480 devices=1
+OK_COMPOSITOR client=spawned pid=2430444
+OK_COMPOSITOR client=connected pid=2430444
+OK_COMPOSITOR frame=1 sequence=1 damage=0,0,640x480 rects=1 damage_digest=0x6a9a9dc5 frame_digest=0x6a9a9dc5 pointer=320,240
+OK_WL_CLIENT connected compositor=4 shm=1 xdg_wm_base=1 seat=5 subcompositor=1 decoration=1
+OK_COMPOSITOR decoration=server_side surface=1
+OK_WL_CLIENT decoration=server_side
+OK_WL_CLIENT configured serial=1 width=320 height=240 resizing=0
+OK_COMPOSITOR toplevel=mapped surface=1 title=wlprobe app_id=org.obfuscationos.wlprobe x=160 y=120 width=320 height=240 decoration=server
+OK_COMPOSITOR focus=keyboard surface=1
+OK_COMPOSITOR focus=pointer surface=1 x=160 y=120
+OK_COMPOSITOR content surface=1 frame=2 rect=160,120,320x240 digest=0x141c2fa5
+OK_COMPOSITOR frame=2 sequence=2 damage=156,92,328x272 rects=1 damage_digest=0x35d27245 frame_digest=0xe17e3c45 pointer=320,240
+OK_WL_CLIENT keymap=xkb_v1 size=65132 digest=0xbdc3bae2 sym_a=0x61 layout=English (US)
+OK_WL_CLIENT keyboard=enter
+OK_WL_CLIENT pointer=enter x=160 y=120
+OK_WL_CLIENT cursor=set size=16x16 hotspot=4,4 digest=0x9c8c5065
+OK_WL_CLIENT frame=1 pattern=A size=320x240 digest=0x141c2fa5
+OK_COMPOSITOR cursor=default surface=0 size=12x18 hotspot=1,1 digest=0x995542cc
+OK_COMPOSITOR cursor=surface surface=2 size=16x16 hotspot=4,4 digest=0x9c8c5065
+OK_COMPOSITOR frame=3 sequence=3 damage=0,0,0x0 rects=0 damage_digest=0x00000000 frame_digest=0xe17e3c45 pointer=320,240
+OK_COMPOSITOR revoked=pass
+OK_COMPOSITOR client=disconnected pid=2430444
+OK_COMPOSITOR toplevel=unmapped surface=1
+OK_COMPOSITOR cursor=default surface=0 size=12x18 hotspot=1,1 digest=0x995542cc
+OK_WL_CLIENT fail=read-events errno=32
+OK_COMPOSITOR release=revoked presents=3
+OK_COMPOSITOR exit=3 client_exit=1 frames=3

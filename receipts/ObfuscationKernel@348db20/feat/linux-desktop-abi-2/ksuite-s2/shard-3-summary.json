@@ -1,0 +1,108 @@
+{
+  "shard": "3/8",
+  "toolchain_root": null,
+  "results": {
+    "access_semantics": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 48
+    },
+    "cpu_topology": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "ext4_replay_view": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 17
+    },
+    "irq_wait_time": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "linux_clone_preparation": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 37
+    },
+    "n_tty_model": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 2
+    },
+    "native_credentials": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 43
+    },
+    "native_futex_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 45
+    },
+    "native_poll_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 43
+    },
+    "native_signal_mask": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 5
+    },
+    "native_stat": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 85
+    },
+    "network_wire": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 5
+    },
+    "physical_map": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "process_sessions": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 72
+    },
+    "qualified_memory": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "realtime_clock": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 3
+    },
+    "space_table": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1
+    },
+    "thread_lifecycle": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 72
+    }
+  },
+  "not_run": {
+    "ext4_namespace_cold_replay": "inputs",
+    "jbd2_replay": "inputs",
+    "linux_select": "quarantine",
+    "native_arm32": "toolchain",
+    "native_process_signal_waits": "quarantine",
+    "native_qualified_memory": "inputs",
+    "native_rv32": "toolchain",
+    "native_rv64": "toolchain",
+    "native_signal_production": "inputs",
+    "native_syscall_restart_publication": "inputs"
+  }
+}

@@ -1,0 +1,23 @@
+# ObfuscationOS feat/compositor-2 at 42f48ce, stacked on feat/compositor c89bc37 (PR #29, not pushed to), against the
+# kernel feat/linux-desktop-abi-2 348db20 SDKs (build/sdk/<arch>/debug of that worktree, named explicitly).
+# Outputs and TMPDIR under /media/data1/tab-work/compositor/r3; nothing ran under nohup; at most two QEMU at once.
+#
+# Pinned sources (ports/*/port.json): libxkbcommon 1.7.0 libxkbcommon-1.7.0.tar.xz sha256 65782f0a10a4b455af9c6baab70
+#   40e2f537520caa2ec2092805cdfd36863b247 (SHA-512 4b74a9f3...3448ba5 = Alpine aports 3.21 main/libxkbcommon);
+#   xkeyboard-config 2.43 xkeyboard-config-xkeyboard-config-2.43.tar.gz sha256 460cd2fd1e880a6f223951a6cbafb67a99569f75
+#   56360151e49b43e4e60601e9 (SHA-512 2f46c303...9b45a073 = Alpine aports 3.21 main/xkeyboard-config). Unchanged:
+#   wayland 1.26.0, wayland-protocols 1.50, pixman 0.46.4.
+# builds/ -- per profile: tools/build_compositor.py build --arch A --mode debug --musl-build <musl A> --toolchain <tc A>
+#   --kernel-sdk <kernel SDK A> [--ppc-clang ...] [--softfp-build ... --softfp-manifest-sha256 ...] --scanner <host>
+#   --archives <archives> --out f2/A; xmake f ... --kernel_sdk=<SDK> --compositor_build=f2/A
+#   --compositor_manifest_sha256=<sha>; xmake -y -b kernel-sdk-check compositor-fixture-image rootfs-simplefs.
+# guest/<arch>-g2-N/ -- python3 scripts/test_compositor.py --arch A --qemu <stc qemu> --kernel
+#   build/A/debug/fixtures/compositor/distro/kernel.bin --rootfs build/A/debug/rootfs.simplefs.img --out ...
+#   [--native-profile on ppc].
+# host/ -- python3 tests/compositor/run_host_tests.py --archives <archives> --output host [--musl-x86_64 f2/x86_64]
+#   and --sanitize (ASan, UBSan, LeakSanitizer; no musl scenarios).
+# osci/ -- CI's distro lane (kernel-sdk-check, uapi-test, libc-test, compat-test (x86_64), distro_image,
+#   linux-driver-compat, rootfs-simplefs, rootfs-ext4, qemu-distro --fs=simplefs --require-native, tty-sessions-test,
+#   persistent ext4 (x86_64)) on x86_64, arm32, ppc; <arch>-artifact-discovery.log: CI's artifact-test run directly
+#   (python3 -B -m unittest discover -s tests/tools -p 'test_*.py' with OK_TEST_KERNEL_SDK/ARCH/MODE).
+# tests/tools/test_compositor_tools.py + test_ports.py: python3 -B -m unittest.

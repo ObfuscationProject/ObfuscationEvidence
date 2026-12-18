@@ -1,0 +1,3 @@
+pass        21s test_module_loader.py
+pass        76s test_service_stack.py
+hosted suite shard 1/1: 2 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/compositor/r3/ktc-b

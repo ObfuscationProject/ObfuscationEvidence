@@ -1,0 +1,133 @@
+OK_COMPOSITOR keymap=xkb_v1 size=65132 digest=0xbdc3bae2 keys=700 root=/media/data1/tab-work/compositor/r3/host/build/stage/share/X11/xkb layout=English (US)
+OK_COMPOSITOR seat lease=pass generation=1 display=fake-display0 node=/fake/display0 mode=640x480 pitch=2560 refresh_mhz=60000 inputs=1
+OK_COMPOSITOR input index=0 device=fake-input0 node=fifo capabilities=0x00000007
+OK_COMPOSITOR ready socket=/media/data1/tab-work/compositor/r3/host/session/xdg/wayland-0 output=fake-display0 mode=640x480 devices=1
+OK_COMPOSITOR client=spawned pid=2430406
+OK_COMPOSITOR client=connected pid=2430406
+OK_COMPOSITOR frame=1 sequence=1 damage=0,0,640x480 rects=1 damage_digest=0x6a9a9dc5 frame_digest=0x6a9a9dc5 pointer=320,240
+OK_WL_CLIENT connected compositor=4 shm=1 xdg_wm_base=1 seat=5 subcompositor=1 decoration=1
+OK_COMPOSITOR decoration=server_side surface=1
+OK_WL_CLIENT decoration=server_side
+OK_WL_CLIENT configured serial=1 width=320 height=240 resizing=0
+OK_COMPOSITOR toplevel=mapped surface=1 title=wlprobe app_id=org.obfuscationos.wlprobe x=160 y=120 width=320 height=240 decoration=server
+OK_COMPOSITOR focus=keyboard surface=1
+OK_COMPOSITOR focus=pointer surface=1 x=160 y=120
+OK_COMPOSITOR content surface=1 frame=2 rect=160,120,320x240 digest=0x141c2fa5
+OK_COMPOSITOR frame=2 sequence=2 damage=156,92,328x272 rects=1 damage_digest=0x35d27245 frame_digest=0xe17e3c45 pointer=320,240
+OK_WL_CLIENT keymap=xkb_v1 size=65132 digest=0xbdc3bae2 sym_a=0x61 layout=English (US)
+OK_WL_CLIENT keyboard=enter
+OK_WL_CLIENT pointer=enter x=160 y=120
+OK_WL_CLIENT cursor=set size=16x16 hotspot=4,4 digest=0x9c8c5065
+OK_WL_CLIENT frame=1 pattern=A size=320x240 digest=0x141c2fa5
+OK_COMPOSITOR cursor=default surface=0 size=12x18 hotspot=1,1 digest=0x995542cc
+OK_COMPOSITOR cursor=surface surface=2 size=16x16 hotspot=4,4 digest=0x9c8c5065
+OK_COMPOSITOR frame=3 sequence=3 damage=0,0,0x0 rects=0 damage_digest=0x00000000 frame_digest=0xe17e3c45 pointer=320,240
+OK_COMPOSITOR input=key code=30 state=1 focus=1 sym=0x61 mods=0x0
+OK_COMPOSITOR input=key code=30 state=0 focus=1 sym=0x61 mods=0x0
+OK_WL_CLIENT key=30 state=1 sym=0x61
+OK_WL_CLIENT key=30 state=0 sym=0x61
+OK_WL_CLIENT repeat key=30 count=0 rate=25 delay=400
+OK_COMPOSITOR toplevel=sized surface=1 width=320 height=240
+OK_COMPOSITOR content surface=1 frame=4 rect=160,120,320x240 digest=0x444cfbe5
+OK_COMPOSITOR frame=4 sequence=4 damage=160,120,320x240 rects=1 damage_digest=0x444cfbe5 frame_digest=0x441f3a85 pointer=320,240
+OK_WL_CLIENT frame=2 pattern=B size=320x240 digest=0x444cfbe5
+OK_COMPOSITOR frame=5 sequence=5 damage=0,0,0x0 rects=0 damage_digest=0x00000000 frame_digest=0x441f3a85 pointer=326,244
+OK_WL_CLIENT pointer=motion x=166 y=124
+OK_COMPOSITOR input=button code=272 state=1 focus=1 x=326 y=244
+OK_COMPOSITOR input=button code=272 state=0 focus=1 x=326 y=244
+OK_WL_CLIENT button=272 state=1
+OK_WL_CLIENT button=272 state=0
+OK_COMPOSITOR content surface=1 frame=6 rect=160,120,320x240 digest=0x736e4bc5
+OK_COMPOSITOR frame=6 sequence=6 damage=160,120,320x240 rects=1 damage_digest=0x736e4bc5 frame_digest=0xff7a5c65 pointer=326,244
+OK_WL_CLIENT frame=3 pattern=C size=320x240 digest=0x736e4bc5
+OK_WL_CLIENT axis=0 value=-10
+OK_COMPOSITOR input=key code=42 state=1 focus=1 sym=0xffe1 mods=0x1
+OK_COMPOSITOR input=key code=30 state=1 focus=1 sym=0x41 mods=0x1
+OK_COMPOSITOR input=key code=30 state=0 focus=1 sym=0x41 mods=0x1
+OK_COMPOSITOR input=key code=42 state=0 focus=1 sym=0xffe1 mods=0x0
+OK_WL_CLIENT key=42 state=1 sym=0xffe1
+OK_WL_CLIENT key=30 state=1 sym=0x41
+OK_WL_CLIENT key=30 state=0 sym=0x41
+OK_WL_CLIENT repeat key=30 count=0 rate=25 delay=400
+OK_WL_CLIENT key=42 state=0 sym=0xffe1
+OK_COMPOSITOR input=key code=17 state=1 focus=1 sym=0x77 mods=0x0
+OK_WL_CLIENT key=17 state=1 sym=0x77
+OK_COMPOSITOR input=key code=17 state=0 focus=1 sym=0x77 mods=0x0
+OK_WL_CLIENT key=17 state=0 sym=0x77
+OK_WL_CLIENT repeat key=17 count=21 rate=25 delay=400
+OK_COMPOSITOR input=key code=32 state=1 focus=1 sym=0x64 mods=0x0
+OK_COMPOSITOR input=key code=32 state=0 focus=1 sym=0x64 mods=0x0
+OK_WL_CLIENT key=32 state=1 sym=0x64
+OK_WL_CLIENT damage=16,16,40x24 digest=0xacfe6bc5
+OK_WL_CLIENT key=32 state=0 sym=0x64
+OK_WL_CLIENT repeat key=32 count=0 rate=25 delay=400
+OK_COMPOSITOR content surface=1 frame=7 rect=160,120,320x240 digest=0x258465c5
+OK_COMPOSITOR frame=7 sequence=7 damage=176,136,40x24 rects=1 damage_digest=0xacfe6bc5 frame_digest=0x2b78b665 pointer=326,244
+OK_COMPOSITOR input=key code=25 state=1 focus=1 sym=0x70 mods=0x0
+OK_COMPOSITOR input=key code=25 state=0 focus=1 sym=0x70 mods=0x0
+OK_WL_CLIENT key=25 state=1 sym=0x70
+OK_WL_CLIENT key=25 state=0 sym=0x70
+OK_WL_CLIENT repeat key=25 count=0 rate=25 delay=400
+OK_WL_CLIENT popup=configured x=64 y=62 width=96 height=48
+OK_WL_CLIENT popup=committed size=96x48 digest=0xa59950c5
+OK_COMPOSITOR popup=mapped surface=3 parent=1 x=64 y=62 width=96 height=48 abs_x=224 abs_y=182
+OK_COMPOSITOR content surface=3 frame=8 rect=224,182,96x48 digest=0xa59950c5
+OK_COMPOSITOR input=key code=25 state=1 focus=1 sym=0x70 mods=0x0
+OK_COMPOSITOR input=key code=25 state=0 focus=1 sym=0x70 mods=0x0
+OK_COMPOSITOR frame=8 sequence=8 damage=224,182,96x48 rects=1 damage_digest=0xa59950c5 frame_digest=0x64164365 pointer=326,244
+OK_WL_CLIENT pointer=motion x=166 y=124
+OK_WL_CLIENT key=25 state=1 sym=0x70
+OK_WL_CLIENT popup=destroyed
+OK_WL_CLIENT key=25 state=0 sym=0x70
+OK_WL_CLIENT repeat key=25 count=0 rate=25 delay=400
+OK_COMPOSITOR popup=unmapped surface=3
+OK_COMPOSITOR input=key code=31 state=1 focus=1 sym=0x73 mods=0x0
+OK_COMPOSITOR input=key code=31 state=0 focus=1 sym=0x73 mods=0x0
+OK_COMPOSITOR frame=9 sequence=9 damage=224,182,96x48 rects=1 damage_digest=0x4b533dc5 frame_digest=0x2b78b665 pointer=326,244
+OK_WL_CLIENT pointer=motion x=166 y=124
+OK_WL_CLIENT key=31 state=1 sym=0x73
+OK_WL_CLIENT subsurface=committed x=200 y=16 size=48x32 digest=0xa5e483c5
+OK_WL_CLIENT key=31 state=0 sym=0x73
+OK_WL_CLIENT repeat key=31 count=0 rate=25 delay=400
+OK_COMPOSITOR subsurface=mapped surface=4 parent=1 x=200 y=16 width=48 height=32
+OK_COMPOSITOR content surface=4 frame=10 rect=360,136,48x32 digest=0xa5e483c5
+OK_COMPOSITOR input=key code=31 state=1 focus=1 sym=0x73 mods=0x0
+OK_COMPOSITOR input=key code=31 state=0 focus=1 sym=0x73 mods=0x0
+OK_COMPOSITOR frame=10 sequence=10 damage=360,136,48x32 rects=1 damage_digest=0xa5e483c5 frame_digest=0xe63ea865 pointer=326,244
+OK_WL_CLIENT key=31 state=1 sym=0x73
+OK_WL_CLIENT subsurface=destroyed
+OK_WL_CLIENT key=31 state=0 sym=0x73
+OK_WL_CLIENT repeat key=31 count=0 rate=25 delay=400
+OK_COMPOSITOR subsurface=unmapped surface=4
+OK_COMPOSITOR cursor=default surface=0 size=12x18 hotspot=1,1 digest=0x995542cc
+OK_COMPOSITOR input=button code=272 state=1 focus=0 x=200 y=108
+OK_COMPOSITOR grab=move surface=1 x=200 y=108
+OK_COMPOSITOR frame=11 sequence=11 damage=360,136,48x32 rects=1 damage_digest=0x76d97dc5 frame_digest=0x2b78b665 pointer=326,244
+OK_COMPOSITOR input=button code=272 state=0 focus=0 x=230 y=128 grab=1
+OK_COMPOSITOR toplevel=moved surface=1 x=190 y=140
+OK_COMPOSITOR frame=12 sequence=12 damage=0,0,0x0 rects=0 damage_digest=0x00000000 frame_digest=0x2b78b665 pointer=200,108
+OK_COMPOSITOR input=button code=272 state=1 focus=0 x=512 y=382
+OK_COMPOSITOR grab=resize surface=1 x=512 y=382
+OK_COMPOSITOR frame=13 sequence=13 damage=156,92,358x292 rects=3 damage_digest=0xc2c78f65 frame_digest=0x00062fe5 pointer=230,128
+OK_COMPOSITOR input=button code=272 state=0 focus=0 x=552 y=402 grab=1
+OK_COMPOSITOR toplevel=resize-requested surface=1 width=360 height=260
+OK_COMPOSITOR frame=14 sequence=14 damage=0,0,0x0 rects=0 damage_digest=0x00000000 frame_digest=0x00062fe5 pointer=512,382
+OK_COMPOSITOR frame=15 sequence=15 damage=0,0,0x0 rects=0 damage_digest=0x00000000 frame_digest=0x00062fe5 pointer=552,402
+OK_WL_CLIENT configured serial=28 width=360 height=260 resizing=1
+OK_WL_CLIENT configured serial=29 width=360 height=260 resizing=0
+OK_COMPOSITOR toplevel=sized surface=1 width=360 height=260
+OK_COMPOSITOR content surface=1 frame=16 rect=190,140,360x260 digest=0x8f56c2c5
+OK_COMPOSITOR frame=16 sequence=16 damage=190,140,360x260 rects=1 damage_digest=0x8f56c2c5 frame_digest=0x0b4225e5 pointer=552,402
+OK_WL_CLIENT frame=4 pattern=C size=360x260 digest=0x8f56c2c5
+OK_COMPOSITOR input=key code=1 state=1 focus=1 sym=0xff1b mods=0x0
+OK_COMPOSITOR input=key code=1 state=0 focus=1 sym=0xff1b mods=0x0
+OK_WL_CLIENT key=1 state=1 sym=0xff1b
+OK_WL_CLIENT key=1 state=0 sym=0xff1b
+OK_WL_CLIENT repeat key=1 count=0 rate=25 delay=400
+OK_COMPOSITOR toplevel=unmapped surface=1
+OK_COMPOSITOR frame=17 sequence=17 damage=186,112,368x292 rects=1 damage_digest=0x87d835c5 frame_digest=0x6a9a9dc5 pointer=552,402
+OK_COMPOSITOR client=disconnected pid=2430406
+OK_WL_CLIENT exit=0
+OK_COMPOSITOR sigchld=signalfd pid=2430406 status=0
+OK_COMPOSITOR release=pass presents=17
+OK_COMPOSITOR exit=0 client_exit=0 frames=17

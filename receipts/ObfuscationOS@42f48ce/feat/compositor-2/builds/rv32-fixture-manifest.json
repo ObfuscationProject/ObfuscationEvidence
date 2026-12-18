@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "fixture": "compositor",
+  "architecture": "rv32",
+  "mode": "debug",
+  "compositor_manifest_sha256": "a7180c3e9b3dcf98f45cb88083ec9071c9811cdb226a8fdffcfe488ca5c70a7b",
+  "admitted_files": {
+    "stage/bin/compositor": "087b71589e328ba706c0165b6b9f2c508a9531ceac836b329847a8c9740625a8",
+    "stage/bin/wlprobe": "0f94f21404ce24305f072775bdeade113d7c36728f2091bc1485260fc1bef9bc",
+    "stage/bin/wlgrow": "96c02f50b29ab7d8c3f9c03b2a9b117da6c31a560ba7570cbb7df5e1bc931830",
+    "stage/share/X11/xkb/compat/accessx": "e7f0630dbf09f3bb3adf3bb8e8d2464afbd6e616fe0075dbef29b7e82bd2a50d",
+    "stage/share/X11/xkb/compat/basic": "381cdef43f910f7f4ddb476b2ff258afe3af6881051f9c71efa5554108c30b4a",
+    "stage/share/X11/xkb/compat/caps": "26f9917f6d36d13d23b5d303e8554e3e4d57ec02576ff47b0d34bc1fed90e5c4",
+    "stage/share/X11/xkb/compat/complete": "11d1fd1f5364ef778eb0edc36b4f1955ca165c1900703f163c1406aa8ae767cd",
+    "stage/share/X11/xkb/compat/iso9995": "bfb9feee868fde37f9f5f4ba43924f2b70f621ebe058e1d4c7cef6f7aa4278ca",
+    "stage/share/X11/xkb/compat/ledcaps": "7d3882ccecb24b1621975fde25fc7e90e5c1c00197cf67820622458f35bb34ae",
+    "stage/share/X11/xkb/compat/lednum": "24c54410578e535f6284801c3f1bd342203eb766836bec18b3d40646d165f33d",
+    "stage/share/X11/xkb/compat/ledscroll": "4deb4eb4390d48791e27840e564b4c0737598252101063dc0a5b5471b7968da5",
+    "stage/share/X11/xkb/compat/level5": "e07406a8982fa3fc94c9bbedbd6a3e3a0159d3e7426960e3b60d7f5bcb8bba1a",
+    "stage/share/X11/xkb/compat/misc": "d105da789ead1201ae5c8b094efff1bd0ee636f610f3347b175d45b15e12621b",
+    "stage/share/X11/xkb/compat/mousekeys": "b4de6898f10617c8172f9a35aae362def187793e1d995f5bb646e0c220b31255",
+    "stage/share/X11/xkb/compat/xfree86": "ade96d0e9fa4427c48e50ec708407bbd94c1bf4560fd05581391647e5f9ee9bb",
+    "stage/share/X11/xkb/keycodes/aliases": "85f774170fc1526e8a909a1e2952423dae3891b721abc293a27dc450818dcc6d",
+    "stage/share/X11/xkb/keycodes/evdev": "c1595f606ec7fff81f503c06c37ffc69562d045ad49d6d995593098ca8c342b2",
+    "stage/share/X11/xkb/symbols/inet": "ff576f450a0f45f79d63d966b1b48774ce07889e9708615797b3d88063885986",
+    "stage/share/X11/xkb/symbols/keypad": "c4044b7ae212b78f9bfa31dbe0deb2d25123d8e8f40b7f241f2b5508cfcf482f",
+    "stage/share/X11/xkb/symbols/pc": "8634caad00b410e6db580148434ddecb3826aeb600c69a38559d577263d7df18",
+    "stage/share/X11/xkb/symbols/srvr_ctrl": "652d16838143dbeb218aff2997cc603f9e9731e1e55e2300dee910d167e25d85",
+    "stage/share/X11/xkb/symbols/us": "4bf73a7bde7afa630b12f5dfdedc2279d085ae00f6b83baf6ae97441b37c029e",
+    "stage/share/X11/xkb/types/basic": "4c18eb87250a3ba92b9d9881a4f07316bcda47d186c5f4e9c76e6d4fcbfbf948",
+    "stage/share/X11/xkb/types/complete": "038d66c8861dbc797b7d2226bc9135698e62adf3d6d9f99f1be60b768f591aee",
+    "stage/share/X11/xkb/types/extra": "bcadc086abca3ad4bb438b53a4170e2d35d8d99262ca3f5f96fc087c3e66b996",
+    "stage/share/X11/xkb/types/iso9995": "37dc0a4905d8eae972fb8e4eb87a2f5b3050a86aa2fcbe217630647163aea975",
+    "stage/share/X11/xkb/types/level5": "faabfcdb7c1324c3787846fb82e03746a0644d58e671907bd4e8ede308a4e652",
+    "stage/share/X11/xkb/types/mousekeys": "8cd68606f38aa725915ea7a0de775f322a27b5b79bcd871569ac72b31b93585f",
+    "stage/share/X11/xkb/types/numpad": "4a064b2cabb2099c93dc2c5073bda7c373baac48c49f55205d640142a5c1041d",
+    "stage/share/X11/xkb/types/pc": "316c9cfb47ee6fb9901ee99cead1c6c59fe24fe0c58c250272515a0429c786d7"
+  },
+  "ports": {
+    "wayland": {
+      "version": "1.26.0",
+      "archive": "wayland-1.26.0.tar.xz",
+      "sha256": "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz",
+      "patches": [
+        {
+          "patch": "ports/wayland/patches/0001-connection-invoke-without-libffi.patch",
+          "sha256": "7a08f3a1dc807e0fb3cbde72e5ad63a0599783ee2a2615bf9f1dddebbcd011ce"
+        }
+      ]
+    },
+    "wayland-protocols": {
+      "version": "1.50",
+      "archive": "wayland-protocols-1.50.tar.xz",
+      "sha256": "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.50/downloads/wayland-protocols-1.50.tar.xz",
+      "patches": []
+    },
+    "pixman": {
+      "version": "0.46.4",
+      "archive": "pixman-0.46.4.tar.gz",
+      "sha256": "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c",
+      "url": "https://cairographics.org/releases/pixman-0.46.4.tar.gz",
+      "patches": []
+    },
+    "libxkbcommon": {
+      "version": "1.7.0",
+      "archive": "libxkbcommon-1.7.0.tar.xz",
+      "sha256": "65782f0a10a4b455af9c6baab7040e2f537520caa2ec2092805cdfd36863b247",
+      "url": "https://xkbcommon.org/download/libxkbcommon-1.7.0.tar.xz",
+      "patches": [
+        {
+          "patch": "ports/libxkbcommon/patches/0001-include-path-without-stat.patch",
+          "sha256": "b6cf65fe8d82c5692121551c79fb65e05959ee3a455009c624cdcf730180359f"
+        }
+      ]
+    },
+    "xkeyboard-config": {
+      "version": "2.43",
+      "archive": "xkeyboard-config-xkeyboard-config-2.43.tar.gz",
+      "sha256": "460cd2fd1e880a6f223951a6cbafb67a99569f7556360151e49b43e4e60601e9",
+      "url": "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/archive/xkeyboard-config-2.43/xkeyboard-config-xkeyboard-config-2.43.tar.gz",
+      "patches": []
+    }
+  },
+  "staged": {
+    "/bin/compositor": "928d89992b88b43b684a09844ec92c590714accc30c6205dd4c75bc6165583d6",
+    "/bin/wlprobe": "c86303e3bf6fa2321a4035d8502c924cec2907b8b2952b8527ced6506ad0b8da",
+    "/bin/wlgrow": "d546f94c40119629fbf6d6f3c984ef7318c9a6f800ccb828961135bae0252ff4",
+    "/usr/share/X11/xkb/compat/accessx": "e7f0630dbf09f3bb3adf3bb8e8d2464afbd6e616fe0075dbef29b7e82bd2a50d",
+    "/usr/share/X11/xkb/compat/basic": "381cdef43f910f7f4ddb476b2ff258afe3af6881051f9c71efa5554108c30b4a",
+    "/usr/share/X11/xkb/compat/caps": "26f9917f6d36d13d23b5d303e8554e3e4d57ec02576ff47b0d34bc1fed90e5c4",
+    "/usr/share/X11/xkb/compat/complete": "11d1fd1f5364ef778eb0edc36b4f1955ca165c1900703f163c1406aa8ae767cd",
+    "/usr/share/X11/xkb/compat/iso9995": "bfb9feee868fde37f9f5f4ba43924f2b70f621ebe058e1d4c7cef6f7aa4278ca",
+    "/usr/share/X11/xkb/compat/ledcaps": "7d3882ccecb24b1621975fde25fc7e90e5c1c00197cf67820622458f35bb34ae",
+    "/usr/share/X11/xkb/compat/lednum": "24c54410578e535f6284801c3f1bd342203eb766836bec18b3d40646d165f33d",
+    "/usr/share/X11/xkb/compat/ledscroll": "4deb4eb4390d48791e27840e564b4c0737598252101063dc0a5b5471b7968da5",
+    "/usr/share/X11/xkb/compat/level5": "e07406a8982fa3fc94c9bbedbd6a3e3a0159d3e7426960e3b60d7f5bcb8bba1a",
+    "/usr/share/X11/xkb/compat/misc": "d105da789ead1201ae5c8b094efff1bd0ee636f610f3347b175d45b15e12621b",
+    "/usr/share/X11/xkb/compat/mousekeys": "b4de6898f10617c8172f9a35aae362def187793e1d995f5bb646e0c220b31255",
+    "/usr/share/X11/xkb/compat/xfree86": "ade96d0e9fa4427c48e50ec708407bbd94c1bf4560fd05581391647e5f9ee9bb",
+    "/usr/share/X11/xkb/keycodes/aliases": "85f774170fc1526e8a909a1e2952423dae3891b721abc293a27dc450818dcc6d",
+    "/usr/share/X11/xkb/keycodes/evdev": "c1595f606ec7fff81f503c06c37ffc69562d045ad49d6d995593098ca8c342b2",
+    "/usr/share/X11/xkb/symbols/inet": "ff576f450a0f45f79d63d966b1b48774ce07889e9708615797b3d88063885986",
+    "/usr/share/X11/xkb/symbols/keypad": "c4044b7ae212b78f9bfa31dbe0deb2d25123d8e8f40b7f241f2b5508cfcf482f",
+    "/usr/share/X11/xkb/symbols/pc": "8634caad00b410e6db580148434ddecb3826aeb600c69a38559d577263d7df18",
+    "/usr/share/X11/xkb/symbols/srvr_ctrl": "652d16838143dbeb218aff2997cc603f9e9731e1e55e2300dee910d167e25d85",
+    "/usr/share/X11/xkb/symbols/us": "4bf73a7bde7afa630b12f5dfdedc2279d085ae00f6b83baf6ae97441b37c029e",
+    "/usr/share/X11/xkb/types/basic": "4c18eb87250a3ba92b9d9881a4f07316bcda47d186c5f4e9c76e6d4fcbfbf948",
+    "/usr/share/X11/xkb/types/complete": "038d66c8861dbc797b7d2226bc9135698e62adf3d6d9f99f1be60b768f591aee",
+    "/usr/share/X11/xkb/types/extra": "bcadc086abca3ad4bb438b53a4170e2d35d8d99262ca3f5f96fc087c3e66b996",
+    "/usr/share/X11/xkb/types/iso9995": "37dc0a4905d8eae972fb8e4eb87a2f5b3050a86aa2fcbe217630647163aea975",
+    "/usr/share/X11/xkb/types/level5": "faabfcdb7c1324c3787846fb82e03746a0644d58e671907bd4e8ede308a4e652",
+    "/usr/share/X11/xkb/types/mousekeys": "8cd68606f38aa725915ea7a0de775f322a27b5b79bcd871569ac72b31b93585f",
+    "/usr/share/X11/xkb/types/numpad": "4a064b2cabb2099c93dc2c5073bda7c373baac48c49f55205d640142a5c1041d",
+    "/usr/share/X11/xkb/types/pc": "316c9cfb47ee6fb9901ee99cead1c6c59fe24fe0c58c250272515a0429c786d7"
+  },
+  "objcopy_sha256": "4a2862d22b7391fc992f16b7003818d6034ba700978da5e0404193cadabc220f",
+  "archive_sha256": "8df59f090221384eaf29461a1b43470d9c7a31045a48b370a7f38b0dd9c0ca55"
+}

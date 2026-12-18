@@ -1,0 +1,17 @@
+{
+  "shard": "1/1",
+  "toolchain_root": "/home/tab/.cache/systoolchain-0.1.0/tc",
+  "results": {
+    "module_loader": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 21
+    },
+    "service_stack": {
+      "kind": "toolchain",
+      "status": "pass",
+      "seconds": 76
+    }
+  },
+  "not_run": {}
+}
