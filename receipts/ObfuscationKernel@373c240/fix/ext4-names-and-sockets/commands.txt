@@ -1,0 +1,17 @@
+# ObfuscationKernel fix/ext4-names-and-sockets (WT3.3 round 2), qualified at 373c240 (38a2266 adds the
+# qualification doc, docs/qualification/EXT4_NAMES_SOCKETS.md). Base: kernel origin/main 92d4885.
+# Validated at module ABI 88; exported headers change, so the branch takes module ABI 92 at merge; UAPI 0.17.0.
+# Scratch under /media/data1/tab-work/desktop-apps/kernel; no nohup; at most one QEMU from these lanes at a time.
+#
+# build/     bin/k_build_final.sh b2 (ten profiles, detached worktree at 373c240): configure, okernel, xmake test,
+#            native-probe, kernel-sdk, eager-copy image -> 80/80 (mips64 xmake test rerun after a host QEMU
+#            SIGSEGV, build/logs mips64-test-rerun.log); summary-b0838de.txt: the same lane at b0838de, 80/80
+# model/     scripts/test_ext4_names_sockets.py (13 PASS at 373c240; also at b0838de), single-runner reruns
+#            (checked_vfs at 100e770, linux_openat at dc51277, block_cache, the durable fixture --check)
+# roundtrip/ scripts/test_ext4_linux_roundtrip.py, Debian 6.1 in QEMU; r3 at 373c240 passed first try; the r2 tries
+#            at aa42e4b/100e770 lost OK_LINUX_EXIT at power-off (fixed by 373c240's console wait)
+# sdk-contracts/ bin/sdk_contracts.sh on clean archives: 13/13 at 373c240 (and at 100e770)
+# suite/     scripts/hosted_suite.py --shard i/8 --jobs 6 --ext4-fixture: s1 (shards 1-8, live worktree
+#            b0838de..373c240) 170 pass, 4 fail in shards 1-2 (fixed or host incidents); s2 (shards 1-2 at 373c240,
+#            --timeout 7200) 42 pass, 0 fail. Final: 174 passed, 0 failed.
+# check_runtime_split: runtime.cpp 671 lines (limit 671) ok; check_ext4_layout: 8 modules, 20 partials, ok.

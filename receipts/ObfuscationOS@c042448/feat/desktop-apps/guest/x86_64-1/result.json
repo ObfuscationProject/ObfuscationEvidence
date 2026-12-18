@@ -1,0 +1,485 @@
+{
+  "architecture": "x86_64",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "passed",
+  "rootfs_sha256": "b882b360f4cb37a96a1a578d9da508c1b4b2f0d988314c646225f35fa887605f",
+  "kernel_sha256": "9f4b0421145c6e67d215c67783bf29f49389238636528805c39610ee07115c45",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/x86_64-elf/bin/qemu-system-x86_64",
+    "-m",
+    "512M",
+    "-drive",
+    "file=/media/data1/tab-work/desktop-apps/i-d7/x86_64/kernel.bin,format=raw,if=ide",
+    "-boot",
+    "c",
+    "-vga",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb,id=ramfb0",
+    "-drive",
+    "file=/media/data1/tab-work/desktop-apps/tmp/ok-desk-44lejdhm/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-device",
+    "virtio-gpu-pci,id=gpu0",
+    "-device",
+    "virtio-keyboard-pci,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-gpu-pci,id=gpu1",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd,bus=xhci.0,id=usbkbd,display=gpu1",
+    "-device",
+    "usb-mouse,bus=xhci.0,id=usbmouse",
+    "-device",
+    "virtio-mouse-pci,id=seatmouse,display=gpu0",
+    "-qmp",
+    "unix:/media/data1/tab-work/desktop-apps/tmp/ok-desk-44lejdhm/qmp1.sock,server=on,wait=off"
+  ],
+  "boot1": {
+    "storage": {
+      "replayed": 0,
+      "orphans": 0
+    },
+    "terminal": {
+      "checkpoints": {
+        "desk42": {
+          "frames": 13,
+          "window": {
+            "x": 32,
+            "y": 19,
+            "width": 576,
+            "height": 442
+          },
+          "screendump": "terminal-desk42.ppm",
+          "compositor": {
+            "logged": 13,
+            "matched": 13,
+            "unmatched": []
+          },
+          "theme": {
+            "checked": [
+              "body",
+              "border_bottom",
+              "border_left",
+              "close",
+              "focus_line",
+              "focus_line_3",
+              "title_bar",
+              "title_rule"
+            ],
+            "focused": 1
+          }
+        },
+        "cjk": {
+          "frames": 39,
+          "window": {
+            "x": 32,
+            "y": 19,
+            "width": 576,
+            "height": 442
+          },
+          "screendump": "terminal-cjk.ppm",
+          "compositor": {
+            "logged": 39,
+            "matched": 39,
+            "unmatched": []
+          },
+          "theme": {
+            "checked": [
+              "body",
+              "border_bottom",
+              "border_left",
+              "close",
+              "focus_line",
+              "focus_line_3",
+              "title_bar",
+              "title_rule"
+            ],
+            "focused": 1
+          }
+        }
+      },
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "fullwidth_row": {
+        "text": "\u5168\u89d2\uff1a\uff21\uff22\uff23\uff11\uff12\uff13 \u534a\u89d2: abc123",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          19,
+          21
+        ]
+      },
+      "ink_widths": [
+        12,
+        14,
+        14,
+        14,
+        13,
+        14
+      ],
+      "pty_bytes": 225,
+      "presents": 43
+    },
+    "write": {
+      "io": [
+        {
+          "op": "load",
+          "result": 2,
+          "bytes": 0
+        },
+        {
+          "op": "save",
+          "result": 0,
+          "bytes": 32
+        }
+      ],
+      "events": 78,
+      "frames": 22,
+      "saved": {
+        "frames": 22,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "editor-saved.ppm",
+        "compositor": {
+          "logged": 22,
+          "matched": 22,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "presents": 24
+    },
+    "reopen": {
+      "io": [
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 32
+        },
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 118
+        }
+      ],
+      "events": 116,
+      "frames": 31,
+      "reopened": {
+        "frames": 2,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "boot1-editor-reopened.ppm",
+        "compositor": {
+          "logged": 2,
+          "matched": 2,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "cjk": {
+        "frames": 30,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "boot1-editor-cjk.ppm",
+        "compositor": {
+          "logged": 30,
+          "matched": 30,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "presents": 33
+    },
+    "files": {
+      "operations": {
+        "frames": 86,
+        "window": {
+          "x": 40,
+          "y": 14,
+          "width": 560,
+          "height": 452
+        },
+        "screendump": "files-operations.ppm",
+        "compositor": {
+          "logged": 63,
+          "matched": 63,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "results": {
+        "copy": [
+          0
+        ],
+        "rename": [
+          0
+        ],
+        "mkdir": [
+          0
+        ],
+        "remove": [
+          0
+        ]
+      },
+      "editor_load": 32,
+      "title": "Fibs",
+      "presents": 96
+    },
+    "logs": {
+      "follow": {
+        "frames": 2,
+        "window": {
+          "x": 20,
+          "y": 14,
+          "width": 600,
+          "height": 452
+        },
+        "screendump": "logs-follow.ppm",
+        "compositor": {
+          "logged": 2,
+          "matched": 2,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "kernel": {
+        "frames": 6,
+        "window": {
+          "x": 20,
+          "y": 14,
+          "width": 600,
+          "height": 452
+        },
+        "screendump": "logs-kernel.ppm",
+        "compositor": {
+          "logged": 6,
+          "matched": 6,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "line_counts": [
+        6
+      ],
+      "kernel_log_readable": false,
+      "title": "Sleeptalk",
+      "presents": 9
+    },
+    "settings": {
+      "toggle": {
+        "frames": 3,
+        "window": {
+          "x": 100,
+          "y": 80,
+          "width": 440,
+          "height": 320
+        },
+        "screendump": "settings-plain.ppm",
+        "compositor": {
+          "logged": 3,
+          "matched": 3,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "result": 0,
+      "title": "Upsettings",
+      "presents": 5
+    },
+    "names": {
+      "style": "stored",
+      "title": "Logs"
+    }
+  },
+  "host": {
+    "e2fsck_exit": 0,
+    "document_on_disk": true,
+    "document_bytes": 32,
+    "long_name_on_disk": true,
+    "archive_gone": true,
+    "settings_on_disk": true,
+    "e2fsck_final_exit": 0
+  },
+  "boot2": {
+    "storage": {
+      "replayed": 1,
+      "orphans": 0
+    },
+    "reopen": {
+      "io": [
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 32
+        }
+      ],
+      "events": 4,
+      "frames": 3,
+      "reopened": {
+        "frames": 2,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "boot2-editor-reopened.ppm",
+        "compositor": {
+          "logged": 2,
+          "matched": 2,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "presents": 5
+    },
+    "names": [
+      {
+        "style": "stored",
+        "title": "Logs"
+      },
+      {
+        "style": "fun",
+        "title": "Sleeptalk"
+      }
+    ]
+  }
+}

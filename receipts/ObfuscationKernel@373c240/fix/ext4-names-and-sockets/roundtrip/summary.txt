@@ -1,0 +1,5 @@
+roundtrip try=1 rc=1
+roundtrip try=2 rc=1
+roundtrip-r2 try=1 rc=1 RuntimeError: Linux guest did not exit cleanly, QEMU exit status 0 (plain-journal-4096-reread.log)
+roundtrip-r2 try=2 rc=1 RuntimeError: Linux guest did not exit cleanly, QEMU exit status 0 (csum-htree-1024-write.log)
+roundtrip-r3 kernel=373c240 try=1 rc=0 PASS Linux ext4 round trip and dirty-journal replay (Debian 6.1.0-50-amd64 in QEMU, durable writer hosted)

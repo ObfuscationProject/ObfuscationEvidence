@@ -1,0 +1,17 @@
+frame 1 reference=0x77b7ca2d guest=0x77b7ca2d bytes=0 fnv=0x811c9dc5 match
+frame 2 reference=0x732064bb guest=0x732064bb bytes=0 fnv=0x811c9dc5 match
+frame 3 reference=0x04394659 guest=0x04394659 bytes=2 fnv=0x5beb31d6 match
+frame 4 reference=0x5b96414f guest=0x5b96414f bytes=5 fnv=0xf55c314b match
+frame 5 reference=0x45edb020 guest=0x45edb020 bytes=8 fnv=0x6acef60e match
+frame 6 reference=0x4f49c94e guest=0x4f49c94e bytes=11 fnv=0x40b47c57 match
+frame 7 reference=0x5485e45e guest=0x5485e45e bytes=15 fnv=0xc33380a0 match
+frame 8 reference=0x3f2a77ea guest=0x3f2a77ea bytes=17 fnv=0x28082c04 match
+frame 9 reference=0x84988e6e guest=0x84988e6e bytes=19 fnv=0x2f65326b match
+frame 10 reference=0xc19c01e5 guest=0xc19c01e5 bytes=21 fnv=0x965f5274 match
+frame 11 reference=0x5a5eaca6 guest=0x5a5eaca6 bytes=23 fnv=0x2f6476a2 match
+frame 12 reference=0x55808ac3 guest=0x55808ac3 bytes=27 fnv=0xe1f2c9a8 match
+frame 13 reference=0xc67ab355 guest=0xc67ab355 bytes=29 fnv=0xb5dbeb3c match
+frame 14 reference=0x75d9e4d5 guest=0x75d9e4d5 bytes=30 fnv=0x65331d14 match
+frame 15 reference=0xfb8db649 guest=0xfb8db649 bytes=32 fnv=0xca181c16 match
+editor frames=15 failures=0
+editor io_failed=0

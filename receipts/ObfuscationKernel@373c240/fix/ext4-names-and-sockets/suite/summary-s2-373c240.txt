@@ -1,0 +1,4 @@
+start 2026-12-18T03:08:21+00:00 kernel=373c240 dirty=0
+shard 2 rc=0 hosted suite shard 2/8: 22 passed, 0 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/desktop-apps/kernel/ksuite-s2/shard-2
+shard 1 rc=0 hosted suite shard 1/8: 20 passed, 0 failed, 11 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/desktop-apps/kernel/ksuite-s2/shard-1
+done 2026-12-18T04:45:14+00:00

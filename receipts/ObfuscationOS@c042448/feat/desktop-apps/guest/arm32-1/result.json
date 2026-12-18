@@ -1,0 +1,272 @@
+{
+  "architecture": "arm32",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "failed",
+  "rootfs_sha256": "d6df9c24d98a3b7edb42a1086f47fd230da34e4abcd10a3490ebe5f6ba73341d",
+  "kernel_sha256": "b75758f0e62b9452456685ea2f83aa50204e4eee96fa42fbdfc47690c48c9a6f",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/arm-none-eabi/bin/qemu-system-arm",
+    "-device",
+    "virtio-gpu-device,id=gpu0",
+    "-device",
+    "virtio-keyboard-device,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-mouse-device,id=seatmouse,display=gpu0",
+    "-M",
+    "virt",
+    "-cpu",
+    "cortex-a15",
+    "-m",
+    "512M",
+    "-kernel",
+    "/media/data1/tab-work/desktop-apps/i-d7/arm32/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-device",
+    "ramfb,id=ramfb0",
+    "-device",
+    "virtio-keyboard-device",
+    "-device",
+    "virtio-mouse-device",
+    "-drive",
+    "file=/media/data1/tab-work/desktop-apps/tmp/ok-desk-p8byn38y/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-device,drive=fsdisk",
+    "-global",
+    "virtio-mmio.force-legacy=false",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-device,rng=entropy0",
+    "-qmp",
+    "unix:/media/data1/tab-work/desktop-apps/tmp/ok-desk-p8byn38y/qmp1.sock,server=on,wait=off"
+  ],
+  "boot1": {
+    "storage": {
+      "replayed": 0,
+      "orphans": 0
+    },
+    "terminal": {
+      "checkpoints": {
+        "desk42": {
+          "frames": 13,
+          "window": {
+            "x": 32,
+            "y": 19,
+            "width": 576,
+            "height": 442
+          },
+          "screendump": "terminal-desk42.ppm",
+          "compositor": {
+            "logged": 13,
+            "matched": 13,
+            "unmatched": []
+          },
+          "theme": {
+            "checked": [
+              "body",
+              "border_bottom",
+              "border_left",
+              "close",
+              "focus_line",
+              "focus_line_3",
+              "title_bar",
+              "title_rule"
+            ],
+            "focused": 1
+          }
+        },
+        "cjk": {
+          "frames": 40,
+          "window": {
+            "x": 32,
+            "y": 19,
+            "width": 576,
+            "height": 442
+          },
+          "screendump": "terminal-cjk.ppm",
+          "compositor": {
+            "logged": 40,
+            "matched": 40,
+            "unmatched": []
+          },
+          "theme": {
+            "checked": [
+              "body",
+              "border_bottom",
+              "border_left",
+              "close",
+              "focus_line",
+              "focus_line_3",
+              "title_bar",
+              "title_rule"
+            ],
+            "focused": 1
+          }
+        }
+      },
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "fullwidth_row": {
+        "text": "\u5168\u89d2\uff1a\uff21\uff22\uff23\uff11\uff12\uff13 \u534a\u89d2: abc123",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          19,
+          21
+        ]
+      },
+      "ink_widths": [
+        12,
+        14,
+        14,
+        14,
+        13,
+        14
+      ],
+      "pty_bytes": 225,
+      "presents": 47
+    },
+    "write": {
+      "io": [
+        {
+          "op": "load",
+          "result": 2,
+          "bytes": 0
+        },
+        {
+          "op": "save",
+          "result": 0,
+          "bytes": 32
+        }
+      ],
+      "events": 78,
+      "frames": 15,
+      "saved": {
+        "frames": 15,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "editor-saved.ppm",
+        "compositor": {
+          "logged": 15,
+          "matched": 15,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "presents": 17
+    },
+    "reopen": {
+      "io": [
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 32
+        },
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 118
+        }
+      ],
+      "events": 116,
+      "frames": 37,
+      "reopened": {
+        "frames": 2,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "boot1-editor-reopened.ppm",
+        "compositor": {
+          "logged": 2,
+          "matched": 2,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "cjk": {
+        "frames": 37,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "boot1-editor-cjk.ppm",
+        "compositor": {
+          "logged": 37,
+          "matched": 37,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "presents": 39
+    }
+  },
+  "error": "AttributeError(\"'NoneType' object has no attribute 'group'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/media/data1/tab-work/desktop-apps/os-gate/scripts/test_desktop_apps.py\", line 609, in main\n    result[\"boot1\"][\"files\"] = files_session(guest, reference)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/data1/tab-work/desktop-apps/os-gate/scripts/test_desktop_apps.py\", line 395, in files_session\n    if load.group(1) != \"0\" or int(load.group(2)) != len(CONTENT.encode()):\n       ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'group'\n"
+}

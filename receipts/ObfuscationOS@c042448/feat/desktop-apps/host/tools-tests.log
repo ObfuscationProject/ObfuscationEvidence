@@ -1,0 +1,25 @@
+..................[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+..[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+.[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+[ports] demo-1.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 2/3)
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+[ports] other.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 2/3)
+[ports] other.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 3/3)
+[ports] fetching third.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+....................................................................
+----------------------------------------------------------------------
+Ran 89 tests in 5.439s
+
+OK
+[rootfs] staged full profile: /tmp/tmp6gn_y92g/sgid-parent/root-0o77
+[rootfs] staged full profile: /tmp/tmp6gn_y92g/sgid-parent/root-0o2
+[rootfs] staged full profile with musl userland: /tmp/tmpeomypl1t/full-userland
+[rootfs] staged full profile with musl userland and network programs: /tmp/tmpgf5tg2ce/net-full
+[rootfs] staged release profile with musl userland and network programs: /tmp/tmpgf5tg2ce/net-release
+[rootfs] staged release profile: /tmp/tmpordek_gn/release
+[rootfs] staged release profile with musl userland: /tmp/tmp52y7otai/release-userland
+[rootfs] staged rescue profile: /tmp/tmpql1cpz_g/rescue
+[rootfs] staged full profile: /tmp/tmpql1cpz_g/full

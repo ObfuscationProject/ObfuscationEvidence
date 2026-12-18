@@ -1,0 +1,5 @@
+frame 1 reference=0xae187f0f guest=0xae187f0f names=fun locale=0 match
+frame 2 reference=0x71ab2be3 guest=0x71ab2be3 names=fun locale=0 match
+frame 3 reference=0xc20160d1 guest=0xc20160d1 names=plain locale=0 match
+settings frames=3 failures=0
+settings io_failed=0

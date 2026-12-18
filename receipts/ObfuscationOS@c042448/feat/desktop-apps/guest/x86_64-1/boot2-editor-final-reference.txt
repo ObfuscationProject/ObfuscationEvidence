@@ -1,0 +1,5 @@
+frame 1 reference=0xe73bb133 guest=0xe73bb133 bytes=32 fnv=0xca181c16 match
+frame 2 reference=0x7655a1f7 guest=0x7655a1f7 bytes=32 fnv=0xca181c16 match
+frame 3 reference=0x7655a1f7 guest=0x7655a1f7 bytes=32 fnv=0xca181c16 match
+editor frames=3 failures=0
+editor io_failed=0

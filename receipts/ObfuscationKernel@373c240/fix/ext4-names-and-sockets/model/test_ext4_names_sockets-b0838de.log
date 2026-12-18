@@ -1,0 +1,13 @@
+PASS socket path ownership model (RAM namespace and provider socket inodes)
+PASS ext4 names/sockets mutate: 255-byte names, ENAMETOOLONG at 256, paged getdents, AF_UNIX bind/connect on ext4 socket inodes [csum-htree/1024]
+PASS ext4 names/sockets verify: 255-byte names, ENAMETOOLONG at 256, paged getdents, AF_UNIX bind/connect on ext4 socket inodes [csum-htree/1024]
+PASS csum-htree/1024: e2fsck -fn clean, debugfs sees socket inodes and 255-byte names
+PASS ext4 names/sockets mutate: 255-byte names, ENAMETOOLONG at 256, paged getdents, AF_UNIX bind/connect on ext4 socket inodes [csum-htree/4096]
+PASS ext4 names/sockets verify: 255-byte names, ENAMETOOLONG at 256, paged getdents, AF_UNIX bind/connect on ext4 socket inodes [csum-htree/4096]
+PASS csum-htree/4096: e2fsck -fn clean, debugfs sees socket inodes and 255-byte names
+PASS ext4 names/sockets mutate: 255-byte names, ENAMETOOLONG at 256, paged getdents, AF_UNIX bind/connect on ext4 socket inodes [modern/1024]
+PASS ext4 names/sockets verify: 255-byte names, ENAMETOOLONG at 256, paged getdents, AF_UNIX bind/connect on ext4 socket inodes [modern/1024]
+PASS modern/1024: e2fsck -fn clean, debugfs sees socket inodes and 255-byte names
+PASS ext4 names/sockets mutate: 255-byte names, ENAMETOOLONG at 256, paged getdents, AF_UNIX bind/connect on ext4 socket inodes [modern/4096]
+PASS ext4 names/sockets verify: 255-byte names, ENAMETOOLONG at 256, paged getdents, AF_UNIX bind/connect on ext4 socket inodes [modern/4096]
+PASS modern/4096: e2fsck -fn clean, debugfs sees socket inodes and 255-byte names

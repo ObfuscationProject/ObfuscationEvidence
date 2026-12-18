@@ -1,0 +1,13 @@
+# ObfuscationOS feat/desktop-apps (WT3.3 round 2, third increment: 朱印夜墨 art direction, client chrome, wlsettings),
+# qualified at c042448 (desktop builds and images from 4b8a09d; c042448 changes only the gate; 5fae29e and 949a392
+# are docs). Gate tree: throwaway merge with OS origin/fix/smp-stress-eio (not in feat/desktop-apps).
+# Kernel SDKs: throwaway merge cc19d8e (feat/linux-desktop-abi 92af464 + fix/ext4-names-and-sockets b0838de),
+# per profile debug exports named explicitly. Fonts manifest 1a2e32a4... (unchanged from the second increment).
+# Scratch under /media/data1/tab-work/desktop-apps; no nohup; at most two QEMU at once.
+#
+# bin/round3.sh (cross builds d7 + images i-d7), bin/gates.sh RUN=g6 REF=hostt9/build (reference at 4b8a09d)
+#   guest/<arch>-<try>/: result.json (theme checks per checkpoint), serial logs (xz), reference scripts and replays
+#   guest/screens-x86_64/: the x86_64 checkpoint screendumps as PNG (the new look)
+#   10/10 pass (arm32 on try 2: a gate wait fixed in c042448).
+# Host: tests/desktop/run_host_tests.py (224 unit checks; terminal, editor, files, logs, settings sessions; title
+#   flip), --sanitize (ASan/UBSan/LSan), tests/tools suites 89 tests OK.
