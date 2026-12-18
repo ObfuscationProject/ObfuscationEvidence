@@ -1,0 +1,35 @@
+feat/ext4-latch-cause, 2026-12-15. Kernel 4d9338c over main 608d891 (module ABI 86, unchanged); OS 118aefa over
+main f0ac25f (runner only). Paired worktrees wt/kernel-ext4-latch-cause and wt/os-ext4-latch-cause.
+QEMU 10.2.0 (SysToolchain 0.1.0 package), debug.
+
+What changed
+- Kernel: every Ext4FileSystem latch site notes its name and the Status message into the private
+  src/fs/ext4/latch.hpp record (first since boot wins); the native runtime's interrupt report prints it once:
+    OK_EXT4_LATCH scope=hardware site=<site> reason="<message>"
+  No exported header changes, so the SDK and module ABI 86 stay as they are.
+- OS: scripts/test_smp_stress.py appends that line to a failed probe's error and keeps it as ext4_latch in
+  result.json.
+
+Runs
+- kernel-matrix/: xmake f -m debug -a <arch> && xmake -b okernel_image && xmake test, ten profiles: 10/10 pass
+  (summary.txt). SDKs exported for x86_64, arm32 and ppc. A first round with a compare-exchange claim failed to
+  link on i386 (__atomic_compare_exchange_4: no CMPXCHG, no libatomic); the record now claims with an exchange.
+- Hosted: scripts/test_ext4_fs.py (ext4_failure_tests latch_cause + namespace-latch, 1024/2048/4096-byte blocks).
+- os-consumer-x86_64.log.xz: OS origin/fix/mkfs-e2fsprogs 3ae26f5 (the only OS branch at ABI 86, detached,
+  throwaway) on this kernel's x86_64 SDK: kernel-sdk-check, uapi-test, libc-test, distro_image, rootfs-ext4,
+  57 kernel-checkout cross-tests OK, qemu-distro --fs=ext4 --require-native: OK_USERLAND acceptance=pass, no
+  OK_EXT4_LATCH (no failure). One earlier attempt lost python3 to a host segfault (dmesg: repeated python3.12
+  segfaults at one address under load, WSL crash captures); the retry passed.
+- stall-control/: the same OS checkout with the 118aefa runner patch applied, production image, 5 s virtio request
+  deadline (no 27cb170 fix), x86_64 one vCPU, LD_PRELOAD stall shim (6 s before every 150th host fdatasync,
+  ObfuscationOS@27cb170/fix/smp-stress-eio/tools/stall.c). Fails at its first stall as the 2026-12-14 reports did,
+  and now names the cause in the transcript (once) and in the runner error:
+    OK_EXT4_LATCH scope=hardware site=io_status reason="Virtio block completion timed out"
+    SMP_STRESS_FAIL arch=x86_64 reason=worker-0-round-5-line-313-errno-5
+    RuntimeError: stress probe failed: SMP_STRESS_FAIL ... errno-5 after OK_EXT4_LATCH ... "Virtio block
+    completion timed out"
+- Hosted suite (scripts/hosted_suite.py --ext4-fixture --only <78 runners that build ext4_fs/ext4_journal or the
+  native runtime units>): 66 pass, 11 not run by suite policy (quarantine/inputs, among them
+  linux_chmod_provider, whose source list gained the header), 1 failed on a GCC segfault (ICE in hotplug.cpp
+  under host load) and passed alone. Earlier rounds lost native_exec_arguments to the same GCC ICE.
+- OS consumer builds for arm32 and ppc SDKs (kernel-sdk-check, uapi-test, libc-test, distro_image): pass.

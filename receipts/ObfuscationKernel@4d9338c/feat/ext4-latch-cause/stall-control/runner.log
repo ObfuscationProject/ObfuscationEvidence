@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/media/data1/Project/System/ObfuscationProject/wt/os-abi86check-ext4-latch-cause/scripts/test_smp_stress.py", line 736, in <module>
+    main()
+  File "/media/data1/Project/System/ObfuscationProject/wt/os-abi86check-ext4-latch-cause/scripts/test_smp_stress.py", line 626, in main
+    raise RuntimeError('stress probe failed: ' + record['result'] +
+RuntimeError: stress probe failed: SMP_STRESS_FAIL arch=x86_64 reason=worker-0-round-5-line-313-errno-5 after OK_EXT4_LATCH scope=hardware site=io_status reason="Virtio block completion timed out"

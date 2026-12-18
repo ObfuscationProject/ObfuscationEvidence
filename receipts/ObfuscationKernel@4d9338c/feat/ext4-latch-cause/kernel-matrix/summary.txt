@@ -1,0 +1,10 @@
+RESULT i386 rc=0
+RESULT x86_64 rc=0
+RESULT arm32 rc=0
+RESULT ppc rc=0
+RESULT aarch64 rc=0
+RESULT rv64 rc=0
+RESULT rv32 rc=0
+RESULT loongarch64 rc=0
+RESULT mips rc=0
+RESULT mips64 rc=0
