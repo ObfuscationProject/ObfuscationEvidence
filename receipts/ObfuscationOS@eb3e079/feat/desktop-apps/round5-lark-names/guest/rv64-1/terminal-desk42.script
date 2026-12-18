@@ -1,0 +1,27 @@
+terminal 80 18 14 5465726d696e616c
+pty 1b5b33336d23201b5b306d
+frame 1 0 0 b04d188d 0
+frame 2 11 0 22661aa8 1
+pty 65
+pty 63
+frame 3 12 0 42036357 1
+pty 686f
+frame 4 13 0 61b74d28 1
+pty 2064
+frame 5 15 0 446877e9 1
+pty 6573
+frame 6 17 0 1607eb7e 1
+pty 6b24
+frame 7 19 0 0786c459 1
+pty 2828
+frame 8 21 0 7a1f54f7 1
+pty 36
+frame 9 23 0 0d5d3ad7 1
+pty 2a
+pty 37
+frame 10 25 0 1ad0b08a 1
+pty 2929
+frame 11 26 0 c7ebec13 1
+pty 0d0a6465736b34320d0a1b5b33336d23201b5b306d
+frame 12 28 0 48511ddb 1
+frame 13 49 0 6e5e0b5b 1

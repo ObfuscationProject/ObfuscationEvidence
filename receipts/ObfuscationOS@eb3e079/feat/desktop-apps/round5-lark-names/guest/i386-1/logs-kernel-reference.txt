@@ -1,0 +1,9 @@
+frame 1 reference=0xf2986e7e guest=0xf2986e7e source=3 lines=6 match
+frame 2 reference=0x68e9e090 guest=0x68e9e090 source=3 lines=6 match
+frame 3 reference=0x44f06d24 guest=0x44f06d24 source=2 lines=0 match
+frame 4 reference=0x44f06d24 guest=0x44f06d24 source=2 lines=0 match
+frame 5 reference=0x9decca99 guest=0x9decca99 source=1 lines=0 match
+frame 6 reference=0x9decca99 guest=0x9decca99 source=1 lines=0 match
+frame 7 reference=0xd6265c52 guest=0xd6265c52 source=0 lines=0 match
+logs frames=7 failures=0
+logs io_failed=0

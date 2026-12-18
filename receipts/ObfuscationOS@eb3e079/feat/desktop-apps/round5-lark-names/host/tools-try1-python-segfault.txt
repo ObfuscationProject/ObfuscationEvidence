@@ -1,0 +1,9 @@
+.....................................[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+..[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+.[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+/usr/bin/bash: line 1: 127481 Segmentation fault      timeout 1500 python3 -B -m unittest tests.tools.test_desktop_tools tests.tools.test_compositor_tools tests.tools.test_ports tests.tools.test_qemu_distro tests.tools.test_display_input_harness tests.tools.test_rootfs_policy tests.tools.test_kernel_sdk > $W/logs/tools-tests-$try.log 2>&1
+tools try=1 rc=139 ..................................................................................................................timeout: the monitored command dumped core
+tools try=2 rc=0 OK
+/media/data1/tab-work/lark-names/logs/tools-tests-2.log:Ran 205 tests in 236.440s
+
+[exited with code 0]

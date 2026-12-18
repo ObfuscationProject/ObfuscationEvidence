@@ -1,0 +1,15 @@
+In file included from /media/data1/tab-work/lark-names/host-asan-2/build/work/src/harfbuzz-15.1.0/src/hb-font.cc:38,
+                 from /media/data1/tab-work/lark-names/host-asan-2/build/work/src/harfbuzz-15.1.0/src/harfbuzz.cc:19:
+/media/data1/tab-work/lark-names/host-asan-2/build/work/src/harfbuzz-15.1.0/src/hb-ot-var-avar-table.hh: In member function ‘bool OT::avar::sanitize(hb_sanitize_context_t*) const’:
+/media/data1/tab-work/lark-names/host-asan-2/build/work/src/harfbuzz-15.1.0/src/hb-ot-var-avar-table.hh:543:3: internal compiler error: Segmentation fault
+  543 |   }
+      |   ^
+0x7c491704532f ???
+	./signal/../sysdeps/unix/sysv/linux/x86_64/libc_sigaction.c:0
+0x7c491702a1c9 __libc_start_call_main
+	../sysdeps/nptl/libc_start_call_main.h:58
+0x7c491702a28a __libc_start_main_impl
+	../csu/libc-start.c:360
+Please submit a full bug report, with preprocessed source (by using -freport-bug).
+Please include the complete backtrace with any bug report.
+See <file:///usr/share/doc/gcc-13/README.Bugs> for instructions.

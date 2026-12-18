@@ -1,0 +1,15 @@
+[11027.938200] WSL (4311 - CaptureCrash): Capturing crash for pid: 408636, executable: !usr!bin!python3.12, signal: 11, port: 50005
+[11200.346696] qemu-system-mips64: qemu-system-mip: potentially unexpected fatal signal 7.
+[11200.346703] CPU: 22 UID: 1000 PID: 5761 Comm: qemu-system-mip Not tainted 6.18.40.1-microsoft-standard-WSL2 #1 PREEMPT(none) 
+[11200.346706] RIP: 0033:0x5629d4f500a6
+[11200.346710] Code: e8 1f f6 ff ff 48 83 c4 18 31 f6 31 ff c3 66 0f 1f 44 00 00 48 8b 3c 24 e8 37 f3 ff ff eb d8 0f 1f 44 00 00 f3 0f 1e fa 41 57 <41> 56 41 55 4c 8d af 30 c5 ff ff 41 54 4c 89 ee 55 48 89 fd 53 48
+[11200.346711] RSP: 002b:0000745b6bf7c2d0 EFLAGS: 00010246
+--
+[11200.346716] FS:  0000745b6bf7d6c0 GS:  0000000000000000
+[11200.347192] WSL (9401 - CaptureCrash): Capturing crash for pid: 410069, executable: !home!tab!.cache!systoolchain-0.1.0!tc!mips64-elf!bin!qemu-system-mips64, signal: 7, port: 50005
+[11713.314167] qemu-system-mips64: qemu-system-mip: potentially unexpected fatal signal 7.
+[11713.314210] CPU: 22 UID: 1000 PID: 21079 Comm: qemu-system-mip Not tainted 6.18.40.1-microsoft-standard-WSL2 #1 PREEMPT(none) 
+[11713.314213] RIP: 0033:0x590cdfe760b1
+[11713.314217] Code: 31 ff c3 66 0f 1f 44 00 00 48 8b 3c 24 e8 37 f3 ff ff eb d8 0f 1f 44 00 00 f3 0f 1e fa 41 57 41 56 41 55 4c 8d af 30 c5 ff ff <41> 54 4c 89 ee 55 48 89 fd 53 48 83 ec 48 64 48 8b 04 25 28 00 00
+--
+[11713.314690] WSL (23476 - CaptureCrash): Capturing crash for pid: 425011, executable: !home!tab!.cache!systoolchain-0.1.0!tc!mips64-elf!bin!qemu-system-mips64, signal: 7, port: 50005

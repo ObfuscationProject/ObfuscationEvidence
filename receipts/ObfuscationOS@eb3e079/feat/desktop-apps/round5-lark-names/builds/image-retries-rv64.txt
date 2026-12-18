@@ -1,0 +1,2 @@
+[kernel-sdk] rv64/debug version=0.1.0 verified: /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/rv64/debug
+error: execv(python3 -B /media/data1/tab-work/lark-names/os-gate/tools/kernel_sdk.py validate --sdk /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/rv64/debug --arch rv64 --mode debug) failed(-1), unknown reason

@@ -1,0 +1,7 @@
+[ 59%]: <module-virtio-net> cache compiling.debug drivers/virtio/net.cpp
+error: execv(python3 /media/data1/tab-work/lark-names/os-gate/tools/kernel_sdk.py validate --sdk /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/rv32/debug --arch rv32 --mode debug --compiler /home/tab/.cache/systoolchain-0.1.0/tc/riscv32-elf/bin/riscv32-elf-g++) failed(-1), unknown reason
+--
+[kernel-sdk] rv32/debug version=0.1.0 verified: /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/rv32/debug
+error: execv(python3 /media/data1/tab-work/lark-names/os-gate/tools/kernel_sdk.py validate --sdk /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/rv32/debug --arch rv32 --mode debug --compiler /home/tab/.cache/systoolchain-0.1.0/tc/riscv32-elf/bin/riscv32-elf-g++) failed(-1), unknown reason
+$ xmake -y -b distro_image (try 3)
+error: execv(python3 -B /media/data1/tab-work/lark-names/os-gate/tools/kernel_sdk.py validate --sdk /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/rv32/debug --arch rv32 --mode debug) failed(-1), unknown reason

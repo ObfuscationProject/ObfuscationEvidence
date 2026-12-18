@@ -1,0 +1,15 @@
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined -std=c11 -D_POSIX_C_SOURCE=200809L -O2 -Wall -Wextra -Werror -Wno-unused-parameter -I/media/data1/tab-work/lark-names/host-asan-1/build/generated -I/media/data1/tab-work/lark-names/host-asan-1/build/work/src/freetype-2.14.3/include -I/media/data1/tab-work/lark-names/host-asan-1/build/work/src/harfbuzz-15.1.0/src -I/media/data1/tab-work/lark-names/host-asan-1/build/generated -I/media/data1/tab-work/lark-names/host-asan-1/build/work/src/wayland-1.26.0/src -I/media/data1/tab-work/lark-names/host-asan-1/build/work/src/wayland-1.26.0 -I/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/lib/gui -I/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/terminal -I/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/editor -I/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/files -I/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/logs -I/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/settings -g -c /media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/logs/main.c -o /media/data1/tab-work/lark-names/host-asan-1/build/objects/logs/main.o
+during RTL pass: fwprop1
+/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/logs/main.c: In function ‘timer’:
+/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/logs/main.c:172:1: internal compiler error: Segmentation fault
+  172 | }
+      | ^
+0x72edb664532f ???
+	./signal/../sysdeps/unix/sysv/linux/x86_64/libc_sigaction.c:0
+0x72edb662a1c9 __libc_start_call_main
+	../sysdeps/nptl/libc_start_call_main.h:58
+0x72edb662a28a __libc_start_main_impl
+	../csu/libc-start.c:360
+Please submit a full bug report, with preprocessed source (by using -freport-bug).
+Please include the complete backtrace with any bug report.
+See <file:///usr/share/doc/gcc-13/README.Bugs> for instructions.

@@ -1,0 +1,197 @@
+{
+  "scope": "model (hosted; no guest)",
+  "sanitize": false,
+  "results": {
+    "unit": {
+      "checks": 422,
+      "failures": 0
+    },
+    "terminal": {
+      "frames": 112,
+      "pty_bytes": 246,
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "compositor": {
+        "logged": 63,
+        "matched": 63,
+        "unmatched": []
+      }
+    },
+    "editor": {
+      "write": {
+        "frames": 44,
+        "io": [
+          {
+            "op": "load",
+            "result": 2,
+            "bytes": 0
+          },
+          {
+            "op": "save",
+            "result": 0,
+            "bytes": 32
+          }
+        ],
+        "events": 78,
+        "checkpoints": [
+          {
+            "frames": 43,
+            "events": 74
+          }
+        ]
+      },
+      "reopen": {
+        "frames": 170,
+        "io": [
+          {
+            "op": "load",
+            "result": 0,
+            "bytes": 32
+          },
+          {
+            "op": "load",
+            "result": 0,
+            "bytes": 118
+          }
+        ],
+        "events": 316,
+        "checkpoints": [
+          {
+            "frames": 2,
+            "events": 0
+          },
+          {
+            "frames": 170,
+            "events": 312
+          }
+        ]
+      },
+      "fnv": "0xca181c16"
+    },
+    "files": {
+      "checkpoint": {
+        "frames": 79,
+        "events": 194,
+        "io": [
+          {
+            "op": "list",
+            "result": 0,
+            "count": 2
+          },
+          {
+            "op": "copy",
+            "path": "/media/data1/tab-work/lark-names/host2-1/files/tree/notes.txt",
+            "to": "/media/data1/tab-work/lark-names/host2-1/files/tree/scratch.txt",
+            "result": 0
+          },
+          {
+            "op": "list",
+            "result": 0,
+            "count": 3
+          },
+          {
+            "op": "rename",
+            "path": "/media/data1/tab-work/lark-names/host2-1/files/tree/scratch.txt",
+            "to": "/media/data1/tab-work/lark-names/host2-1/files/tree/renamed-with-a-name-longer-than-the-old-31-byte-limit.txt",
+            "result": 0
+          },
+          {
+            "op": "list",
+            "result": 0,
+            "count": 3
+          }
+        ]
+      },
+      "title": "Files"
+    },
+    "logs": {
+      "checkpoint": {
+        "frames": 5,
+        "events": 8,
+        "io": [
+          {
+            "op": "read",
+            "path": "/media/data1/tab-work/lark-names/host2-1/logs/follow.log",
+            "result": 0,
+            "bytes": 11
+          },
+          {
+            "op": "read",
+            "path": "/media/data1/tab-work/lark-names/host2-1/logs/follow.log",
+            "result": 0,
+            "bytes": 27
+          },
+          {
+            "op": "read",
+            "path": "/media/data1/tab-work/lark-names/host2-1/logs/follow.log",
+            "result": 0,
+            "bytes": 43
+          },
+          {
+            "op": "read",
+            "path": "/media/data1/tab-work/lark-names/host2-1/logs/follow.log",
+            "result": 0,
+            "bytes": 59
+          }
+        ]
+      },
+      "title": "Logs"
+    },
+    "names": {
+      "fresh": "Logs",
+      "fun": "Sleeptalk",
+      "plain": "Logs"
+    },
+    "settings": {
+      "fun": {
+        "frames": 3,
+        "events": 2,
+        "io": [
+          {
+            "op": "save",
+            "path": "/media/data1/tab-work/lark-names/host2-1/settings/settings.conf",
+            "to": "",
+            "result": 0
+          }
+        ]
+      },
+      "plain": {
+        "frames": 4,
+        "events": 4,
+        "io": [
+          {
+            "op": "save",
+            "path": "/media/data1/tab-work/lark-names/host2-1/settings/settings.conf",
+            "to": "",
+            "result": 0
+          },
+          {
+            "op": "save",
+            "path": "/media/data1/tab-work/lark-names/host2-1/settings/settings.conf",
+            "to": "",
+            "result": 0
+          }
+        ]
+      },
+      "titles": [
+        "Settings",
+        "Upsettings",
+        "Settings"
+      ],
+      "files": [
+        "# okgui settings (docs/NAMING.md)\nnames = fun\n",
+        "# okgui settings (docs/NAMING.md)\nnames = plain\n"
+      ]
+    }
+  },
+  "status": "passed"
+}

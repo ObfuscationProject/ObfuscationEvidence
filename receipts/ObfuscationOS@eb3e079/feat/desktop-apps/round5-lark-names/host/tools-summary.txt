@@ -1,0 +1,4 @@
+tools try=1 rc=139 ..................................................................................................................timeout: the monitored command dumped core
+tools try=2 rc=0 OK
+tools2 try=1 rc=139 ..................................timeout: the monitored command dumped core 2026-12-18T21:07:24+00:00
+tools2 try=2 rc=0 OK 2026-12-18T21:16:58+00:00

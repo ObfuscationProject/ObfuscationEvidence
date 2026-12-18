@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "name": "desktop-fonts",
+  "harfbuzz": {
+    "version": "15.1.0",
+    "archive": "harfbuzz-15.1.0.tar.xz",
+    "sha256": "0fc7c565443a5f4be7da65ac5ee5bd737d9b158dc908708b7689a0a5796b0c8d",
+    "url": "https://github.com/harfbuzz/harfbuzz/releases/download/15.1.0/harfbuzz-15.1.0.tar.xz",
+    "license": "MIT-Modern-Variant"
+  },
+  "host_cc": "cc",
+  "host_cxx": "c++",
+  "host_cxx_version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "commands": [
+    [
+      "c++",
+      "-std=c++11",
+      "-O2",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-DHB_NO_MT",
+      "-I/media/data1/tab-work/desktop-apps/fonts-r/work/harfbuzz-15.1.0/src",
+      "-c",
+      "/media/data1/tab-work/desktop-apps/fonts-r/work/harfbuzz-15.1.0/src/harfbuzz-subset.cc",
+      "-o",
+      "/media/data1/tab-work/desktop-apps/fonts-r/objects/harfbuzz/harfbuzz-subset.o"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-I/media/data1/tab-work/desktop-apps/fonts-r/work/harfbuzz-15.1.0/src",
+      "-c",
+      "/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/tools/desktop/fontsubset.c",
+      "-o",
+      "/media/data1/tab-work/desktop-apps/fonts-r/objects/fontsubset/fontsubset.o"
+    ],
+    [
+      "c++",
+      "/media/data1/tab-work/desktop-apps/fonts-r/objects/harfbuzz/harfbuzz-subset.o",
+      "/media/data1/tab-work/desktop-apps/fonts-r/objects/fontsubset/fontsubset.o",
+      "-lm",
+      "-o",
+      "/media/data1/tab-work/desktop-apps/fonts-r/bin/fontsubset"
+    ]
+  ],
+  "fonts": {
+    "noto-sans": {
+      "version": "2026.12.01",
+      "archive": "NotoSans-Regular.ttf",
+      "sha256": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/noto-monthly-release-2026.12.01/fonts/NotoSans/hinted/ttf/NotoSans-Regular.ttf",
+      "license": "OFL-1.1",
+      "codepoints": 361,
+      "codepoints_sha256": "7c2468c1a2e175c805349575f73a3c3781a269a55861f8a1307e71b2d0498116",
+      "subsetter": "fontsubset input_glyphs=3884 output_glyphs=417 requested=361 kept=357 missing=4 bytes=47788",
+      "file": "share/fonts/okgui/NotoSans-Regular-subset.ttf",
+      "size": 47788,
+      "layout_features": "hb-subset default",
+      "license_file_sha256": "f2095b08bed08b23a6fe26112fcd679a2bee3f002eef077eb05d215ed1051bd8"
+    },
+    "noto-sans-mono-cjk": {
+      "version": "2.004",
+      "archive": "NotoSansMonoCJKsc-Regular.otf",
+      "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/Mono/NotoSansMonoCJKsc-Regular.otf",
+      "license": "OFL-1.1",
+      "codepoints": 4869,
+      "codepoints_sha256": "329480084c7464152c5fa14289cc8c35a8a7af54e0a364447fe01737957f8a32",
+      "subsetter": "fontsubset input_glyphs=65535 output_glyphs=4704 requested=4869 kept=4686 missing=183 bytes=1028352",
+      "file": "share/fonts/okgui/NotoSansMonoCJKsc-subset.otf",
+      "size": 1028352,
+      "layout_features": "ccmp,kern,mark,mkmk",
+      "license_file_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    }
+  },
+  "files": {
+    "share/fonts/okgui/NotoSans-Regular-subset.ttf": "5b40fdee2a28d2dcc352ff20a6edea16d2bae6c8bcd4cda79fede496d2025694",
+    "share/fonts/okgui/NotoSansMonoCJKsc-subset.otf": "69995d672ec913dc801680a38b66442b92784f1174f22c6affa747ef401c5660",
+    "share/licenses/noto-sans/LICENSE": "f2095b08bed08b23a6fe26112fcd679a2bee3f002eef077eb05d215ed1051bd8",
+    "share/licenses/noto-sans-mono-cjk/LICENSE": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+  },
+  "sources": {
+    "tools/desktop/fontsubset.c": "8639f2caea03fd50736a8f798f403972fc31254465f177a69d194c429ba2a07a",
+    "apps/gui/names/names.tsv": "c60affbb842af200acf45a5764b55d5c7f394e6cbd9a3e8d58065813d8a603e4",
+    "tools/build_desktop.py": "940bdfd1a320219a322f5b5fd41202d728039a1e84dcde102d47bd15a32fed4b"
+  }
+}

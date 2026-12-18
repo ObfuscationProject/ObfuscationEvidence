@@ -1,0 +1,155 @@
+{
+  "architecture": "mips64",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "failed",
+  "rootfs_sha256": "ae72366783f734616ba8a0ba18c2b567da59a79aa65351b4e880dc3e509afd5f",
+  "kernel_sha256": "f3f8b2f0ec40a6d2d124492e2d55b06ecf0c6b683f4b4fae5881a935de4b7fe8",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/mips64-elf/bin/qemu-system-mips64",
+    "-M",
+    "malta",
+    "-cpu",
+    "MIPS64R2-generic",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/tab-work/lark-names/i-d2/mips64/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/media/data1/tab-work/lark-names/tmp/ok-desk-0522an82/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-device",
+    "virtio-gpu-pci,id=gpu0",
+    "-device",
+    "virtio-keyboard-pci,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-gpu-pci,id=gpu1",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd,bus=xhci.0,id=usbkbd,display=gpu1",
+    "-device",
+    "usb-mouse,bus=xhci.0,id=usbmouse",
+    "-device",
+    "virtio-mouse-pci,id=seatmouse,display=gpu0",
+    "-qmp",
+    "unix:/media/data1/tab-work/lark-names/tmp/ok-desk-0522an82/qmp1.sock,server=on,wait=off"
+  ],
+  "boot1": {
+    "storage": {
+      "replayed": 0,
+      "orphans": 0
+    },
+    "terminal": {
+      "checkpoints": {
+        "desk42": {
+          "frames": 13,
+          "window": {
+            "x": 32,
+            "y": 19,
+            "width": 576,
+            "height": 442
+          },
+          "screendump": "terminal-desk42.ppm",
+          "compositor": {
+            "logged": 13,
+            "matched": 13,
+            "unmatched": []
+          },
+          "theme": {
+            "checked": [
+              "body",
+              "border_bottom",
+              "border_left",
+              "close",
+              "focus_line",
+              "focus_line_3",
+              "title_bar",
+              "title_rule"
+            ],
+            "focused": 1
+          }
+        },
+        "cjk": {
+          "frames": 38,
+          "window": {
+            "x": 32,
+            "y": 19,
+            "width": 576,
+            "height": 442
+          },
+          "screendump": "terminal-cjk.ppm",
+          "compositor": {
+            "logged": 38,
+            "matched": 38,
+            "unmatched": []
+          },
+          "theme": {
+            "checked": [
+              "body",
+              "border_bottom",
+              "border_left",
+              "close",
+              "focus_line",
+              "focus_line_3",
+              "title_bar",
+              "title_rule"
+            ],
+            "focused": 1
+          }
+        }
+      },
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "fullwidth_row": {
+        "text": "\u5168\u89d2\uff1a\uff21\uff22\uff23\uff11\uff12\uff13 \u534a\u89d2: abc123",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          19,
+          21
+        ]
+      },
+      "ink_widths": [
+        12,
+        14,
+        14,
+        14,
+        13,
+        14
+      ],
+      "pty_bytes": 225,
+      "title": "Terminal",
+      "presents": 43
+    }
+  },
+  "error": "RuntimeError('QEMU exited (boot1)')",
+  "traceback": "Traceback (most recent call last):\n  File \"/media/data1/tab-work/lark-names/os-gate/scripts/test_desktop_apps.py\", line 635, in main\n    result[\"boot1\"][\"write\"] = write_session(guest, reference)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/data1/tab-work/lark-names/os-gate/scripts/test_desktop_apps.py\", line 561, in write_session\n    return editor_session(guest, reference, steps)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/data1/tab-work/lark-names/os-gate/scripts/test_desktop_apps.py\", line 538, in editor_session\n    result = steps()\n             ^^^^^^^\n  File \"/media/data1/tab-work/lark-names/os-gate/scripts/test_desktop_apps.py\", line 550, in steps\n    guest.type(CONTENT, \"editor\")\n  File \"/media/data1/tab-work/lark-names/os-gate/scripts/test_desktop_apps.py\", line 167, in type\n    self.tap(qcode, \"shift\" if shift else None, (marker, 4 if shift else 2))\n  File \"/media/data1/tab-work/lark-names/os-gate/scripts/test_desktop_apps.py\", line 153, in tap\n    self.until(lambda: self.view().count(delivered[0]) >= before + delivered[1],\n  File \"/media/data1/tab-work/lark-names/os-gate/scripts/test_desktop_apps.py\", line 116, in until\n    self.pump(0.1)\n  File \"/media/data1/tab-work/lark-names/os-gate/scripts/test_desktop_apps.py\", line 102, in pump\n    raise RuntimeError(f\"QEMU exited ({self.label})\")\nRuntimeError: QEMU exited (boot1)\n"
+}

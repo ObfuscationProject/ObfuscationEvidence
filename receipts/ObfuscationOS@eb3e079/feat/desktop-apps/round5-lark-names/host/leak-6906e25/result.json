@@ -1,0 +1,12 @@
+{
+  "scope": "model (hosted; no guest)",
+  "sanitize": true,
+  "results": {
+    "unit": {
+      "checks": 422,
+      "failures": 0
+    }
+  },
+  "status": "failed",
+  "error": "AssertionError('terminal session ended with 1')"
+}

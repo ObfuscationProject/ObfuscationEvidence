@@ -1,0 +1,6 @@
+host try=1 rc=0 PASS scope=model desktop host tests: unit 422 checks, terminal 111 frames, editor 38+187 frames, files 114 frames, logs 5 frames, settings 4 frames (Settings > Upsettings > Settings), titles {'fresh': 2026-12-18T20:41:12+00:00
+host-asan try=1 rc=1 FAIL scope=model desktop host tests: Command '['/usr/bin/python3', '-B', '/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/tools/build_desktop.py', 'host', '--scanner', '/media/data1/ 2026-12-18T20:42:37+00:00
+host-asan try=2 rc=1 FAIL scope=model desktop host tests: Command '['/usr/bin/python3', '-B', '/media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/tools/build_desktop.py', 'host', '--scanner', '/media/data1/ 2026-12-18T20:43:52+00:00
+host-asan try=3 rc=1 FAIL scope=model desktop host tests: terminal session ended with 1 2026-12-18T20:48:28+00:00
+host2 try=1 rc=0 PASS scope=model desktop host tests: unit 422 checks, terminal 112 frames, editor 44+170 frames, files 79 frames, logs 5 frames, settings 4 frames (Settings > Upsettings > Settings), titles {'fresh':  2026-12-18T20:52:56+00:00
+host2-asan try=1 rc=0 PASS scope=model desktop host tests: unit 422 checks, terminal 118 frames, editor 35+167 frames, files 97 frames, logs 5 frames, settings 4 frames (Settings > Upsettings > Settings), titles {'fresh':  2026-12-18T20:55:09+00:00

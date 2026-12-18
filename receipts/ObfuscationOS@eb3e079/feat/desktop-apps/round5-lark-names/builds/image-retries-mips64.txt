@@ -1,0 +1,8 @@
+[kernel-sdk] mips64/debug version=0.1.0 verified: /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/mips64/debug
+error: execv(python3 -B /media/data1/tab-work/lark-names/os-gate/tools/kernel_sdk.py validate --sdk /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/mips64/debug --arch mips64 --mode debug) failed(-1), unknown reason
+--
+$ xmake -y -b distro_image (try 1)
+error: execv(python3 /media/data1/tab-work/lark-names/os-gate/tools/kernel_sdk.py validate --sdk /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/mips64/debug --arch mips64 --mode debug) failed(-1), unknown reason
+--
+[kernel-sdk] mips64/debug version=0.1.0 verified: /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/mips64/debug
+error: execv(python3 -B /media/data1/tab-work/lark-names/os-gate/tools/kernel_sdk.py validate --sdk /media/data1/tab-work/desktop-apps/kernel-combo/build/sdk/mips64/debug --arch mips64 --mode debug) failed(-1), unknown reason

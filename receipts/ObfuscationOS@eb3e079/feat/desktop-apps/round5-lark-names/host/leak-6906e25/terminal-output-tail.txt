@@ -1,0 +1,40 @@
+OK_COMPOSITOR input=key code=23 state=0 focus=1
+OK_TERM pty offset=252 hex=69
+OK_TERM frame=120 consumed=253 view=0 cursor=5,7 focus=1 digest=0x0c12c313
+OK_TERM row=7 text=2420657869 wide=-
+OK_COMPOSITOR input=key code=20 state=1 focus=1
+OK_COMPOSITOR input=key code=20 state=0 focus=1
+OK_TERM key=20 mods=0 bytes=1
+OK_TERM pty offset=253 hex=74
+OK_TERM frame=121 consumed=254 view=0 cursor=6,7 focus=1 digest=0x3748fbd7
+OK_TERM row=7 text=242065786974 wide=-
+OK_COMPOSITOR input=key code=28 state=1 focus=1
+OK_COMPOSITOR input=key code=28 state=0 focus=1
+OK_TERM key=28 mods=0 bytes=1
+OK_TERM pty offset=254 hex=0d0a
+OK_TERM child=exited status=0
+OK_COMPOSITOR toplevel=unmapped surface=1
+OK_TERM exit=0
+OK_COMPOSITOR client=disconnected pid=294074
+
+=================================================================
+==294074==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 96 byte(s) in 1 object(s) allocated from:
+    #0 0x7cb95dafd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x64b245523b81 in zalloc /media/data1/tab-work/lark-names/host-asan-3/build/work/src/wayland-1.26.0/src/wayland-private.h:265
+    #2 0x64b245523b81 in proxy_create /media/data1/tab-work/lark-names/host-asan-3/build/work/src/wayland-1.26.0/src/wayland-client.c:486
+    #3 0x64b2455269b1 in create_outgoing_proxy /media/data1/tab-work/lark-names/host-asan-3/build/work/src/wayland-1.26.0/src/wayland-client.c:752
+    #4 0x64b2455269b1 in wl_proxy_marshal_array_flags /media/data1/tab-work/lark-names/host-asan-3/build/work/src/wayland-1.26.0/src/wayland-client.c:917
+    #5 0x64b245527498 in wl_proxy_marshal_flags /media/data1/tab-work/lark-names/host-asan-3/build/work/src/wayland-1.26.0/src/wayland-client.c:870
+    #6 0x64b245520235 in wl_surface_frame /media/data1/tab-work/lark-names/host-asan-3/build/generated/wayland-client-protocol.h:4207
+    #7 0x64b245520235 in draw_frame /media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/lib/gui/window.c:131
+    #8 0x64b245520235 in gui_window_run /media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/lib/gui/window.c:482
+    #9 0x64b2454ffa14 in main /media/data1/Project/System/ObfuscationProject/wt/os-desktop-apps/apps/gui/terminal/main.c:369
+    #10 0x7cb95ca2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7cb95ca2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x64b245505454 in _start (/media/data1/tab-work/lark-names/host-asan-3/build/stage/bin/wlterm+0x89f454) (BuildId: 9f7b8cf4e3e41f5ca6f5b0096dd260de103f884e)
+
+SUMMARY: AddressSanitizer: 96 byte(s) leaked in 1 allocation(s).
+OK_COMPOSITOR release=pass presents=123
+OK_COMPOSITOR exit=1 client_exit=1 frames=123

@@ -1,0 +1,38 @@
+# ObfuscationOS feat/desktop-apps, round 5 (fifth increment): root names after HarmonyOS (decision 0009, amending
+# 0006 and 0008). 6906e25: registry data, docs and tests (the desktop's former proper name removed; `desktop` plain
+# only, 桌面 / Desktop; okgui 葫芦UI / LArkUI, toolchain 葫芦编译器 / LArk Compiler, kernel 哄蒙内核 / Obfuscation
+# Kernel). eb3e079: okgui destroys the frame callback pending when a window closes (a LeakSanitizer finding of this
+# round). Qualified at eb3e079; the pushed head 1ffbb8e adds only docs (qualification section, plan entry).
+# Because eb3e079 changes shipped code, the gate ran on all ten profiles.
+# Gate tree: throwaway merge 66c5562 = eb3e079 + OS fix/smp-stress-eio 9a72476 (never pushed), in
+#   /media/data1/tab-work/lark-names/os-gate.
+# Kernel SDKs: the throwaway merge cc19d8e (feat/linux-desktop-abi 92af464 + fix/ext4-names-and-sockets b0838de),
+#   reused read-only from /media/data1/tab-work/desktop-apps/kernel-combo (clean).
+# Inputs reused read-only from desktop-apps scratch: fonts-r (manifest 1a2e32a4...; the new registry's CJK code point
+#   listing is identical, 4869 code points, SHA-256 329480...), compositor builds c1, busybox/musl ports,
+#   softfp-mips64-debug, scanner, archives. Desktop builds d2 and images i-d2 are new.
+# Scratch under /media/data1/tab-work/lark-names; no nohup; at most two QEMU at once (two gate runners; the rv32
+#   rerun gate started only after one runner finished).
+#
+# bin/round5.sh: host.sh (host2, host2-asan) + cross.sh (d2) + images_after_cross.sh (i-d2); then two gates.sh runners
+#   (g2, REF=host2-1/build); bin/rerun_rv32.sh rebuilt rv32's image after a host crash and gated it.
+#   builds/: cross and image summaries, per-profile desktop manifests, fonts manifest, image-step retry excerpts
+#   guest/<arch>-<try>/: result.json, serial logs (xz), reference scripts and replays, debugfs/e2fsck output
+#   guest/screens-x86_64/: x86_64 checkpoint screendumps as PNG
+#   10/10 pass. Settings final frames identical on all ten and in the hosted run, and to round 4: fun 0xcefb5cf1,
+#   plain 0xc0eda37b.
+# Host: run_host_tests.py at eb3e079 (422 unit checks; terminal, editor, files, logs, names, settings sessions) passed
+#   plain and with --sanitize (ASan/UBSan/LSan); tests/tools (desktop, compositor, ports, qemu_distro,
+#   display_input_harness, rootfs_policy, kernel_sdk) 205 tests OK at eb3e079 (tools2 try 2).
+# Finding (fixed in eb3e079): sanitized run host-asan try 3 at 6906e25 failed on a LeakSanitizer report, wlterm's
+#   wl_surface.frame callback (96 bytes) never destroyed when the window closed with a frame in flight
+#   (host/leak-6906e25/).
+# Host crashes, retried and recorded (never counted as passes):
+#   - python3 segfault: tools try 1 (6906e25) and tools2 try 1 (eb3e079); both try 2 passed.
+#   - gcc 13 ICE (segfault): host-asan tries 1 and 2 at 6906e25 (host/gcc-ice-*.txt).
+#   - qemu-system-mips64 SIGBUS (kernel: fatal signal 7): mips64 gate tries 1 (boot 1) and 2 (boot 2); try 3 passed.
+#   - xmake execv/runv of python3 failed(-1): twelve image-step tries (configure i386, aarch64, mips64, rv32 rerun;
+#     distro_image rv64, loongarch64, mips64 x2; rootfs-ext4 loongarch64; rv32 first run x3, so its image was
+#     rebuilt by rerun_rv32.sh) (builds/image-retries-*.txt).
+# Superseded, not counted: a first three-profile run at 6906e25 (desktop builds d1, images i-d1) was stopped once the
+#   leak fix changed shipped code; x86_64's gate was mid-run (no result).
