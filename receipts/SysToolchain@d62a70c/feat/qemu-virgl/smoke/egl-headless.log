@@ -1,0 +1,4 @@
+== egl-headless: timeout 60 /media/data1/tab-work/qemu-virgl/smoke/relocated-x86_64/bin/qemu-system-x86_64 -machine pc -m 1G -serial stdio -monitor none -no-reboot -nic none -kernel vmlinuz -initrd initrd.cpio -append 'console=ttyS0 panic=-1 loglevel=4' -device virtio-gpu-gl-pci -display egl-headless
+qemu-system-x86_64: egl: no drm render node available
+qemu-system-x86_64: egl: render node init failed
+exit=1

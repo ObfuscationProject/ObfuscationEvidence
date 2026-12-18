@@ -1,0 +1,4 @@
+== host WSL2 (6.18.40.1-microsoft-standard-WSL2), ls /dev/dri: ls: cannot access '/dev/dri': No such file or directory
+qemu-system-x86_64: egl: no drm render node available
+qemu-system-x86_64: egl: render node init failed
+exit=1

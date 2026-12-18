@@ -1,0 +1,50 @@
+# matching lines
+11: [ok] target matrix and pinned source metadata
+32: [build] configuring Binutils 2.42 for powerpc-eabi
+2578: [build] configuring GCC 14.2.0 for powerpc-eabi
+10737: /media/data1/tab-work/qemu-virgl/cache/sources/src/gcc-14.2.0/gcc/builtins.def:819:1: internal compiler error: Segmentation fault
+10756: gmake[1]: *** [Makefile:1198: tree-ssa-dom.o] Error 1
+10774: gmake: *** [Makefile:4702: all-gcc] Error 2
+10775: [build] GNU Make failed with -j6; retrying unfinished work with -j1
+
+# last 40 lines
+gmake[3]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/gmp'
+gmake[3]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/gmp'
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/gmp'
+gmake[1]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/gmp'
+gmake[1]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr'
+Making all in doc
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/doc'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/doc'
+Making all in src
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/src'
+/usr/bin/gmake  all-am
+gmake[3]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/src'
+gmake[3]: Nothing to be done for 'all-am'.
+gmake[3]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/src'
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/src'
+Making all in tests
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/tests'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/tests'
+Making all in tune
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/tune'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/tune'
+Making all in tools/bench
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/tools/bench'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr/tools/bench'
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr'
+gmake[2]: Nothing to be done for 'all-am'.
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr'
+gmake[1]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpfr'
+gmake[1]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpc'
+/usr/bin/gmake  all-recursive
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpc'
+Making all in src
+gmake[3]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpc/src'
+gmake[3]: Nothing to be done for 'all'.
+gmake[3]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/powerpc-eabi/gcc/mpc/src'
+Making all in tests

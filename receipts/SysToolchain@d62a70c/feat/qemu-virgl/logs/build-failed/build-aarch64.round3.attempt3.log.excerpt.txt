@@ -1,0 +1,53 @@
+# matching lines
+11: [ok] target matrix and pinned source metadata
+32: [build] configuring Binutils 2.42 for aarch64-elf
+2580: [build] configuring GCC 14.2.0 for aarch64-elf
+13053: make[1]: [Makefile:1831: aarch64-elf/bits/largefile-config.h] Error 1 (ignored)
+13054: make[1]: [Makefile:1832: aarch64-elf/bits/largefile-config.h] Error 1 (ignored)
+13310: [build] configuring libepoxy 1.5.10
+13324: [build] configuring virglrenderer 1.3.0
+13488: [build] configuring QEMU 10.2.0 for aarch64-softmmu
+15508: ../../../sources/src/qemu-10.2.0/target/arm/tcg/helper-mve.h:556:1: internal compiler error: Segmentation fault
+15531: [build] Ninja failed with -j6; retrying unfinished work with -j1
+
+# last 40 lines
+[2006/2050] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_ast10x0_evb.c.o
+[2007/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_gdbstub.c.o
+[2008/2050] Compiling C object libqemu-aarch64-softmmu.a.p/hw_arm_aspeed_ast10x0.c.o
+[2009/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_cpu64.c.o
+[2010/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_cpu32.c.o
+[2011/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_gdbstub64.c.o
+[2012/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_gengvec.c.o
+FAILED: libqemu-aarch64-softmmu.a.p/target_arm_tcg_gengvec.c.o 
+ccache gcc -m64 -Ilibqemu-aarch64-softmmu.a.p -I. -I../../../sources/src/qemu-10.2.0 -Itarget/arm -I../../../sources/src/qemu-10.2.0/target/arm -Isubprojects/dtc/libfdt -I../../../sources/src/qemu-10.2.0/subprojects/dtc/libfdt -Iqapi -Itrace -Iui -Iui/shader -I/usr/include/pixman-1 -I/media/data1/tab-work/qemu-virgl/toolchains/aarch64-elf/include -I/usr/include/SDL2 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -fdiagnostics-color=auto -Wall -Winvalid-pch -std=gnu11 -O2 -g -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit-fallthrough=2 -Winit-self -Wmissing-format-attribute -Wmissing-prototypes -Wnested-externs -Wold-style-declaration -Wold-style-definition -Wredundant-decls -Wshadow=local -Wstrict-prototypes -Wtype-limits -Wundef -Wvla -Wwrite-strings -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-value -isystem /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/linux-headers -isystem linux-headers -iquote . -iquote /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0 -iquote /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/include -iquote /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/host/include/x86_64 -iquote /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/host/include/generic -iquote /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/tcg/i386 -pthread -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -fzero-call-used-regs=used-gpr -O2 -fPIE -D_REENTRANT -isystem../../../sources/src/qemu-10.2.0/linux-headers -isystemlinux-headers -DCOMPILING_PER_TARGET '-DCONFIG_TARGET="aarch64-softmmu-config-target.h"' '-DCONFIG_DEVICES="aarch64-softmmu-config-devices.h"' -MD -MQ libqemu-aarch64-softmmu.a.p/target_arm_tcg_gengvec.c.o -MF libqemu-aarch64-softmmu.a.p/target_arm_tcg_gengvec.c.o.d -o libqemu-aarch64-softmmu.a.p/target_arm_tcg_gengvec.c.o -c ../../../sources/src/qemu-10.2.0/target/arm/tcg/gengvec.c
+In file included from ../../../sources/src/qemu-10.2.0/target/arm/helper.h:11,
+                 from /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/include/exec/helper-gen.h.inc:101,
+                 from /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/include/exec/helper-gen.h:13,
+                 from ../../../sources/src/qemu-10.2.0/target/arm/tcg/translate.h:9,
+                 from ../../../sources/src/qemu-10.2.0/target/arm/tcg/gengvec.c:23:
+../../../sources/src/qemu-10.2.0/target/arm/tcg/helper-mve.h:556:1: internal compiler error: Segmentation fault
+  556 | DEF_HELPER_FLAGS_4(mve_vqdmlashw, TCG_CALL_NO_WG, void, env, ptr, ptr, i32)
+      | ^~~~~~~~~~~~~~~~~~
+0xd7a7e3 internal_error(char const*, ...)
+	???:0
+0xe92e3b c_lex_with_flags(tree_node**, unsigned int*, unsigned char*, int)
+	???:0
+0xe97371 c_parser_declspecs(c_parser*, c_declspecs*, bool, bool, bool, bool, bool, bool, bool, c_lookahead_kind)
+	???:0
+0x132eebd c_parse_file()
+	???:0
+0x132c773 c_common_parse_file()
+	???:0
+Please submit a full bug report,
+with preprocessed source if appropriate.
+Please include the complete backtrace with any bug report.
+See <file:///usr/share/doc/gcc-11/README.Bugs> for instructions.
+[2013/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-m-nocp.c.o
+[2014/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate-mve.c.o
+[2015/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_translate.c.o
+[2016/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_mve_helper.c.o
+[2017/2050] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_sve_helper.c.o
+ninja: build stopped: subcommand failed.
+[build] Ninja failed with -j6; retrying unfinished work with -j1
+[1/37] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[2/35] Compiling C object libqemu-aarch64-softmmu.a.p/target_arm_tcg_gengvec.c.o

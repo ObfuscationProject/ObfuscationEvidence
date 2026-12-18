@@ -1,0 +1,662 @@
+{
+ "scope": "SysToolchain feat/qemu-virgl: QEMU 10.2.0 rebuilt with OpenGL (libepoxy), virglrenderer (virgl + Venus) and GTK/egl-headless displays for all ten targets; build, verify, package and relocated re-verify in ubuntu:22.04 (the release job image), ten kernel profiles on the archives, and a Linux guest smoke test of virgl and Venus negotiation",
+ "date": "2026-12-18",
+ "repository": "ObfuscationProject/SysToolchain",
+ "branch": "feat/qemu-virgl",
+ "code_commit": "d62a70c (build code qualified; the head adds documentation only)",
+ "version": "0.1.1",
+ "host": {
+  "kernel": "6.18.40.1-microsoft-standard-WSL2",
+  "distro": "Ubuntu 24.04.4 LTS",
+  "dev_dri": "absent (WSL2 exposes /dev/dxg only)",
+  "kvm": "not used (TCG)",
+  "instability": "21 GCC internal compiler errors (segfaults in the host gcc 11 cc1/cc1plus and in QEMU-stage compiles) across all build attempts; see attempts per target"
+ },
+ "build_environment": {
+  "image": "ubuntu:22.04 (docker.io digest sha256:0a9887931b0e38af2e3487ed39e29436b0535c4f3f52e57745baaf79d1898956) + the release workflow's apt packages + xmake 3.0.9 built from source; scripts/Containerfile.builder",
+  "retries_image": "same + ccache 4.5.1 (scripts/Containerfile.builder-ccache), used for every counted attempt so a crashed attempt can be repeated cheaply; SYSTOOLCHAIN_HOST_CC='ccache gcc', SYSTOOLCHAIN_HOST_CXX='ccache g++'",
+  "packages": {
+   "gcc": "11.4.0-1ubuntu1~22.04.5",
+   "python3": "3.10.12",
+   "ninja-build": "1.10.1-1",
+   "libglib2.0-dev": "2.72.4-0ubuntu2.11",
+   "libpixman-1-dev": "0.40.0-1ubuntu0.22.04.1",
+   "libsdl2-dev": "2.0.20+dfsg-2ubuntu1.22.04.2",
+   "libgbm-dev": "23.2.1-1ubuntu3.1~22.04.4",
+   "libdrm-dev": "2.4.113-2~ubuntu0.22.04.1",
+   "libegl-dev": "1.4.0-1",
+   "libx11-dev": "2:1.7.5-1ubuntu0.4",
+   "libgtk-3-dev": "3.24.33-1ubuntu2.2",
+   "python3-yaml": "5.4.1-1ubuntu1"
+  },
+  "jobs": "6 per target, four targets at a time",
+  "attempt_policy": "scripts/build-all-ccache.sh runs build-toolchain then package-toolchain (verify, archive, extract elsewhere, verify again) per attempt. scripts/fail-fast-watch.sh stops an attempt as soon as the builder logs its -j1 fallback after a crash, so the next attempt restarts at -j6 from ccache; a stopped or crashed attempt never counts. Each archive comes from one attempt that exited 0 with two '[verify] <arch> passed' lines (installed tree and relocated extraction)."
+ },
+ "sources": {
+  "libepoxy": {
+   "version": "1.5.10",
+   "file": "libepoxy-1.5.10.tar.xz",
+   "url": "https://download.gnome.org/sources/libepoxy/1.5/libepoxy-1.5.10.tar.xz",
+   "sha256": "072cda4b59dd098bba8c2363a6247299db1fa89411dc221c8b81b8ee8192e623",
+   "note": "matches GNOME's published libepoxy-1.5.10.sha256sum"
+  },
+  "virglrenderer": {
+   "version": "1.3.0",
+   "file": "virglrenderer-1.3.0.tar.gz",
+   "url": "https://gitlab.freedesktop.org/virgl/virglrenderer/-/archive/1.3.0/virglrenderer-1.3.0.tar.gz",
+   "sha256": "065bc56e89e6f631f96101cd62eba0748e48eb888b434edc86e89d05395e76f3",
+   "note": "GitLab tag archive (the release has no uploaded tarball); two downloads gave the same hash"
+  },
+  "meson": {
+   "version": "1.9.0",
+   "file": "qemu-10.2.0/python/wheels/meson-1.9.0-py3-none-any.whl",
+   "note": "taken from the SHA-256 verified QEMU source, installed offline into a venv; no extra download"
+  },
+  "unchanged": "gcc 14.2.0, binutils 2.42, gmp 6.2.1, mpfr 4.1.0, mpc 1.2.1, isl 0.24, dtc 1.6.1, qemu 10.2.0 (same hashes as 0.1.0)"
+ },
+ "dependency_choice": "Build libepoxy and virglrenderer from pinned source and bundle them (lib/libepoxy.so.0, lib/libvirglrenderer.so.1, libexec/virgl_render_server) with $ORIGIN RUNPATHs. Ubuntu 22.04 (release builder) ships no virglrenderer >= 1.0 and so no Venus, and a build-host library would have to exist in the same version on every consumer. GBM, libdrm, X11, GTK, libGL/libEGL (dlopened by epoxy) and libvulkan (dlopened by virglrenderer) stay host libraries because they must match the host's Mesa and desktop. QEMU uses modules, so the emulator binary keeps the 0.1.0 runtime set (libc, libm, zlib, Pixman, GLib + GModule) and only GL use loads the rest.",
+ "configure": {
+  "libepoxy": "meson setup --prefix=<prefix> --libdir=lib --libexecdir=libexec --buildtype=release --wrap-mode=nodownload -Dstrip=true -Ddefault_library=shared -Ddocs=false -Dtests=false -Degl=yes -Dglx=yes -Dx11=true; LDFLAGS=-Wl,-rpath,$ORIGIN:$ORIGIN/../lib",
+  "virglrenderer": "meson setup (same common options) -Dplatforms=egl,glx -Dvenus=true -Dvulkan-dload=true -Drender-server-worker=process -Dvideo=false -Dtests=false -Dtracing=none; LDFLAGS=-Wl,-rpath,$ORIGIN:$ORIGIN/../lib",
+  "qemu": "--target-list=<target>-softmmu --prefix=<prefix> --libdir=lib --python=<python3> --ninja=<ninja> --without-default-features --disable-docs --disable-werror --disable-user --disable-linux-user --disable-bsd-user --disable-tools --disable-guest-agent --disable-rust --enable-modules --disable-plugins --disable-download --enable-sdl --enable-pixman --enable-fdt=internal --enable-strip --enable-gtk --enable-opengl --enable-virglrenderer; PKG_CONFIG_PATH=<prefix>/lib/pkgconfig; LDFLAGS=-Wl,-rpath,$ORIGIN/../lib:$ORIGIN/.. (GBM is picked up automatically for egl-headless)"
+ },
+ "kernel_profiles": {
+  "how": "scripts/kernel-profiles.sh on the host (xmake 3.1.1): ObfuscationKernel 92d4885 and ObfuscationRepo a6179ed exported to scratch, changed only as in consumer/*.scratch.diff (require systoolchain 0.1.1 from the local recipe; recipe accepts 0.1.1 and checks epoxy/virglrenderer), SYSTOOLCHAIN_BINARY_MIRROR=<release dir>, SYSTOOLCHAIN_SOURCE_ARCHIVE=git archive of the branch, isolated XMAKE_GLOBALDIR; xmake f -c -y -m debug -a <arch> && xmake -y -b okernel && xmake test, one QEMU at a time, QEMU from the package",
+  "note": "i386 and x86_64 were first built (round3) before the final Linux-only gating refactor of the builder; they were rebuilt with the final code (round5), and their kernel runs repeated (try2). The round3 archives also passed (try1).",
+  "round3_prefinal_archives": {
+   "systoolchain-0.1.1-linux-x86_64-i386-elf.tar.xz": "e78b3dc86e00a56f1c169d81a504a9eca45880daa7180f46ebc5cc367ba532da",
+   "systoolchain-0.1.1-linux-x86_64-x86_64-elf.tar.xz": "d100556ffae59fcee6f7c15fd263e8f3d4cff4bb8809c7089cf370c2debbc75f"
+  }
+ },
+ "smoke": {
+  "guest": "Debian 12 linux-image-6.1.0-50-amd64 6.1.176-1 (deb sha256 7b5597492a0a65aee61985a492e6bcc3f2cde830072a0e3b3d8c7e1b90279bd3, vmlinuz sha256 d8808aa4ca188560da1e6d749dcb930c87a5fd8b11ebff1f3fa6d728af35203d), booted only in QEMU (TCG); initrd sha256 1a1ee7939a71d5dec4ae2a33cdc7d2f07ab3c235cc7682c53824fc0bb22daec8 with smoke_init.c (the graphics-plan probe init extended to read every offered capset, Venus id 4 included) and the virtio/drm/virtio-gpu modules from the same deb (smoke/initrd-files.json)",
+  "archive": "systoolchain-0.1.1-linux-x86_64-x86_64-elf.tar.xz (round5), extracted to a different path (relocated)",
+  "runtime": "ubuntu:24.04 container (digest sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac) with the README runtime packages + xvfb; Mesa 25.2.8 (libgl1-mesa-dri, mesa-vulkan-drivers), Vulkan loader 1.3.275, lavapipe 'llvmpipe (LLVM 20.1.2, 256 bits)' as the only Vulkan device",
+  "results": [
+   {
+    "display": "egl-headless",
+    "where": "WSL2 host and container",
+    "result": "refused: 'egl: no drm render node available' (no /dev/dri anywhere on this host)",
+    "log": "smoke/host-wsl2-egl-headless.log, smoke/egl-headless.log"
+   },
+   {
+    "display": "sdl,gl=on with SDL_VIDEODRIVER=offscreen",
+    "where": "WSL2 host",
+    "result": "QEMU runs but virglrenderer fails: 'Unable to create OpenGL context >= 3.0', 'virgl could not be initialized: 22'; guest sees 3d_features=1 but no capsets",
+    "log": "smoke/host-wsl2-sdl-offscreen.log"
+   },
+   {
+    "display": "gtk,gl=on under Xvfb",
+    "device": "virtio-gpu-gl-pci",
+    "result": "virgl negotiated: features +virgl +edid, context_init=1, capsets VIRGL (1) and VIRGL2 (2) (mask 0x6), renderer string 'LLVMPIPE (LLVM 20.1.2, 256 bits)'; Venus absent",
+    "log": "smoke/xvfb-gtk-virgl.log"
+   },
+   {
+    "display": "gtk,gl=on under Xvfb",
+    "device": "virtio-gpu-gl-pci,venus=on,blob=on,hostmem=256M",
+    "env": "RENDER_SERVER_EXEC_PATH=<archive>/libexec/virgl_render_server",
+    "result": "virgl + Venus: '+virgl +edid +resource_blob +host_visible', '+context_init', host memory window 0xe0000000 +0x10000000, capsets 1, 2 and 4 (mask 0x16), Venus caps max-size 160 read back; same renderer string; virgl_render_server running as QEMU's child",
+    "log": "smoke/xvfb-gtk-venus.log, smoke/venus-render-server-with-path.log"
+   },
+   {
+    "display": "gtk,gl=on under Xvfb",
+    "device": "same Venus device",
+    "env": "no RENDER_SERVER_EXEC_PATH, build prefix not mounted",
+    "result": "Venus capset still offered, but the forked child is <defunct> instead of virgl_render_server: Venus contexts could not be created on a relocated archive without the variable",
+    "log": "smoke/xvfb-gtk-venus-no-render-server-path.log, smoke/venus-render-server-no-path.log"
+   },
+   {
+    "display": "none",
+    "device": "virtio-gpu-pci",
+    "where": "ubuntu:24.04 with only libglib2.0-0t64 libpixman-1-0 libsdl2-2.0-0 (Kernel CI runtime set)",
+    "result": "boots and binds virtio_gpu (2D); -display help and -device help list the GL modules",
+    "log": "smoke/minimal-runtime-non-gl.log"
+   }
+  ],
+  "not_done": "No WSLg gtk window was opened: the headless Xvfb path worked. Guest Mesa (virgl Gallium, Venus Vulkan) was not run; the smoke covers kernel-level negotiation only. egl-headless with a real render node was not exercised (none available)."
+ },
+ "capabilities": "smoke/host-{x86_64,aarch64,rv64}-capabilities.txt: displays none/gtk/sdl/egl-headless; virtio-gpu-gl-pci and virtio-gpu-gl-device with venus, blob, hostmem (and virtio-vga-gl on x86_64 and rv64); emulator NEEDED set and RUNPATH. targets.<arch>.gl_devices lists every emulator's virtio-gpu devices.",
+ "findings": [
+  "QEMU 10.2 virtio-mmio returns -1 for the shared-memory length (VIRTIO_MMIO_SHM_SEL unimplemented, hw/virtio/virtio-mmio.c), so hostmem and Venus need virtio-gpu-gl-pci on every board",
+  "virglrenderer bakes the render server path at build time and QEMU passes no server fd; relocated archives need RENDER_SERVER_EXEC_PATH for Venus",
+  "the QEMU 10.2 module table lists every built module in -display help / -device help even if its host libraries are missing",
+  "on Ubuntu 24.04 libsdl2-2.0-0 already pulls in libgtk-3-0t64, libgbm1, libdrm2 and libx11-6"
+ ],
+ "head": "305df6713b6887dbccdd30f28f75af38ddcdec99",
+ "targets": {
+  "i386": {
+   "triple": "i386-elf",
+   "attempts": [
+    {
+     "log": "build-i386.r2-stopped-driver-fix.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-i386.r2-stopped-driver-fix.log.excerpt.txt"
+    },
+    {
+     "log": "build-i386.round3.attempt1.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-i386.round3.attempt1.log.xz"
+    },
+    {
+     "log": "build-i386.round5.attempt1.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-i386.round5.attempt1.log.xz"
+    },
+    {
+     "log": "build-i386.try1-stopped-for-ccache.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-i386.try1-stopped-for-ccache.log.excerpt.txt"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-i386-elf.tar.xz",
+   "archive_sha256": "e78b3dc86e00a56f1c169d81a504a9eca45880daa7180f46ebc5cc367ba532da",
+   "archive_sha256_file": "e78b3dc86e00a56f1c169d81a504a9eca45880daa7180f46ebc5cc367ba532da",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci",
+    "virtio-vga",
+    "virtio-vga-gl"
+   ],
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-i386.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 11.446s"
+    },
+    {
+     "log": "logs/kernel/kernel-i386.try2.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 9.401s"
+    }
+   ]
+  },
+  "x86_64": {
+   "triple": "x86_64-elf",
+   "attempts": [
+    {
+     "log": "build-x86_64.r2-stopped-driver-fix.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-x86_64.r2-stopped-driver-fix.log.excerpt.txt"
+    },
+    {
+     "log": "build-x86_64.round3.attempt1.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-x86_64.round3.attempt1.log.excerpt.txt"
+    },
+    {
+     "log": "build-x86_64.round3.attempt2.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-x86_64.round3.attempt2.log.xz"
+    },
+    {
+     "log": "build-x86_64.round5.attempt1.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-x86_64.round5.attempt1.log.xz"
+    },
+    {
+     "log": "build-x86_64.try1-gcc-ice-stopped.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-x86_64.try1-gcc-ice-stopped.log.excerpt.txt"
+    },
+    {
+     "log": "build-x86_64.try2-stopped-for-ccache.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-x86_64.try2-stopped-for-ccache.log.excerpt.txt"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-x86_64-elf.tar.xz",
+   "archive_sha256": "d100556ffae59fcee6f7c15fd263e8f3d4cff4bb8809c7089cf370c2debbc75f",
+   "archive_sha256_file": "d100556ffae59fcee6f7c15fd263e8f3d4cff4bb8809c7089cf370c2debbc75f",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci",
+    "virtio-vga",
+    "virtio-vga-gl"
+   ],
+   "capabilities_log": "smoke/host-x86_64-capabilities.txt",
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-x86_64.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 6.967s"
+    },
+    {
+     "log": "logs/kernel/kernel-x86_64.try2.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 11.219s"
+    }
+   ]
+  },
+  "aarch64": {
+   "triple": "aarch64-elf",
+   "attempts": [
+    {
+     "log": "build-aarch64.r2-stopped-driver-fix.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-aarch64.r2-stopped-driver-fix.log.excerpt.txt"
+    },
+    {
+     "log": "build-aarch64.round3.attempt1.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-aarch64.round3.attempt1.log.excerpt.txt"
+    },
+    {
+     "log": "build-aarch64.round3.attempt2.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-aarch64.round3.attempt2.log.excerpt.txt"
+    },
+    {
+     "log": "build-aarch64.round3.attempt3.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-aarch64.round3.attempt3.log.excerpt.txt"
+    },
+    {
+     "log": "build-aarch64.round3.attempt4.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-aarch64.round3.attempt4.log.xz"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-aarch64-elf.tar.xz",
+   "archive_sha256": "9781c3f892ea5ab0422d5852768a11526bafb45495ecf5819bd18dc4cb633cf3",
+   "archive_sha256_file": "9781c3f892ea5ab0422d5852768a11526bafb45495ecf5819bd18dc4cb633cf3",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci"
+   ],
+   "capabilities_log": "smoke/host-aarch64-capabilities.txt",
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-aarch64.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 2.857s"
+    }
+   ]
+  },
+  "arm32": {
+   "triple": "arm-none-eabi",
+   "attempts": [
+    {
+     "log": "build-arm32.round3.attempt1.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-arm32.round3.attempt1.log.excerpt.txt"
+    },
+    {
+     "log": "build-arm32.round3.attempt2.log",
+     "ice": 0,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-arm32.round3.attempt2.log.excerpt.txt"
+    },
+    {
+     "log": "build-arm32.round3.attempt3.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-arm32.round3.attempt3.log.xz"
+    },
+    {
+     "log": "build-arm32.try1-stopped-for-ccache.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-arm32.try1-stopped-for-ccache.log.excerpt.txt"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-arm-none-eabi.tar.xz",
+   "archive_sha256": "ff0ee9d80eeaf9016f08b69c0e194d2d347c74b901783dd19563e09343a44ffd",
+   "archive_sha256_file": "ff0ee9d80eeaf9016f08b69c0e194d2d347c74b901783dd19563e09343a44ffd",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci"
+   ],
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-arm32.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 7.456s"
+    }
+   ]
+  },
+  "rv64": {
+   "triple": "riscv64-elf",
+   "attempts": [
+    {
+     "log": "build-rv64.r2-stopped-driver-fix.log",
+     "ice": 1,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-rv64.r2-stopped-driver-fix.log.excerpt.txt"
+    },
+    {
+     "log": "build-rv64.round3.attempt1.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-rv64.round3.attempt1.log.excerpt.txt"
+    },
+    {
+     "log": "build-rv64.round3.attempt2.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-rv64.round3.attempt2.log.excerpt.txt"
+    },
+    {
+     "log": "build-rv64.round3.attempt3.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-rv64.round3.attempt3.log.excerpt.txt"
+    },
+    {
+     "log": "build-rv64.round3.attempt4.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-rv64.round3.attempt4.log.excerpt.txt"
+    },
+    {
+     "log": "build-rv64.round4.attempt1.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-rv64.round4.attempt1.log.xz"
+    },
+    {
+     "log": "build-rv64.try1-stopped-for-ccache.log",
+     "ice": 2,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": false,
+     "exit": null,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-rv64.try1-stopped-for-ccache.log.excerpt.txt"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-riscv64-elf.tar.xz",
+   "archive_sha256": "7719992b3ee233429106a80848e1860150a268f5a9cfcbea4a7de0476abe8187",
+   "archive_sha256_file": "7719992b3ee233429106a80848e1860150a268f5a9cfcbea4a7de0476abe8187",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci",
+    "virtio-vga",
+    "virtio-vga-gl"
+   ],
+   "capabilities_log": "smoke/host-rv64-capabilities.txt",
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-rv64.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 5.447s"
+    }
+   ]
+  },
+  "rv32": {
+   "triple": "riscv32-elf",
+   "attempts": [
+    {
+     "log": "build-rv32.round3.attempt1.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-rv32.round3.attempt1.log.excerpt.txt"
+    },
+    {
+     "log": "build-rv32.round3.attempt2.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-rv32.round3.attempt2.log.excerpt.txt"
+    },
+    {
+     "log": "build-rv32.round3.attempt3.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-rv32.round3.attempt3.log.xz"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-riscv32-elf.tar.xz",
+   "archive_sha256": "39f37eafa60c750c727dfa3ba6b574fc42c3a05eeb274c38ff9b11d89b3fbf82",
+   "archive_sha256_file": "39f37eafa60c750c727dfa3ba6b574fc42c3a05eeb274c38ff9b11d89b3fbf82",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci",
+    "virtio-vga",
+    "virtio-vga-gl"
+   ],
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-rv32.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 4.548s"
+    }
+   ]
+  },
+  "loongarch64": {
+   "triple": "loongarch64-elf",
+   "attempts": [
+    {
+     "log": "build-loongarch64.round3.attempt1.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-loongarch64.round3.attempt1.log.xz"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-loongarch64-elf.tar.xz",
+   "archive_sha256": "932cdd453e0da1ac0a75711ada7ead9a673340bbdf90ab56c5f078fa1713f43a",
+   "archive_sha256_file": "932cdd453e0da1ac0a75711ada7ead9a673340bbdf90ab56c5f078fa1713f43a",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci"
+   ],
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-loongarch64.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 5.983s"
+    }
+   ]
+  },
+  "mips": {
+   "triple": "mips-elf",
+   "attempts": [
+    {
+     "log": "build-mips.round3.attempt1.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-mips.round3.attempt1.log.excerpt.txt"
+    },
+    {
+     "log": "build-mips.round3.attempt2.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-mips.round3.attempt2.log.xz"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-mips-elf.tar.xz",
+   "archive_sha256": "86441a604e3255542203f6e55cd36d8bed91483073ab01f7d72969ab79e19402",
+   "archive_sha256_file": "86441a604e3255542203f6e55cd36d8bed91483073ab01f7d72969ab79e19402",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci"
+   ],
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-mips.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 2.843s"
+    }
+   ]
+  },
+  "mips64": {
+   "triple": "mips64-elf",
+   "attempts": [
+    {
+     "log": "build-mips64.round3.attempt1.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-mips64.round3.attempt1.log.xz"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-mips64-elf.tar.xz",
+   "archive_sha256": "9493d5bcb52858b5dcd9833a7bdf747b4279082b08b86636c1cdd13b7943dd52",
+   "archive_sha256_file": "9493d5bcb52858b5dcd9833a7bdf747b4279082b08b86636c1cdd13b7943dd52",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci"
+   ],
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-mips64.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 3.365s"
+    }
+   ]
+  },
+  "ppc": {
+   "triple": "powerpc-eabi",
+   "attempts": [
+    {
+     "log": "build-ppc.round3.attempt1.log",
+     "ice": 1,
+     "parallel_fallback": true,
+     "stopped_at_j1_fallback": true,
+     "exit": 137,
+     "verify_passes": 0,
+     "stored": "logs/build-failed/build-ppc.round3.attempt1.log.excerpt.txt"
+    },
+    {
+     "log": "build-ppc.round3.attempt2.log",
+     "ice": 0,
+     "parallel_fallback": false,
+     "stopped_at_j1_fallback": false,
+     "exit": 0,
+     "verify_passes": 2,
+     "stored": "logs/build/build-ppc.round3.attempt2.log.xz"
+    }
+   ],
+   "archive": "systoolchain-0.1.1-linux-x86_64-powerpc-eabi.tar.xz",
+   "archive_sha256": "54d152d9c357b559e26084ad8599774104b693dd4b8c477f322c190afaa597bd",
+   "archive_sha256_file": "54d152d9c357b559e26084ad8599774104b693dd4b8c477f322c190afaa597bd",
+   "gl_devices": [
+    "virtio-gpu-device",
+    "virtio-gpu-gl-device",
+    "virtio-gpu-gl-pci",
+    "virtio-gpu-pci"
+   ],
+   "kernel_xmake_test": [
+    {
+     "log": "logs/kernel/kernel-ppc.try1.log.xz",
+     "summary": "100% tests passed, 0 test(s) failed out of 2, spent 2.827s"
+    }
+   ]
+  }
+ }
+}

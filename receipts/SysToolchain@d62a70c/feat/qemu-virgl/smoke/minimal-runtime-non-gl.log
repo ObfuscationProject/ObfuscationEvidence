@@ -1,0 +1,25 @@
+== ubuntu:24.04 with only libglib2.0-0t64 libpixman-1-0 libsdl2-2.0-0 (Kernel CI runtime set)
+QEMU emulator version 10.2.0
+none
+gtk
+sdl
+egl-headless
+
+name "virtio-gpu-device", bus virtio-bus
+name "virtio-gpu-gl-device", bus virtio-bus
+name "virtio-gpu-gl-pci", bus PCI, alias "virtio-gpu-gl"
+name "virtio-gpu-pci", bus PCI, alias "virtio-gpu"
+name "virtio-vga", bus PCI
+name "virtio-vga-gl", bus PCI
+OK_LINUX_BOOT
+PROBE drm_driver=virtio_gpu desc="virtio GPU" version=0.1.0
+PROBE param 3d_features=0
+PROBE done
+exit=0
+-- -display gtk (no DISPLAY)
+gtk initialization failed
+-- installed optional packages pulled in by libsdl2-2.0-0
+libdrm2:amd64 2.4.125-1ubuntu0.1~24.04.2
+libgbm1:amd64 25.2.8-0ubuntu0.24.04.5
+libgtk-3-0t64:amd64 3.24.41-4ubuntu1.3
+libx11-6:amd64 2:1.8.7-1ubuntu0.1

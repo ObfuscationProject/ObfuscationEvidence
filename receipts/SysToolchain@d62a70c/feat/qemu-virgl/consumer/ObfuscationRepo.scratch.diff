@@ -1,0 +1,50 @@
+--- a/packages/s/systoolchain/xmake.lua
++++ b/packages/s/systoolchain/xmake.lua
+@@ -110,9 +110,14 @@
+             local source_archive = os.getenv("SYSTOOLCHAIN_SOURCE_ARCHIVE")
+             if source_archive and source_archive ~= "" then
+                 package:set("urls", path.absolute(source_archive))
++                local source_sha256 = os.getenv("SYSTOOLCHAIN_SOURCE_SHA256")
++                if source_sha256 and source_sha256 ~= "" then
++                    package:add("versions", "0.1.1", source_sha256)
++                end
+             else
+                 package:set("urls", "https://github.com/ObfuscationProject/SysToolchain.git")
+                 package:add("versions", "0.1.0", "v0.1.0")
++                package:add("versions", "0.1.1", "v0.1.1")
+             end
+         end)
+     else
+@@ -122,6 +127,7 @@
+         else
+             set_urls("https://github.com/ObfuscationProject/SysToolchain.git")
+             add_versions("0.1.0", "v0.1.0")
++            add_versions("0.1.1", "v0.1.1")
+         end
+     end
+ 
+@@ -312,7 +318,7 @@
+         local expected_host = os.host() == "macosx" and "macos" or os.host()
+         local expected_metadata = {
+             format = "1",
+-            systoolchain = "0.1.0",
++            systoolchain = package:version_str(),
+             target_arch = target_arches[triple],
+             target = triple,
+             host = expected_host,
+@@ -336,7 +342,14 @@
+         local project_license = path.join(license_root, "SysToolchain-LICENSE")
+         assert(os.isfile(project_license) and os.filesize(project_license) > 0,
+             "package(%s): SysToolchain license is missing or empty", package:name())
+-        for _, component in ipairs({"gcc", "binutils", "gmp", "mpfr", "mpc", "isl", "dtc", "qemu"}) do
++        local components = {"gcc", "binutils", "gmp", "mpfr", "mpc", "isl", "dtc", "qemu"}
++        if package:version_str() ~= "0.1.0" then
++            assert(metadata.epoxy == "1.5.10" and metadata.virglrenderer == "1.3.0",
++                "package(%s): manifest epoxy/virglrenderer mismatch", package:name())
++            table.insert(components, "epoxy")
++            table.insert(components, "virglrenderer")
++        end
++        for _, component in ipairs(components) do
+             local files = os.files(path.join(license_root, component, "*"))
+             assert(#files > 0, "package(%s): license files are missing for %s", package:name(), component)
+             for _, licensefile in ipairs(files) do

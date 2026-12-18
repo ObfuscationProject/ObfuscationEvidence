@@ -1,0 +1,2 @@
+FROM localhost/systoolchain-virgl-builder:22.04
+RUN apt-get update && apt-get install --yes ccache && rm -rf /var/lib/apt/lists/*

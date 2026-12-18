@@ -1,0 +1,23 @@
+== ubuntu:24.04 with only libglib2.0-0t64 libpixman-1-0 libsdl2-2.0-0 (Kernel CI runtime set)
+QEMU emulator version 10.2.0
+none
+gtk
+sdl
+egl-headless
+
+name "virtio-gpu-device", bus virtio-bus
+name "virtio-gpu-gl-device", bus virtio-bus
+name "virtio-gpu-gl-pci", bus PCI, alias "virtio-gpu-gl"
+name "virtio-gpu-pci", bus PCI, alias "virtio-gpu"
+name "virtio-vga", bus PCI
+name "virtio-vga-gl", bus PCI
+OK_LINUX_BOOT
+PROBE drm_driver=virtio_gpu desc="virtio GPU" version=0.1.0
+PROBE param 3d_features=0
+PROBE done
+exit=0
+-- -display gtk
+gtk initialization failed
+-- -device virtio-gpu-gl-pci -display egl-headless
+qemu-system-x86_64: egl: no drm render node available
+qemu-system-x86_64: egl: render node init failed

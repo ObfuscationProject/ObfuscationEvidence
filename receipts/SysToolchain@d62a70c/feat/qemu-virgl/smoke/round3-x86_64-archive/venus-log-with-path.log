@@ -1,0 +1,52 @@
+== venus with-path, VIRGL_LOG_LEVEL=info, build prefix not visible
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+OK_LINUX_BOOT
+PROBE module virtio loaded
+PROBE module virtio_ring loaded
+PROBE module virtio_pci_legacy_dev loaded
+PROBE module virtio_pci_modern_dev loaded
+PROBE module virtio_pci loaded
+PROBE module virtio_dma_buf loaded
+PROBE module drm loaded
+PROBE module drm_kms_helper loaded
+PROBE module drm_shmem_helper loaded
+gl_version 45 - core profile enabled
+proxy: proxy server with pid 72PROBE module virtio-gpu loaded
+PROBE drm_driver=virtio_gpu desc="virtio GPU" version=0.1.0
+PROBE param 3d_features=1
+PROBE param capset_query_fix=1
+PROBE param resource_blob=1
+PROBE param host_visible=1
+PROBE param cross_device=0
+PROBE param context_init=1
+PROBE param supported_capset_ids=22
+GLSL feature level 450
+PROBE capset 1 get_caps=ok
+GLSL feature level 450
+PROBE capset 2 get_caps=ok
+PROBE caps_string "LLVMPIPE (LLVM 20.1.2, 256 bits)"
+PROBE capset 4 get_caps=ok
+PROBE capset 4 (venus) words: 00000001 0040414e 00000001 00000003 00000001 2001c001 30402000 005f6bef
+PROBE venus_capset=offered
+PROBE result=virgl-3d
+KMSG ACPI: bus type drm_connector registered
+KMSG [drm] pci: virtio-gpu-pci detected at 0000:00:03.0
+KMSG [drm] Host memory window: 0xe0000000 +0x10000000
+KMSG [drm] features: +virgl +edid +resource_blob +host_visible
+KMSG [drm] features: +context_init
+KMSG [drm] number of scanouts: 1
+KMSG [drm] number of cap sets: 3
+KMSG [drm] cap set 0: id 1, max-version 1, max-size 308
+KMSG [drm] cap set 1: id 2, max-version 2, max-size 1408
+KMSG [drm] cap set 2: id 4, max-version 0, max-size 160
+KMSG [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:03.0 on minor 0
+KMSG virtio-pci 0000:00:03.0: [drm] drm_plane_enable_fb_damage_clips() not called
+ SUBSYSTEM=pci
+ DEVICE=+pci:0000:00:03.0
+KMSG virtio-pci 0000:00:03.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+ SUBSYSTEM=pci
+ DEVICE=+pci:0000:00:03.0
+PROBE done
+[    4.161498] reboot: Power down
+exit=0

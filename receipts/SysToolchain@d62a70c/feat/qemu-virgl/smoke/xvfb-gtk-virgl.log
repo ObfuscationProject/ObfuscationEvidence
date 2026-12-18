@@ -1,0 +1,45 @@
+== xvfb-gtk-virgl: xvfb-run -a -s "-screen 0 1280x1024x24" timeout 150 /media/data1/tab-work/qemu-virgl/smoke/relocated-x86_64/bin/qemu-system-x86_64 -machine pc -m 1G -serial stdio -monitor none -no-reboot -nic none -kernel vmlinuz -initrd initrd.cpio -append 'console=ttyS0 panic=-1 loglevel=4' -device virtio-gpu-gl-pci -display gtk,gl=on
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+OK_LINUX_BOOT
+PROBE module virtio loaded
+PROBE module virtio_ring loaded
+PROBE module virtio_pci_legacy_dev loaded
+PROBE module virtio_pci_modern_dev loaded
+PROBE module virtio_pci loaded
+PROBE module virtio_dma_buf loaded
+PROBE module drm loaded
+PROBE module drm_kms_helper loaded
+PROBE module drm_shmem_helper loaded
+PROBE module virtio-gpu loaded
+PROBE drm_driver=virtio_gpu desc="virtio GPU" version=0.1.0
+PROBE param 3d_features=1
+PROBE param capset_query_fix=1
+PROBE param resource_blob=0
+PROBE param host_visible=0
+PROBE param cross_device=0
+PROBE param context_init=1
+PROBE param supported_capset_ids=6
+PROBE capset 1 get_caps=ok
+PROBE capset 2 get_caps=ok
+PROBE caps_string "LLVMPIPE (LLVM 20.1.2, 256 bits)"
+PROBE venus_capset=absent
+PROBE result=virgl-3d
+KMSG ACPI: bus type drm_connector registered
+KMSG [drm] pci: virtio-gpu-pci detected at 0000:00:03.0
+KMSG [drm] features: +virgl +edid -resource_blob -host_visible
+KMSG [drm] features: +context_init
+KMSG [drm] number of scanouts: 1
+KMSG [drm] number of cap sets: 2
+KMSG [drm] cap set 0: id 1, max-version 1, max-size 308
+KMSG [drm] cap set 1: id 2, max-version 2, max-size 1408
+KMSG [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:03.0 on minor 0
+KMSG virtio-pci 0000:00:03.0: [drm] drm_plane_enable_fb_damage_clips() not called
+ SUBSYSTEM=pci
+ DEVICE=+pci:0000:00:03.0
+KMSG virtio-pci 0000:00:03.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+ SUBSYSTEM=pci
+ DEVICE=+pci:0000:00:03.0
+PROBE done
+[    4.468486] reboot: Power down
+exit=0

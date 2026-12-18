@@ -1,0 +1,53 @@
+# matching lines
+11: [ok] target matrix and pinned source metadata
+32: [build] configuring Binutils 2.42 for mips-elf
+2401: [build] configuring GCC 14.2.0 for mips-elf
+14100: make[1]: [Makefile:1831: mips-elf/bits/largefile-config.h] Error 1 (ignored)
+14101: make[1]: [Makefile:1832: mips-elf/bits/largefile-config.h] Error 1 (ignored)
+14357: [build] configuring libepoxy 1.5.10
+14371: [build] configuring virglrenderer 1.3.0
+14535: [build] configuring QEMU 10.2.0 for mips-softmmu
+15727: /media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/include/qemu/bitops.h:122:5: internal compiler error: Segmentation fault
+15748: [build] Ninja failed with -j6; retrying unfinished work with -j1
+
+# last 40 lines
+                 from ../../../sources/src/qemu-10.2.0/hw/net/net_tx_pkt.c:23:
+/media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/include/qemu/bitops.h: In function 'change_bit':
+/media/data1/tab-work/qemu-virgl/cache/sources/src/qemu-10.2.0/include/qemu/bitops.h:122:5: internal compiler error: Segmentation fault
+  122 |     unsigned long *p = addr + BIT_WORD(nr);
+      |     ^~~~~~~~
+0xd7a7e3 internal_error(char const*, ...)
+	???:0
+0xe92e3b c_lex_with_flags(tree_node**, unsigned int*, unsigned char*, int)
+	???:0
+0x132eebd c_parse_file()
+	???:0
+0x132c773 c_common_parse_file()
+	???:0
+Please submit a full bug report,
+with preprocessed source if appropriate.
+Please include the complete backtrace with any bug report.
+See <file:///usr/share/doc/gcc-11/README.Bugs> for instructions.
+[1183/1570] Compiling C object libsystem.a.p/hw_net_pcnet.c.o
+[1184/1570] Compiling C object libsystem.a.p/hw_net_e1000x_common.c.o
+[1185/1570] Compiling C object libsystem.a.p/hw_net_e1000.c.o
+[1186/1570] Compiling C object libsystem.a.p/hw_net_ne2000.c.o
+[1187/1570] Compiling C object libsystem.a.p/hw_display_cirrus_vga.c.o
+ninja: build stopped: subcommand failed.
+[build] Ninja failed with -j6; retrying unfinished work with -j1
+[1/386] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[2/385] Compiling C object libsystem.a.p/hw_net_net_tx_pkt.c.o
+[3/385] Compiling C object libsystem.a.p/hw_net_net_rx_pkt.c.o
+[4/385] Compiling C object libsystem.a.p/hw_net_rtl8139.c.o
+[5/385] Compiling C object libsystem.a.p/hw_net_tulip.c.o
+[6/385] Compiling C object libsystem.a.p/hw_net_vmxnet3.c.o
+[7/385] Compiling C object libsystem.a.p/hw_net_ne2000-isa.c.o
+[8/385] Compiling C object libsystem.a.p/hw_net_vhost_net-stub.c.o
+[9/385] Compiling C object libsystem.a.p/hw_net_rocker_qmp-norocker.c.o
+[10/385] Compiling C object libsystem.a.p/hw_net_rocker_rocker-hmp-cmds.c.o
+[11/385] Compiling C object libsystem.a.p/hw_net_can_can_sja1000.c.o
+[12/385] Compiling C object libsystem.a.p/hw_net_can_can_kvaser_pci.c.o
+[13/385] Compiling C object libsystem.a.p/hw_net_can_can_pcm3680_pci.c.o
+[14/385] Compiling C object libsystem.a.p/hw_net_can_can_mioe3680_pci.c.o
+[15/385] Compiling C object libsystem.a.p/hw_net_can_ctucan_core.c.o
+[16/385] Compiling C object libsystem.a.p/hw_net_can_ctucan_pci.c.o

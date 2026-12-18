@@ -1,0 +1,15 @@
+== venus with-path, build prefix not visible; -no-shutdown; process list 30 s after start
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+-- ps
+    283     281 S    sh -c RENDER_SERVER_EXEC_PATH=/media/data1/tab-work/qemu-virgl/smoke/relocated-x86_64/libexec/virgl_render_server xvfb-
+    284     283 S    /bin/sh /usr/bin/xvfb-run -a -s -screen 0 1280x1024x24 timeout 45 /media/data1/tab-work/qemu-virgl/smoke/relocated-x86_
+    297     284 S    timeout 45 /media/data1/tab-work/qemu-virgl/smoke/relocated-x86_64/bin/qemu-system-x86_64 -machine pc -m 1G -serial fil
+    298     297 Sl   /media/data1/tab-work/qemu-virgl/smoke/relocated-x86_64/bin/qemu-system-x86_64 -machine pc -m 1G -serial file:/tmp/seri
+    352     298 S    /media/data1/tab-work/qemu-virgl/smoke/relocated-x86_64/libexec/virgl_render_server --socket-fd 17
+qemu: terminating on signal 15 from pid 297 (timeout)
+exit=124
+-- serial
+PROBE param supported_capset_ids=22
+PROBE caps_string "LLVMPIPE (LLVM 20.1.2, 256 bits)"
+PROBE venus_capset=offered

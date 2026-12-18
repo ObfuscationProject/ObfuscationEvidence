@@ -1,0 +1,13 @@
+--- a/xmake.lua
++++ b/xmake.lua
+@@ -75,8 +75,8 @@
+ option_end()
+ 
+ if not get_config("systoolchain_dir") then
+-    add_repositories("obfuscation-repo https://github.com/ObfuscationProject/ObfuscationRepo.git")
+-    add_requires("systoolchain 0.1.0", {
++    add_repositories("obfuscation-repo /media/data1/tab-work/qemu-virgl/consumer/ObfuscationRepo")
++    add_requires("systoolchain 0.1.1", {
+         system = false,
+         configs = {build_from_source = false}
+     })

@@ -1,0 +1,53 @@
+# matching lines
+11: [ok] target matrix and pinned source metadata
+32: [build] configuring Binutils 2.42 for riscv64-elf
+2569: [build] configuring GCC 14.2.0 for riscv64-elf
+12256: make[1]: [Makefile:1831: riscv64-elf/bits/largefile-config.h] Error 1 (ignored)
+12257: make[1]: [Makefile:1832: riscv64-elf/bits/largefile-config.h] Error 1 (ignored)
+12513: [build] configuring libepoxy 1.5.10
+12527: [build] configuring virglrenderer 1.3.0
+12691: [build] configuring QEMU 10.2.0 for riscv64-softmmu
+14082: <built-in>: internal compiler error: Segmentation fault
+14107: [build] Ninja failed with -j6; retrying unfinished work with -j1
+
+# last 40 lines
+0xd7a7e3 internal_error(char const*, ...)
+	???:0
+0xe7ed36 _cpp_lex_direct
+	???:0
+0xe8065e _cpp_create_definition
+	???:0
+0xe817b1 cpp_define(cpp_reader*, char const*)
+	???:0
+0x1325d80 builtin_define_with_int_value(char const*, long)
+	???:0
+0x1324bd3 c_cpp_builtins(cpp_reader*)
+	???:0
+0x132c74b c_common_parse_file()
+	???:0
+Please submit a full bug report,
+with preprocessed source if appropriate.
+Please include the complete backtrace with any bug report.
+See <file:///usr/share/doc/gcc-11/README.Bugs> for instructions.
+[1389/1633] Compiling C object libsystem.a.p/block_block-ram-registrar.c.o
+[1390/1633] Compiling C object libsystem.a.p/fsdev_qemu-fsdev-throttle.c.o
+[1391/1633] Compiling C object libsystem.a.p/block_qapi-system.c.o
+[1392/1633] Compiling C object libsystem.a.p/block_monitor_block-hmp-cmds.c.o
+[1393/1633] Compiling C object libsystem.a.p/system_vl.c.o
+ninja: build stopped: subcommand failed.
+[build] Ninja failed with -j6; retrying unfinished work with -j1
+[1/244] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[2/242] Compiling C object libsystem.a.p/cpu-target.c.o
+[3/242] Compiling C object libsystem.a.p/system_balloon.c.o
+[4/242] Compiling C object libsystem.a.p/system_bootdevice.c.o
+[5/242] Compiling C object libsystem.a.p/system_cpus.c.o
+[6/242] Compiling C object libsystem.a.p/system_cpu-timers.c.o
+[7/242] Compiling C object libsystem.a.p/system_datadir.c.o
+[8/242] Compiling C object libsystem.a.p/system_dirtylimit.c.o
+[9/242] Compiling C object libsystem.a.p/system_dma-helpers.c.o
+[10/242] Compiling C object libsystem.a.p/system_exit-with-parent.c.o
+[11/242] Compiling C object libsystem.a.p/system_globals.c.o
+[12/242] Compiling C object libsystem.a.p/system_ioport.c.o
+[13/242] Compiling C object libsystem.a.p/system_ram-block-attributes.c.o
+[14/242] Compiling C object libsystem.a.p/system_memory_mapping.c.o
+[15/242] Compiling C object libsystem.a.p/system_memory.c.o

@@ -1,0 +1,50 @@
+# matching lines
+11: [ok] target matrix and pinned source metadata
+32: [build] configuring Binutils 2.42 for riscv64-elf
+2569: [build] configuring GCC 14.2.0 for riscv64-elf
+10513: /media/data1/tab-work/qemu-virgl/cache/sources/src/gcc-14.2.0/gcc/builtins.def:1065:1: internal compiler error: Segmentation fault
+10528: gmake[1]: *** [Makefile:1198: init-regs.o] Error 1
+10534: gmake: *** [Makefile:4702: all-gcc] Error 2
+10535: [build] GNU Make failed with -j6; retrying unfinished work with -j1
+
+# last 40 lines
+gmake[4]: Nothing to be done for 'all'.
+gmake[4]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/mpc/tools/mpcheck'
+gmake[4]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/mpc/tools'
+gmake[4]: Nothing to be done for 'all-am'.
+gmake[4]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/mpc/tools'
+gmake[3]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/mpc/tools'
+gmake[3]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/mpc'
+gmake[3]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/mpc'
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/mpc'
+gmake[1]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/mpc'
+gmake[1]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/isl'
+/usr/bin/gmake  all-recursive
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/isl'
+Making all in .
+gmake[3]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/isl'
+gmake[3]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/isl'
+Making all in doc
+gmake[3]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/isl/doc'
+gmake[3]: Nothing to be done for 'all'.
+gmake[3]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/isl/doc'
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/isl'
+gmake[1]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/isl'
+gmake[1]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/libiberty'
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/libiberty/testsuite'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/libiberty/testsuite'
+gmake[1]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/libiberty'
+gmake[1]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/lto-plugin'
+/usr/bin/gmake  all-am
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/lto-plugin'
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/lto-plugin'
+gmake[1]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/lto-plugin'
+gmake[1]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/build-x86_64-pc-linux-gnu/libiberty'
+gmake[2]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/build-x86_64-pc-linux-gnu/libiberty/testsuite'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/build-x86_64-pc-linux-gnu/libiberty/testsuite'
+gmake[1]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/build-x86_64-pc-linux-gnu/libiberty'
+gmake[1]: Entering directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/build-x86_64-pc-linux-gnu/fixincludes'
+gmake[1]: Nothing to be done for 'all'.
+gmake[1]: Leaving directory '/media/data1/tab-work/qemu-virgl/cache/work/riscv64-elf/gcc/build-x86_64-pc-linux-gnu/fixincludes'

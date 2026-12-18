@@ -1,0 +1,21 @@
+== /media/data1/tab-work/qemu-virgl/smoke/relocated-aarch64 (relocated, host WSL2 Ubuntu 24.04)
+QEMU emulator version 10.2.0
+none
+gtk
+sdl
+egl-headless
+name "virtio-gpu-device", bus virtio-bus
+name "virtio-gpu-gl-device", bus virtio-bus
+name "virtio-gpu-gl-pci", bus PCI, alias "virtio-gpu-gl"
+name "virtio-gpu-pci", bus PCI, alias "virtio-gpu"
+-- virtio-gpu-gl-pci
+  blob=<bool>            - on/off (default: off)
+  hostmem=<size>         -  (default: 0)
+  max_hostmem=<size>     -  (default: 268435456)
+  venus=<bool>           - on/off (default: off)
+-- virtio-gpu-gl-device
+  blob=<bool>            - on/off (default: off)
+  hostmem=<size>         -  (default: 0)
+  max_hostmem=<size>     -  (default: 268435456)
+  venus=<bool>           - on/off (default: off)
+-- virtio-vga-gl

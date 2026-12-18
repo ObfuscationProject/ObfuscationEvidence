@@ -1,0 +1,53 @@
+# matching lines
+11: [ok] target matrix and pinned source metadata
+32: [build] configuring Binutils 2.42 for riscv32-elf
+2569: [build] configuring GCC 14.2.0 for riscv32-elf
+12248: make[1]: [Makefile:1831: riscv32-elf/bits/largefile-config.h] Error 1 (ignored)
+12250: make[1]: [Makefile:1832: riscv32-elf/bits/largefile-config.h] Error 1 (ignored)
+12505: [build] configuring libepoxy 1.5.10
+12519: [build] configuring virglrenderer 1.3.0
+12683: [build] configuring QEMU 10.2.0 for riscv32-softmmu
+13442: linux-headers/asm/unistd_64.h:1: internal compiler error: Segmentation fault
+13471: [build] Ninja failed with -j6; retrying unfinished work with -j1
+
+# last 40 lines
+See <file:///usr/share/doc/gcc-11/README.Bugs> for instructions.
+[750/1617] Compiling C object libqemuutil.a.p/util_qemu-coroutine-lock.c.o
+[751/1617] Compiling C object libqemuutil.a.p/util_main-loop.c.o
+[752/1617] Compiling C object libqemuutil.a.p/util_coroutine-ucontext.c.o
+[753/1617] Compiling C object libqemuutil.a.p/util_async.c.o
+[754/1617] Compiling C object libqemuutil.a.p/util_thread-pool.c.o
+ninja: build stopped: subcommand failed.
+[build] Ninja failed with -j6; retrying unfinished work with -j1
+[1/865] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[2/865] Compiling C object libqemuutil.a.p/util_qemu-coroutine-io.c.o
+[3/865] Compiling C object libqemuutil.a.p/util_qemu-timer.c.o
+[4/865] Compiling C object libqemuutil.a.p/util_qemu-sockets.c.o
+[5/865] Compiling C object libqemuutil.a.p/util_aio-wait.c.o
+[6/865] Compiling C object libqemuutil.a.p/util_buffer.c.o
+[7/865] Compiling C object libqemuutil.a.p/util_bufferiszero.c.o
+[8/865] Compiling C object libqemuutil.a.p/util_hbitmap.c.o
+[9/865] Compiling C object libqemuutil.a.p/util_hexdump.c.o
+[10/865] Compiling C object libqemuutil.a.p/util_iova-tree.c.o
+[11/865] Compiling C object libqemuutil.a.p/util_iov.c.o
+[12/865] Compiling C object libqemuutil.a.p/util_nvdimm-utils.c.o
+[13/865] Compiling C object libqemuutil.a.p/util_block-helpers.c.o
+[14/865] Compiling C object libqemuutil.a.p/util_qemu-coroutine-sleep.c.o
+[15/865] Compiling C object libqemuutil.a.p/util_qemu-co-timeout.c.o
+[16/865] Compiling C object libqemuutil.a.p/util_qemu-co-shared-resource.c.o
+[17/865] Compiling C object libqemuutil.a.p/util_readline.c.o
+[18/865] Compiling C object libqemuutil.a.p/util_throttle.c.o
+[19/865] Compiling C object libqemuutil.a.p/util_timed-average.c.o
+[20/865] Compiling C object libqemuutil.a.p/util_filemonitor-inotify.c.o
+[21/865] Compiling C object libqemuutil.a.p/util_vhost-user-server.c.o
+[22/865] Compiling C object libqemuutil.a.p/util_chardev_open.c.o
+[23/865] Compiling C object libqemuutil.a.p/crypto_clmul.c.o
+[24/865] Compiling C object libqemuutil.a.p/util_cpuinfo-i386.c.o
+[25/865] Compiling C object libqemuutil.a.p/crypto_sm4.c.o
+[26/865] Compiling C object libqemuutil.a.p/crypto_aes.c.o
+[27/865] Compiling C object libqemuutil.a.p/trace_control.c.o
+[28/865] Compiling C object libqemuutil.a.p/crypto_init.c.o
+[29/865] Compiling C object libqemuutil.a.p/trace_qmp.c.o
+[30/865] Compiling C object libqemuutil.a.p/crypto_random-platform.c.o
+[31/865] Compiling C object libqemuutil.a.p/stubs_monitor-core.c.o
+[32/865] Compiling C object libqemuutil.a.p/stubs_iothread-lock.c.o

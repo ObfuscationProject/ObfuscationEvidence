@@ -1,0 +1,40 @@
+== /media/data1/tab-work/qemu-virgl/smoke/relocated-x86_64 (relocated, host WSL2 Ubuntu 24.04)
+QEMU emulator version 10.2.0
+Available display backend types:
+none
+gtk
+sdl
+egl-headless
+
+Some display backends support suboptions, which can be set with
+   -display backend,option=value,option=value...
+For a short list of the suboptions for each display, see the top-level -help output; more detail is in the documentation.
+name "virtio-gpu-device", bus virtio-bus
+name "virtio-gpu-gl-device", bus virtio-bus
+name "virtio-gpu-gl-pci", bus PCI, alias "virtio-gpu-gl"
+name "virtio-gpu-pci", bus PCI, alias "virtio-gpu"
+name "virtio-vga", bus PCI
+name "virtio-vga-gl", bus PCI
+-- virtio-gpu-gl-pci
+  blob=<bool>            - on/off (default: off)
+  hostmem=<size>         -  (default: 0)
+  max_hostmem=<size>     -  (default: 268435456)
+  venus=<bool>           - on/off (default: off)
+-- virtio-gpu-gl-device
+  blob=<bool>            - on/off (default: off)
+  hostmem=<size>         -  (default: 0)
+  max_hostmem=<size>     -  (default: 268435456)
+  venus=<bool>           - on/off (default: off)
+-- virtio-vga-gl
+  blob=<bool>            - on/off (default: off)
+  hostmem=<size>         -  (default: 0)
+  max_hostmem=<size>     -  (default: 268435456)
+  venus=<bool>           - on/off (default: off)
+-- readelf
+ 0x0000000000000001 (NEEDED)             Shared library: [libpixman-1.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libglib-2.0.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgmodule-2.0.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib:$ORIGIN/..]
