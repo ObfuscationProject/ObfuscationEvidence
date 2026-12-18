@@ -1,0 +1,2 @@
+PASS scope=model desktop host tests: unit 384 checks, terminal 117 frames, editor 36+182 frames, files 110 frames, logs 5 frames, settings 5 frames (Settings > Upsettings > Settings), titles {'fresh': 'Logs', 'fun': 'Sleeptalk', 'plain': 'Logs'}
+rc=0

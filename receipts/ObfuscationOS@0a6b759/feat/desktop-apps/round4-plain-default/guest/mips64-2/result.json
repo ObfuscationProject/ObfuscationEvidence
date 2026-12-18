@@ -1,0 +1,529 @@
+{
+  "architecture": "mips64",
+  "scope": "hardware (QEMU emulated devices)",
+  "status": "passed",
+  "rootfs_sha256": "e9c263868691d2a05031a6638aedfe6e8ba6b8748bec5f4b9ea94b8d1016c73c",
+  "kernel_sha256": "016b2b2e8680c15e99c2c3e49de020f5d811e22b3e71ad71d7cb9834abc5b453",
+  "command": [
+    "/home/tab/.cache/systoolchain-0.1.0/tc/mips64-elf/bin/qemu-system-mips64",
+    "-M",
+    "malta",
+    "-cpu",
+    "MIPS64R2-generic",
+    "-m",
+    "256M",
+    "-kernel",
+    "/media/data1/tab-work/plain-names/i-d1/mips64/kernel.bin",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-no-reboot",
+    "-display",
+    "none",
+    "-drive",
+    "file=/media/data1/tab-work/plain-names/tmp/ok-desk-6q9e5zek/rootfs.img,format=raw,if=none,id=fsdisk",
+    "-device",
+    "virtio-blk-pci,drive=fsdisk",
+    "-object",
+    "rng-random,id=entropy0,filename=/dev/urandom",
+    "-device",
+    "virtio-rng-pci-non-transitional,rng=entropy0",
+    "-device",
+    "virtio-gpu-pci,id=gpu0",
+    "-device",
+    "virtio-keyboard-pci,id=seatkbd,display=gpu0",
+    "-device",
+    "virtio-gpu-pci,id=gpu1",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd,bus=xhci.0,id=usbkbd,display=gpu1",
+    "-device",
+    "usb-mouse,bus=xhci.0,id=usbmouse",
+    "-device",
+    "virtio-mouse-pci,id=seatmouse,display=gpu0",
+    "-qmp",
+    "unix:/media/data1/tab-work/plain-names/tmp/ok-desk-6q9e5zek/qmp1.sock,server=on,wait=off"
+  ],
+  "boot1": {
+    "storage": {
+      "replayed": 0,
+      "orphans": 0
+    },
+    "terminal": {
+      "checkpoints": {
+        "desk42": {
+          "frames": 12,
+          "window": {
+            "x": 32,
+            "y": 19,
+            "width": 576,
+            "height": 442
+          },
+          "screendump": "terminal-desk42.ppm",
+          "compositor": {
+            "logged": 12,
+            "matched": 12,
+            "unmatched": []
+          },
+          "theme": {
+            "checked": [
+              "body",
+              "border_bottom",
+              "border_left",
+              "close",
+              "focus_line",
+              "focus_line_3",
+              "title_bar",
+              "title_rule"
+            ],
+            "focused": 1
+          }
+        },
+        "cjk": {
+          "frames": 36,
+          "window": {
+            "x": 32,
+            "y": 19,
+            "width": 576,
+            "height": 442
+          },
+          "screendump": "terminal-cjk.ppm",
+          "compositor": {
+            "logged": 36,
+            "matched": 36,
+            "unmatched": []
+          },
+          "theme": {
+            "checked": [
+              "body",
+              "border_bottom",
+              "border_left",
+              "close",
+              "focus_line",
+              "focus_line_3",
+              "title_bar",
+              "title_rule"
+            ],
+            "focused": 1
+          }
+        }
+      },
+      "cjk_row": {
+        "text": "\u4e2d\u6587\u663e\u793a\u6d4b\u8bd5 ABC",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "fullwidth_row": {
+        "text": "\u5168\u89d2\uff1a\uff21\uff22\uff23\uff11\uff12\uff13 \u534a\u89d2: abc123",
+        "wide": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          19,
+          21
+        ]
+      },
+      "ink_widths": [
+        12,
+        14,
+        14,
+        14,
+        13,
+        14
+      ],
+      "pty_bytes": 225,
+      "title": "Terminal",
+      "presents": 41
+    },
+    "write": {
+      "io": [
+        {
+          "op": "load",
+          "result": 2,
+          "bytes": 0
+        },
+        {
+          "op": "save",
+          "result": 0,
+          "bytes": 32
+        }
+      ],
+      "events": 78,
+      "frames": 28,
+      "saved": {
+        "frames": 28,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "editor-saved.ppm",
+        "compositor": {
+          "logged": 28,
+          "matched": 28,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "presents": 30
+    },
+    "reopen": {
+      "io": [
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 32
+        },
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 118
+        }
+      ],
+      "events": 116,
+      "frames": 33,
+      "reopened": {
+        "frames": 2,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "boot1-editor-reopened.ppm",
+        "compositor": {
+          "logged": 2,
+          "matched": 2,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "cjk": {
+        "frames": 33,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "boot1-editor-cjk.ppm",
+        "compositor": {
+          "logged": 33,
+          "matched": 33,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "presents": 35
+    },
+    "files": {
+      "operations": {
+        "frames": 96,
+        "window": {
+          "x": 40,
+          "y": 14,
+          "width": 560,
+          "height": 452
+        },
+        "screendump": "files-operations.ppm",
+        "compositor": {
+          "logged": 63,
+          "matched": 63,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "results": {
+        "copy": [
+          0
+        ],
+        "rename": [
+          0
+        ],
+        "mkdir": [
+          0
+        ],
+        "remove": [
+          0
+        ]
+      },
+      "editor_load": 32,
+      "title": "Files",
+      "presents": 106
+    },
+    "logs": {
+      "follow": {
+        "frames": 4,
+        "window": {
+          "x": 20,
+          "y": 14,
+          "width": 600,
+          "height": 452
+        },
+        "screendump": "logs-follow.ppm",
+        "compositor": {
+          "logged": 4,
+          "matched": 4,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "kernel": {
+        "frames": 7,
+        "window": {
+          "x": 20,
+          "y": 14,
+          "width": 600,
+          "height": 452
+        },
+        "screendump": "logs-kernel.ppm",
+        "compositor": {
+          "logged": 7,
+          "matched": 7,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "line_counts": [
+        4,
+        5,
+        6
+      ],
+      "kernel_log_readable": false,
+      "title": "Logs",
+      "presents": 9
+    },
+    "settings": {
+      "toggle": {
+        "frames": 3,
+        "window": {
+          "x": 100,
+          "y": 80,
+          "width": 440,
+          "height": 320
+        },
+        "screendump": "boot1-settings-fun.ppm",
+        "compositor": {
+          "logged": 3,
+          "matched": 3,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "result": 0,
+      "start": "plain",
+      "chosen": "fun",
+      "titles": [
+        "Settings",
+        "Upsettings"
+      ],
+      "presents": 5
+    },
+    "names": {
+      "app": "terminal",
+      "title": "Fauxminal"
+    }
+  },
+  "host": {
+    "e2fsck_exit": 0,
+    "document_on_disk": true,
+    "document_bytes": 32,
+    "long_name_on_disk": true,
+    "archive_gone": true,
+    "settings_on_disk": true,
+    "e2fsck_final_exit": 0
+  },
+  "boot2": {
+    "storage": {
+      "replayed": 1,
+      "orphans": 0
+    },
+    "reopen": {
+      "io": [
+        {
+          "op": "load",
+          "result": 0,
+          "bytes": 32
+        }
+      ],
+      "events": 4,
+      "frames": 2,
+      "reopened": {
+        "frames": 2,
+        "window": {
+          "x": 40,
+          "y": 24,
+          "width": 560,
+          "height": 432
+        },
+        "screendump": "boot2-editor-reopened.ppm",
+        "compositor": {
+          "logged": 2,
+          "matched": 2,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "presents": 4
+    },
+    "names": [
+      {
+        "app": "terminal",
+        "title": "Fauxminal"
+      },
+      {
+        "app": "terminal",
+        "title": "Terminal"
+      }
+    ],
+    "settings": {
+      "toggle": {
+        "frames": 3,
+        "window": {
+          "x": 100,
+          "y": 80,
+          "width": 440,
+          "height": 320
+        },
+        "screendump": "boot2-settings-plain.ppm",
+        "compositor": {
+          "logged": 3,
+          "matched": 3,
+          "unmatched": []
+        },
+        "theme": {
+          "checked": [
+            "body",
+            "border_bottom",
+            "border_left",
+            "close",
+            "focus_line",
+            "focus_line_3",
+            "title_bar",
+            "title_rule"
+          ],
+          "focused": 1
+        }
+      },
+      "result": 0,
+      "start": "fun",
+      "chosen": "plain",
+      "titles": [
+        "Upsettings",
+        "Settings"
+      ],
+      "presents": 5
+    }
+  }
+}

@@ -1,0 +1,60 @@
+frame 1 reference=0xb04d188d guest=0xb04d188d match
+frame 2 reference=0x22661aa8 guest=0x22661aa8 match
+frame 3 reference=0x42036357 guest=0x42036357 match
+frame 4 reference=0x9103282a guest=0x9103282a match
+frame 5 reference=0x9dcf7581 guest=0x9dcf7581 match
+frame 6 reference=0x1607eb7e guest=0x1607eb7e match
+frame 7 reference=0x91d09039 guest=0x91d09039 match
+frame 8 reference=0x79bdd1b7 guest=0x79bdd1b7 match
+frame 9 reference=0x7a1f54f7 guest=0x7a1f54f7 match
+frame 10 reference=0x0d5d3ad7 guest=0x0d5d3ad7 match
+frame 11 reference=0x1ad0b08a guest=0x1ad0b08a match
+frame 12 reference=0x18f9d88d guest=0x18f9d88d match
+frame 13 reference=0x6e5e0b5b guest=0x6e5e0b5b match
+frame 14 reference=0x493f8854 guest=0x493f8854 match
+frame 15 reference=0x4c97be2b guest=0x4c97be2b match
+frame 16 reference=0xb61deb07 guest=0xb61deb07 match
+frame 17 reference=0x48515361 guest=0x48515361 match
+frame 18 reference=0x60efde80 guest=0x60efde80 match
+frame 19 reference=0x4f65fa2e guest=0x4f65fa2e match
+frame 20 reference=0xaa717359 guest=0xaa717359 match
+frame 21 reference=0x182a2eba guest=0x182a2eba match
+frame 22 reference=0xb83918e5 guest=0xb83918e5 match
+frame 23 reference=0xac245f0b guest=0xac245f0b match
+frame 24 reference=0x7909e72f guest=0x7909e72f match
+frame 25 reference=0x72a45e8d guest=0x72a45e8d match
+frame 26 reference=0x3cb90d49 guest=0x3cb90d49 match
+frame 27 reference=0x3f4961ac guest=0x3f4961ac match
+frame 28 reference=0x91424957 guest=0x91424957 match
+frame 29 reference=0xadb609f3 guest=0xadb609f3 match
+frame 30 reference=0x345f429f guest=0x345f429f match
+frame 31 reference=0x862bda39 guest=0x862bda39 match
+frame 32 reference=0x02d05d90 guest=0x02d05d90 match
+frame 33 reference=0x2cd121c1 guest=0x2cd121c1 match
+frame 34 reference=0xd0e0cd6e guest=0xd0e0cd6e match
+frame 35 reference=0x38917faf guest=0x38917faf match
+frame 36 reference=0xd08f9bc3 guest=0xd08f9bc3 match
+frame 37 reference=0x3daf1d98 guest=0x3daf1d98 match
+frame 38 reference=0xc404f1f6 guest=0xc404f1f6 match
+frame 39 reference=0x4828d822 guest=0x4828d822 match
+frame 40 reference=0x49d047de guest=0x49d047de match
+frame 41 reference=0xc8335494 guest=0xc8335494 match
+row 0 23206563686f206465736b242828362a372929 wide=-
+row 1 6465736b3432 wide=-
+row 2 2320636174202f7573722f73686172652f6465736b746f702d617070732f636a6b2d73616d706c652e747874 wide=-
+row 3 e4b8ade69687e698bee7a4bae6b58be8af9520414243 wide=0,2,4,6,8,10
+row 4 e4bda0e5a5bdefbc8ce4b896e7958ce38082e38193e38293e381abe381a1e381afe38081e382abe382bfe382abe3838ae38082 wide=0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32
+row 5 e585a8e8a792efbc9aefbca1efbca2efbca3efbc91efbc92efbc9320e58d8ae8a7923a20616263313233 wide=0,2,4,6,8,10,12,14,16,19,21
+row 6 23 wide=-
+row 7  wide=-
+row 8  wide=-
+row 9  wide=-
+row 10  wide=-
+row 11  wide=-
+row 12  wide=-
+row 13  wide=-
+row 14  wide=-
+row 15  wide=-
+row 16  wide=-
+row 17  wide=-
+terminal frames=41 failures=0 cell=7x22 window=576x442

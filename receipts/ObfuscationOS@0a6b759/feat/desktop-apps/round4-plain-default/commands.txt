@@ -1,0 +1,26 @@
+# ObfuscationOS feat/desktop-apps, round 4 (fourth increment): plain names by default, fun names opt-in,
+# proper names only for platform technology (decision 0008, amending 0006). Qualified at 0a6b759; the pushed
+# head 1c6ca3d adds only docs (qualification section, plan entry).
+# Gate tree: throwaway merge 8b8fb23 = 0a6b759 + OS origin/fix/smp-stress-eio 9a72476 (never pushed), in
+#   /media/data1/tab-work/plain-names/os-gate.
+# Kernel SDKs: the previous round's throwaway merge cc19d8e (feat/linux-desktop-abi 92af464 +
+#   fix/ext4-names-and-sockets b0838de), reused read-only from /media/data1/tab-work/desktop-apps/kernel-combo
+#   (clean). fix/ext4-names-and-sockets has since moved to 38a2266 (tests and docs on top); not used here.
+# Inputs reused read-only from desktop-apps scratch: fonts-r (manifest 1a2e32a4...), compositor builds c1,
+#   busybox/musl ports, softfp-mips64-debug, scanner, archives. Desktop builds d1 and images i-d1 are new.
+# Scratch under /media/data1/tab-work/plain-names; no nohup; at most two QEMU at once (two gate runners).
+#
+# bin/round4.sh: cross.sh (d1) + images_after_cross.sh (i-d1) + two gates.sh runners (g1), REF=host1/build
+#   builds/: cross and image summaries, per-profile desktop manifests, fonts manifest
+#   guest/<arch>-<try>/: result.json, serial logs (xz), reference scripts and replays, debugfs/e2fsck output
+#   guest/screens-x86_64/: x86_64 checkpoint screendumps as PNG (boot1-settings-fun: "Upsettings",
+#     boot2-settings-plain: "Settings")
+#   10/10 pass. Settings final frames identical on all ten and in the hosted run: fun 0xcefb5cf1, plain 0xc0eda37b.
+# Host crashes, retried and recorded (never counted as passes):
+#   - mips64 gate try 1: qemu-system-mips64 SIGSEGV during boot 1's first terminal session (QEMU exited);
+#     try 2 passed.
+#   - x86_64 image: xmake distro_image try 1, execv of python3 kernel_sdk.py validate failed(-1); try 2 passed
+#     (builds/x86_64-distro_image-try1-host-crash.txt).
+# Host: tests/desktop/run_host_tests.py (384 unit checks; terminal, editor, files, logs, names, settings sessions),
+#   --sanitize (ASan/UBSan/LSan) passed; tests/tools (desktop, compositor, ports, qemu_distro,
+#   display_input_harness, rootfs_policy, kernel_sdk) 203 tests OK.

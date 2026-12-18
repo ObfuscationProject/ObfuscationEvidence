@@ -1,0 +1,31 @@
+frame 1 reference=0xb04d188d guest=0xb04d188d match
+frame 2 reference=0x22661aa8 guest=0x22661aa8 match
+frame 3 reference=0x42036357 guest=0x42036357 match
+frame 4 reference=0x9103282a guest=0x9103282a match
+frame 5 reference=0x9dcf7581 guest=0x9dcf7581 match
+frame 6 reference=0x1607eb7e guest=0x1607eb7e match
+frame 7 reference=0x79bdd1b7 guest=0x79bdd1b7 match
+frame 8 reference=0x877236cc guest=0x877236cc match
+frame 9 reference=0x17b08b9a guest=0x17b08b9a match
+frame 10 reference=0xc7ebec13 guest=0xc7ebec13 match
+frame 11 reference=0x48511ddb guest=0x48511ddb match
+frame 12 reference=0x6e5e0b5b guest=0x6e5e0b5b match
+row 0 23206563686f206465736b242828362a372929 wide=-
+row 1 6465736b3432 wide=-
+row 2 23 wide=-
+row 3  wide=-
+row 4  wide=-
+row 5  wide=-
+row 6  wide=-
+row 7  wide=-
+row 8  wide=-
+row 9  wide=-
+row 10  wide=-
+row 11  wide=-
+row 12  wide=-
+row 13  wide=-
+row 14  wide=-
+row 15  wide=-
+row 16  wide=-
+row 17  wide=-
+terminal frames=12 failures=0 cell=7x22 window=576x442

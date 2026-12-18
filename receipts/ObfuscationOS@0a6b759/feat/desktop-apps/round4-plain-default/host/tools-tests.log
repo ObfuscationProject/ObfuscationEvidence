@@ -1,0 +1,16 @@
+...................................[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+..[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+.[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+[ports] demo-1.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching demo-1.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 2/3)
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+[ports] other.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 2/3)
+[ports] other.tar.gz: <urlopen error timed out>; retrying
+[ports] fetching other.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 3/3)
+[ports] fetching third.tar.gz from https://example.invalid/demo-1.tar.gz (attempt 1/3)
+.....................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 203 tests in 18.898s
+
+OK
