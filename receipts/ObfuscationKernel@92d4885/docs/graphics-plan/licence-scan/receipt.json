@@ -1,0 +1,20 @@
+{
+  "scope": "file-by-file licence classification of the Linux 6.18.68 DRM sources a LinuxKPI-style port would import; static text scan, no build; not legal advice",
+  "date": "2026-12-18",
+  "linux": {
+    "version": "6.18.68 (longterm)",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.68.tar.xz",
+    "sha256": "9d7f704852de64d324b3583de3c639762895dfb4a00ef788a7109ac6591e340b",
+    "check": "sha256sums.asc from cdn.kernel.org; its PGP signature was not verified on this host (no kernel.org keyring)"
+  },
+  "command": "python3 -I licence_scan.py linux-6.18.68 OUT",
+  "method": "Kbuild composite objects evaluated under the CONFIG_Y set in the script (x86_64, ACPI, xe display, no debugfs/SR-IOV/hwmon/kunit/fbdev); quoted and <drm/...> includes followed transitively (tests/ and selftest includes skipped); SPDX line or licence text in the first 60 lines classified",
+  "outputs": [
+    "scan.json",
+    "summary.md"
+  ],
+  "related": {
+    "freebsd_drm_kmod_bsd_reimplementations": "https://github.com/freebsd/drm-kmod/tree/master/drivers/dma-buf (dma-buf.c, dma-fence*.c, sync_file.c carry BSD-2-Clause notices; dma-resv.c MIT), checked 2026-12-18",
+    "freebsd_linuxkpi": "https://github.com/freebsd/freebsd-src/tree/main/sys/compat/linuxkpi (BSD-2-Clause; common/src 51 files 874,589 bytes, common/include/linux 242 files 925,201 bytes via the GitHub contents API, 2026-12-18)"
+  }
+}

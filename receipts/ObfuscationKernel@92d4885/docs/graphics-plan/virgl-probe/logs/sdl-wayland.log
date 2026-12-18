@@ -1,0 +1,20 @@
+libEGL warning: failed to get driver name for fd -1
+
+libEGL warning: MESA-LOADER: failed to retrieve device information
+
+libEGL warning: failed to get driver name for fd -1
+
+MESA: error: ZINK: failed to choose pdev
+libEGL warning: egl: failed to create dri2 screen
+OK_LINUX_BOOT
+PROBE module virtio loaded
+PROBE module virtio_ring loaded
+PROBE module virtio_pci_legacy_dev loaded
+PROBE module virtio_pci_modern_dev loaded
+PROBE module virtio_pci loaded
+PROBE module virtio_dma_buf loaded
+PROBE module drm loaded
+PROBE module drm_kms_helper loaded
+PROBE module drm_shmem_helper loaded
+qemu-system-x86_64: ../src/dispatch_common.c:872: epoxy_get_proc_address: Assertion `0 && "Couldn't find current GLX or EGL context.\n"' failed.
+timeout: the monitored command dumped core

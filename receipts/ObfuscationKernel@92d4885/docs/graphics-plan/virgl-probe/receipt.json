@@ -1,0 +1,85 @@
+{
+  "scope": "pinned Debian Linux kernel as a QEMU (TCG) guest on the WSL2 host; virtio-gpu 3D negotiation only; no ObfuscationKernel code ran",
+  "date": "2026-12-18",
+  "host": {
+    "kernel": "6.18.40.1-microsoft-standard-WSL2",
+    "qemu": "8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+    "virglrenderer": "1.0.0-1ubuntu2",
+    "mesa": "25.2.8-0ubuntu0.24.04.2",
+    "kvm": "/dev/kvm present, not accessible to this user (TCG used)",
+    "gpus_seen_through_d3d12": [
+      "Intel(R) Graphics",
+      "NVIDIA GeForce RTX 5090"
+    ]
+  },
+  "linux": {
+    "package": "linux-image-6.1.0-50-amd64",
+    "version": "6.1.176-1",
+    "deb_sha256": "7b5597492a0a65aee61985a492e6bcc3f2cde830072a0e3b3d8c7e1b90279bd3",
+    "vmlinuz_sha256": "d8808aa4ca188560da1e6d749dcb930c87a5fd8b11ebff1f3fa6d728af35203d",
+    "initrd_sha256": "9d9ac1df9338c47793adcbd22ff87abf4b7cc83804c5c6f40113f9d846b58be9",
+    "init_and_modules": "initrd-files.json"
+  },
+  "runs": [
+    {
+      "display": "egl-headless",
+      "env": "",
+      "result": "QEMU refused: 'egl: no drm render node available' (WSL2 has no /dev/dri)",
+      "log": "logs/egl-headless.log"
+    },
+    {
+      "display": "sdl,gl=on",
+      "env": "SDL_VIDEODRIVER=offscreen (first try with -accel kvm refused: permission)",
+      "result": "QEMU aborted in epoxy_get_proc_address (no current GL context) when virtio-gpu loaded",
+      "log": "logs/sdl-offscreen.log"
+    },
+    {
+      "display": "sdl,gl=on",
+      "env": "WSLg X11",
+      "result": "same epoxy abort",
+      "log": "logs/sdl-wslg.log"
+    },
+    {
+      "display": "sdl,gl=on",
+      "env": "SDL_VIDEO_X11_FORCE_EGL=1",
+      "result": "same epoxy abort",
+      "log": "logs/sdl-x11-egl.log"
+    },
+    {
+      "display": "sdl,gl=on",
+      "env": "SDL_VIDEODRIVER=wayland",
+      "result": "same epoxy abort",
+      "log": "logs/sdl-wayland.log"
+    },
+    {
+      "display": "gtk,gl=on",
+      "env": "WSLg",
+      "result": "virgl-3d; host renderer LLVMPIPE (LLVM 20.1.2, 256 bits)",
+      "log": "logs/gtk.log"
+    },
+    {
+      "display": "gtk,gl=on",
+      "env": "GALLIUM_DRIVER=d3d12",
+      "result": "virgl-3d; host renderer D3D12 (Intel(R) Graphics)",
+      "log": "logs/gtk-d3d12.log"
+    },
+    {
+      "display": "gtk,gl=on",
+      "env": "GALLIUM_DRIVER=d3d12 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA",
+      "result": "virgl-3d; host renderer D3D12 (NVIDIA GeForce RTX 5090)",
+      "log": "logs/gtk-d3d12-nvidia.log"
+    }
+  ],
+  "guest_view_gtk": {
+    "drm_driver": "virtio_gpu 0.1.0",
+    "3d_features": 1,
+    "capset_query_fix": 1,
+    "resource_blob": 0,
+    "host_visible": 0,
+    "context_init": 0,
+    "supported_capset_ids": "0x6 (VIRGL=1, VIRGL2=2)",
+    "kernel_log": "[drm] features: +virgl +edid -resource_blob -host_visible; -context_init"
+  },
+  "not_probed": "Venus: QEMU 8.2 has no venus property (added in 9.2) and the host has no Vulkan ICD for a real GPU (no dzn ICD; lavapipe only); the gtk window opened on the WSLg desktop for each gtk run",
+  "command_template": "/usr/bin/qemu-system-x86_64 -machine pc -m 1G -serial stdio -monitor none -no-reboot -nic none -kernel VMLINUZ -initrd initrd.cpio -append 'console=ttyS0 panic=-1 loglevel=4' -device virtio-gpu-gl-pci -display DISPLAY"
+}
