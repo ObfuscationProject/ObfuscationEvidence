@@ -1,0 +1,56 @@
+# ObfuscationKernel feat/gpu-k1, head 837806e, worktree wt/kernel-gpu-k1. Previous receipt: ObfuscationKernel@aeb0532.
+#   98e85c8 Merge main (ABI 93, systoolchain 0.1.1) into feat/gpu-k1     (main e1abcd8 into aeb0532)
+#   837806e abi: restack the native module ABI onto 94 over main's 93
+# Paired ObfuscationOS feat/gpu-k1-sdk, head 3037b3c "sdk: require module ABI 94 from feat/gpu-k1" on OS main 946ee7b.
+# 2026-12-19, debug. Toolchains: local SysToolchain 0.1.0 trees (~/.cache/systoolchain-0.1.0/tc, QEMU 10.2.0) via
+#   --systoolchain_dir; main now requires systoolchain 0.1.1 (the QEMU virgl rebuild), installed here for x86_64 only.
+# Scratch /media/data1/tab-work/gpu-k1; at most two QEMU at once.
+#
+# Merge conflicts (6 files; the rest merged cleanly):
+#   docs/modules/locking.md        both sides edited the rank table: kept main's wait_hash text (EPOLLET wake-sequence
+#                                  counters) and the branch's module_rcu (49) and module_workqueue (51) rows.
+#   docs/modules/native-module-loader.md  kept both: the branch's import-contract checks and main's credential gate
+#                                  (test_module_control.py, the load_module table handler with three credentials);
+#                                  "not yet" keeps the branch's K1 mapping note and main's wording (native routing of
+#                                  load_module, no unload from user space).
+#   docs/modules/modules.md        ABI history: the branch's ABI94 entry above main's 89..93 entries (rewritten in the
+#                                  restack commit).
+#   scripts/qemu_test.py           MODULE_LOADER_PASS_FIELDS gets both requires/undeclared (branch) and credentials
+#                                  (main); kept the branch's services/mappings/tasks validators and main's
+#                                  POWER_PLATFORM validator.
+#   tests/kernel/points/module_loader_checks.hpp  the OK_MODULE_LOADER line prints both sets of fields.
+#   tests/qemu/test_qemu_runner.py fixtures carry both; make_output takes module_services/mappings/tasks and
+#                                  power_platform.
+#
+# Restack (837806e): restack/restack.py replays main's 6565440 ("onto 93") one generation higher: every changed line
+#   of that commit present in the tree gets its ABI tokens advanced by one; refusal lists that gained the old value
+#   were edited by hand (add 93, future 94 -> 95). 35 files: include/ok/core/module.hpp (kernel_module_abi_version 94),
+#   16 per-feature *_module_abi constants, tools/export_sdk.py (validators, SDK94 messages, manifest abi_version 94),
+#   static_asserts in tests/native and tests/host, tests/kernel/roadmap/module_tests.cpp (refuses 84..93 and
+#   kernel_module_abi_version + 1), the SDK contract tests (refuse 84..93 and 95). docs/modules/modules.md ABI94 entry.
+#   The OS commit replays 52de4a6 (91 -> 93) the same way (restack.py . 52de4a6 2), 11 files, plus DRIVER_MODULES.md.
+#   Not followed: 52de4a6 (and the 90 and 91 restacks before it) also bumped console_receipt_admission's
+#   code_source_paths, a fixed count of a historical receipt (90 when it landed, now 94); left at 94.
+#
+# build/ bin/k_build.sh r1 at 837806e, one profile at a time (x86_64 arm32 ppc i386 aarch64 rv64 rv32 loongarch64
+#   mips mips64): configure, okernel, xmake test (profile + QEMU boot of the debug kernel, requiring OK_MODULE_LOADER
+#   incl. requires/undeclared/credentials, OK_MODULE_SERVICES, OK_MODULE_TASKS, OK_MODULE_MAPPINGS, OK_POWER_PLATFORM),
+#   native-probe, kernel-sdk, eager-copy (native_cow_fork=n) okernel_image, reconfigure. 80/80 steps pass, all first
+#   try. xmake test 2/2 on every profile. 40/40 markers, frames=balanced; translation=window on x86_64 (ipi, pat=wc),
+#   aarch64 (broadcast), ppc (local, 512 pages); direct on the other seven.
+# smp/ bin/k_smp.sh r1 (-smp 2) and r2 (-smp 4) on x86_64, aarch64, rv64: 6/6 pass; OK_SMP_MODULE_SERVICES
+#   grace_period=pass flushed=pass pending=0 (shootdown ipi / broadcast / none).
+# models/ bin/k_models.sh r1 (detached clone kernel-suite at 837806e): 28/28 pass first try (runtime split, ext4
+#   layout, 18 sanitized models incl. kernel_mappings, kernel_tasks, module_memory, native_vm on five pairs, the
+#   ten-profile module loader model, module_exports, QEMU runner units 51 tests).
+# suite/ all eight hosted-suite shards: 184 passed, 0 failed (suite/shards-summary.txt).
+# sdk-contracts/ bin/sdk_contracts.sh r1 on clean git archives (kernel 837806e, OS 3037b3c): 16/16 pass, no skips,
+#   no reruns.
+# os-consumer/ bin/os_lane.sh r1, OS feat/gpu-k1-sdk 3037b3c (throwaway clone os-main) on this branch's SDKs
+#   (abi_version 94, module_import_profile okmod-requires-v1, exports 97/111/97, 61 native_module_*):
+#   x86_64, arm32, ppc: configure --kernel_sdk, kernel-sdk-check, driver-modules, distro_image pass first try.
+#   x86_64 GUEST=1: rootfs-simplefs, qemu-distro --fs=simplefs --require-native try 1 acceptance=pass, 6 driver
+#   modules loaded, code_sync=pass, OK_TEST_PASS; the debug kernel's K1 test points passed in the same boot.
+#   os-main-946ee7b-refuses-abi94.log: OS main's tools/kernel_sdk.py validate refuses the x86_64 SDK
+#   ("abi_version mismatch: expected 93, found 94"), as it must; the OS branch admits it.
+# Host crashes: none in this run (no reruns recorded in any lane).
