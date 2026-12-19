@@ -1,0 +1,226 @@
+OK_BOOT_MEMORY version=1 protocol=bios-e820 source=e820 status=pass image_begin=0x0000000000100000 image_end=0x000000000570a000 direct_offset=0x0000000000000000 managed_pages=107766 managed_ranges=1 excluded=2
+OK_BOOT_MEMORY_SOURCE base=0x0000000000005000 size=0x0000000000000c10 decoded=0x00000000000000b8
+OK_BOOT_MEMORY_LOADED base=0x0000000000000000 size=0x0000000000100000 ram=0
+OK_BOOT_MEMORY_LOADED base=0x0000000000100000 size=0x000000000560a000 ram=1
+OK_BOOT_MEMORY_LOADED base=0x0000000000000000 size=0x0000000000001000 ram=0
+OK_BOOT_MEMORY_LOADED base=0x0000000005606000 size=0x0000000000104000 ram=1
+OK_BOOT_MEMORY_LOADED base=0x00000000fec00000 size=0x0000000001400000 ram=0
+OK_BOOT_MEMORY_RANGE base=0x000000000570a000 size=0x000000001a4f6000
+OK_BOOT_MEMORY_EXCLUDED base=0x0000000000000000 size=0x000000000009fc00 reason=reserved
+OK_BOOT_MEMORY_EXCLUDED base=0x0000000000100000 size=0x000000000560a000 reason=reserved
+OK_POWER_PLATFORM poweroff=acpi-pm1-s5 reboot=8042
+OK_MODE debug
+OK_DEBUG boot=begin
+OK_DEBUG boot=complete
+OK_MODULE_REFUSED reason=requires module=ok-fixture-provider
+OK_MODULE_REFUSED reason=unresolved symbol=module_fixture_provider_add
+OK_MODULE_LOG module=ok-fixture-provider init provider
+OK_MODULE_REFUSED reason=undeclared symbol=module_fixture_provider_add
+OK_MODULE_LOG module=ok-fixture-consumer init consumer
+OK_MODULE_LOG module=ok-fixture-provider exit provider
+OK_MODULE_LOG module=ok-fixture-provider init provider
+OK_MODULE_LOG module=ok-fixture-provider exit provider
+OK_MODULE_LOG module=ok-fixture-provider init provider
+OK_MODULE_LOG module=ok-fixture-provider exit provider
+OK_MODULE_LOG module=ok-fixture-provider init provider
+OK_MODULE_LOG module=ok-fixture-provider exit provider
+OK_MODULE_LOADER scope=hardware arch=x86_64 modules=2 relocations=83 stubs=0 imports=14 base=0x570e000 shared_state=pass code_sync=pass online_cpus=1 execute=pass dependency_refusal=pass live_refusal=pass unresolved_refusal=pass abi_refusal=pass requires_refusal=pass undeclared_refusal=pass unload=pass reload=pass file=pass credentials=pass frames=balanced
+OK_MODULE_SERVICES scope=hardware arch=x86_64 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_TASKS scope=hardware arch=x86_64 tasks=pass created=9 switches=179 sleep=pass sleep_ms=20 timed_wait=pass interruptible=pass mutex=pass contentions=1 completion=pass workqueue=pass ordered=pass unbound_overlap=pass delayed=pass timer=pass rcu=pass grace_periods=3 refusals=9 canary=intact frames=balanced
+OK_MODULE_FILES scope=hardware arch=x86_64 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 lock_violations=76 first_violation=1:45:45:cpu0 frame=5388346 frame=5391366 frame=91285095 frame=2319199 frame=2054478 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=x86_64 translation=window vmap=pass vmaps=5 discontiguous=mapped ioremap=pass ioremaps=3 wc=wc uc=uncached vmap_wc=wc shootdown=ipi pat=wc window_pages=16384 refusals=14 unmapped=cleared frames=balanced
+OK_SYSTEM_GUI_FILES_ENTER status=Opening selected file in Notes
+OK_SYSTEM_GUI_HANDOFF_REFUSED reason=Notes has unsaved changes; save or close it before opening a file
+OK_SYSTEM_GUI_FILES_ENTER status=N file  F folder  R rename  D remove  J/K selects
+OK_SYSTEM_GUI_FILES_ENTER status=Opening selected file in Notes
+OK_SYSTEM_GUI_FILES_ENTER status=Opening selected file in Notes
+OK_SYSTEM_GUI_HANDOFF_REFUSED reason=Notes has unsaved changes; save or close it before opening a file
+OK_SYSTEM_GUI_FILES_ENTER status=Opening selected file in Notes
+OK_SYSTEM_GUI_HANDOFF privileged=1 path=files-notes-save-reopen
+OK_SYSTEM_GUI boot=complete
+OK_EXTENSION_TEST scope=model result=pass
+OK_TSC_SYNC scope=hardware cpu=1 result=sync invariant=0 tsc_adjust=0 slack=370 max_error=184929 offset=-84 error=814 adjusted=0 software=0 residual=-84 residual_error=814 tolerance=370
+OK_TSC_SYNC scope=hardware cpu=2 result=sync invariant=0 tsc_adjust=0 slack=370 max_error=184929 offset=209 error=961 adjusted=0 software=0 residual=209 residual_error=961 tolerance=370
+OK_TSC_SYNC scope=hardware cpu=3 result=sync invariant=0 tsc_adjust=0 slack=370 max_error=184929 offset=173 error=662 adjusted=0 software=0 residual=173 residual_error=662 tolerance=370
+OK_SMP scope=hardware cpus=4 online=4 ap_start=sipi ipi=pass tsc=sync
+OK_SMP_TLB scope=hardware asid=none pcid=off
+OK_SMP_HOTPLUG_BOOT scope=hardware cpu=1 stop=pass parked_ipi=pass restart=pass ipi=pass
+OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass
+OK_SMP_MODULE_SERVICES scope=hardware cpus=4 grace_period=pass shootdown=ipi flushed=pass pending=0
+OK_SMP_MODULE_FILES scope=hardware cpus=4 rounds=400 files=2401 releases=2401 lock_violations=0 violations_before=130 race=pass
+OK_MODULE name=arch state=started
+OK_MODULE name=memory state=started
+OK_MODULE name=interrupt state=started
+OK_MODULE name=scheduler state=started
+OK_MODULE name=smp state=started
+OK_MODULE name=ipc state=started
+OK_MODULE name=syscall state=started
+OK_MODULE name=driver-core state=started
+OK_MODULE name=vfs state=started
+OK_MODULE name=posix state=started
+OK_MODULE name=user-mode state=started
+OK_MODULE name=debug-shell state=started
+OK_MODULES count=12 failed=0
+OK_VM scope=model kernel_map=pass user_map=pass user_copy=pass fault=pass
+OK_PROC scope=model create=pass schedule=pass exit=pass wait=pass
+OK_ELF scope=model metadata=pass entry=pass stack=pass execution=unsupported
+OK_USERLAND scope=model service_write=pass fd=pass fork=pass exec=pass execution=unsupported
+OK_VFS mount=pass path=pass file=pass dir=pass symlink=pass
+OK_DEVFS null=pass zero=pass console=pass
+OK_PIPE create=pass transfer=pass poll=pass
+OK_TTY console=pass ioctl=pass
+OK_LINUX_ABI arch=x86_64 args=pass errno=pass unknown=pass
+OK_LINUX_SYSCALLS file=pass memory=pass time=pass futex=pass tls=pass
+OK_DRIVER_ABI scope=model native_probe=pass irq_model=pass mmio_model=pass remove=pass
+OK_GUI compositor=pass surface=pass restart=pass
+OK_NETDEV virtio=pass arp=pass icmp=pass socket=pass
+OK_SOCK udp=pass tcp=pass poll=pass
+OK_BLOCK disk=virtio cache=pass io=pass part=pass fat32=pass exfat=pass bounds=pass
+OK_EXT4_READONLY super=pass block=pass corrupt=pass bounds=pass
+OK_SMP scope=model topology=pass per_cpu=pass ap_start=unsupported
+OK_IRQ scope=model dispatch=pass timer=pass syscall=pass page_fault=pass hardware_delivery=unsupported
+OK_PREEMPT scope=model tick=pass selection=pass sleep=pass idle=pass context_switch=unsupported
+OK_DEBUG fs=pass user=pass display=pass
+OK_DISPLAY_TEXT [ daemon ] driver: guard armed for built-in driver processes
+OK_DISPLAY_TEXT [ daemon ] module: guard armed for kernel module processes
+OK_DISPLAY_TEXT [    0.000000] obfuscationos: C++23 kernel services online
+OK_DISPLAY_TEXT [    0.000001] arch: operations selected
+OK_DISPLAY_TEXT [    0.000002] smp: boot cpu online, secondary cpu records ready
+OK_DISPLAY_TEXT [    0.000003] memory: frame allocator and address space ready
+OK_DISPLAY_TEXT [    0.000004] driver: console timer block framebuffer pcie usb input started
+OK_DISPLAY_TEXT [    0.000005] fs: ram vfs mounted at /
+OK_DISPLAY_TEXT [    0.000006] fs: simplefs formatted on block device
+OK_DISPLAY_TEXT [ daemon ] driver: restarted drv:ram-block0 pid=6 -> 21
+OK_DISPLAY_TEXT [ daemon ] module: restarted mod:kernel-gui pid=16 -> 27
+OK_TEST_PASS arch=x86_64 processes=15 cpus=4 drivers=13 free_frames=107142 syscalls=98 debug_test_points=94 fs=1 simplefs=1 ext4=1 user=1 display=1 gpu=1 gui=1 input=1 posix=1 bus=1 usb=1 net=1 shell=1 modes=1 display_checksum=13395518439602740464
+OK_DRIVER_MODULE name=virtio-blk state=loaded
+OK_DRIVER_MODULE name=virtio-rng state=loaded
+OK_DRIVER_MODULE name=virtio-net state=loaded
+OK_DRIVER_MODULE name=virtio-gpu state=loaded
+OK_DRIVER_MODULE name=ramfb state=loaded
+OK_DRIVER_MODULE name=virtio-input state=loaded
+OK_DRIVER_MODULE name=ps2 state=loaded
+OK_DRIVER_MODULE name=xhci state=loaded
+OK_DRIVER_MODULE name=usb-hid state=loaded
+OK_USB host=xhci0 devices=2 hid=bound
+OK_SEAT_DEVICE name=virtio-gpu0 node=/dev/display0
+OK_SEAT_DEVICE name=ramfb0 node=/dev/display1
+OK_SEAT_DEVICE name=virtio-input0 node=/dev/input/event0
+OK_SEAT_DEVICE name=ps2-keyboard0 node=/dev/input/event1
+OK_SEAT_DEVICE name=ps2-mouse0 node=/dev/input/event2
+OK_SEAT_DEVICE name=usb-keyboard0 node=/dev/input/event3
+OK_SEAT_DEVICE name=usb-mouse0 node=/dev/input/event4
+OK_DRIVER_MODULE code_sync=pass online_cpus=4
+OK_STORAGE source=archive reason=unrecognized-media
+OK_RUN source=ram mode=volatile pathname_sockets=bounded
+OK_DEV source=kernel devices=null,zero,full,tty,console,ptmx,pts
+OK_SYS source=kernel tree=devices/system/cpu
+OK_DRIVER_MODULE name=virtio-rng load=pass unload=pass reload=pass unload_refusal=pass
+OK_ENTROPY source=virtio-rng-pci state=ready
+
+OK_NATIVE_FRAMES version=3 source=firmware used=0 total=107341 allocations=0 releases=0 pinned=0 user=0 objects=0 free=105993 pending=0 reserve=6760 user_limit=99233 object_quarantine=0
+OK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0
+OK_NATIVE_COW version=1 shared=0 copied=0 reused=0
+
+OK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=0 active=0 quarantine=0 peak=0 reservations=0 releases=0 activations=0 syscalls=0 timers=0 faults=0 rejected=0 guards=mapped-canaries smp=0
+OK_IRQ_PLATFORM scope=hardware waits=2 ticks=1 delivered=2 serviced=2 user_interrupts=0 spurious=0 controller_errors=0 lines=1:0,4:0,11:2,12:0
+OK_IRQ_EVENTS scope=hardware console=1:0:0:0 input=1:1:0:0 network=0:0:0:0
+OK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=0:0 transmit=0:0
+OK_TIMER_LATENCY scope=hardware unit=ns idle=1:4755351:4755351:4755351:4755351 user=0:0:0:0:0
+OK_SMP_CPUS scope=hardware online=4 cpu0=0:0:1:45:0 cpu1=0:11:17:0:0 cpu2=0:13:13:0:0 cpu3=0:12:14:1:0
+OK_SMP_IRQS scope=hardware cpu0=1:2:2 cpu1=0:0:0 cpu2=0:0:0 cpu3=1:0:0 routes=1@1,4@0,11@0,12@0
+OK_SMP_HOTPLUG_USER scope=hardware requests=0 offline=0 online=0 noop=0 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=0 max_us=0
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=0
+OK_NATIVE_OBJECTS version=1 scope=kernel status=pass records=64 pages=32 slots_per_page=2 remaining=0
+
+OK_NATIVE_FRAMES version=3 source=firmware used=0 total=107341 allocations=32 releases=32 pinned=0 user=0 objects=0 free=105993 pending=0 reserve=6760 user_limit=99233 object_quarantine=0
+OK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0
+OK_NATIVE_COW version=1 shared=0 copied=0 reused=0
+OK_REALTIME scope=runtime state=1 source=0 source_resolution_ns=0 acquisition_span_ns=0 accuracy=unknown available=0
+OK_NATIVE scope=hardware init=loaded
+ObfuscationOS
+OK_NATIVE scope=hardware timer=preempted
+NATIVE_PID1 scope=hardware profile=direct-child-v1 event=control-enabled service=none pid=1 generation=0 time_ms=3123 next_ms=0 errno=0 status=0
+NATIVE_PID1 scope=hardware profile=direct-child-v1 event=configured-console service=console pid=0 generation=0 time_ms=3123 next_ms=0 errno=0 status=0
+
+OK_NATIVE_PIPE_READ_WAIT pid=59 tid=59 wait=1 request=1 output=2146426623 fd=6 description=6 pipe=1 bytes=5 stage=arm live=1
+
+OK_NATIVE_PIPE_READ_COMPLETE pid=59 tid=59 wait=1 request=1 output=2146426623 fd=6 description=6 pipe=1 bytes=5 result=5 outcome=ready pinned=0 live=0
+NATIVE_PID1 scope=hardware profile=direct-child-v1 event=launch service=console pid=59 generation=1 time_ms=3148 next_ms=0 errno=0 status=0
+NATIVE_PID1 scope=hardware profile=direct-child-v1 event=simple-ready service=console pid=59 generation=1 time_ms=3167 next_ms=0 errno=0 status=0
+oksh: user processes, pipelines, lists, < > >> and descriptor redirections
+oksh> OK_NATIVE_CHILD_WAIT pid=59 tid=59 request=3 wait=3 selector=60 output=2146426436 format=status outcome=arm result=-11 live=1
+OK_SEAT_CLIENT lease=pass generation=1
+OK_DISPLAY_CLIENT scope=hardware display=0 device=virtio-gpu0 mode=640x480 present=pass vblank=pass event=pass blocking_read=pass poll=pass sequence=194
+OK_NATIVE_CHILD_WAIT pid=60 tid=60 request=5 wait=5 selector=61 output=2146433252 format=status outcome=arm result=-11 live=2
+
+OK_NATIVE_FRAMES version=3 source=firmware used=412 total=107341 allocations=500 releases=88 pinned=0 user=379 objects=33 free=105581 pending=0 reserve=6760 user_limit=99233 object_quarantine=0
+OK_NATIVE_SHARED_FILES_LEDGER version=1 files=1 aliases=300 retiring_files=0 retained_frames=0 reserved_cells=0
+OK_NATIVE_COW version=1 shared=79 copied=9 reused=6
+
+OK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=3 active=0 quarantine=0 peak=4 reservations=4 releases=1 activations=426 syscalls=396 timers=15 faults=15 rejected=0 guards=mapped-canaries smp=0
+OK_IRQ_PLATFORM scope=hardware waits=27 ticks=24 delivered=5 serviced=4 user_interrupts=0 spurious=0 controller_errors=0 lines=1:0,4:1,10:0,11:2,12:2
+OK_IRQ_EVENTS scope=hardware console=1:10:10:0 input=1:2:2:0 network=0:0:0:0 wakes=thread:1,timer:16,interrupt:1,poll:0
+OK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=0:0 transmit=0:0
+OK_TIMER_LATENCY scope=hardware unit=ns idle=24:80457:114687:4755351:4755351 user=0:0:0:0:0
+OK_SMP_CPUS scope=hardware online=4 cpu0=21:0:4:50:0 cpu1=80:34:24:2:0 cpu2=235:38:17:7:0 cpu3=90:37:15:2:0
+OK_SMP_IRQS scope=hardware cpu0=4:4:27 cpu1=0:0:0 cpu2=0:0:0 cpu3=1:0:0 routes=1@1,4@0,10@2,11@0,12@0
+OK_SMP_KERNEL scope=hardware debug=1 online=4 free_syscalls=143 bkl_syscalls=256 free_steps=159 free_concurrent=48 free_witnessed=20 max_free_parallel=2 bail_outs=229 bkl_acquired=482 bkl_contended=34 lock_violations=0 max_lock_depth=6 cpu0=6:2:0:227:16:12 cpu1=44:14:7:41:4:36 cpu2=50:24:12:179:10:173 cpu3=43:8:1:35:4:35
+OK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=56 clock_getres=0 read=5 write=1 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0
+OK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=56 file_io=2 fd=16 vfs=5 pipe=7 unix=29 tty=0 net=0 poll=0 futex=0 sleep=13 signal=10 timer=0 mm=0 cow_fault=15 process=3 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=6 wait=15 affinity=0 hotplug=0 other=6
+OK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=4 fd=15 vfs=2 pipe=1 unix=0 tty=202 net=0 poll=3 futex=0 sleep=0 signal=0 timer=0 mm=2 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=4 file_io=1 fd=3 vfs=2 pipe=3 unix=3 tty=0 net=0 poll=0 futex=0 sleep=3 signal=2 timer=0 mm=0 cow_fault=3 process=2 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+OK_SMP_LOCKS scope=hardware debug=1 task_table=16:0 task=1443:0 run_queue=977:2 wait_hash=263:0 futex=0:0 ofd_table=238:0 files=316:0 pipe=24:1 tty=1162:0 net_stack=252:0 mm=23:0 vfs_namespace=16:0 ofd_position=2:0 fs_provider=0:0 ram_topology=19:0 page_pool=20601:6 frame=45329:0
+OK_SMP_WAKE scope=hardware remote=17 ipis=15 probes=0 steals=19 deadline_late_max_us=4744 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0
+OK_SMP_MM scope=hardware mm_acquired=23 mm_contended=0 quiesce_rounds=0 kernel_windows=806 cow_copied=9 cow_reused=6 retiring_rejects=0 protect_pages=55 uaccess_retries=0 uaccess_held=0
+OK_SMP_AUDIT scope=hardware passes=0 repairs=0 poll_ready=0
+OK_SMP_HOTPLUG_USER scope=hardware requests=0 offline=0 online=0 noop=0 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=0 max_us=0
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=0
+OK_NATIVE_CHILD_WAIT pid=60 tid=60 request=5 wait=5 selector=61 output=2146433252 format=status outcome=complete result=61 live=1
+OK_SEAT_CLIENT isolation=pass lease_busy=pass present_refused=pass map_refused=pass poll_refused=pass
+OK_DISPLAY_CLIENT scope=hardware display=0 device=virtio-gpu0 mode_set=pass modes=3 mode=800x600
+OK_DISPLAY_CLIENT scope=hardware display=1 device=ramfb0 mode=640x480 present=pass vblank=pass event=pass blocking_read=pass poll=pass sequence=207
+OK_SEAT_CLIENT displays=2
+OK_INPUT_CLIENT device=virtio-input0 node=/dev/input/event0 capabilities=0x2
+OK_INPUT_CLIENT device=ps2-keyboard0 node=/dev/input/event1 capabilities=0x3
+OK_INPUT_CLIENT device=ps2-mouse0 node=/dev/input/event2 capabilities=0x7
+OK_INPUT_CLIENT device=usb-keyboard0 node=/dev/input/event3 capabilities=0x3
+OK_INPUT_CLIENT device=usb-mouse0 node=/dev/input/event4 capabilities=0x7
+OK_INPUT_CLIENT ready devices=5
+OK_INPUT_CLIENT scope=hardware device=virtio-input0 type=1 code=30 value=1 input=pass blocking=1
+OK_INPUT_CLIENT scope=hardware device=ps2-keyboard0 type=1 code=48 value=1 input=pass blocking=0
+OK_INPUT_CLIENT scope=hardware device=ps2-mouse0 type=2 code=0 value=12 input=pass blocking=0
+OK_INPUT_CLIENT scope=hardware device=usb-keyboard0 type=1 code=46 value=1 input=pass blocking=0
+OK_INPUT_CLIENT scope=hardware device=usb-mouse0 type=2 code=0 value=9 input=pass blocking=0
+OK_SEAT_CLIENT waiting_revoke
+OK_SEAT_REVOKE scope=hardware reason=rescue-chord pid=60 rescue_input=returned
+OK_SEAT_CLIENT revoked=pass event=lease_revoked present_refused=pass
+
+OK_NATIVE_FRAMES version=3 source=firmware used=71 total=107341 allocations=1349 releases=1278 pinned=0 user=53 objects=18 free=105922 pending=0 reserve=6760 user_limit=99233 object_quarantine=0
+OK_NATIVE_SHARED_FILES_LEDGER version=1 files=0 aliases=0 retiring_files=0 retained_frames=0 reserved_cells=0
+OK_NATIVE_COW version=1 shared=79 copied=9 reused=7
+
+OK_ENTRY_STACKS version=1 scope=actual-user cpu=0 capacity=128 usable_bytes=65536 backing_bytes=9437184 leased=2 active=0 quarantine=0 peak=4 reservations=4 releases=2 activations=1921 syscalls=1846 timers=59 faults=16 rejected=0 guards=mapped-canaries smp=0
+OK_IRQ_PLATFORM scope=hardware waits=75 ticks=73 delivered=16 serviced=15 user_interrupts=0 spurious=0 controller_errors=0 lines=1:2,4:1,10:8,11:2,12:3
+OK_IRQ_EVENTS scope=hardware console=1:10:10:0 input=1:5:4:0 network=0:0:0:0 wakes=thread:2,timer:55,interrupt:2,poll:0
+OK_IRQ_COMPLETIONS scope=hardware block=3:0 entropy=0:0 transmit=0:0
+OK_TIMER_LATENCY scope=hardware unit=ns idle=71:48609:106495:4833294:4833294 user=2:222095:229375:250590:250590
+OK_SMP_CPUS scope=hardware online=4 cpu0=70:0:10:56:0 cpu1=539:82:39:10:0 cpu2=1132:86:28:28:0 cpu3=180:83:19:3:0
+OK_SMP_IRQS scope=hardware cpu0=5:4:75 cpu1=2:2:0 cpu2=8:9:0 cpu3=1:0:0 routes=1@1,4@0,10@2,11@0,12@0
+OK_SMP_KERNEL scope=hardware debug=1 online=4 free_syscalls=388 bkl_syscalls=1465 free_steps=417 free_concurrent=141 free_witnessed=49 max_free_parallel=2 bail_outs=1400 bkl_acquired=2121 bkl_contended=117 lock_violations=0 max_lock_depth=6 cpu0=28:10:3:652:61:39 cpu1=155:54:20:385:15:371 cpu2=136:60:24:986:34:958 cpu3=69:17:2:98:7:97
+OK_SMP_KERNEL_FREE_SYSCALLS scope=hardware getpid=2 gettid=0 clock_gettime=190 clock_getres=0 read=5 write=1 pread64=0 pwrite64=0 lseek=0 fsync=0 fdatasync=0
+OK_SMP_KERNEL_FREE_FAMILIES scope=hardware identity=2 clock=190 file_io=2 fd=16 vfs=17 pipe=7 unix=95 tty=0 net=0 poll=0 futex=0 sleep=46 signal=10 timer=0 mm=0 cow_fault=16 process=3 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_BKL_FAMILIES scope=hardware identity=0 clock=0 file_io=0 fd=0 vfs=0 pipe=0 unix=0 tty=0 net=0 poll=0 futex=0 sleep=0 signal=0 timer=0 mm=0 cow_fault=0 process=7 wait=49 affinity=0 hotplug=0 other=9
+OK_SMP_KERNEL_BAIL_FAMILIES scope=hardware identity=0 clock=0 file_io=15 fd=33 vfs=2 pipe=1 unix=0 tty=1339 net=0 poll=6 futex=0 sleep=0 signal=0 timer=0 mm=4 cow_fault=0 process=0 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_FREE_FAMILY_CPUS scope=hardware identity=1 clock=4 file_io=1 fd=3 vfs=3 pipe=3 unix=4 tty=0 net=0 poll=0 futex=0 sleep=4 signal=2 timer=0 mm=0 cow_fault=3 process=2 wait=0 affinity=0 hotplug=0 other=0
+OK_SMP_KERNEL_CHECKS scope=hardware debug=1 lock_violations=0 bkl_asserts=0 wait_depth_asserts=0 held_asserts=0 class_asserts=0 window_lock_asserts=0 translation_writer_asserts=0 top_half_asserts=0 owner_asserts=0 queue_asserts=0 pin_asserts=0 admit_shadow_mismatch=0 quiesce_timeouts=0 audit_repairs=0 poll_audit_ready=0 max_lock_depth=6
+OK_SMP_LOCKS scope=hardware debug=1 task_table=20:0 task=6203:0 run_queue=4177:3 wait_hash=500:0 futex=0:0 ofd_table=522:1 files=1563:0 pipe=24:1 tty=4626:0 net_stack=716:0 mm=29:0 vfs_namespace=28:0 ofd_position=2:0 fs_provider=0:0 ram_topology=31:0 page_pool=65472:6 frame=143093:0
+OK_SMP_WAKE scope=hardware remote=51 ipis=49 probes=0 steals=35 deadline_late_max_us=7211 unqueued=0 poll_retry=0 group_waits=0 frozen_skips=0 exit_deliveries=0
+OK_SMP_MM scope=hardware mm_acquired=29 mm_contended=0 quiesce_rounds=0 kernel_windows=3690 cow_copied=9 cow_reused=7 retiring_rejects=0 protect_pages=55 uaccess_retries=0 uaccess_held=0
+OK_SMP_AUDIT scope=hardware passes=0 repairs=0 poll_ready=0
+OK_SMP_HOTPLUG_USER scope=hardware requests=0 offline=0 online=0 noop=0 failures=0 busy=0 orphaned=0 wedged=0 affinity_broken=0 max_us=0
+OK_SMP_HOTPLUG_RECORDS scope=hardware abandoned=0 dropped_waiting=0 dropped_done=0
+OK_NATIVE_CHILD_WAIT pid=59 tid=59 request=3 wait=3 selector=60 output=2146426436 format=status outcome=complete result=60 live=0
+oksh> 

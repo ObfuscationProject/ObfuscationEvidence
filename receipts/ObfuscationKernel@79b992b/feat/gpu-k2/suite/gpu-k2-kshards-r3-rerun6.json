@@ -1,0 +1,12 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "linux_poll": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 124
+    }
+  },
+  "not_run": {}
+}

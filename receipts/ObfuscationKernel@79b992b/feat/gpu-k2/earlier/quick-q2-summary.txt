@@ -1,0 +1,19 @@
+ppc test rc=0
+OK_MODULE_SERVICES scope=hardware arch=ppc heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_TASKS scope=hardware arch=ppc tasks=pass created=9 switches=179 sleep=pass sleep_ms=20 timed_wait=pass interruptible=pass mutex=pass contentions=1 completion=pass workqueue=pass ordered=pass unbound_overlap=pass delayed=pass timer=pass rcu=pass grace_periods=3 refusals=9 canary=intact frames=balanced
+OK_MODULE_FILES scope=hardware arch=ppc chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=ppc translation=window vmap=pass vmaps=5 discontiguous=mapped ioremap=pass ioremaps=3 wc=wc uc=uncached vmap_wc=wc shootdown=local window_pages=512 refusals=14 unmapped=cleared frames=balanced
+arm32 test rc=255
+debug kernel reported failure: OK_TEST_FAIL code=11 message=module built for another ABI generation was not refused
+OK_TEST_FAIL code=11 message=module built for another ABI generation was not refused
+mips64 test rc=0
+OK_MODULE_SERVICES scope=hardware arch=mips64 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=no cache_lines=864 refusals=26 frames=balanced
+OK_MODULE_TASKS scope=hardware arch=mips64 tasks=pass created=9 switches=179 sleep=pass sleep_ms=20 timed_wait=pass interruptible=pass mutex=pass contentions=1 completion=pass workqueue=pass ordered=pass unbound_overlap=pass delayed=pass timer=pass rcu=pass grace_periods=3 refusals=9 canary=intact frames=balanced
+OK_MODULE_FILES scope=hardware arch=mips64 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=mips64 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=uncached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+i386 test rc=0
+OK_MODULE_SERVICES scope=hardware arch=i386 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_TASKS scope=hardware arch=i386 tasks=pass created=9 switches=179 sleep=pass sleep_ms=20 timed_wait=pass interruptible=pass mutex=pass contentions=1 completion=pass workqueue=pass ordered=pass unbound_overlap=pass delayed=pass timer=pass rcu=pass grace_periods=3 refusals=9 canary=intact frames=balanced
+OK_MODULE_FILES scope=hardware arch=i386 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=i386 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=cached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+done

@@ -1,0 +1,4 @@
+start 2026-12-19T18:55:42+00:00 os=3fc702b dirty=0 kernel=87d5aed kdirty=0
+ppc sdk manifest: {'arch': 'ppc', 'mode': 'debug', 'abi_version': 95, 'module_import_profile': 'okmod-requires-v1'} exports=114 module_files=11 uapi_minor=OK_UAPI_VERSION_MINOR 18 display=OK_DISPLAY_UAPI_VERSION 2 OK_DISPLAY_NODE_MAJOR 240U OK_DISPLAY_UAPI_VERSION  
+ppc build=0 tries_logged=4 2026-12-19T18:57:49+00:00
+done 2026-12-19T18:57:49+00:00

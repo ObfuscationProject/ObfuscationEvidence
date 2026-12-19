@@ -1,0 +1,4 @@
+gate rc=1 FAIL arch=x86_64: OK_SMP_KERNEL_CHECKS counters are not 0: {'lock_violations': 4}
+      1 OK_MODULE_FILES scope=hardware arch=x86_64 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 lock_violations=76 first_violation=1:45:45:cp
+      2 OK_SMP_KERNEL_VIOLATION scope=hardware cpu=0 kind=1 held=45 wanted=45
+      1 OK_SMP_MODULE_FILES scope=hardware cpus=4 rounds=400 files=2401 releases=2401 lock_violations=0 violations_before=130 race=pass

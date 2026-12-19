@@ -1,0 +1,4 @@
+start 2026-12-19T18:49:20+00:00 kernel=87d5aed dirty=0
+shard 5 rc=0 hosted suite shard 5/8: 26 passed, 0 failed, 12 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k2/kshards-r1/shard-5 2026-12-19T19:16:59+00:00
+shard 6 rc=1 hosted suite shard 6/8: 17 passed, 8 failed, 10 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k2/kshards-r1/shard-6 2026-12-19T19:28:09+00:00
+shard 7 rc=1 hosted suite shard 7/8: 20 passed, 6 failed, 9 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k2/kshards-r1/shard-7 2026-12-19T19:39:27+00:00

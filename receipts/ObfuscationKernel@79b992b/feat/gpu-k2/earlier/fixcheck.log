@@ -1,0 +1,18 @@
+/media/data1/tab-work/gpu-k2/fixcheck/fixtures/clean.img 6c0031346abfdbbb264f338de06b942e5396cfd2e12cf0c1a4fead51c460968f
+fail(1)     40s test_file_attributes.py
+fail(1)     73s test_ext4_mounted.py
+pass        82s test_child_autoreap_scheduler.py
+pass        90s test_deadline_heap.py
+pass        54s test_linux_timers.py
+pass        57s test_native_group_signal.py
+pass        47s test_posix_ext4_truncate.py
+pass       212s test_fd_readiness.py
+pass       142s test_native_thread_io.py
+pass       148s test_static_dispatch.py
+pass       111s test_wait_park_race.py
+pass       330s test_checked_ownership.py
+pass       214s test_process_resources.py
+pass       454s test_native_signal_runtime.py
+hosted suite shard 1/1: 12 passed, 2 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k2/fixcheck
+FAILED test_ext4_mounted.py: /media/data1/tab-work/gpu-k2/fixcheck/ext4_mounted.log
+FAILED test_file_attributes.py: /media/data1/tab-work/gpu-k2/fixcheck/file_attributes.log

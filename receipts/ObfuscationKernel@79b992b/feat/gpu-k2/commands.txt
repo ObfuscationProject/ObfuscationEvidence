@@ -1,0 +1,73 @@
+# ObfuscationKernel feat/gpu-k2, head 79b992b, worktree wt/kernel-gpu-k2 (from origin/feat/gpu-k1 837806e).
+#   cecf8d7 display: move /dev/displayN off the DRM major to 240 (display UAPI 2, UAPI 0.18.0)
+#   3629183 docs(modules): module files design (GPU K2 rows 12 to 16)
+#   fe46547 feat(modules): module character devices, user copies, anonymous files and sysfs devices (rows 12, 13, 14, 16)
+#   8f5bee2 abi: restack the native module ABI onto 95 over K1's 94
+#   87d5aed Merge main (ebf06e7, K1 at module ABI 94) into feat/gpu-k2      (tree identical to 8f5bee2)
+#   9401540 test(modules): race the module file table across CPUs in debug SMP boots; module-files doc follow-ups
+#   130bc27 refactor(modules): the module file table is header-inline kernel state
+#   79b992b fix(modules): the module file table's lock has one layout in kernel and SDK units
+# Paired ObfuscationOS feat/gpu-k2 (wt/os-gpu-k2), head 0248bed:
+#   3fc702b sdk: require module ABI 95 and UAPI 0.18.0 from feat/gpu-k2
+#   0248bed Merge main (17bc2f7, K1 SDK at module ABI 94) into feat/gpu-k2  (tree identical to 3fc702b; the lanes
+#           recorded os=3fc702b)
+# 2026-12-19, debug. Toolchains: local SysToolchain 0.1.0 trees (~/.cache/systoolchain-0.1.0/tc, QEMU 10.2.0) via
+#   --systoolchain_dir; main requires systoolchain 0.1.1, installed here for x86_64 only (as in the K1 runs).
+#   Compositor build inputs: /media/data1/tab-work/compositor (musl x86_64 debug ports, scanner, archives), toolchain
+#   ObfuscationKernel/toolchains/x86_64-elf. Scratch /media/data1/tab-work/gpu-k2; at most two QEMU at once.
+#
+# Restack (8f5bee2): bin/restack.py replays K1's 837806e one generation higher over the files it touched (module ABI
+#   tokens 94 -> 95, the next refused value 95 -> 96, refusal lists that gained 94 edited); hand fixes for macro decoys,
+#   manifest abi_version asserts and range() refusal sets. OS 3fc702b replays 3037b3c the same way
+#   (restack.py . 3037b3c), plus the UAPI 0.18 pins (tools/check_uapi.py, tools/kernel_sdk.py, okcrt power.c, the
+#   console lease probe and the SDK tests) and DRIVER_MODULES.md.
+#
+# FINAL HEAD LANES (79b992b)
+# build/ bin/k_build.sh r4, one profile at a time (x86_64 arm32 ppc i386 aarch64 rv64 rv32 loongarch64 mips mips64):
+#   configure, okernel, xmake test (QEMU boot of the debug kernel; qemu_test.py requires OK_MODULE_LOADER,
+#   OK_MODULE_SERVICES, OK_MODULE_TASKS, OK_MODULE_MAPPINGS, OK_MODULE_FILES, OK_POWER_PLATFORM), native-probe,
+#   kernel-sdk, the eager-copy (native_cow_fork=n) image, reconfigure. 80/80 steps pass, all first try. 50/50 module
+#   markers; OK_MODULE_FILES on all ten: chrdev nodes open ioctl read poll release unload_hold anon fget dup sysfs pass,
+#   dynamic_major=254 refusals=14 lock_violations=0 frames=balanced.
+# smp/ bin/k_smp.sh r5 (-smp 2) and r6 (-smp 4) on x86_64, aarch64, rv64: 6/6 pass; OK_SMP_MODULE_SERVICES as K1 and
+#   OK_SMP_MODULE_FILES race=pass lock_violations=0 (files=releases=1201 at 2 CPUs, 2401 at 4).
+# models/ bin/k_models.sh r3 (detached clone kernel-suite at 79b992b): 29/29 pass first try (runtime split, ext4 layout,
+#   19 sanitized models incl. module_files, native_vm on five pairs, the ten-profile module loader model with the files
+#   fixture, module_exports, QEMU runner units 54 tests).
+# suite/ the eight hosted-suite shards at 79b992b: 185 passed, 0 failed after reruns (1:20 2:23 3:21 4:24 5:26 6:25 7:26 8:20; 71 not run: inputs,
+#   quarantine, no toolchain root). Shards 6 and 7 each failed once on a gcc internal compiler error (test_linux_poll,
+#   test_native_pipe_vector_signal); both passed when rerun alone (suite/kshards-r3-rerun6.log, rerun7.log). Shards
+#   2, 3, 4 ran as separate lanes (kshards-r4..r6) to run in parallel; shard 1 is kmodels-r3's.
+# sdk-contracts/ bin/sdk_contracts.sh r3 on clean git archives (kernel 79b992b, OS 3fc702b): 16/16 pass, no skips;
+#   native_tty_sdk_contract_tests crashed (python3 SIGSEGV, rc=139) twice and passed on the third try.
+# os-consumer/ bin/os_lane2.sh o7 (x86_64, GUEST=1 COMPOSITOR=1) and o8 (arm32, ppc), OS 3fc702b on this branch's SDKs
+#   (abi_version 95, okmod-requires-v1, exports 114 (x86_64) / 128 (arm32) / 114 (ppc), UAPI 0.18, display UAPI 2,
+#   OK_DISPLAY_NODE_MAJOR 240): build (configure, kernel-sdk-check, driver-modules, distro_image) 3/3;
+#   x86_64 qemu-distro --fs=simplefs --require-native acceptance=pass, 6 driver modules; seat0 gate
+#   (scripts/test_display_input.py) PASS; seat0 gate -smp 4 PASS checks=0 (OK_SMP_KERNEL_CHECKS all zero; the distro
+#   debug boot's OK_MODULE_FILES lock_violations=0); compositor gate (scripts/test_compositor.py) FAIL
+#   OK_COMPOSITOR fail=runtime-dir errno=12 -- pre-existing, see control/.
+#
+# control/ classification runs:
+#   compositor-k1: kernel main ebf06e7 (K1) x86_64 SDK + OS 3037b3c with the same compositor inputs and harness
+#     (bin/control.sh): the same failure, OK_COMPOSITOR fail=runtime-dir errno=12 (mkdir /tmp/wayland-runtime ENOMEM).
+#     Not caused by K2.
+#   exp-e1..e3: the lock layout bug fixed in 79b992b, found on 130bc27: the seat0 gate -smp 4 counted lock_violations=4
+#     (OK_SMP_KERNEL_VIOLATION kind=1 held=45 wanted=45); a diagnostic build (exp-kernel, not committed) showed the
+#     distro debug boot's module-files test point finding the module_files lock already held (76 self-deadlocks;
+#     frames: RankedSpinLock<45>::acquire <- ModuleFileTable::register_region <- native_module_register_chrdev).
+#     Cause: FineLock follows OK_ARCH_SMP_START, which the SDK does not define, so the OS boot glue (devfs.hpp ->
+#     module_file_table.hpp) saw an UpLock where the kernel saw a RankedSpinLock. With a RankedSpinLock on every
+#     profile (exp-e3): lock_violations=0 and the gate passes checks=0.
+#
+# earlier/ summaries of the runs at earlier heads, kept for the record:
+#   87d5aed: kbuild-r1 80 steps, arm32-test failed once with stale objects (a quick build ran while the restack edited
+#     the tree; module built for another ABI generation was not refused), kbuild-r2 arm32 8/8 on the clean rebuild;
+#     ksmp-r1/r2 6/6; kmodels-r1 29/29; sdk-contracts-r1 16/16 (native_tty: 2 python3 SIGSEGV reruns); os-o1..o4.
+#   kshards-r1 at 87d5aed: 14 runners failed to link (explicit source lists without module_file_table.cpp) -> 130bc27;
+#     fixcheck*.log: those 14 pass at 130bc27 (ext4_mounted and file_attributes after gcc ICE reruns).
+#   130bc27: kbuild-r3 80/80; sdk-contracts-r2 16/16; os-o5 (seat -smp 4 lock_violations=4 -> 79b992b), os-o6 builds.
+#
+# Host crashes (not failures): python3 SIGSEGV (sdk-contracts native_tty x2 at r3, x1 at r2, x2 at r1; os-o3 arm32
+#   driver-modules x3, os-o5 qemu-distro x2), gcc internal compiler errors (shards: linux_poll, native_pipe_vector_signal
+#   at 79b992b; ext4_mounted, file_attributes at 130bc27), all rerun to pass.

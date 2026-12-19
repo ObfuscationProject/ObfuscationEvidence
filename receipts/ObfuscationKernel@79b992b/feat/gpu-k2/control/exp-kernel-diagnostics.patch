@@ -1,0 +1,82 @@
+diff --git a/include/ok/fs/module_file_table.hpp b/include/ok/fs/module_file_table.hpp
+index eed0df0..2c418b3 100644
+--- a/include/ok/fs/module_file_table.hpp
++++ b/include/ok/fs/module_file_table.hpp
+@@ -185,7 +185,11 @@ class ModuleFileTable final
+     [[nodiscard]] Statistics statistics() const;
+ 
+   private:
+-    using Lock = smp::FineLock<smp::LockRank::module_files>;
++    // A RankedSpinLock on every profile, not a FineLock: FineLock's type
++    // follows OK_ARCH_SMP_START, which the kernel defines and the SDK does
++    // not, and the distribution's boot glue includes this header (through
++    // the device filesystem), so the table's layout must not depend on it.
++    using Lock = smp::RankedSpinLock<smp::LockRank::module_files>;
+     using Guard = Lock::Guard;
+ 
+     struct FileRecord
+diff --git a/tests/kernel/points/module_files_checks.hpp b/tests/kernel/points/module_files_checks.hpp
+index 187c67c..08c504e 100644
+--- a/tests/kernel/points/module_files_checks.hpp
++++ b/tests/kernel/points/module_files_checks.hpp
+@@ -14,6 +14,25 @@ extern "C" const std::byte ok_module_fixture_files_begin[], ok_module_fixture_fi
+ 
+ namespace ok::test
+ {
++struct FirstViolation
++{
++    [[gnu::noinline]] static void record(const smp::LockViolation &violation) noexcept
++    {
++        if (!seen)
++        {
++            seen = true;
++            first = violation;
++            frames[0] = reinterpret_cast<uptr>(__builtin_return_address(0));
++            frames[1] = reinterpret_cast<uptr>(__builtin_return_address(1));
++            frames[2] = reinterpret_cast<uptr>(__builtin_return_address(2));
++            frames[3] = reinterpret_cast<uptr>(__builtin_return_address(3));
++            frames[4] = reinterpret_cast<uptr>(__builtin_return_address(4));
++        }
++    }
++    static inline bool seen{};
++    static inline smp::LockViolation first{};
++    static inline uptr frames[5]{};
++};
+ 
+ // The module file exports of GPU plan K2 (rows 12, 13, 14 and 16) called from
+ // a real module image in this guest (docs/modules/module-files.md). The
+@@ -51,6 +70,8 @@ inline Status check_native_module_files(Kernel &kernel)
+         return total;
+     };
+     const u64 violations_before = violations();
++    const auto previous_handler = smp::lock_violation_handler;
++    smp::lock_violation_handler = FirstViolation::record;
+ 
+     auto loaded = loader.load(image);
+     if (!loaded)
+@@ -190,8 +211,25 @@ inline Status check_native_module_files(Kernel &kernel)
+     emit_number(report.dynamic_major);
+     emit(" refusals=");
+     emit_number(report.refusals);
++    smp::lock_violation_handler = previous_handler;
+     emit(" lock_violations=");
+     emit_number(violations() - violations_before);
++    if (FirstViolation::seen)
++    {
++        emit(" first_violation=");
++        emit_number(static_cast<u64>(FirstViolation::first.kind));
++        emit(":");
++        emit_number(static_cast<u64>(FirstViolation::first.held));
++        emit(":");
++        emit_number(static_cast<u64>(FirstViolation::first.wanted));
++        emit(":cpu");
++        emit_number(FirstViolation::first.cpu);
++        for (const auto frame : FirstViolation::frames)
++        {
++            emit(" frame=");
++            emit_number(frame);
++        }
++    }
+     emit(" frames=balanced\n");
+     return Status::success();
+ }

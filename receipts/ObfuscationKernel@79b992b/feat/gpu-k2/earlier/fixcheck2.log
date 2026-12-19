@@ -1,0 +1,3 @@
+/media/data1/tab-work/gpu-k2/fixcheck2/fixtures/clean.img 254702e7a5e7781ec40abe12b872fd234f0ffdee2ea4628a1ff703f70c5e050e
+pass       221s test_ext4_mounted.py
+hosted suite shard 1/1: 1 passed, 0 failed, 0 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k2/fixcheck2

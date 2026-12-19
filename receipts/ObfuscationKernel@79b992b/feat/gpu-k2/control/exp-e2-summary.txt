@@ -1,0 +1,3 @@
+gate rc=0 PASS scope=hardware arch=x86_64 displays=['ramfb0', 'virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=True smp=4 checks=0
+      1 OK_MODULE_FILES scope=hardware arch=x86_64 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 lock_violations=76 first_violation=1:45:45:cp
+      1 OK_SMP_MODULE_FILES scope=hardware cpus=4 rounds=400 files=2401 releases=2401 lock_violations=0 violations_before=130 race=pass

@@ -1,0 +1,21 @@
+x86_64 OK_MODULE_TASKS scope=hardware arch=x86_64 tasks=pass created=9 switches=179 sleep=pass sleep_ms=20 timed_wait=pass interruptible=pass mutex=pass contentions=1 completion=pass workqueue=pass ordered=pass unbound_overlap=pass delayed=pass timer=pass rcu=pass grace_periods=3 refusals=9 canary=intact frames=balanced
+x86_64 OK_MODULE_FILES scope=hardware arch=x86_64 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 lock_violations=0 frames=balanced
+x86_64 OK_MODULE_MAPPINGS scope=hardware arch=x86_64 translation=window vmap=pass vmaps=5 discontiguous=mapped ioremap=pass ioremaps=3 wc=wc uc=uncached vmap_wc=wc shootdown=ipi pat=wc window_pages=16384 refusals=14 unmapped=cleared frames=balanced
+x86_64 OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass
+x86_64 OK_SMP_MODULE_SERVICES scope=hardware cpus=4 grace_period=pass shootdown=ipi flushed=pass pending=0
+x86_64 OK_SMP_MODULE_FILES scope=hardware cpus=4 rounds=400 files=2401 releases=2401 lock_violations=0 violations_before=1 race=pass
+x86_64 OK_QEMU_SMP_TEST arch=x86_64 smp=4 cpus=4 online=4 ap_start=sipi ipi=pass tsc=sync tlb_asid=none pcid=off hotplug_boot=pass
+aarch64 OK_MODULE_TASKS scope=hardware arch=aarch64 tasks=pass created=9 switches=179 sleep=pass sleep_ms=20 timed_wait=pass interruptible=pass mutex=pass contentions=1 completion=pass workqueue=pass ordered=pass unbound_overlap=pass delayed=pass timer=pass rcu=pass grace_periods=3 refusals=9 canary=intact frames=balanced
+aarch64 OK_MODULE_FILES scope=hardware arch=aarch64 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 lock_violations=0 frames=balanced
+aarch64 OK_MODULE_MAPPINGS scope=hardware arch=aarch64 translation=window vmap=pass vmaps=5 discontiguous=mapped ioremap=pass ioremaps=3 wc=wc uc=uncached vmap_wc=wc shootdown=broadcast window_pages=16384 refusals=14 unmapped=cleared frames=balanced
+aarch64 OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass
+aarch64 OK_SMP_MODULE_SERVICES scope=hardware cpus=4 grace_period=pass shootdown=broadcast flushed=pass pending=0
+aarch64 OK_SMP_MODULE_FILES scope=hardware cpus=4 rounds=400 files=2401 releases=2401 lock_violations=0 violations_before=1 race=pass
+aarch64 OK_QEMU_SMP_TEST arch=aarch64 smp=4 cpus=4 online=4 ap_start=psci-hvc ipi=pass tlb_asid=16 pcid=off hotplug_boot=pass
+rv64 OK_MODULE_TASKS scope=hardware arch=rv64 tasks=pass created=9 switches=179 sleep=pass sleep_ms=21 timed_wait=pass interruptible=pass mutex=pass contentions=1 completion=pass workqueue=pass ordered=pass unbound_overlap=pass delayed=pass timer=pass rcu=pass grace_periods=3 refusals=9 canary=intact frames=balanced
+rv64 OK_MODULE_FILES scope=hardware arch=rv64 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 lock_violations=0 frames=balanced
+rv64 OK_MODULE_MAPPINGS scope=hardware arch=rv64 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=cached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+rv64 OK_SMP_CODE_SYNC scope=hardware cpus=4 pending=0 code_sync=pass
+rv64 OK_SMP_MODULE_SERVICES scope=hardware cpus=4 grace_period=pass shootdown=none flushed=pass pending=0
+rv64 OK_SMP_MODULE_FILES scope=hardware cpus=4 rounds=400 files=2401 releases=2401 lock_violations=0 violations_before=1 race=pass
+rv64 OK_QEMU_SMP_TEST arch=rv64 smp=4 cpus=4 online=4 ap_start=clint-msip ipi=pass tlb_asid=16 pcid=off hotplug_boot=pass

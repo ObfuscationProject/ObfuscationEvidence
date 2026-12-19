@@ -1,0 +1,26 @@
+start 2026-12-19T20:07:30+00:00 kernel=130bc27 dirty=0
+check_runtime_split rc=0 tries=1 src/user/runtime/desktop.cpp: 427 lines 2026-12-19T20:07:30+00:00
+check_ext4_layout rc=0 tries=1 ext4 layout: 8 modules, 20 partials, ok 2026-12-19T20:07:39+00:00
+model-kernel_mappings rc=0 tries=1 kernel mappings race model: pass 2026-12-19T20:07:55+00:00
+model-kernel_tasks rc=0 tries=1 kernel tasks race model: pass 2026-12-19T20:08:03+00:00
+model-module_memory rc=0 tries=1 module memory model: pass 2026-12-19T20:08:13+00:00
+model-module_files rc=0 tries=1 PASS hosted module file lifetime: busy region and unload, exit releases each file once, nodes withdrawn 2026-12-19T20:14:04+00:00
+model-boot_memory rc=0 tries=1 OK_HOST boot_memory efi=pass malta=pass kernel_plan=pass kernel_map=pass 2026-12-19T20:14:15+00:00
+model-e820_memory rc=0 tries=1 PASS hosted E820: exact 64-bit ranges, reservations, disabled/unknown records, capacity, truncation and unchanged failure output 2026-12-19T20:14:16+00:00
+model-fdt_memory rc=0 tries=1 PASS bounded FDT memory parser (hosted parsing; no firmware handoff) 2026-12-19T20:14:23+00:00
+model-physical_map rc=0 tries=1 OK_HOST physical_map model=pass 2026-12-19T20:14:29+00:00
+model-frame_allocator rc=0 tries=1 PASS: runtime-sized physical frame bookkeeping, concurrent model (hosted model) 2026-12-19T20:14:34+00:00
+model-slab rc=0 tries=1 OK_HOST slab classes=pass release=pass reclaim=pass limits=pass reserve=pass large=pass policy=pass 2026-12-19T20:14:42+00:00
+model-page_cache rc=0 tries=1 OK_HOST page_cache index=pass dirty=pass pins=pass evict=pass truncate=pass clear=pass limits=pass 2026-12-19T20:14:46+00:00
+model-native_page_pool rc=0 tries=1 PASS native page provider: user/object ownership, copy-on-write references, opaque lease generations, exact backing, reserve quota, accounting and retained quar 2026-12-19T20:14:56+00:00
+model-native_mapping_pages rc=0 tries=1 PASS native mapping metadata: contiguous growth, publication pin, retirement bytes, fallible clone, in-place replacement, unique relocation and retained failed- 2026-12-19T20:14:58+00:00
+model-mapping_view rc=0 tries=1 PASS mapping view: contiguous records, ascending order, page lookup, absent and over-window rejection; hosted=1 guest=0 2026-12-19T20:14:59+00:00
+model-process_resources rc=0 tries=1 PASS ppc: process resource model 2026-12-19T20:23:28+00:00
+model-irq_wait_time rc=0 tries=1 OK_HOST irq_wait_time model=pass 2026-12-19T20:23:35+00:00
+model-run_queues rc=0 tries=1 PASS ppc OK_RUN_QUEUES scope=model checks=71715 model_cpus=4 host_threads=4 guest=0 hardware_smp=0 2026-12-19T20:26:36+00:00
+model-cpu_topology rc=0 tries=1 OK_CPU_TOPOLOGY scope=model fdt_cases=42 acpi_cases=55 fdt_prefixes=1167 corpus=20000 qemu_dtbs=0 qemu_skipped=4 2026-12-19T20:26:57+00:00
+model-smp_locks rc=0 tries=1 OK_SMP_GATES scope=model mode=debug checks=30051 2026-12-19T20:27:27+00:00
+model-native_vm-i386,x86_64 rc=0 tries=1 PASS x86_64 hosted native VM transactions 2026-12-19T20:29:55+00:00
+model-native_vm-aarch64,arm32 rc=0 tries=1 PASS arm32 hosted native VM transactions 2026-12-19T20:31:49+00:00
+model-native_vm-rv64,rv32 rc=0 tries=2 PASS rv32 hosted native VM transactions 2026-12-19T20:35:07+00:00
+model-native_vm-loongarch64,mips rc=0 tries=1 PASS mips hosted native VM transactions 2026-12-19T20:36:56+00:00
