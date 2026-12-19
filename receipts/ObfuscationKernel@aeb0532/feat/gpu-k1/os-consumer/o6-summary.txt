@@ -1,0 +1,6 @@
+start 2026-12-19T05:47:04+00:00 os=08d39dd dirty=0 kernel=720615c kdirty=0
+arm32 sdk manifest: {'arch': 'arm32', 'mode': 'debug', 'abi_version': 88, 'module_profile': 'okmod-elf-rel-v1', 'module_import_profile': 'okmod-requires-v1'} exports=111 module_services=61 mappings=2 tasks=10
+arm32 build=0 tries_logged=8 2026-12-19T05:51:51+00:00
+ppc sdk manifest: {'arch': 'ppc', 'mode': 'debug', 'abi_version': 88, 'module_profile': 'okmod-elf-rel-v1', 'module_import_profile': 'okmod-requires-v1'} exports=97 module_services=61 mappings=2 tasks=10
+ppc build=0 tries_logged=4 2026-12-19T05:56:05+00:00
+done 2026-12-19T05:56:05+00:00

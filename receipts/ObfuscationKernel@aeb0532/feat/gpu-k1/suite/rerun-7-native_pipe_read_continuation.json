@@ -1,0 +1,12 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "native_pipe_read_continuation": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 677
+    }
+  },
+  "not_run": {}
+}

@@ -1,0 +1,19 @@
+kernel=720615c os=08d39dd
+archive_directory_sdk_contract_tests rc=0 Ran 6 tests in 1.433s  OK 
+console_input_sdk_contract_tests rc=0 Ran 1 test in 0.627s  OK 
+directory_create_sdk_contract_tests rc=0 Ran 7 tests in 1.405s  OK 
+futex_requeue_sdk_contract_tests rc=0 Ran 9 tests in 34.089s  OK 
+futex_wake_operation_sdk_contract_tests rc=0 Ran 6 tests in 38.539s  OK 
+mount_info_sdk_contract_tests rc=0 Ran 1 test in 0.830s  OK 
+native_pty_sdk_contract_tests try=1 rc=139 (host crash, rerun)
+native_pty_sdk_contract_tests rc=0 Ran 11 tests in 50.207s  OK 
+native_tty_sdk_contract_tests rc=0 Ran 8 tests in 54.784s  OK 
+persistent_sync_sdk_contract_tests rc=0 Ran 1 test in 3.129s  OK 
+shared_file_sdk_contract_tests rc=0 Ran 6 tests in 0.086s  OK 
+unix_pathname_sdk_contract_tests rc=0 Ran 6 tests in 3.919s  OK 
+module_exports_tests rc=0 Ran 6 tests in 0.005s  OK 
+receipt rc=0  OK SDK_BOOT_ARCHIVE_RECEIPT_MODEL_PASS tests=18 actual_ar=0 actual_compile=0 
+signal_export rc=0  OK [kernel-sdk] exported rv64/release: /media/data1/tab-work/gpu-k1/tmp/tmph6uhj0v6/sdk 
+test_terminal_poweroff_export rc=0 Ran 4 tests in 0.006s  OK 
+test_terminal_reboot_export rc=0 Ran 4 tests in 0.001s  OK 
+done

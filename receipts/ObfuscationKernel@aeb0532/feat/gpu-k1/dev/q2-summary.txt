@@ -1,0 +1,22 @@
+i386 test rc=0
+OK_MODULE_SERVICES scope=hardware arch=i386 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=i386 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=cached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+arm32 test rc=0
+OK_MODULE_SERVICES scope=hardware arch=arm32 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=arm32 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=uncached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+rv64 test rc=0
+OK_MODULE_SERVICES scope=hardware arch=rv64 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=rv64 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=cached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+rv32 test rc=0
+OK_MODULE_SERVICES scope=hardware arch=rv32 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=rv32 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=cached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+loongarch64 test rc=0
+OK_MODULE_SERVICES scope=hardware arch=loongarch64 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=loongarch64 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=uncached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+mips test rc=0
+OK_MODULE_SERVICES scope=hardware arch=mips heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=no cache_lines=864 refusals=26 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=mips translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=uncached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+mips64 test rc=0
+OK_MODULE_SERVICES scope=hardware arch=mips64 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=no cache_lines=864 refusals=26 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=mips64 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=uncached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+done

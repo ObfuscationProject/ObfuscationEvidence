@@ -1,0 +1,119 @@
+{
+  "shard": "1/8",
+  "toolchain_root": null,
+  "results": {
+    "checked_vfs": {
+      "kind": "self",
+      "status": "fail(1)",
+      "seconds": 191
+    },
+    "ext4_durable": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 4252
+    },
+    "ext4_gate_concurrency": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 245
+    },
+    "futex_word": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 10
+    },
+    "group_transition": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 367
+    },
+    "initial_child": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 311
+    },
+    "job_control_model": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 46
+    },
+    "linux_file_io_equivalence": {
+      "kind": "self",
+      "status": "fail(1)",
+      "seconds": 162
+    },
+    "native_child_exit_lifecycle": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 295
+    },
+    "native_entry_stacks": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 265
+    },
+    "native_futex": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 1095
+    },
+    "native_process_signal": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 122
+    },
+    "native_signal_altstack_delivery": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 16
+    },
+    "net_runtime": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 634
+    },
+    "owed_wakes": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 4
+    },
+    "scheduler_waits": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 217
+    },
+    "slab": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 5
+    },
+    "tty_open": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 30
+    },
+    "vfs_mount_snapshot": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 51
+    },
+    "wait_hash": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 255
+    }
+  },
+  "not_run": {
+    "ext4_namespace_completion": "inputs",
+    "ext4_namespace_journal": "inputs",
+    "ext4_namespace_recovery_binding": "inputs",
+    "ext4_orphan_access": "inputs",
+    "ext4_rename_relocation": "inputs",
+    "ext4_transaction": "quarantine",
+    "fat_fs": "inputs",
+    "linux_stat_copy_order": "inputs",
+    "native_loongarch64": "toolchain",
+    "native_restart_regressions": "inputs",
+    "power_uapi_cross": "toolchain"
+  }
+}

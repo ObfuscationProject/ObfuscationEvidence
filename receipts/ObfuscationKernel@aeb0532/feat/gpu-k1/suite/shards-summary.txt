@@ -1,0 +1,21 @@
+# scripts/hosted_suite.py --shard I/8 --jobs 4 --timeout 7200 --ext4-fixture (no toolchain root, as CI), all eight
+# shards, from the detached clone kernel-suite at 720615c (bin/k_shards.sh s1: 1 3; s2: 2 4 6 8; s3: 5; s4: 7 —
+# s1 was split after shard 3 to run 5 and 7 in parallel). Shard 5 holds test_kernel_mappings, shard 7
+# test_kernel_tasks (both pass first try).
+shard 1: 18 passed, 2 failed, 11 not run   failed: checked_vfs (host g++ ICE, owed_wakes.hpp:147),
+                                                    linux_file_io_equivalence (host g++ ICE, vm.cpp:347)
+shard 2: 20 passed, 1 failed, 5 not run    failed: native_pty (REAL: the hosted harness compiles test_point.cpp and
+                                                    module_mappings_checks.hpp named the freestanding backend;
+                                                    fixed in aeb0532)
+shard 3: 19 passed, 0 failed, 10 not run
+shard 4: 23 passed, 0 failed, 5 not run
+shard 5: 23 passed, 2 failed, 12 not run   failed: native_exec_arguments (host g++ ICE, smp.cpp:135),
+                                                    native_pipe_vector_continuation (host g++ ICE, vfs.cpp:1788)
+shard 6: 25 passed, 0 failed, 10 not run
+shard 7: 23 passed, 1 failed, 10 not run   failed: native_pipe_read_continuation (host g++ ICE, rv64 build)
+shard 8: 19 passed, 0 failed, 9 not run
+First runs: 170 passed, 6 failed (5 host crashes, 1 real bug).
+Reruns, each alone: checked_vfs + linux_file_io_equivalence 2/2 (rerun-1, 720615c); native_pipe_read_continuation
+1/1 (rerun-7); native_exec_arguments 1/1 (rerun-5); native_pipe_vector_continuation 1/1 (rerun-5b);
+native_pty + native_console_control 2/2 at aeb0532 (rerun-pty, clone kernel-fix).
+Final: 176 passed, 0 failed across the eight shards. failure-logs.tar.xz keeps each failed first attempt.

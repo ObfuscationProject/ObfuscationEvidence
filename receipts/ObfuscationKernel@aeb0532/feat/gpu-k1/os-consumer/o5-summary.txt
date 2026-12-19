@@ -1,0 +1,10 @@
+start 2026-12-19T05:31:12+00:00 os=08d39dd dirty=0 kernel=720615c kdirty=0
+x86_64 sdk manifest: {'arch': 'x86_64', 'mode': 'debug', 'abi_version': 88, 'module_profile': 'okmod-elf-rel-v1', 'module_import_profile': 'okmod-requires-v1'} exports=97 module_services=61 mappings=2 tasks=10
+x86_64 build=0 tries_logged=4 2026-12-19T05:36:00+00:00
+x86_64-qemu-distro try=1 rc=255 acceptance_pass=0 modules=0 code_sync= 2026-12-19T05:37:03+00:00
+x86_64-qemu-distro try=1 host crash, rerun
+x86_64-qemu-distro try=2 rc=0 acceptance_pass=1 modules=6 code_sync=OK_DRIVER_MODULE code_sync=pass 2026-12-19T05:39:15+00:00
+aarch64 sdk manifest: {'arch': 'aarch64', 'mode': 'debug', 'abi_version': 88, 'module_profile': 'okmod-elf-rel-v1', 'module_import_profile': 'okmod-requires-v1'} exports=96 module_services=61 mappings=2 tasks=10
+aarch64 build=0 tries_logged=12 2026-12-19T05:45:10+00:00
+aarch64-qemu-distro try=1 rc=0 acceptance_pass=1 modules=5 code_sync=OK_DRIVER_MODULE code_sync=pass 2026-12-19T05:47:03+00:00
+done 2026-12-19T05:47:04+00:00

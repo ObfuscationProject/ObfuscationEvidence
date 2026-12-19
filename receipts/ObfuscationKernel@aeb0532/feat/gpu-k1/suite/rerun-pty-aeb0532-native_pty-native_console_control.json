@@ -1,0 +1,17 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "native_console_control": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 121
+    },
+    "native_pty": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 98
+    }
+  },
+  "not_run": {}
+}

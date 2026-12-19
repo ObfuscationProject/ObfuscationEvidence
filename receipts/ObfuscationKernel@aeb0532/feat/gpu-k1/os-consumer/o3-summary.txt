@@ -1,0 +1,4 @@
+start 2026-12-19T05:23:29+00:00 os=08d39dd dirty=0 kernel=720615c kdirty=0
+x86_64 sdk manifest: {'arch': 'x86_64', 'mode': 'debug', 'abi_version': 88, 'module_profile': 'okmod-elf-rel-v1', 'module_import_profile': 'okmod-requires-v1'} exports=97 module_services=61 mappings=2 tasks=10
+x86_64 build=255 tries_logged=8 2026-12-19T05:25:58+00:00
+aarch64 sdk manifest: {'arch': 'aarch64', 'mode': 'debug', 'abi_version': 88, 'module_profile': 'okmod-elf-rel-v1', 'module_import_profile': 'okmod-requires-v1'} exports=96 module_services=61 mappings=2 tasks=10

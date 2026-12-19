@@ -1,0 +1,17 @@
+{
+  "shard": "1/1",
+  "toolchain_root": null,
+  "results": {
+    "checked_vfs": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 319
+    },
+    "linux_file_io_equivalence": {
+      "kind": "self",
+      "status": "pass",
+      "seconds": 231
+    }
+  },
+  "not_run": {}
+}

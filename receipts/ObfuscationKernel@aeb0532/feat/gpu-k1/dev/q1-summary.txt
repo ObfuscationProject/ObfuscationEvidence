@@ -1,0 +1,7 @@
+ppc test rc=0
+OK_MODULE_SERVICES scope=hardware arch=ppc heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_MODULE_MAPPINGS scope=hardware arch=ppc translation=window vmap=pass vmaps=5 discontiguous=mapped ioremap=pass ioremaps=3 wc=wc uc=uncached vmap_wc=wc shootdown=local window_pages=512 refusals=14 unmapped=cleared frames=balanced
+i386 test rc=255
+debug kernel reported failure: OK_TEST_FAIL code=11 message=the loader does not report the module's live mappings
+OK_MODULE_SERVICES scope=hardware arch=i386 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+OK_TEST_FAIL code=11 message=the loader does not report the module's live mappings

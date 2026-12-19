@@ -1,0 +1,75 @@
+# ObfuscationKernel feat/gpu-k1, head aeb0532 (seven commits on origin/main 92d4885), worktree wt/kernel-gpu-k1.
+#   f9d32f7 feat(modules): kernel memory services and module-to-module imports (GPU K1 rows 1, 2, 6)   [previous run]
+#   97d772c fix(modules): page-run references under a module_pages lock, not compare-exchange            [previous run]
+#   334e0e1 tests: native_pty runtime harness links module_memory.cpp for the module loader            [previous run]
+#   b2f6347 feat(modules): kernel virtual mappings for modules (GPU K1 row 3)
+#   aaf7e39 feat(modules): blocking kernel contexts for modules (GPU K1 rows 8 to 11)
+#   720615c fix(modules): window shootdown sync is header-inline for the native probes
+#   aeb0532 tests: the module-mappings check compiles in the hosted native_pty harness
+# 2026-12-19, SysToolchain 0.1.0 (QEMU 10.2.0), debug. Scratch /media/data1/tab-work/gpu-k1; at most two QEMU at once.
+#
+# Scope (GPU plan docs/plans/GPU.md on docs/graphics-plan, stage K1; kernel docs/modules/module-services.md):
+#   row 3 kernel virtual mappings: native_module_vmap, _vunmap, _ioremap, _iounmap, _mapping_grant,
+#         _kernel_translation. Window (4 KiB entries, guard pages, shootdown before reuse) on x86_64 (0xd0000000,
+#         64 MiB, global entries, PAT entry 4 = WC, CR4.PGE, IPI flush generation), aarch64 (0x80000000, 64 MiB,
+#         MAIR Normal-NC and Device-nGnRE, broadcast TLBI; first mapping turns kernel translation on), ppc (TLB0, one
+#         entry per page, 512 pages; WIMGE 0 / I / I|G). Direct aliases on i386, arm32, rv64, rv32, loongarch64,
+#         mips, mips64: contiguous page arrays only, WC falls back (reported in `granted`).
+#   rows 8-11 blocking contexts: 36 exports native_module_task_create .. native_module_rcu_barrier. Kernel tasks
+#         (own 16 KiB stacks, per-profile context switch incl. hard-float callee-saved FP registers) run on CPU 0
+#         from its loop; waits block a task, drive CPU 0 outside a task, spin elsewhere; mutexes, completions, wait
+#         queues (timed, interruptible), one-shot timers, msleep/usleep_range, ordered/unbound work queues with
+#         delayed work, RCU (per-CPU quiescent passes + idle EQS; call_rcu, synchronize_rcu, rcu_barrier).
+#   row 13 moved to K2 (no module entry point runs for a calling process before K2's character devices).
+# ABI: exported headers change (new ok/memory/kernel_mappings.hpp, ok/arch/kernel_mappings.hpp,
+#   ok/arch/kernel_mapping_sync.hpp, ok/sched/kernel_tasks.hpp, ok/sched/kernel_task_loop.hpp, ok/arch/task_switch.hpp;
+#   module_services.hpp, module_loader.hpp layouts; LockRank 49 51 53 55 57 69). SDK exports 55 -> 97 (96 on
+#   profiles without x86-only helpers). Validated at module ABI 88; takes 94 at merge (docs/modules/modules.md).
+#   UAPI stays 0.17.0.
+#
+# dev/  bin/quick.sh development loop (configure, okernel, xmake test per profile), superseded by the lanes below:
+#   q1/q2 row 3 on all ten (q1 stopped: a check-count bug in the test point, fixed before q2); q3 stopped: 64-bit
+#   atomics do not link on the 32-bit profiles (made word-sized); q4 rows 3 and 8-11 on all ten at the pre-commit tree.
+#
+# build/ bin/k_build.sh f2 at 720615c, one profile at a time: configure, okernel, xmake test (requires
+#   OK_MODULE_LOADER, OK_MODULE_SERVICES, OK_MODULE_TASKS, OK_MODULE_MAPPINGS), native-probe, kernel-sdk, eager-copy
+#   (native_cow_fork=n) okernel_image, reconfigure. 80/80 steps pass first try, no host-crash reruns.
+#   f1 (aaf7e39) STOPPED: x86_64 native-probe failed to link (synchronize_kernel_mappings, called from
+#   smp::receive_ipi, lived in the mapping layer the probe does not link). Fixed in 720615c (header-inline).
+#   Markers on all ten: OK_MODULE_TASKS tasks..rcu=pass created=9 switches=179 grace_periods=3 refusals=9
+#   canary=intact frames=balanced; OK_MODULE_MAPPINGS translation=window on x86_64 (shootdown=ipi pat=wc),
+#   aarch64 (broadcast), ppc (local, window_pages=512); translation=direct discontiguous=refused on the other seven.
+#   aeb0532 differs from 720615c only in tests/kernel/points/module_mappings_checks.hpp (freestanding guards; the
+#   freestanding code is unchanged); the QEMU suite was rerun at aeb0532 on all ten (quick q5) and the SMP lane ran
+#   there.
+# build/q5-*: bin/quick.sh q5 at aeb0532, all ten profiles (configure, okernel, xmake test): 10/10 pass, no reruns;
+#   OK_MODULE_TASKS and OK_MODULE_MAPPINGS pass on all ten.
+# smp/  bin/k_smp.sh at aeb0532, debug kernel on x86_64, aarch64 and rv64 with -smp 2 (p1) and -smp 4 (p2): 6/6 pass.
+#   OK_SMP_MODULE_SERVICES grace_period=pass flushed=pass pending=0 with shootdown=ipi (x86_64: the window
+#   shootdown completed through every other CPU's IPI), broadcast (aarch64), none (rv64); OK_QEMU_SMP_TEST and
+#   OK_SMP_CODE_SYNC pass in every run.
+# models/ bin/k_models.sh m2 at 720615c (detached clone kernel-suite): 28/28 pass. New: test_kernel_mappings.py and
+#   test_kernel_tasks.py (each a sanitized model and an OK_HOSTED_LOCK_MODEL race build). test_module_loader.py now
+#   also relocates the mappings and tasks fixtures on all ten profiles byte-identical to GNU ld
+#   (module_loader-result.json). native_vm aarch64,arm32 took two tries (host g++ ICE, linux_credentials.hpp:44).
+# os-consumer/ bin/os_lane.sh, ObfuscationOS main 08d39dd (throwaway clone os-main, unchanged) on this branch's
+#   SDKs at 720615c (abi_version 88, module_import_profile okmod-requires-v1, exports 97/96, 61 native_module_*):
+#   configure --kernel_sdk, kernel-sdk-check, driver-modules, distro_image; GUEST=1 adds rootfs-simplefs and
+#   qemu-distro --fs=simplefs --require-native.
+#   o3 STOPPED: the x86_64 driver-modules step lost try 1 to a python3 crash (kernel_sdk.py validate failed(-1));
+#      tries 2-3 then failed with C++20 errors from the same interrupted build; a manual rebuild in the same
+#      checkout passed. Recorded as a host crash and its aftermath.
+#   o5 x86_64: build pass; qemu-distro try 1 lost to a python3 crash (rootfs validate failed(-1)), try 2
+#      acceptance=pass, 6 driver modules loaded, code_sync=pass, and the debug kernel's test points in that boot
+#      loaded the new fixture modules (OK_MODULE_TASKS, OK_MODULE_MAPPINGS pass) before native userland started.
+#   o5 aarch64: build pass after 4 python3 crashes; qemu-distro try 1 acceptance=pass, 5 driver modules: the mapping
+#      test point turned the kernel's translation on and the native backend's initialize() accepted it.
+#   o6 arm32: build pass after 2 python3 crashes; ppc: build pass.
+# sdk-contracts/ bin/sdk_contracts.sh c1 on clean git archives (kernel 720615c, OS 08d39dd): 16/16 pass, one python3
+#   segfault rerun (native_pty_sdk_contract_tests rc=139).
+# suite/ scripts/hosted_suite.py --shard I/8 --jobs 4 --ext4-fixture (no toolchain root, as CI) at 720615c, all
+#   eight shards (suite/shards-summary.txt). First runs 170 passed, 6 failed: five host g++ ICEs (checked_vfs,
+#   linux_file_io_equivalence, native_exec_arguments, native_pipe_vector_continuation, native_pipe_read_continuation),
+#   each passing when rerun alone, and one real failure, native_pty: its hosted harness compiles test_point.cpp and
+#   the new module-mappings check named the freestanding backend. Fixed in aeb0532; native_pty and
+#   native_console_control rerun at aeb0532: 2/2. Final 176 passed, 0 failed.
