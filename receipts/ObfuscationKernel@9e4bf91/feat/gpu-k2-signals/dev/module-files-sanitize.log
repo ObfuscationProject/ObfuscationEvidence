@@ -1,0 +1,16 @@
+module file table model: pass
+module file table race model: pass
+module file table model: pass
+module mapping model: pass
+module mapping race model: pass
+module mapping model: pass
+PASS hosted module character devices: majors, ranges, nodes and paths under /dev/dri
+PASS hosted module user copies: copy_from_user, copy_to_user, get_user, put_user, EFAULT, alignment
+PASS hosted module read and write: non-blocking EAGAIN, blocking park, module wake, re-dispatched read
+PASS hosted module poll and epoll: the module's mask, the file's wake channel
+PASS hosted module anonymous files: install, close-on-exec, fget with kind check, dup, poll, SCM_RIGHTS
+PASS hosted module file route: free ioctl, read and write beside a sibling thread, pinned description
+PASS hosted module files, native personality: ioctl, read, write, anonymous install
+PASS hosted module sysfs: /sys/dev/char, class/drm, the PCI device's ids, uevent and subsystem links
+PASS hosted module file lifetime: busy region and unload, exit releases each file once, nodes withdrawn
+MODULE_FILE_SIGNALS_RUNTIME_PASS linux_calls=13 profiles=10 parked_read=1 restart=1 race=1 completion=1 mutex=1 queue=1 native_exit=1 interrupted=6 hosted=1 guest=0

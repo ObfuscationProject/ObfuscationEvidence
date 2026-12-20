@@ -1,0 +1,23 @@
+x86_64-dev1 try=1 rc=1 host_crash=no FAIL arch=x86_64: timeout waiting for the native probe
+x86_64-dev2 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+x86_64-dev2-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=4 checks=0
+x86_64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+x86_64-g1-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=4 checks=0
+arm32-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=arm32 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+ppc-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=ppc probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+i386-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=i386 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+aarch64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=aarch64 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+rv64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=rv64 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+rv32-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=rv32 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+loongarch64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=loongarch64 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+mips-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=mips probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+mips64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=mips64 probes=native,musl mmap=native:pass,musl:pass signals=native:n/a,musl:n/a
+aarch64-g1-smp2 try=1 rc=0 host_crash=no PASS scope=hardware arch=aarch64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=2 checks=0
+rv64-g1-smp2 try=1 rc=0 host_crash=no PASS scope=hardware arch=rv64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=2 checks=0
+os_all done 2026-12-20T04:30:01+00:00
+x86_64-rep1-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=4 checks=0
+x86_64-rep2-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=4 checks=0
+x86_64-rep3-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=4 checks=0
+x86_64-rep4-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=4 checks=0
+x86_64-rep5-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass signals=native:pass,musl:pass smp=4 checks=0
+reps done 2026-12-20T04:38:40+00:00

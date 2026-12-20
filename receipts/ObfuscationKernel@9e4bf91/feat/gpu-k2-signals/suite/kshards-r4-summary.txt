@@ -1,0 +1,3 @@
+start 2026-12-20T04:47:23+00:00 kernel=9e4bf91 dirty=0
+shard 4 rc=0 hosted suite shard 4/8: 24 passed, 0 failed, 5 not run (inputs, quarantine, or no toolchain root or ext4 fixture); logs in /media/data1/tab-work/gpu-k2/signals/kshards-r4/shard-4 2026-12-20T04:57:23+00:00
+done 2026-12-20T04:57:23+00:00

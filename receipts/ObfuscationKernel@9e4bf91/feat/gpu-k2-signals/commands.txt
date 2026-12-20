@@ -1,0 +1,66 @@
+# ObfuscationKernel feat/gpu-k2-signals, head 9e4bf91, worktree wt/kernel-gpu-k2-signals, stacked on feat/gpu-k2-mmap
+# d35bcca (unmerged; still module ABI 96 and UAPI 0.18.0: the header changes extend the unreleased ABI 96, noted in
+# docs/modules/modules.md).
+#   1c7a597 docs(modules): design of signals interrupting module waits (GPU K2)
+#   97f5198 feat(sched): signals end a module call's interruptible waits outside a task
+#   0590c42 feat(modules): signals interrupt module file calls; -ERESTARTSYS restarts or EINTR
+#   9e4bf91 docs(modules): an in-place wait's signal comes from another CPU
+# Paired ObfuscationOS feat/gpu-k2-signals (wt/os-gpu-k2-signals), head bc4892f, stacked on feat/gpu-k2-gate f1004954:
+#   31080ea gate: signals interrupting module file calls in the module files gate
+#   8b992bf Merge feat/gpu-k2 (bdbdf5b, the exported UAPI 0.18.0 pin)
+#   c180c1c gate: in-place wait signals need a second CPU
+#   bc4892f Merge feat/gpu-k2-gate (1e6c194, the same UAPI 0.18.0 pin)
+# ls-remote before the final lanes: kernel feat/gpu-k2-mmap d35bcca (unchanged), OS feat/gpu-k2-gate 1e6c194 (merged).
+# 2026-12-20, debug. Toolchains: local SysToolchain 0.1.0 trees (~/.cache/systoolchain-0.1.0/tc, QEMU 10.2.0) via
+#   --systoolchain_dir; musl ports /media/data1/tab-work/compositor/ports/musl-<arch>-debug. Scratch
+#   /media/data1/tab-work/gpu-k2/signals. Scripts in bin/ (the feat/gpu-k2-mmap receipt's bin/ with paths changed;
+#   k_build.sh also collects OK_MODULE_CALL_SIGNALS, k_smp.sh runs in a detached clone kernel-smp, os_all.sh passes
+#   --require-signals and adds the aarch64/rv64 -smp 2 gates, smp_reps.sh and os_tools.sh are new).
+#
+# FINAL HEAD LANES (kernel 9e4bf91, OS bc4892f)
+# build/ bin/k_build.sh r1, ten profiles one at a time (x86_64 arm32 ppc i386 aarch64 rv64 rv32 loongarch64 mips
+#   mips64): configure, okernel, xmake test (QEMU), native-probe, kernel-sdk, eager-copy image, reconfigure:
+#   80/80 steps pass first try, no host crash. OK_MODULE_FILES and OK_MODULE_TASKS on all ten; OK_NATIVE_DEVICE_PAGES
+#   in the nine native probes the lane runs. (OK_MODULE_CALL_SIGNALS is printed at native runtime start, which
+#   xmake test boots do not reach: it is in the gate serial logs below.)
+# probes/ bin/probes.sh r1 mips64 (scripts/test_native_mips.py --arch mips64): pass, OK_NATIVE_DEVICE_PAGES.
+# smp/ bin/k_smp.sh r1 (-smp 2) and r2 (-smp 4) on x86_64, aarch64, rv64: 6/6 pass first try
+#   (OK_SMP_MODULE_FILES race=pass lock_violations=0, OK_QEMU_SMP_TEST).
+# models/ bin/k_models.sh r1 (detached clone kernel-suite at 9e4bf91): 29/29 runners pass first try (runtime split,
+#   ext4 layout, 19 sanitized models incl. kernel_tasks with the interruption model and its race build -- 20000
+#   completions, none lost -- and module_files with the new module_file_signals runtime model, native_vm on five
+#   pairs, the ten-profile module loader model, module_exports, QEMU runner units), plus hosted-suite shard 1. The
+#   lane was stopped after shard 1 (shards 2-4 ran in parallel lanes; the duplicate shard 2 it had started was killed).
+# suite/ the eight hosted-suite shards: 185 passed, 0 failed (1:20 2:23 3:21 4:24 5:26 6:25 7:26 8:20), not-run
+#   rows are inputs/quarantine/no toolchain root as before. No reruns.
+# sdk-contracts/ bin/sdk_contracts.sh r1 on clean git archives (kernel 9e4bf91, OS bc4892f): 16/16 pass, no host crash.
+# dev/ development runs before the final heads: module files models with ASan+UBSan (pass), the native terminal
+#   signal model and the restart adapter model (both pass: the module call family shares their code), and the
+#   first x86_64 gate run (dev1: the native probe hung -- see "bugs found" in the report: an in-place wait holds a
+#   uniprocessor guest's only CPU, so the probe's signaller never ran; the gate now runs the in-place checks only
+#   with --smp; its serial log already shows OK_MODULE_CALL_SIGNALS result=pass).
+#
+# OS CONSUMER (SDKs exported by the build lane: abi_version 96, exports 115, UAPI minor 18)
+# os-consumer/ bin/os_all.sh -> os_lane2.sh o1 x86_64 GUEST=1: configure, kernel-sdk-check, driver-modules,
+#   distro_image pass; qemu-distro --fs=simplefs --require-native acceptance=pass with 6 driver modules; seat0
+#   display-input gate PASS and with -smp 4 PASS. o2 arm32 and ppc builds pass.
+# gate/ the module files gate (OS scripts/test_module_files.py --require-mmap --require-signals) via bin/gate_lane.sh:
+#   g1 PASS on all ten profiles first try (x86_64 arm32 ppc i386 aarch64 rv64 rv32 loongarch64 mips mips64):
+#     mmap=pass, signal_read=pass in both probes (musl: parked read EINTR and SA_RESTART restart; native: SIGTERM
+#     ends a child parked in a read), signal_wait=n/a (one CPU), and the debug kernel's OK_MODULE_CALL_SIGNALS
+#     scope=hardware completed=pass interrupted=pass uninterruptible=pass outside=pass result=pass on every
+#     profile (completed_ms 20-21, interrupted_ms 0).
+#   x86_64 -smp 4: g1-smp4 and rep1..rep5 PASS (6/6), signal_wait=pass in both probes (musl: in-place completion
+#     wait EINTR and SA_RESTART restart, interruptible mutex EINTR, SIGTERM in the wait; native: SIGTERM in the
+#     wait, an ignored SIGHUP that leaves it), OK_SMP_KERNEL_CHECKS all 0; the serial logs carry
+#     OK_NATIVE_TERMINAL_SIGNAL kind=module outcome=eintr/restart for the read and the ioctl.
+#   aarch64 -smp 2 and rv64 -smp 2 PASS, signal_wait=pass.
+#   The known 1-in-8 x86_64 -smp 4 "futex wait lost its captured origin" flake was not seen in these 6 runs
+#   (8 with the two dev runs).
+# os-tools/ the OS tool suite as `xmake -b artifact-test` runs it (bin/os_tools.sh: OK_TEST_KERNEL_SDK=<x86_64 SDK>
+#   OK_TEST_KERNEL_ARCH=x86_64 OK_TEST_KERNEL_MODE=debug python3 -B -m unittest discover -s tests/tools) on a clean
+#   archive of bc4892f: 1544 tests, r1 and r2 both fail the same 6 test_oksh.JobControlTests (host PTY job control),
+#   all else pass (35 skipped). test_oksh alone passes 51/51 at bc4892f and at OS feat/gpu-k2 bdbdf5b, whose full
+#   suite fails the same 6: pre-existing on this host, not this change (os-tools/summary.txt).
+#
+# Host crashes: none recorded in these lanes (no python3/gcc/QEMU signal).

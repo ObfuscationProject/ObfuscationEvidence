@@ -1,0 +1,9 @@
+os=bc4892f try=1 rc=1 [rootfs] staged full profile: /media/data1/tab-work/gpu-k2/signals/tmp/tmp9rrbjcrn/sgid-parent/root-0o2 2026-12-20T04:45:28+00:00
+os=bc4892f try=1 rc=1 [rootfs] staged full profile: /media/data1/tab-work/gpu-k2/signals/tmp/tmpnqygjrey/sgid-parent/root-0o2 2026-12-20T05:12:14+00:00
+# r1 (under the kernel lanes' load) and r2 (after them), OS bc4892f, x86_64 SDK 9e4bf91: 1544 tests, the same
+# 6 failures both times, all in test_oksh.JobControlTests (host PTY job control: the leftover job reports exit
+# status 5<<8 instead of SIGHUP, and one shell-output stall). test_oksh.py alone passes 51/51 at bc4892f
+# (os-tools-r1/oksh-rerun.log) and at bdbdf5b (os-tools-base/oksh.log); the full suite on a clean archive of OS
+# feat/gpu-k2 bdbdf5b (its SDK requirement is ABI 95, so 5 SDK-bound tests error against this ABI 96 SDK) fails the
+# same 6 oksh tests: pre-existing on this host's full-suite run, independent of this change. Every other test passes
+# (35 skipped).
