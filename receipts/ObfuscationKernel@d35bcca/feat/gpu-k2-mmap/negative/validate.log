@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/media/data1/tab-work/gpu-k2/restack96/os-main/tools/kernel_sdk.py", line 1400, in validate_sdk
+    raise ValueError(f"kernel SDK {key} mismatch: expected {value!r}, found {manifest.get(key)!r}")
+ValueError: kernel SDK abi_version mismatch: expected 94, found 96

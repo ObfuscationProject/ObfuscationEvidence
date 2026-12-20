@@ -1,0 +1,20 @@
+x86_64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass
+x86_64-s1-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass smp=4 checks=0
+x86_64-s2-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass smp=4 checks=0
+x86_64-s3-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass smp=4 checks=0
+x86_64-s4-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass smp=4 checks=0
+x86_64-s6-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass smp=4 checks=0
+x86_64-s7-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass smp=4 checks=0
+x86_64-s8-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass smp=4 checks=0
+ppc-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=ppc probes=native,musl mmap=native:pass,musl:pass
+i386-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=i386 probes=native,musl mmap=native:pass,musl:pass
+aarch64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=aarch64 probes=native,musl mmap=native:pass,musl:pass
+rv64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=rv64 probes=native,musl mmap=native:pass,musl:pass
+rv32-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=rv32 probes=native,musl mmap=native:pass,musl:pass
+loongarch64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=loongarch64 probes=native,musl mmap=native:pass,musl:pass
+mips-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=mips probes=native,musl mmap=native:pass,musl:pass
+mips64-g1 try=1 rc=0 host_crash=no PASS scope=hardware arch=mips64 probes=native,musl mmap=native:pass,musl:pass
+os_all done 2026-12-20T03:26:44+00:00
+arm32-g2 try=1 rc=0 host_crash=no PASS scope=hardware arch=arm32 probes=native,musl mmap=native:pass,musl:pass
+x86_64-s9-smp4 try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 probes=native,musl mmap=native:pass,musl:pass smp=4 checks=0
+redo done

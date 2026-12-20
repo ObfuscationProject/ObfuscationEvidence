@@ -1,0 +1,4 @@
+os=17bc2f7 sdk_abi=96
+validate_sdk rc=1 ValueError: kernel SDK abi_version mismatch: expected 94, found 96
+configure rc=255 [0m[1;38;5;1;1merror: [0mexecv(python3 /media/data1/tab-work/gpu-k2/restack96/os-main/tools/kernel_sdk.py validate --sdk /media/data1/tab-work/gpu-k2/restack96/sdk/x86_64 --arch x86_64 --mode debug) failed(1), unknown reason[0m
+kernel-sdk-check rc=255 [0m[1;38;5;1;1merror: [0mcannot generate sha256, file not found: /media/data1/tab-work/gpu-k2/restack96/os-main/../ObfuscationKernel/build/sdk/x86_64/release/manifest.json[0m

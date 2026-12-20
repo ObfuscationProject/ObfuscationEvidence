@@ -1,0 +1,46 @@
+# ObfuscationKernel feat/gpu-k2-mmap, head d35bcca, worktree wt/kernel-gpu-k2-mmap: GPU K2 row 15 and the module file
+# small items, restacked onto module ABI 96 after feat/gpu-k2 merged to main (91e4b58, ABI 95, UAPI 0.18.0).
+#   95085df fix(modules): Linux positioned I/O, lseek and fstat reach module files   (previous head, receipt @95085df)
+#   ea570d4 Merge main (91e4b58, K2 at module ABI 95) into feat/gpu-k2-mmap          (no conflicts; tree unchanged:
+#           91e4b58's tree equals 79b992b's, the branch's old base)
+#   d35bcca abi: restack the native module ABI onto 96 over main's 95               (35 files: markers, exporter,
+#           static_asserts, SDK contract tests, admission refusal list +94 +95, modules.md ABI96 entry)
+#   UAPI stays 0.18.0: git diff 91e4b58..d35bcca -- include/ok/uapi is empty.
+# Paired ObfuscationOS feat/gpu-k2-gate (wt/os-gpu-k2-gate), stacked on feat/gpu-k2 0248bed (OS main still 17bc2f7:
+#   PR #38 not merged, so no main merge):
+#   f100495 sdk: require module ABI 96   (tools/kernel_sdk.py, object-pressure evidence, SDK tests, DRIVER_MODULES.md;
+#           console_receipt_admission.py code_source_paths left at 94)
+#   1e6c194 tests: the exported UAPI header is 0.18.0   (cherry-pick of feat/gpu-k2 bdbdf5b, test file only)
+# 2026-12-20, debug. Toolchains: local SysToolchain 0.1.0 trees (~/.cache/systoolchain-0.1.0/tc, QEMU 10.2.0) via
+#   --systoolchain_dir; musl ports /media/data1/tab-work/compositor/ports/musl-<arch>-debug. Scratch
+#   /media/data1/tab-work/gpu-k2/restack96. bin/: the @95085df receipt's scripts with the scratch path changed, plus
+#   os_all.sh, negative.sh and the two bump scripts used to write d35bcca/f100495.
+#
+# build/ bin/k_build.sh r1 x86_64 arm32 ppc i386 aarch64 rv64 rv32 loongarch64 mips mips64 (kernel worktree):
+#   80/80 steps rc=0 first try (configure, okernel, xmake test with QEMU boot, native-probe, kernel-sdk, eager-copy
+#   configure+image, reconfigure). OK_MODULE_{LOADER,SERVICES,TASKS,MAPPINGS,FILES} on all ten;
+#   OK_NATIVE_DEVICE_PAGES in all nine native probes xmake runs (mips64 has no native-probe task).
+# smp/ bin/k_smp.sh r1 (-smp 2) and r2 (-smp 4), x86_64 aarch64 rv64, detached clone at d35bcca: 6/6 pass first try,
+#   OK_SMP_MODULE_FILES race=pass lock_violations=0 with cpus=2/4 online.
+# models/ bin/k_models.sh r1 1 2 (detached clone kernel-suite at d35bcca): 29/29 first try.
+# suite/ eight hosted-suite shards: 185 passed, 0 failed, 71 not run. 1:20 2:23 (kmodels-r1) 3:21 4:24 5:26 (kshards-r1)
+#   6:25 7:26 8:20 (kshards-r2). No reruns.
+# sdk-contracts/ bin/sdk_contracts.sh r1 on clean git archives (kernel d35bcca, OS f100495): 16/16 pass, no host crash.
+#
+# OS consumer (SDKs from the build lane: abi_version 96, UAPI minor 18, exports 115 (arm32 129), 11 module file exports)
+# os-consumer/ o1 x86_64 GUEST=1 at f100495: build pass; qemu-distro --fs=simplefs --require-native acceptance=pass,
+#   6 driver modules; seat0 gate PASS, seat0 -smp 4 PASS. o2: arm32 and ppc builds pass.
+# gate/ module files gate (scripts/test_module_files.py --require-mmap) via bin/gate_lane.sh:
+#   g1 at f100495: PASS x86_64 ppc i386 aarch64 rv64 rv32 loongarch64 mips mips64 (mmap native:pass,musl:pass);
+#   arm32 g1 never reached the guest (three python3 host crashes in its build, retries exhausted); arm32 g2 at 1e6c194
+#   PASS first try. -smp 4 x86_64: s1 s2 s3 s4 s6 s7 s8 (f100495) and s9 (1e6c194) PASS, checks=0; s5 never reached
+#   the guest (four python3 host crashes in its build), replaced by s9. "futex wait lost its captured origin": 0 of 8.
+# negative/ OS main 17bc2f7 (detached clone) with the x86_64 ABI 96 SDK: kernel_sdk.validate_sdk raises "abi_version
+#   mismatch: expected 94, found 96"; xmake configure fails on the same check (kernel-sdk-check then has no config).
+# os-tools/ full OS tool suite at 1e6c194 (OK_TEST_KERNEL_SDK=<x86_64 SDK> ... unittest discover -s tests/tools, as
+#   xmake -b artifact-test): 1542 tests OK, 35 skipped. (At f100495 test_uapi_fields would fail: it pinned 0.17.0.)
+#
+# Host crashes (python3 killed by a signal, xmake "failed(-1)", all in OS xmake build steps, none in kernel lanes):
+#   15 events: os-o1 x86_64 driver-modules 1, os-o2 ppc 1, gate x86_64-g1 2, s3 1, s5 4 (lost), s7 2, ppc-g1 1,
+#   arm32-g1 3 (lost). Each recovered step passed on rerun; no crash counted as a pass.
+# Real failures: none.
