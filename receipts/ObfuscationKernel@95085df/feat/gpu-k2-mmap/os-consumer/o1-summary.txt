@@ -1,0 +1,7 @@
+start 2026-12-20T00:48:15+00:00 os=b21d2f9 dirty=0 kernel=95085df kdirty=0
+x86_64 sdk manifest: {'arch': 'x86_64', 'mode': 'debug', 'abi_version': 95, 'module_import_profile': 'okmod-requires-v1'} exports=115 module_files=11 uapi_minor=OK_UAPI_VERSION_MINOR 18 display=OK_DISPLAY_UAPI_VERSION 2 OK_DISPLAY_NODE_MAJOR 240U OK_DISPLAY_UAPI_VERSION  
+x86_64 build=0 tries_logged=4 2026-12-20T00:49:55+00:00
+x86_64-qemu-distro try=1 rc=0 acceptance_pass=1 modules=6 2026-12-20T00:51:27+00:00
+x86_64-seat try=1 rc=0 host_crash=no PASS scope=hardware arch=x86_64 displays=['ramfb0', 'virtio-gpu0'] inputs=['ps2-keyboard0', 'ps2-mouse0', 'usb-keyboard0', 'usb-mouse0', 'virtio-input0'] rescue_reclaim=True 2026-12-20T00:51:42+00:00
+x86_64-seat-smp4 try=1 rc=1 host_crash=no FAIL arch=x86_64: timeout waiting for the shell 2026-12-20T00:55:44+00:00
+done 2026-12-20T00:55:44+00:00

@@ -1,0 +1,8 @@
+start 2026-12-19T23:57:02+00:00 kernel=79b992b dirty=46
+rv32 rc=0 tries=1 device=1 2026-12-19T23:57:03+00:00
+arm32 rc=0 tries=1 device=1 2026-12-19T23:57:03+00:00
+loongarch64 rc=0 tries=1 device=1 2026-12-19T23:57:10+00:00
+mips rc=0 tries=1 device=1 2026-12-19T23:57:10+00:00
+ppc rc=0 tries=1 device=1 2026-12-19T23:57:11+00:00
+mips64 rc=0 tries=1 device=1 2026-12-19T23:57:16+00:00
+done 2026-12-19T23:57:16+00:00

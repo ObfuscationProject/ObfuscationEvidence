@@ -1,0 +1,5 @@
+start 2026-12-20T00:59:40+00:00 os=b21d2f9 dirty=0 kernel=95085df kdirty=0
+arm32 kernel-sdk failed in the kernel lane; skipped
+ppc sdk manifest: {'arch': 'ppc', 'mode': 'debug', 'abi_version': 95, 'module_import_profile': 'okmod-requires-v1'} exports=115 module_files=11 uapi_minor=OK_UAPI_VERSION_MINOR 18 display=OK_DISPLAY_UAPI_VERSION 2 OK_DISPLAY_NODE_MAJOR 240U OK_DISPLAY_UAPI_VERSION  
+ppc build=0 tries_logged=4 2026-12-20T01:01:34+00:00
+done 2026-12-20T01:01:34+00:00

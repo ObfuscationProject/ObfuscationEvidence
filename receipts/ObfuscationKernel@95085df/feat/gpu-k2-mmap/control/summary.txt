@@ -1,0 +1,6 @@
+x86_64-c1-smp4 try=1 rc=1 host_crash=no FAIL arch=x86_64: native probe: pio=fail
+x86_64-c1b-smp4 try=1 rc=1 host_crash=no FAIL arch=x86_64: musl probe: scm_rights=fail
+x86_64-c2-smp4 try=1 rc=1 host_crash=no FAIL arch=x86_64: native probe: scm_rights=fail
+x86_64-c3-smp4 try=1 rc=1 host_crash=no FAIL arch=x86_64: musl probe: scm_rights=fail
+x86_64-c4-smp4 try=1 rc=1 host_crash=no FAIL arch=x86_64: musl probe: scm_rights=fail
+control done 2026-12-20T01:41:02+00:00

@@ -1,0 +1,7 @@
+arm32 OK_MODULE_LOADER scope=hardware arch=arm32 modules=2 relocations=90 stubs=7 imports=14 base=0x445e6000 shared_state=pass code_sync=pass online_cpus=1 execute=pass dependency_refusal=pass live_refusal=pass unresolved_refusal=pass abi_refusal=pass requires_refusal=pass undeclared_refusal=pass unload=pass reload=pass file=pass credentials=pass frames=balanced
+arm32 OK_MODULE_SERVICES scope=hardware arch=arm32 heap=pass heap_objects=9 pages=pass page_runs=4 shared_reference=pass dma=pass dma_maps=3 coherent=yes cache_lines=0 refusals=26 frames=balanced
+arm32 OK_MODULE_TASKS scope=hardware arch=arm32 tasks=pass created=9 switches=179 sleep=pass sleep_ms=20 timed_wait=pass interruptible=pass mutex=pass contentions=1 completion=pass workqueue=pass ordered=pass unbound_overlap=pass delayed=pass timer=pass rcu=pass grace_periods=3 refusals=9 canary=intact frames=balanced
+arm32 OK_MODULE_FILES scope=hardware arch=arm32 chrdev=pass nodes=pass open=pass ioctl=pass read=pass poll=pass release=pass unload_hold=pass anon=pass fget=pass dup=pass sysfs=pass dynamic_major=254 refusals=14 lock_violations=0 frames=balanced
+arm32 OK_MODULE_MAPPINGS scope=hardware arch=arm32 translation=direct vmap=pass vmaps=4 discontiguous=refused ioremap=pass ioremaps=3 wc=uncached uc=uncached vmap_wc=uncached shootdown=none window_pages=0 refusals=15 unmapped=cleared frames=balanced
+arm32 OK_NATIVE_DEVICE_PAGES scope=hardware insert=pass user_load=pass clear=pass fault=pass reinsert=pass
+arm32 ARM32_NATIVE_PASS scope=hardware

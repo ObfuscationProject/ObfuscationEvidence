@@ -1,0 +1,12 @@
+start 2026-12-20T01:14:13+00:00 kernel=95085df dirty=0 cpus=2
+x86_64-configure rc=0 tries=1 2026-12-20T01:14:19+00:00
+x86_64-okernel rc=0 tries=1 2026-12-20T01:15:22+00:00
+x86_64-test rc=0 tries=1 2026-12-20T01:15:40+00:00
+aarch64-configure rc=0 tries=1 2026-12-20T01:15:43+00:00
+aarch64-okernel rc=0 tries=1 2026-12-20T01:16:20+00:00
+aarch64-test rc=0 tries=1 2026-12-20T01:16:33+00:00
+rv64-configure rc=0 tries=1 2026-12-20T01:16:35+00:00
+rv64-okernel rc=0 tries=1 2026-12-20T01:17:24+00:00
+rv64-test rc=0 tries=1 2026-12-20T01:17:47+00:00
+reconfigure-default rc=0 tries=1 2026-12-20T01:17:49+00:00
+done 2026-12-20T01:17:49+00:00

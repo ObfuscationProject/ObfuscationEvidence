@@ -1,0 +1,72 @@
+# ObfuscationKernel feat/gpu-k2-mmap, head 95085df, worktree wt/kernel-gpu-k2-mmap, stacked on feat/gpu-k2 79b992b
+# (ObfuscationKernel#42, unmerged; main still ebf06e7, so no restack: module ABI 95 and UAPI 0.18.0 are kept and the
+# additions extend the unreleased ABI 95).
+#   2e403f4 feat(arch): driver-backed user pages on all ten backends (GPU K2 row 15)
+#   298f241 feat(modules): driver-backed user mappings of module files (GPU K2 row 15)
+#   1c021d6 feat(modules): positioned and vector I/O, lseek and anon_inode fstat on module files
+#   95085df fix(modules): Linux positioned I/O, lseek and fstat reach module files
+# Paired ObfuscationOS feat/gpu-k2-gate (wt/os-gpu-k2-gate), head 8a890cb, stacked on feat/gpu-k2 0248bed:
+#   32658df drivers: files-fixture test module for the module files gate
+#   657bb0f tests: native and musl module files probe
+#   3d00a42 fixture: module-files fixture image
+#   b525083 scripts: module files gate
+#   6922a00 gate: driver-backed mappings, positioned and vector I/O and anon fstat in the module files gate
+#   b21d2f9 tests: the gate harness samples carry pio and anon_stat
+#   8a890cb tests: the module files probe polls before its SCM_RIGHTS receive
+# Kernel docs/graphics-plan (not pushed): d599c31 docs: GPU K2 progress (on 155a6e4).
+# 2026-12-19/20, debug. Toolchains: local SysToolchain 0.1.0 trees (~/.cache/systoolchain-0.1.0/tc, QEMU 10.2.0) via
+#   --systoolchain_dir. musl ports /media/data1/tab-work/compositor/ports/musl-<arch>-debug, toolchains
+#   ObfuscationKernel/toolchains. Scratch /media/data1/tab-work/gpu-k2/mmap. Scripts in bin/ (adapted from the
+#   feat/gpu-k2 receipt's bin/: paths only, plus the device-page markers in k_build.sh).
+#
+# FINAL HEAD LANES (kernel 95085df)
+# build/ bin/k_build.sh r1, one profile at a time (x86_64 arm32 ppc i386 aarch64 rv64 rv32 loongarch64 mips mips64):
+#   configure, okernel, xmake test (QEMU boot, qemu_test.py), native-probe, kernel-sdk, eager-copy image, reconfigure.
+#   79/80 steps pass first try; arm32-kernel-sdk failed once (export_sdk.py: "ARM image is truncated", the image
+#   read while it was rewritten; not a code change) and the whole arm32 lane passed 8/8 first try in a clean detached
+#   clone at 95085df (r1b, KTREE=kernel-arm32). OK_MODULE_FILES on all ten; OK_NATIVE_DEVICE_PAGES (user code loads
+#   through a driver-backed page, clear makes it fault, a reinserted frame is seen) in every native probe that
+#   xmake native-probe runs (nine: mips64 has no task script).
+# probes/ bin/probes.sh final: the ten native execution probes incl. mips64 (scripts/test_native_mips.py --arch
+#   mips64, fixed in 2e403f4 to pass the include path to assembly): 10/10 OK_NATIVE_DEVICE_PAGES, first try.
+#   p1..p3: development runs (p1/p2 found the cache backends' duplicate insert and, with the model, the cache's
+#   free-entry marker bug; fixed before the final head).
+# smp/ bin/k_smp.sh r2 (-smp 2) and r3 (-smp 4) on x86_64, aarch64, rv64: 6/6 pass (OK_SMP_MODULE_FILES race=pass,
+#   lock_violations=0).
+# models/ bin/k_models.sh r1 (detached clone kernel-suite at 95085df): 29/29 pass first try (runtime split, ext4
+#   layout, 19 sanitized models incl. module_files with the new module_mappings model and its race build, native_vm on
+#   five pairs, the ten-profile module loader model (files fixture with the buffer object), module_exports, QEMU
+#   runner units), plus hosted-suite shard 1; stopped after shard 1 (shards 2-4 ran in parallel lanes).
+# suite/ the eight hosted-suite shards: 185 passed, 0 failed, 71 not run (inputs, quarantine, no toolchain root):
+#   1:20 (kmodels-r1) 2:23 3:21 4:24 (kshards-r2..r4) 5:26 6:25 7:26 8:20 (kshards-r1). No reruns.
+# sdk-contracts/ bin/sdk_contracts.sh r1 on clean git archives (kernel 95085df, OS b21d2f9; the OS commit after it
+#   changes only the gate probe): 16/16 pass, no skips, no host crash.
+#
+# OS CONSUMER (OS b21d2f9 for o1/o2/g1, 8a890cb for h*/i*; SDKs exported by the build lane, abi_version 95,
+#   exports 115 = 114 + native_module_unmap_mapping_range, OK_MODULE_FILE_MAPPINGS defined)
+# os-consumer/ bin/os_all.sh -> os_lane2.sh o1 x86_64 GUEST=1: build (configure, kernel-sdk-check, driver-modules,
+#   distro_image) pass; qemu-distro --fs=simplefs --require-native acceptance=pass, 6 driver modules; seat0 gate PASS;
+#   seat0 gate -smp 4 FAIL once (posix-check: child_status, check_native_time); rerun o3 (same heads): build, distro
+#   acceptance, seat0 PASS and seat0 -smp 4 PASS. o2 arm32 ppc: ppc build pass, arm32 skipped (its SDK step flaked,
+#   above); arm32 OS consumer build passed in the gate lane (gate_lane.sh configures, kernel-sdk-check,
+#   driver-modules, distro_image, the fixture image and rootfs). Compositor gate not run (pre-existing failure,
+#   untouched).
+# gate/ the module files gate (OS scripts/test_module_files.py --require-mmap) via bin/gate_lane.sh:
+#   g1 at OS b21d2f9: PASS on all ten profiles (x86_64 arm32 ppc i386 aarch64 rv64 rv32 loongarch64 mips mips64),
+#     mmap=pass in both personalities on every one; OK_MODULE_USER_MAPPINGS result=pass in each debug boot.
+#   h1 at OS 8a890cb: x86_64, arm32, ppc PASS.
+#   -smp 4 x86_64: at b21d2f9 g1 g2 g4 g5 FAIL (scm_rights), g3 g6 PASS (checks=0), d1 d2 FAIL d3 PASS (diagnostic); at 8a890cb h1 h2 i1..i5 PASS (7),
+#     h3 FAIL once: OK_TEST_FAIL native-runtime=futex wait lost its captured origin (the musl probe's threaded
+#     phases; not reproduced in the seven other runs; unclassified, reported).
+#   The scm_rights failures: the probe's forked child reached recvmsg before the parent's sendmsg and the kernel's
+#   UNIX rights receive is immediate (src/sched/unix_rights.inc never parks) -> EAGAIN on a blocking socket
+#   (step=child-recvmsg errno=11, d1/d2 at the diagnostic commit; also once with one CPU, x86_64-final). control/:
+#   4/4 -smp 4 runs against the feat/gpu-k2 SDK (79b992b) with the gate at b525083 fail the same way, so a probe
+#   race present since the gate's first commit; 8a890cb polls first.
+#   Earlier entries in runs-summary.txt (before m1) are the gate's development runs against the 79b992b SDK
+#   (mmap=absent); m1..m5 the row-15 bring-up (m1/m2: the runtime check's first space and frame accounting, m3/m4:
+#   probe expectations and the Linux pread/pwrite/lseek/stat fix, m5 PASS).
+#
+# Host crashes: none recorded in these lanes (no python3/gcc/QEMU signal). Real failures: see build (arm32 SDK image
+#   read, not reproduced), os-consumer (seat -smp 4 once, not reproduced), gate (-smp 4 futex origin once, not
+#   reproduced; scm_rights probe race, fixed in 8a890cb).
