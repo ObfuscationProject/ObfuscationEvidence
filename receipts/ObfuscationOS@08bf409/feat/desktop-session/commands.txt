@@ -1,0 +1,20 @@
+# ObfuscationOS feat/desktop-session, head 08bf409, on kernel feat/desktop-session 7360f70 (module ABI 97, UAPI 0.19.0).
+# Image contents: ca7dede. The commits after it change gates, documents and one check of the qemu-desktop task.
+# 2026-12-22, debug, SysToolchain 0.1.0 trees and their QEMU 10.2.0, TCG, one CPU per guest. Scope of every guest run:
+# hardware (QEMU emulated devices). Scratch /media/data1/tab-work/desktop-session/integration; scripts in bin/.
+#
+# FINAL ROUND
+# build/     bin/chain13.sh -> bin/osb.sh: compositor, desktop and network programs and the images of ten profiles against
+#            the SDKs of 7360f70 (ObfuscationKernel@7360f70). Its first lines, up to "k-... 7360f70", are of older heads.
+#            ci-*: bin/ci7.sh (nine profiles) and bin/ci6.sh (x86_64, 14:09 on): SDK check, uapi-test, libc-test,
+#            qemu-distro --require-native, tty-sessions-test: pass on ten. artifact-test in one process: x86_64, pass.
+#            cx-*: bin/ci_x86.sh: the CI's compat, renderer fixture, persistence (x86_64) and musl userland (x86_64, arm32).
+# gate/      fin: bin/pool.sh, scripts/test_desktop_workflow.py on ten profiles: pass; i386 in the second run (the first
+#            failed on a premature judgement of the gate, 2 s sample). fin-large: 1024x768. fin-1024m: 1024 MiB.
+#            lf-*: bin/lanes.sh, the eleven gates of the parts on x86_64 and ppc, some on arm32 and mips64: pass.
+#            failed/ in logs.tar.xz: the gate runs that led to fixes of the gate.
+# pictures/  screendumps of fin and fin-large, x86_64.
+# os-tools/  bin/suite.sh z: tests/tools, one process per module; a crash of Python (rc=139) was run again.
+# hosted/    bin/hosted.sh (ASan, UBSan; scope=model) and bin/docrun.sh, the commands of docs/RUNNING_THE_DESKTOP.md
+#            in fresh clones; its build passed, the start needed --systoolchain_dir (added in the last commits).
+# Not run: scripts/test_getty_login.py (no pinned Linux image at hand), -smp above 1 with the desktop, real hardware.
